@@ -1,0 +1,132 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "contact-hero": {
+      "type": "contact-hero",
+      "settings": {}
+    },
+    "page-sidebar": {
+      "type": "page-sidebar",
+      "blocks": {
+        "738b012c-95a7-4086-ae5d-f76b72545bd9": {
+          "type": "sidebar-menu",
+          "settings": {
+            "menu": "help"
+          }
+        },
+        "8082d934-dffb-4732-923f-4d340f67527b": {
+          "type": "sidebar-menu",
+          "settings": {
+            "menu": "learn-more"
+          }
+        },
+        "b0a2ecbe-f6fa-4b2d-904d-36ed1019f98c": {
+          "type": "sidebar-menu",
+          "settings": {
+            "menu": "professionals"
+          }
+        },
+        "a5a6caad-4c34-4537-b032-3401b88672d1": {
+          "type": "sidebar-menu",
+          "settings": {
+            "menu": "other"
+          }
+        }
+      },
+      "block_order": [
+        "738b012c-95a7-4086-ae5d-f76b72545bd9",
+        "8082d934-dffb-4732-923f-4d340f67527b",
+        "b0a2ecbe-f6fa-4b2d-904d-36ed1019f98c",
+        "a5a6caad-4c34-4537-b032-3401b88672d1"
+      ],
+      "settings": {}
+    },
+    "contact-template": {
+      "type": "contact-template",
+      "blocks": {
+        "9dad4813-8d27-4575-8b6a-65fc88b54b40": {
+          "type": "grid-content",
+          "settings": {
+            "title": "Trade Program",
+            "text": "<p>We provide volume discounts and useful information to the architectural and interior design sector. Sign up today!</p>",
+            "readmore_url": "#"
+          }
+        },
+        "5eb241fb-f95f-40c7-8de8-9019b38a02cc": {
+          "type": "grid-content",
+          "settings": {
+            "title": "Press Inquiries",
+            "text": "<p>For general press inquiries or requests for 2Modern product images or information, click below.</p>",
+            "readmore_url": "#"
+          }
+        },
+        "9101916c-fbc9-4d96-bd74-f8ecdcb58f52": {
+          "type": "grid-content",
+          "disabled": true,
+          "settings": {
+            "title": "Special offers",
+            "text": "<p>Subscribe to 2Modern e-mails, and receive the latest design news, sale previews, and special offers.</p>",
+            "readmore_url": "#"
+          }
+        },
+        "a75c4698-6c60-4a1f-81eb-757cf9a5bb16": {
+          "type": "grid-content",
+          "settings": {
+            "title": "Designers & Manufacturers",
+            "text": "<p>If you're a designer or manufacturer with a product or idea that may interest 2Modern, click below.</p>",
+            "readmore_url": "#"
+          }
+        },
+        "33393d2a-a305-4f5b-9ef5-368e02be8251": {
+          "type": "grid-content",
+          "disabled": true,
+          "settings": {
+            "title": "Careers",
+            "text": "<p>Join the design-enthusiastic 2Modern team! Review our job listings to see if your skills match our needs.</p>",
+            "readmore_url": "#"
+          }
+        },
+        "fa62f1d0-8ac4-4098-b67b-afefa1d29695": {
+          "type": "grid-content",
+          "settings": {
+            "title": "Non-Profits & Charities",
+            "text": "<p>We support select non-profit and charitable organizations. Click below to see if your organization qualifies for 2Modern discounts and donations.</p>",
+            "readmore_url": "#"
+          }
+        }
+      },
+      "block_order": [
+        "9dad4813-8d27-4575-8b6a-65fc88b54b40",
+        "5eb241fb-f95f-40c7-8de8-9019b38a02cc",
+        "9101916c-fbc9-4d96-bd74-f8ecdcb58f52",
+        "a75c4698-6c60-4a1f-81eb-757cf9a5bb16",
+        "33393d2a-a305-4f5b-9ef5-368e02be8251",
+        "fa62f1d0-8ac4-4098-b67b-afefa1d29695"
+      ],
+      "settings": {
+        "contact_title": "Our Customer Care team is here to answer your questions and address your concerns via phone or email.",
+        "contact_text": "<p>For immediate assistance, call us at <a href=\"tel:1-888-222-4410\" title=\"1-888-222-4410\">1-888-222-4410</a> (available Monday through Friday, 6:00 am-4:00 pm PST). To send us a message via email, please complete the form, and a 2Modern team member will reply in a timely manner.</p>",
+        "phone_title1": "Phone (Toll Free):",
+        "phone_number1": "1-888-222-4410",
+        "experience_hours_title": "Customer Experience Hours:",
+        "experience_hours_text": "Monday - Friday: 6am - 4pm PST",
+        "email_title": "Email:",
+        "email": "support@2modern.com",
+        "enable_block_content": false
+      }
+    }
+  },
+  "order": [
+    "contact-hero",
+    "page-sidebar",
+    "contact-template"
+  ]
+}

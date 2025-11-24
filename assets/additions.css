@@ -1,0 +1,931 @@
+#ss-tags_finish .facet-palette-color--matte-black {
+  background: #262626;
+}
+#ss-tags_finish .facet-palette-color--brass {
+  background: #b37700;
+}
+#ss-tags_finish .facet-palette-color--bronze {
+  background: #996600;
+}
+#ss-tags_finish .facet-palette-color--antique-bronze {
+  background: #4d3300;
+}
+#ss-tags_finish .facet-palette-color--oil-rubbed-bronze {
+  background: #332200;
+}
+#ss-tags_finish .facet-palette-color--polished-chrome {
+  background: linear-gradient(70deg, #bab4ab 40%, white);
+}
+#ss-tags_finish .facet-palette-color--brushed-chrome {
+  background: linear-gradient(70deg, #a6a6a6 40%, #8c8c8c);
+}
+#ss-tags_finish .facet-palette-color--nickel {
+  background: #a39b8f;
+}
+#ss-tags_finish .facet-palette-color--polished-nickel {
+  background: linear-gradient(70deg, #bab4ab 40%, white);
+}
+#ss-tags_finish .facet-palette-color--satin-nickel {
+  background: #a39b8f;
+}
+#ss-tags_finish .facet-palette-color--brushed-nickel {
+  background: linear-gradient(70deg, #70685c 40%, #544e45);
+}
+#ss-tags_finish .facet-palette-color--antique-brass {
+  background: #805500;
+}
+#ss-tags_finish .facet-palette-color--polished-brass {
+  background: linear-gradient(70deg, #e6ac00 40%, white);
+}
+#ss-tags_finish .facet-palette-color--copper {
+  background: #b87333;
+}
+#ss-tags_finish .facet-palette-color--aluminum {
+  background: #CCCCCC;
+}
+#ss-tags_finish .facet-palette-color--polished-aluminum {
+  background: linear-gradient(70deg, #CCCCCC 40%, white);
+}
+#ss-tags_finish .facet-palette-color--brushed-aluminum {
+  background: linear-gradient(70deg, #CCCCCC 40%, #AAAAAA);
+}
+#ss-tags_finish .facet-palette-color--gold {
+  background: linear-gradient(70deg, #e6b800 40%, white);
+}
+/* March 2022 Open Box */
+.reveal-content-seo--pdp .details-openbox {
+  font-weight: bold;
+}
+.details-openbox {
+  margin-top: 15px;
+}
+/* March 2022 Wishlist Link Color Fix */
+.pdp-wishlist-heart a.wishlist-pdp-heart {
+  color: #000000 !important;
+}
+/* March 2022 Quick Fix - Font Consistencies */
+body {
+  font-size: 14px;
+}
+.AnnouncementBar__Wrapper > a,
+.AnnouncementBar__Wrapper > p {
+  font-size: 12px;
+  letter-spacing: 0.5px;
+}
+.promotionBar__Wrapper > a,
+.promotionBar__Wrapper > p {
+  font-size: 12px;
+}
+.section__title {
+  font-size: 30px;
+}
+.section__subtitle {
+  font-size: 48px;
+  line-height: 1.1;
+}
+.collection-hero {
+  margin-top: 15px;
+}
+.collection-hero img {
+  width: 100%;
+}
+.collection-title {
+  font-size: 30px;
+}
+.pdp-title.h4 {
+  font-size: 30px;
+  line-height: 1.1;
+}
+.pdp-similar-products .category-listing li {
+  margin: 0;
+}
+.product__details-features .features-header {
+  font-size: 30px;
+  font-weight: 400;
+}
+.product__details-features .features-col .features-title {
+  font-weight: 400;
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+.pdp__image-text .image__text-row .image__text-col--text-well .text-well-wrap .well-header {
+  font-size: 30px;
+}
+.details-content ul li {
+  margin-top: 10px;
+}
+.details-header {
+  margin-top: 40px;
+}
+.details-sku p {
+  margin-bottom: 10px;
+}
+.template-page .page-title {
+  font-size: 60px;
+  margin-bottom: 30px;
+}
+.template-page .content h2,
+.template-page .content h3,
+.template-page .content h4 {
+  font-size: 30px;
+  line-height: 1.1;
+  margin: 40px 0 10px;
+}
+.template-page .content ul li {
+  margin-top: 10px;
+}
+#trends-amp-inspiration.template-page .page-title {
+  font-size: 60px;
+  line-height: 1.1;
+  margin-bottom: 10px;
+}
+#trends-amp-inspiration.template-page .pbl-category__title .btn--secondary {
+  background: #efefef;
+  color: #000000;
+  border: 0;
+  box-shadow: none;
+}
+.pbl-section__description {
+  margin: 10px 0 30px;
+}
+.hp-hero__text-title {
+  font-size: 48px;
+}
+.hp-hero__text-title:first-of-type {
+  font-size: 60px;
+}
+/* March 2022 Quick Fix - Eco Friendly */
+.product-card__sale-treatment--eco-friendly {
+  /* color: #368090; */
+  color: #295e6a;
+  font-family: Brandon Grotesque, sans-serif;
+  font-size: 9px;
+  font-weight: 550;
+  letter-spacing: 1px;
+}
+/* April 2022 */
+.designed_by_title {
+  color: #252525;
+  font-family: Open Sans, sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  line-height: 20px;
+  margin-bottom: 8px;
+  margin-top: 40px;
+  text-transform: uppercase;
+}
+/* Sub Header text on Homepage */
+#sub_header_value_text {
+  font-family: "Open Sans";
+  margin: 0 auto;
+}
+#sub_header_value_text h2 {
+  text-align: center;
+  margin: 0;
+  padding: 24px 20px 16px;
+  font-size: 27px;
+  line-height: 36px;
+  color: inherit;
+}
+#sub_header_value_text li {
+  float: left;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  color: inherit;
+}
+#sub_header_value_text li:not(:last-child) {
+  margin-right: 50px;
+}
+#sub_header_value_text ul {
+  font-size: 12px;
+  text-transform: uppercase;
+  line-height: 12px;
+  letter-spacing: 2px;
+  font-family: "Brandon Grotesque";
+  padding: 0 0 27px;
+  text-align: center;
+  display: flex;
+  margin: 0;
+  font-weight: 550;
+  justify-content: center;
+}
+@media only screen and (max-width: 767px) {
+  #sub_header_value_text {
+    display: none;
+    margin: 0;
+  }
+}
+/* Fix Trade Program */
+.ptp-section--members .ptp-members-wrapper {
+  max-width: 100%;
+}
+/* HC - 14 Apr '22 - hero link */
+.hc-hero-link {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+}
+/* Hot Fix for Homepage Hero width */
+.hp-section--hero .hp-hero--collage .hp-hero__text-inner {
+  max-width: 500px;
+}
+/* HC - Section adjustments - 18 Apr '22 */
+@media only screen and (min-width: 768px) {
+  .image-with-text__media {
+    position: initial;
+    transform: unset;
+  }
+  .image-with-text {
+    display: flex;
+  }
+  .image-with-text__media .image-with-text__image-wrapper {
+    width: 100%;
+  }
+  .image-with-text__media {
+    width: 50%;
+  }
+  .image-with-text__text {
+    width: 50%;
+  }
+  section.image-with-text.media-align-right.hc-right .image-with-text__media {
+    order: 2;
+  }
+  .hc-left .grid-flex {
+    -ms-flex-pack: flex-start;
+    justify-content: flex-start;
+  }
+}
+@media only screen and (max-width: 768px) {
+  .image-with-text__text .grid-6 {
+    width: 100%;
+  }
+}
+/* Electrical Distributors Page */
+.ptp-section--member-single {
+  max-width: 100%;
+  margin: 0 auto;
+}
+.ptp-single-member__image {
+  float: left;
+}
+.ptp-single-member-details {
+  float: left;
+  margin-left: 30px;
+}
+.ptp-members-wrapper {
+  margin-top: 30px;
+}
+.ptp-member__job {
+  margin-bottom: 5px;
+}
+.ptp-member__phone {
+  margin-left: 10px;
+  font-size: 12px;
+}
+
+/* Logo Fix */
+@media only screen and (max-width: 767px) {
+  .site-header__logo {
+    max-width: 210px;
+  }
+}
+/* Wishlist Styling Fix */
+.swym-ui-component .swym-wishlist-list-card .swym-wishlist-header {
+  padding: 0 !important;
+}
+.swym-ui-component .swym-empty-wishlist-container .swym-empty-wishlist-continue-btn {
+  text-transform: uppercase;
+}
+/* Gift Card Redemption Page */
+.giftcard {
+  max-width: 600px;
+}
+/* PDP View Product Information */
+.pdp-buybox-prodinfo a {
+  text-decoration: none;
+  padding: 0;
+  margin: 0;
+}
+.pdp-buybox-prodinfo .pdp-buybox__title {
+  margin: 0;
+  padding: 0;
+}
+html {
+  scroll-behavior: smooth;
+}
+/* PLP Collections */
+.plp-shop-popular,
+.plp-seo-related-searches,
+.plp-seo-top-products {
+  margin-bottom: 20px;
+}
+
+/* Footer Badges */
+#footer-badges {
+  margin: 20px auto auto;
+  text-align: center;
+}
+.footer-badge {
+  text-decoration: none;
+  border: 0;
+  margin: auto 15px;
+  vertical-align: top;
+}
+a.footer-badge img {
+  mix-blend-mode: luminosity;
+}
+/* Cart Badges */
+.cart-title {
+  margin-bottom: 20px;
+}
+.cart-badges {
+  position: relative;
+  top: 10px;
+}
+@media only screen and (max-width: 767px) {
+  .cart-badges {
+    top: 20px;
+  }
+}
+.cart-badges a.badge-link {
+  text-decoration: none;
+  border: 0;
+  vertical-align: top;
+}
+.badge-link img {
+  max-height: 30px;
+  margin-right: 20px;
+  mix-blend-mode: luminosity;
+}
+
+/* Checkout VPs */
+.main__header-top .main__header-contact {
+  width: auto;
+}
+.checkout-badges .bbb {
+  vertical-align: top;
+  text-decoration: none;
+  margin-right: 10px;
+}
+.checkout-badge {
+  mix-blend-mode: luminosity;
+}
+
+/* HC - Product pages - 03 May '22 */
+.hc-thumbnail-slider {
+  margin-top: 20px;
+  padding: 0 20px;
+}
+.hc-gallery {
+  display: none;
+}
+.hc-main-slider.slick-initialized.slick-slider,
+.hc-thumbnail-slider.slick-initialized.slick-slider {
+  display: block;
+}
+.hc-thumbnail-slider img {
+  cursor: pointer;
+  margin: 0 5px;
+}
+.slick-slide img {
+  margin: 0 auto;
+}
+.hc-arrow-left.slick-arrow {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 2;
+  cursor: pointer;
+  height: 100%;
+  width: 20px;
+  background: rgb(221 221 221 / 50%);
+}
+.hc-arrow-right.slick-arrow {
+  position: absolute;
+  right: 0;
+  top: 0;
+  z-index: 2;
+  cursor: pointer;
+  height: 100%;
+  width: 20px;
+  background: rgb(221 221 221 / 50%);
+}
+.hc-arrow-left .fa,
+.hc-arrow-right .fa {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+.hc-main-slider {
+  text-align: center;
+  position: relative;
+}
+.hc-main-slider .mz-hint {
+  bottom: 20px;
+  z-index: 2;
+}
+.hc-arrow-left.slick-arrow .fa,
+.hc-arrow-right.slick-arrow .fa {
+  font-size: 20px;
+}
+@media only screen and (max-width: 480px) {
+  .hc-arrow-left.slick-arrow,
+  .hc-arrow-right.slick-arrow {
+    width: 30px;
+  }
+}
+.hc-thumbnail-wrap {
+  /* max-height: 80px; */
+  width: 80px;
+  margin: auto 3px;
+}
+.hc-thumbnail {
+  /* max-height: 80px; */
+  max-width: 100%;
+}
+
+/* PDP Last Call */
+.pdp_lastcall {
+  font-family: Brandon Grotesque, sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  text-decoration: none;
+  letter-spacing: 2px;
+  line-height: 2;
+  margin: 0 0 8px;
+  color: #c3423f;
+  text-align: center;
+}
+/* HC Adjusting content heading on checkout page 27 may '22 */
+.hc-mobile-checkout {
+  display: none;
+}
+@media screen and (max-width:767px) {
+  .cart__header {
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: center;
+  }
+  .cart__header .cart__title {
+    margin-top: 4rem;
+  }
+  .hc-mobile-checkout {
+    display: block;
+    margin-top: 2rem;
+  }
+
+}
+/* HC Adjusting content heading on checkout page 27 may '22 */
+.hc-only-mobile {
+  display: none;
+}
+@media screen and (max-width:1000px) {
+  .checkout-badges {
+    display: flex;
+  }
+  .hc-only-desktop {
+    display: none;
+  }
+  .hc-only-mobile {
+    display: block;
+    font-size: 10px;
+    margin-top: 10px;
+  }
+}
+/* PDP Slick Slider SVG arrows */
+.hc-arrow-right.slick-arrow,
+.hc-arrow-left.slick-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.hc-arrow-right svg,
+.hc-arrow-left svg {
+  max-height: 15px;
+}
+/* On Sale Banners Winning Test */
+.product-card__label .label--exclusive_sale,
+.product-card__label .label--on_sale {
+  background: #493843;
+  color: #fff;
+}
+/* HC changes heading section mobile version 04 Jul '22 */
+@media screen and (max-width:480px) {
+  .site-header__logo {
+    max-width: 200px;
+  }
+  .site-header .header-actions__item {
+    padding-left: 7px;
+  }
+}
+/* New SKU placement on PDP buy box Jul 14 2022 */
+.pdp-reference {
+  float: right;
+  text-align: right;
+  font-size: 12px;
+}
+/*HC fixing issues on the Arrows for safari 18 Jul '22 */
+.hc-arrow-right svg,
+.hc-arrow-left svg {
+  width: 100%;
+}
+/* HC adding delay when menu items are hovered 15 Jul '22 */
+.main-navbar .mega-menu-block {
+  display: unset;
+  opacity: 0;
+  visibility: hidden;
+  transition: unset;
+  transition-delay: 0.4s;
+}
+.main-navbar .mega-menu-block.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+/* Fix to center header promotions on mobile */
+@media only screen and (max-width: 767px) {
+  .promotionBar {
+    justify-content: center;
+  }
+  .promotionBar__Wrapper:last-child {
+    padding-right: 0;
+  }
+}
+/* Update styles of LHN Color Facets */
+.plp-facet-colors .plp-facet__link--active {
+  text-decoration: underline;
+}
+.plp-facet-colors .plp-facet__link .facet-palette-color {
+  border-width: 2px;
+  border-style: solid;
+  height: 27px;
+  width: 27px;
+}
+/* Update Styles of Out of Stock Option Images */
+.pdp-option-with-image input[type=radio].disabled + label img {
+  opacity: 0.4; filter: alpha(opacity=40); /* msie */
+}
+.pdp-option-with-image input[type=radio].disabled + label:after {
+  background: url('//www.2modern.com/cdn/shop/t/679/assets/swatch-crossed.svg?v=89825890411073275521693422745') no-repeat 100%;
+}
+/* July 27 2022 HC Fix for Checkout small screens */
+@media screen and (max-width: 374px) {
+  .main__header-top {
+    flex-wrap: wrap;
+  }
+  .main__header-logo .logo {
+    max-width: 85px;
+  }
+}
+/* Bold Warehouse In Stock Products */
+.pdp-in-stock {
+  font-weight: bold;
+}
+/* Dexter Winner -- Make Site Search more Prominent on Mobile */
+@media(max-width: 767px) {
+  .site-header-search__input {
+    border: 1px solid #6D5E68;
+  }
+  .product-single__media img {
+    width: 100%;
+  }  
+}
+/* HC New Image Player Updates */
+.product-single__media video {
+  width: 100%;
+}
+
+.product-single__media img {
+  max-height: inherit;
+}
+.product-single__media-thumb {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+}
+.product-single__media-thumb:before {
+  display: block;
+  content: "";
+  padding-top: 56.25%;
+}
+.product-single__media-thumb iframe {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  pointer-events: none;
+}
+.hc-thumbnail-slider-hidden {
+  display: none;
+}
+.hc-main-wrap {
+  cursor: pointer;
+}
+/* HC Adding play icon on thumbs 30 Sep '22 */
+.hc-thumbnail-wrapper {
+  position: relative;
+}
+.hc-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #0000006b;
+  cursor: pointer;
+}
+/* Gift Guide Red */
+[data-handle=gifts] a {
+  /* color: #BA1212; */
+  color: #b30f0f;
+}
+/* SS Recs LCP Fixes */
+.searchspring-recs {
+  min-height: 540px;
+  max-height: 600px;
+}
+@media(max-width: 767px) {
+  .searchspring-recs {
+    min-height: 450px;
+  }
+}
+.searchspring-recs .responsive-image__image {
+  max-width: 350px;
+  max-height: 350px;
+}
+/* Fix PDP GTK Line Heights */
+.pdp-buybox-features li svg {
+  margin-top: 0;
+  vertical-align: top;
+}
+.pdp-buybox-features li {
+  line-height: normal;
+  padding-bottom: 5px;
+  padding-top: 5px;
+}
+/* Checkout */
+.lock-secure-checkout {
+  margin-right: 5px;
+}
+.lock-secure-checkout svg {
+  vertical-align: text-top;
+  margin-top: 2px;
+  margin-right: 3px;
+}
+@media(max-width: 1000px) {
+  .checkout-desktop {
+    display: none;
+  }
+  .hc-only-mobile {
+    text-align: center;
+    margin: 10px auto 0;
+  }
+  .hc-only-mobile .lock-secure-checkout {
+    margin: 5px auto 0;
+    display: block;
+  }
+}
+
+/** FONT UPDATES **/
+/* Set Miller Banner */
+@font-face {
+  font-family: miller-banner;
+  font-style: normal;
+  font-weight: normal;
+  src: url('https://cdn.shopify.com/s/files/1/0265/0083/files/miller-banner.woff2') format("woff2"), url('https://cdn.shopify.com/s/files/1/0265/0083/files/miller-banner.woff') format("woff");
+  font-display: swap;
+}
+/* .section__title, .section__subtitle, .content-box .heading-2, .content-box h2, .heading-2, .h1, .h2, .h3, .h4, .h5, .h6, h1, h2, h3, h4, h5, h6, 
+.pdp__image-text .image__text-row .image__text-col--text-well .text-well-wrap .well-header, 
+.product__details-features .features-header, .collection-title, .cart-item__title, #sub_header_value_text h2, .page-header {
+    font-family: miller-banner, sans-serif; 
+} */
+.breadcrumbs li,
+.breadcrumbs ol,
+.breadcrumbs li a,
+.breadcrumbs ol a,
+.hp-section--feature-slider .hp-feature-row__subtext p {
+  font-family: 'Open Sans';
+}
+
+.breadcrumbs li,
+.breadcrumbs ol,
+.breadcrumbs li a,
+.breadcrumbs ol a {
+  font-size: 10px;
+}
+
+@media only screen and (min-width: 768px) {
+  .breadcrumbs li,
+  .breadcrumbs ol,
+  .breadcrumbs li a,
+  .breadcrumbs ol a {
+    font-size: 8px;
+  }
+}
+
+/* Update some things to accommodate font changes */
+.hp-section--feature-slider .hp-feature-row__subtext p {
+  font-size: 18px;
+  line-height: 1.5em;
+}
+.site-header .header-actions .Link {
+  display: flex;
+  align-items: center;
+}
+.pdp-buybox-features li svg {
+  margin-right: 8px;
+}
+.pdp-buybox-features li {
+  margin: 0;
+  align-items: center;
+}
+
+/* Font Size Changes on Mobile */
+@media only screen and (max-width: 768px) {
+  .breadcrumbs li a,
+  .breadcrumbs ol a,
+  .breadcrumbs li,
+  .breadcrumbs ol,
+  .product-card__label .label,
+  .pdp-label__text,
+  .cart-item__option-value,
+  .cart-item__option-name,
+  .total-line--shipping .total-line__price span,
+  .sidebar-footer-content .about-us,
+  .sidebar-footer-content .about-us p {
+    font-size: 10px;
+  }
+  .breadcrumb__item,
+  .floating-labels .sidebar .edit_checkout .field__label,
+  .step__sections .section--payment-method .field__label,
+  .card-fields-iframe,
+  .card-fields-iframe input {
+    font-size: 11px;
+  }
+  .site-header .header-actions .Link,
+  .wrapper-menu-nav .footer-menu-item,
+  #ss-profile-home .product-card__brand,
+  .lp-menu__title,
+  .shop-feature-row .feature-row-item .feature-item-title,
+  .product-card__brand,
+  .plp-tiles-wrapper a>span,
+  .plp-facet__title,
+  .product-card__brand,
+  .pdp-option-label--container,
+  .pdp-buybox__title,
+  .pdp-option-label,
+  .details-accordion .pdp-details__content .accordion__panel .accordion__title .pdp-details__title,
+  .reveal-content .pdp-read-more-btn,
+  .reveal-content-seo .pdp-read-more-btn,
+  .cart-content__header>span,
+  .cart__notes label,
+  .cart-summary-row,
+  .floating-labels .sidebar .edit_checkout .field__label,
+  .step__sections .field__label,
+  .total-line-table {
+    font-size: 12px;
+  }
+  #main-navbar .main-navbar__link,
+  .plp-sbc__category-title,
+  .product-card__price,
+  .pdp-buybox__content li,
+  .pdp-buybox__content p,
+  .cart__disclaimer,
+  .cart__disclaimer p {
+    font-size: 14px;
+    line-height: 20px;
+  }
+  .image-with-text .image-with-text__text-inner p,
+  .image-with-text .image-with-text__text-inner .btn--readmore,
+  #ss-profile-home .product-card__title a,
+  .hp-hero-slider .hp-hero__text-inner .hp-hero__text-text p,
+  .hp-section--hero .hp-hero__text-text,
+  .lp-menu__link,
+  .product-card__title,
+  .product-card__title a,
+  .plp-facet__link,
+  .product-card__title,
+  .product-card__title a,
+  .details-content p,
+  .pdp__image-text .image__text-row .image__text-col--text-well .text-well-wrap .well-body {
+    font-size: 12px;
+  }
+  .hp-section--feature-slider .hp-feature-row__subtext p {
+    font-size: 20px;
+  }
+  .collection-title {
+    font-size: 36px;
+  }
+  .pdp__image-text .image__text-row .image__text-col--text-well .text-well-wrap .well-body {
+    line-height: 26px;
+  }
+}
+@media only screen and (max-width: 768px) {
+  .hp-section--hero .hp-hero__text-text,
+  .hp-section--hero .hp-hero__text-text p,
+  .hp-hero-slider .hp-hero__text-inner .hp-hero__text-text p {
+    font-size: 16px;
+  }
+}
+
+/* New Sale Banners */
+.pdp-label > span {
+  color: #fff;
+  background-color: #493843;
+  line-height: 9px;
+  font-size: 9.5px;
+  letter-spacing: 1px;
+  font-weight: 500;
+}
+/* Article Only List Style for Shogun Lists */
+.article-list ul,
+.article-list ul li {
+  padding: 0 0 0 10px;
+  margin: 0;
+}
+/* Hide Osano Cookie */
+.osano-cm-widget {
+  display: none;
+}
+/* Make Affirm Logo Black */
+.pdp-product .affirm-as-low-as .__affirm-logo.__ligature__affirm_full_logo__:after,
+.cart-summary .affirm-as-low-as .__affirm-logo.__ligature__affirm_full_logo__:after {
+  color: black;
+}
+/* Be Original Logo */
+.be-original img {
+  max-width: 180px;
+  vertical-align: middle;
+}
+@media only screen and (max-width: 600px) {
+  .be-original {
+    display: block;
+    margin: 0 auto 20px;
+  }
+}
+/* SearchSpring Product Card fixes */
+.plp-products .ss__results.grid-flex .product-card .product-info .product-card__brand, .plp-products .ss__results.grid-flex .product-card .product-card__price {
+  font-size: 10px !important;
+}
+.plp-products .ss__results.grid-flex .product-card .product-card__sale-treatment {
+    color: #368090 !important;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    line-height: 1.5 !important;
+}
+/* TRADE TEXT */
+.header-actions li.header-actions__item--trade a.header-trade-link, .header-actions li.header-actions__item--design a.header-design-link {
+  font-size: 11px;
+  border-bottom: solid 1px black;
+}
+/* Apply this to anything that is desktop only */
+.desktop-trade-text, .desktop-design-text { display: none; }
+@media (min-width: 900px) {
+  .desktop-trade-text { display: inline; margin-left: 5px; }
+  .desktop-design-text { display: inline; margin-right: 5px; }
+}
+div.pdp-login-trade {
+  font-size: 13px;
+}
+/* Fixes bug with read more on PLP */
+.read-more.js-read-more:after {
+  display: none !important;
+}
+
+@media only screen and (min-width: 1221px) {
+  div[searchspring-recommend] .ss__recommendation--carousel {
+    display: inherit;
+  }
+  div[searchspring-recommend] .ss__recommendation.ss__results {
+    max-width: 100%;
+  }
+  div[searchspring-recommend] .ss__recommendation__header {
+    max-width: 100%;
+    padding-top: 0;
+  }
+}
+@media only screen and (min-width: 768px) {
+  div[searchspring-recommend] .ss__theme.ss__recommendation--carousel.ss__recommendation--border {
+    margin-top: 40px;
+  }
+  div[searchspring-recommend] .ss__theme.ss__recommendation--carousel .ss__recommendation__header {
+    text-align: center;
+    margin: 0 0 10px 0;
+  }
+}

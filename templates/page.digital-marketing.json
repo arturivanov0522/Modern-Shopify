@@ -1,0 +1,259 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main-page-digital-marketing": {
+      "type": "main-page-digital-marketing",
+      "settings": {}
+    },
+    "7efcc636-7bde-42d8-91dd-1dbe76676960": {
+      "type": "section-bg-img-with-text",
+      "blocks": {
+        "20844966-69ce-4f64-a657-5482d6b07074": {
+          "type": "text-with-image",
+          "settings": {
+            "bg_color": "rgba(0,0,0,0)",
+            "image": "shopify://shop_images/07-04_LC_4th_of_July_Desktop_1512x_jpg.png",
+            "image_mobile": "shopify://shop_images/07-07_Four-Hands_Mobile_540x_jpg.png",
+            "align_layout_text": "center",
+            "align_text": "center",
+            "max_width": "323px",
+            "margins_box_desktop": "10px 10px 10px 10px",
+            "paddings_box_desktop": "10px 10px 10px 10px",
+            "max_width_mobile": "100%",
+            "margins_box_mobile": "10px 10px 10px 10px",
+            "paddings_box_mobile": "10px 10px 10px 10px",
+            "opacity": 0,
+            "title": "Featured Collection",
+            "subtitle": "Brand name",
+            "text": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do </p>",
+            "margins_header_desktop": "10px 10px 10px 10px",
+            "heading_font_size": "58",
+            "margins_sub_header_desktop": "10px 10px 10px 10px",
+            "sub_heading_font_size": "14",
+            "margins_content_desktop": "10px 10px 10px 10px",
+            "content_font_size": "16",
+            "margins_header_mobile": "10px 10px 10px 10px",
+            "heading_font_size_mobile": "51",
+            "margins_sub_header_mobile": "10px 10px 10px 10px",
+            "sub_heading_font_size_mobile": "14",
+            "margins_content_mobile": "10px 10px 10px 10px",
+            "content_font_size_mobile": "16",
+            "button_label": "Shop now",
+            "button_link": "shopify://collections",
+            "button_style": "solid",
+            "button_paddings": "10px 10px 10px 10px",
+            "button_margins": "10px 10px 10px 10px",
+            "button_font_size": "12",
+            "button_paddings_mobile": "10px 10px 10px 10px",
+            "button_margins_mobile": "10px 10px 10px 10px",
+            "button_font_size_mobile": "11"
+          }
+        }
+      },
+      "block_order": [
+        "20844966-69ce-4f64-a657-5482d6b07074"
+      ],
+      "settings": {
+        "hero_type": "full",
+        "slide_min_height": 526,
+        "slide_max_height": 526,
+        "text_container_overlay": false,
+        "overhang": false,
+        "margin_top": 36,
+        "margin_bottom": 36
+      }
+    },
+    "c9184bd8-1567-433f-9743-51b3ffa5d684": {
+      "type": "section-img-with-text",
+      "settings": {
+        "img_color_scheme": "scheme-e9d01456-864a-49aa-ab79-f2d1f237ec57",
+        "paddings_box": "",
+        "image": "shopify://shop_images/09-12_BDI_Mobile.jpg",
+        "video": "",
+        "image_width": "larger",
+        "layout": "left",
+        "text_align": "left",
+        "subtitle": "",
+        "title": "About us",
+        "text": "<p>The desire to bring curated design to a wide range of discerning consumers—and a focus on the innovators and makers behind those objects—was the concept from which 2Modern emerged. Today, as company CEO, Greg's original vision remains intrinsic to the 2Modern brand and continues to inform the company’s growth and influence.</p>",
+        "button_label": "",
+        "button_link": ""
+      }
+    },
+    "43dfa926-8e4d-4012-a785-70bd2445e433": {
+      "type": "section-categories",
+      "blocks": {
+        "7609417a-4bd5-4cd8-b4c6-46a4b4394d52": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/ferm-living-turn-2-seater-sofa-view-add01.jpg",
+            "text": "Seating",
+            "url": "shopify://collections/seating"
+          }
+        },
+        "fca8b6e7-f45a-4bb5-84fd-5fcf64963137": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/plp_tile_sale_side_and_accent_tables.jpg",
+            "text": "Side tables",
+            "url": "shopify://collections/side-end-tables"
+          }
+        },
+        "99f9770b-324e-447e-982c-0ce32a354a2b": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/table-lamps.jpg",
+            "text": "Table lamps",
+            "url": "shopify://collections/lighting-table-lamps"
+          }
+        },
+        "12a6392a-b490-4a55-8c3d-21f92d175e41": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/buzzimilk-bar-counter-stool_view-add01.jpg",
+            "text": "Bar & counter stools",
+            "url": "shopify://collections/furniture-counter-bar-stools"
+          }
+        },
+        "2342bce3-df40-4a19-bc9b-cbb29963bb7d": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/tier1_tile_outdoor_floor_lamps_desktop_aa595948-7247-4ff2-bf31-1111f3865466.jpg",
+            "text": "Lamps",
+            "url": "shopify://collections/lamps"
+          }
+        },
+        "14d4a873-bcd9-4b8f-8865-c8452814f4e4": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/homepage_shop_by_lounge_chairs.jpg",
+            "text": "Lounge chairs",
+            "url": "shopify://collections/furniture-lounge-chairs"
+          }
+        }
+      },
+      "block_order": [
+        "7609417a-4bd5-4cd8-b4c6-46a4b4394d52",
+        "fca8b6e7-f45a-4bb5-84fd-5fcf64963137",
+        "99f9770b-324e-447e-982c-0ce32a354a2b",
+        "12a6392a-b490-4a55-8c3d-21f92d175e41",
+        "2342bce3-df40-4a19-bc9b-cbb29963bb7d",
+        "14d4a873-bcd9-4b8f-8865-c8452814f4e4"
+      ],
+      "settings": {
+        "color_scheme": "",
+        "title": "Categories",
+        "enable_border_top": false,
+        "enable_slider": true,
+        "cta_count": "4"
+      }
+    },
+    "32fe8ce8-7b6a-4558-b620-9e8f592cae7f": {
+      "type": "section-bg-img-with-text",
+      "blocks": {
+        "bb1d0bf5-6607-47b6-9f8c-ddc71a59af0b": {
+          "type": "text-with-image",
+          "settings": {
+            "bg_color": "rgba(0,0,0,0)",
+            "image": "shopify://shop_images/09-18_LC-Fall-Design-Sale_Desktop.jpg",
+            "image_mobile": "shopify://shop_images/09-18_LC-Fall-Design-Sale_Mobile.jpg",
+            "align_layout_text": "center",
+            "align_text": "center",
+            "max_width": "550px",
+            "margins_box_desktop": "10px 10px 10px 10px",
+            "paddings_box_desktop": "10px 10px 10px 10px",
+            "max_width_mobile": "252px",
+            "margins_box_mobile": "10px 10px 10px 10px",
+            "paddings_box_mobile": "10px 10px 10px 10px",
+            "opacity": 0,
+            "title": "Category Highlight",
+            "subtitle": "",
+            "text": "",
+            "margins_header_desktop": "10px 10px 10px 10px",
+            "heading_font_size": "58",
+            "margins_sub_header_desktop": "10px 10px 10px 10px",
+            "sub_heading_font_size": "10",
+            "margins_content_desktop": "10px 10px 10px 10px",
+            "content_font_size": "10",
+            "margins_header_mobile": "10px 10px 10px 10px",
+            "heading_font_size_mobile": "40",
+            "margins_sub_header_mobile": "10px 10px 10px 10px",
+            "sub_heading_font_size_mobile": "10",
+            "margins_content_mobile": "10px 10px 10px 10px",
+            "content_font_size_mobile": "10",
+            "button_label": "Read more",
+            "button_link": "shopify://blogs/design-news",
+            "button_style": "solid",
+            "button_paddings": "10px 10px 10px 10px",
+            "button_margins": "10px 10px 10px 10px",
+            "button_font_size": "11",
+            "button_paddings_mobile": "10px 10px 10px 10px",
+            "button_margins_mobile": "10px 10px 10px 10px",
+            "button_font_size_mobile": "11"
+          }
+        }
+      },
+      "block_order": [
+        "bb1d0bf5-6607-47b6-9f8c-ddc71a59af0b"
+      ],
+      "settings": {
+        "hero_type": "full",
+        "slide_min_height": 526,
+        "slide_max_height": 526,
+        "text_container_overlay": true,
+        "overhang": true,
+        "margin_top": 36,
+        "margin_bottom": 36
+      }
+    },
+    "cc65652c-0b20-4039-a9fd-d58b6ee5875a": {
+      "type": "section-featured-article",
+      "settings": {
+        "col_header_1": "",
+        "col_copy_1": "",
+        "col_link_1": "",
+        "col_button_1": "",
+        "col_header_2": "",
+        "col_copy_2": "",
+        "col_link_2": "",
+        "col_button_2": ""
+      }
+    },
+    "317f649e-9a2e-4fbf-b2a8-8561f2b5111b": {
+      "type": "section-subscribe-form",
+      "settings": {
+        "color_scheme": "inverse",
+        "show_subscribe_form": true,
+        "success_message": "Success! Thank you for subscribing.",
+        "form_title": "Get on the List for the Latest",
+        "form_btn_label": "Sign up now"
+      }
+    },
+    "ss_recommendations_4pnqnJ": {
+      "type": "ss-recommendations",
+      "settings": {
+        "ss_profile_id": "",
+        "ss_collection_id": "",
+        "ss_alternate_title": ""
+      }
+    }
+  },
+  "order": [
+    "main-page-digital-marketing",
+    "7efcc636-7bde-42d8-91dd-1dbe76676960",
+    "c9184bd8-1567-433f-9743-51b3ffa5d684",
+    "43dfa926-8e4d-4012-a785-70bd2445e433",
+    "32fe8ce8-7b6a-4558-b620-9e8f592cae7f",
+    "cc65652c-0b20-4039-a9fd-d58b6ee5875a",
+    "317f649e-9a2e-4fbf-b2a8-8561f2b5111b",
+    "ss_recommendations_4pnqnJ"
+  ]
+}

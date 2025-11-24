@@ -1,0 +1,23 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main-page-404": {
+      "type": "main-page-404",
+      "settings": {
+        "link_url": "https://www.2modern.com",
+        "link_text": "Continue Shopping"
+      }
+    }
+  },
+  "order": [
+    "main-page-404"
+  ]
+}

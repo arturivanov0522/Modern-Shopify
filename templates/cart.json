@@ -1,0 +1,34 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main-cart": {
+      "type": "main-cart",
+      "blocks": {
+        "73f1d7b9-39a4-44b4-950f-4d36e02720b7": {
+          "type": "accordion-content",
+          "settings": {
+            "title": "Have Questions?",
+            "text": "<p>Call us at 1-888-222-4410</p>"
+          }
+        }
+      },
+      "block_order": [
+        "73f1d7b9-39a4-44b4-950f-4d36e02720b7"
+      ],
+      "settings": {
+        "enable_block_content": true
+      }
+    }
+  },
+  "order": [
+    "main-cart"
+  ]
+}

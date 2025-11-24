@@ -1,0 +1,451 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main-page-digital-marketing": {
+      "type": "main-page-digital-marketing",
+      "settings": {}
+    },
+    "section_bg_img_with_text_HptPGq": {
+      "type": "section-bg-img-with-text",
+      "blocks": {
+        "text_with_image_8ECD9B": {
+          "type": "text-with-image",
+          "disabled": true,
+          "settings": {
+            "bg_color": "background-2",
+            "image": "shopify://shop_images/Hero_253c24a2-ee2b-41c9-a5c4-b9ecf7de6903.jpg",
+            "align_layout_text": "left",
+            "align_text": "center",
+            "max_width": "500px",
+            "margins_box_desktop": "10px 10px 10px 10px",
+            "paddings_box_desktop": "10px 10px 10px 10px",
+            "max_width_mobile": "600px",
+            "margins_box_mobile": "10px 10px 10px 10px",
+            "paddings_box_mobile": "10px 10px 10px 10px",
+            "opacity": 100,
+            "title": "Headline",
+            "subtitle": "Lorem ipsum",
+            "text": "<p>Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua magna aliqua</p>",
+            "margins_header_desktop": "0px 10px 10px 10px",
+            "heading_font_size": "66",
+            "margins_sub_header_desktop": "30px 10px 10px 10px",
+            "sub_heading_font_size": "12",
+            "margins_content_desktop": "10px 20px 10px 20px",
+            "content_font_size": "16",
+            "margins_header_mobile": "10px 10px 10px 10px",
+            "heading_font_size_mobile": "24",
+            "margins_sub_header_mobile": "10px 10px 10px 10px",
+            "sub_heading_font_size_mobile": "10",
+            "margins_content_mobile": "10px 10px 10px 10px",
+            "content_font_size_mobile": "12",
+            "button_label": "shop digital catalog",
+            "button_link": "shopify://pages/catalog",
+            "button_style": "solid",
+            "button_paddings": "10px 10px 10px 10px",
+            "button_margins": "10px 10px 30px 10px",
+            "button_font_size": "12",
+            "button_paddings_mobile": "10px 10px 10px 10px",
+            "button_margins_mobile": "10px 10px 10px 10px",
+            "button_font_size_mobile": "12"
+          }
+        },
+        "text_with_image_YmUJVM": {
+          "type": "text-with-image",
+          "settings": {
+            "bg_color": "background-1",
+            "image": "shopify://shop_images/Hero_253c24a2-ee2b-41c9-a5c4-b9ecf7de6903.jpg",
+            "align_layout_text": "left",
+            "align_text": "center",
+            "max_width": "600px",
+            "margins_box_desktop": "10px 10px 0px 10px",
+            "paddings_box_desktop": "10px 10px 0px 10px",
+            "max_width_mobile": "600px",
+            "margins_box_mobile": "10px 10px 0px 10px",
+            "paddings_box_mobile": "10px 10px 0px 10px",
+            "opacity": 0,
+            "title": "",
+            "subtitle": "",
+            "text": "",
+            "margins_header_desktop": "10px 10px 10px 10px",
+            "heading_font_size": "10",
+            "margins_sub_header_desktop": "10px 10px 10px 10px",
+            "sub_heading_font_size": "10",
+            "margins_content_desktop": "10px 10px 10px 10px",
+            "content_font_size": "10",
+            "margins_header_mobile": "10px 10px 10px 10px",
+            "heading_font_size_mobile": "10",
+            "margins_sub_header_mobile": "10px 10px 10px 10px",
+            "sub_heading_font_size_mobile": "10",
+            "margins_content_mobile": "10px 10px 10px 10px",
+            "content_font_size_mobile": "10",
+            "button_label": "",
+            "button_link": "",
+            "button_style": "solid",
+            "button_paddings": "10px 10px 10px 10px",
+            "button_margins": "10px 10px 10px 10px",
+            "button_font_size": "10",
+            "button_paddings_mobile": "10px 10px 10px 10px",
+            "button_margins_mobile": "10px 10px 10px 10px",
+            "button_font_size_mobile": "10"
+          }
+        }
+      },
+      "block_order": [
+        "text_with_image_8ECD9B",
+        "text_with_image_YmUJVM"
+      ],
+      "disabled": true,
+      "settings": {
+        "hero_type": "full",
+        "slide_min_height": 280,
+        "slide_max_height": 460,
+        "text_container_overlay": false,
+        "overhang": false,
+        "margin_top": 0,
+        "margin_bottom": 0
+      }
+    },
+    "section_bg_img_with_text_EtfVRY": {
+      "type": "section-bg-img-with-text",
+      "blocks": {
+        "text_with_image_FAPib3": {
+          "type": "text-with-image",
+          "settings": {
+            "bg_color": "background-1",
+            "image": "shopify://shop_images/Hero_253c24a2-ee2b-41c9-a5c4-b9ecf7de6903.jpg",
+            "align_layout_text": "center",
+            "align_text": "center",
+            "max_width": "600px",
+            "margins_box_desktop": "10px 10px 10px 10px",
+            "paddings_box_desktop": "10px 10px 10px 10px",
+            "max_width_mobile": "600px",
+            "margins_box_mobile": "10px 10px 10px 10px",
+            "paddings_box_mobile": "10px 10px 10px 10px",
+            "opacity": 96,
+            "title": "Nature Inspired",
+            "subtitle": "",
+            "text": "<p>Just In! Discover our spring catalog brimming with nature-inspired beauty and personality-driven design.</p>",
+            "margins_header_desktop": "30px 10px 0px 10px",
+            "heading_font_size": "66",
+            "margins_sub_header_desktop": "10px 10px 10px 10px",
+            "sub_heading_font_size": "10",
+            "margins_content_desktop": "10px 60px 10px 60px",
+            "content_font_size": "14",
+            "margins_header_mobile": "10px 10px 10px 10px",
+            "heading_font_size_mobile": "36",
+            "margins_sub_header_mobile": "10px 10px 10px 10px",
+            "sub_heading_font_size_mobile": "10",
+            "margins_content_mobile": "10px 10px 10px 10px",
+            "content_font_size_mobile": "13",
+            "button_label": "Shop the catalog",
+            "button_link": "shopify://pages/catalog-february-2024",
+            "button_style": "solid",
+            "button_paddings": "10px 10px 10px 10px",
+            "button_margins": "10px 10px 40px 10px",
+            "button_font_size": "13",
+            "button_paddings_mobile": "10px 10px 10px 10px",
+            "button_margins_mobile": "10px 10px 10px 10px",
+            "button_font_size_mobile": "13"
+          }
+        }
+      },
+      "block_order": [
+        "text_with_image_FAPib3"
+      ],
+      "settings": {
+        "hero_type": "full",
+        "slide_min_height": 526,
+        "slide_max_height": 526,
+        "text_container_overlay": false,
+        "overhang": true,
+        "margin_top": 36,
+        "margin_bottom": 36
+      }
+    },
+    "section_richtext_PzEEd6": {
+      "type": "section-richtext",
+      "blocks": {
+        "heading_8a9GUY": {
+          "type": "heading",
+          "settings": {
+            "heading": "Catalog Headline",
+            "heading_size": "h1"
+          }
+        },
+        "text_KaHAbW": {
+          "type": "text",
+          "settings": {
+            "text": "<p>This season, 2Modern is devoted to nature-inspired beauty and personality-driven design. Our forever styles invite color, texture and areas of intrigue into your home, as you make it your own. We travel the globe to gather remarkable pieces, each chosen to resonate with your good taste in mind. Discover the best of modern here.</p>"
+          }
+        },
+        "button_ahqEbp": {
+          "type": "button",
+          "settings": {
+            "button_label": "digital catalog",
+            "button_link": "shopify://pages/catalog-february-2024",
+            "button_style_secondary": false,
+            "button_label_2": "",
+            "button_link_2": "shopify://pages/catalog-february-2024",
+            "button_style_secondary_2": false
+          }
+        }
+      },
+      "block_order": [
+        "heading_8a9GUY",
+        "text_KaHAbW",
+        "button_ahqEbp"
+      ],
+      "disabled": true,
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "color_scheme": "inverse",
+        "full_width": true,
+        "padding_top": 52,
+        "padding_bottom": 52
+      }
+    },
+    "hc_triple_cta_buttons_8YkJ4q": {
+      "type": "hc-triple-cta-buttons",
+      "blocks": {
+        "cta_qTKCfV": {
+          "type": "cta",
+          "settings": {
+            "heading": "nature-inspired",
+            "sub_heading": "Fresh designs that reference flora & fauna",
+            "link": "shopify://collections/nature-inspired-decor"
+          }
+        },
+        "cta_ikiwk8": {
+          "type": "cta",
+          "settings": {
+            "heading": "tailored eclectic",
+            "sub_heading": "Chic looks with personality-driven design",
+            "link": "shopify://collections/tailored-eclectic-design"
+          }
+        },
+        "cta_dTD3da": {
+          "type": "cta",
+          "settings": {
+            "heading": "Cool Metallics",
+            "sub_heading": "Shop chrome & cool metals on the rise",
+            "link": "shopify://collections/cool-metallic-decor"
+          }
+        }
+      },
+      "block_order": [
+        "cta_qTKCfV",
+        "cta_ikiwk8",
+        "cta_dTD3da"
+      ],
+      "settings": {
+        "color_scheme": "inverse"
+      }
+    },
+    "section_bg_img_with_text_6Verwk": {
+      "type": "section-bg-img-with-text",
+      "blocks": {
+        "text_with_image_dAVkRn": {
+          "type": "text-with-image",
+          "settings": {
+            "bg_color": "background-1",
+            "image": "shopify://shop_images/mashup2.jpg",
+            "align_layout_text": "center",
+            "align_text": "center",
+            "max_width": "500px",
+            "margins_box_desktop": "10px 10px 10px 10px",
+            "paddings_box_desktop": "10px 10px 10px 10px",
+            "max_width_mobile": "",
+            "margins_box_mobile": "10px 10px 10px 10px",
+            "paddings_box_mobile": "10px 10px 10px 10px",
+            "opacity": 96,
+            "title": "New + Now",
+            "subtitle": "",
+            "text": "<p>Stay ahead of the design curve with the latest personality-driven styles to enliven your space.</p>",
+            "margins_header_desktop": "",
+            "heading_font_size": "50",
+            "margins_sub_header_desktop": "",
+            "sub_heading_font_size": "16",
+            "margins_content_desktop": "10px 30px 10px 30px",
+            "content_font_size": "15",
+            "margins_header_mobile": "10px 10px 10px 10px",
+            "heading_font_size_mobile": "36",
+            "margins_sub_header_mobile": "10px 10px 10px 10px",
+            "sub_heading_font_size_mobile": "10",
+            "margins_content_mobile": "10px 4px 10px 4px",
+            "content_font_size_mobile": "13",
+            "button_label": "shop new & now",
+            "button_link": "shopify://collections/new",
+            "button_style": "solid",
+            "button_paddings": "10px 24px 10px 24px",
+            "button_margins": "12px 10px 30px 10px",
+            "button_font_size": "14",
+            "button_paddings_mobile": "10px 14px 10px 14px",
+            "button_margins_mobile": "10px 14px 10px 14px",
+            "button_font_size_mobile": "13"
+          }
+        }
+      },
+      "block_order": [
+        "text_with_image_dAVkRn"
+      ],
+      "custom_css": [
+        ".hp-hero-slider {margin: 30px auto;}",
+        "@media screen and (max-width: 767px) {.hp-hero-slider {margin: 0; }}"
+      ],
+      "settings": {
+        "hero_type": "full",
+        "slide_min_height": 526,
+        "slide_max_height": 526,
+        "text_container_overlay": false,
+        "overhang": true,
+        "margin_top": 0,
+        "margin_bottom": 0
+      }
+    },
+    "section_multirow_ttkw6h": {
+      "type": "section-multirow",
+      "blocks": {
+        "row_WKDhAW": {
+          "type": "row",
+          "settings": {
+            "image": "shopify://shop_images/Curve-appeal2_9fb41384-fcc2-41ba-9390-33ef925db676.jpg",
+            "caption": "",
+            "heading": "Curve Appeal",
+            "text": "<p>Alluring shapes and statement-making contours are a fresh update for modern lounging.</p>",
+            "button_label": "shop living room",
+            "button_link": "shopify://collections/living-room-furniture"
+          }
+        },
+        "row_Cy8pwy": {
+          "type": "row",
+          "settings": {
+            "image": "shopify://shop_images/table-manners.jpg",
+            "caption": "",
+            "heading": "Table Manners",
+            "text": "<p>Gather family and friends around a beautifully inspired space warmed by natural wood.</p>",
+            "button_label": "view dining tables",
+            "button_link": "shopify://collections/dining-tables"
+          }
+        },
+        "row_YJepTp": {
+          "type": "row",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/portable.jpg",
+            "caption": "",
+            "heading": "Glow on the Go",
+            "text": "<p>Made to move, portable lamps light your way with no strings attached.</p>",
+            "button_label": "shop portable lamps",
+            "button_link": "shopify://collections/portable-lamps-and-lanterns"
+          }
+        }
+      },
+      "block_order": [
+        "row_WKDhAW",
+        "row_Cy8pwy",
+        "row_YJepTp"
+      ],
+      "custom_css": [],
+      "settings": {
+        "image_height": "medium",
+        "desktop_image_width": "medium",
+        "heading_size": "h2",
+        "text_style": "body",
+        "button_style": "primary",
+        "desktop_content_position": "middle",
+        "desktop_content_alignment": "left",
+        "image_layout": "alternate-left",
+        "section_color_scheme": "background-1",
+        "row_color_scheme": "background-1",
+        "mobile_content_alignment": "center",
+        "padding_top": 20,
+        "padding_bottom": 0
+      }
+    },
+    "section_multirow_H7PBDz": {
+      "type": "section-multirow",
+      "blocks": {
+        "row_VzKBVJ": {
+          "type": "row",
+          "settings": {
+            "image": "shopify://shop_images/portable.jpg",
+            "caption": "",
+            "heading": "Glow <em>on the</em> Go",
+            "text": "<p>Made to move, chic portable lamps light your way with no strings attached.</p>",
+            "button_label": "shop portable lamps",
+            "button_link": "shopify://collections/portable-lamps-and-lanterns"
+          }
+        },
+        "row_HR3EQU": {
+          "type": "row",
+          "settings": {
+            "image": "shopify://shop_images/lights.jpg",
+            "caption": "",
+            "heading": "Switch It Up",
+            "text": "<p>Dining pendants can make a striking statement, setting the mood with sky-high style. </p>",
+            "button_label": "View Pendant Lights",
+            "button_link": "shopify://collections/pendants"
+          }
+        }
+      },
+      "block_order": [
+        "row_VzKBVJ",
+        "row_HR3EQU"
+      ],
+      "settings": {
+        "image_height": "medium",
+        "desktop_image_width": "medium",
+        "heading_size": "h2",
+        "text_style": "body",
+        "button_style": "primary",
+        "desktop_content_position": "middle",
+        "desktop_content_alignment": "left",
+        "image_layout": "alternate-left",
+        "section_color_scheme": "",
+        "row_color_scheme": "",
+        "mobile_content_alignment": "center",
+        "padding_top": 16,
+        "padding_bottom": 36
+      }
+    },
+    "section_subscribe_form_YLrTwz": {
+      "type": "section-subscribe-form",
+      "settings": {
+        "color_scheme": "inverse",
+        "show_subscribe_form": true,
+        "success_message": "Success! Thank you for subscribing.",
+        "form_title": "Get on the List for the Latest",
+        "form_btn_label": "Sign up now"
+      }
+    },
+    "ss_recommendations_4pnqnJ": {
+      "type": "ss-recommendations",
+      "settings": {
+        "ss_profile_id": "catalog-lp-spring-1-2024",
+        "ss_collection_id": "",
+        "ss_alternate_title": ""
+      }
+    }
+  },
+  "order": [
+    "main-page-digital-marketing",
+    "section_bg_img_with_text_HptPGq",
+    "section_bg_img_with_text_EtfVRY",
+    "section_richtext_PzEEd6",
+    "hc_triple_cta_buttons_8YkJ4q",
+    "section_bg_img_with_text_6Verwk",
+    "section_multirow_ttkw6h",
+    "section_multirow_H7PBDz",
+    "section_subscribe_form_YLrTwz",
+    "ss_recommendations_4pnqnJ"
+  ]
+}

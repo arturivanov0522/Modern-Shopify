@@ -1,0 +1,415 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "lp-breadcrumbs": {
+      "type": "lp-breadcrumbs",
+      "settings": {}
+    },
+    "lp-hero": {
+      "type": "lp-hero",
+      "settings": {
+        "intro_header": "Modern Decor",
+        "intro_content": "",
+        "hero-type": "full",
+        "hero-image": "shopify://shop_images/tier1_banner_decor_desktop_7b4ee2f9-024d-44fd-8281-4725d026643d.jpg",
+        "hero-image-mobile": "shopify://shop_images/tier1_banner_33646_mobile_ed611ad6-f7a3-44d1-87fa-48d2b6b33f92.jpg",
+        "hero-text-vertical-align": "top",
+        "hero-text-title": "",
+        "hero-text-content": "",
+        "hero-button-label": "",
+        "hero-button-url": "",
+        "hero-text-color": "dark"
+      }
+    },
+    "lp-sidebar": {
+      "type": "lp-sidebar",
+      "blocks": {
+        "ecc56786-9182-4f34-b73f-fcbdf52b6a55": {
+          "type": "sidebar-menu",
+          "disabled": true,
+          "settings": {
+            "menu_title": "Shop By Feature",
+            "menu_title_url": "",
+            "menu": "tier1-decor-menu-1"
+          }
+        },
+        "ed9bb0cd-bfa8-4612-8887-4824ecb68168": {
+          "type": "sidebar-menu",
+          "settings": {
+            "menu_title": "Featured Category",
+            "menu_title_url": "",
+            "menu": "tier1-decor-menu-2"
+          }
+        }
+      },
+      "block_order": [
+        "ecc56786-9182-4f34-b73f-fcbdf52b6a55",
+        "ed9bb0cd-bfa8-4612-8887-4824ecb68168"
+      ],
+      "settings": {}
+    },
+    "lp-shop-by-room": {
+      "type": "lp-shop-by-room",
+      "blocks": {
+        "b03e5fd7-3144-46db-a0c2-71100a827976": {
+          "type": "column-item",
+          "settings": {
+            "image_url": "shopify://shop_images/Kids.jpg",
+            "slide_title": "Lorem",
+            "slide_url": ""
+          }
+        },
+        "f361aa73-ea29-4986-a01e-831dbcb08115": {
+          "type": "column-item",
+          "settings": {
+            "image_url": "shopify://shop_images/how_to.jpg",
+            "slide_title": "Ipsum",
+            "slide_url": ""
+          }
+        },
+        "1e0e0492-74e1-461c-ba85-908a6716c5ec": {
+          "type": "column-item",
+          "settings": {
+            "image_url": "shopify://shop_images/Trends_Featured_Article.jpg",
+            "slide_title": "Dolor",
+            "slide_url": ""
+          }
+        }
+      },
+      "block_order": [
+        "b03e5fd7-3144-46db-a0c2-71100a827976",
+        "f361aa73-ea29-4986-a01e-831dbcb08115",
+        "1e0e0492-74e1-461c-ba85-908a6716c5ec"
+      ],
+      "disabled": true,
+      "settings": {
+        "header": "Shop By Feature"
+      }
+    },
+    "lp-shop-by-feature": {
+      "type": "lp-shop-by-feature",
+      "blocks": {
+        "31b623a7-4566-4fbf-81e8-1e52a120b1f6": {
+          "type": "feature-item",
+          "settings": {
+            "image_url": "shopify://shop_images/tier1_tile_home_decor_desktop.jpg",
+            "image_small_url": "shopify://shop_images/tier1_button_home_decor.png",
+            "slide_title": "Home Decor",
+            "slide_url": "shopify://collections/modern-home-decor"
+          }
+        },
+        "53e275e9-a250-4ddf-a6a5-a4d980f698d6": {
+          "type": "feature-item",
+          "settings": {
+            "image_url": "shopify://shop_images/baskets_til.jpg",
+            "image_small_url": "shopify://shop_images/tier1_button_storage_baskets_and_bins.png",
+            "slide_title": "Storage Bins & Baskets",
+            "slide_url": "shopify://collections/accents-bins"
+          }
+        },
+        "2902dea4-0136-480d-ae03-352f315b8194": {
+          "type": "feature-item",
+          "settings": {
+            "image_url": "shopify://shop_images/tier1_tile_mirrors_desktop.jpg",
+            "image_small_url": "shopify://shop_images/tier1_button_mirrors.png",
+            "slide_title": "Mirrors",
+            "slide_url": "shopify://collections/modern-mirrors"
+          }
+        },
+        "8fe8b618-6e4b-411e-9adc-0220e7dccb69": {
+          "type": "feature-item",
+          "settings": {
+            "image_url": "shopify://shop_images/tier1_tile_planters_desktop.jpg",
+            "image_small_url": "shopify://shop_images/tier1_button_planters.png",
+            "slide_title": "Planters",
+            "slide_url": "shopify://collections/planters"
+          }
+        },
+        "28bfff85-a1ee-4e8c-80cb-e25f5a5a5201": {
+          "type": "feature-item",
+          "settings": {
+            "image_url": "shopify://shop_images/tier1_tile_wall_decor_desktop.jpg",
+            "image_small_url": "shopify://shop_images/tier1_button_wall_decor.png",
+            "slide_title": "Wall Decor",
+            "slide_url": "shopify://collections/modern-wallpaper-wall-decor"
+          }
+        },
+        "6699cf88-2fe2-4906-887f-e6751e618bae": {
+          "type": "feature-item",
+          "settings": {
+            "image_url": "shopify://shop_images/tier1_tile_wallpaper_desktop.jpg",
+            "image_small_url": "shopify://shop_images/tier1_button_wallpaper.jpg",
+            "slide_title": "Wallpaper",
+            "slide_url": "shopify://collections/walls-wallpaper"
+          }
+        },
+        "8df319bc-6034-45c7-b953-ff9591457b0e": {
+          "type": "feature-item",
+          "settings": {
+            "image_url": "shopify://shop_images/tier1_tile_bathroom_accessories_desktop.jpg",
+            "image_small_url": "shopify://shop_images/tier1_button_bathroom_accessories.png",
+            "slide_title": "Bathroom Accessories",
+            "slide_url": "shopify://collections/bathroom-accessories"
+          }
+        },
+        "59d83c26-b31c-488a-b6aa-2bc741618efe": {
+          "type": "feature-item",
+          "settings": {
+            "image_url": "shopify://shop_images/tier1_tile_pet_accessories_desktop.jpg",
+            "image_small_url": "shopify://shop_images/tier1_button_pet_accessories.png",
+            "slide_title": "Pet Accessories",
+            "slide_url": "shopify://collections/pets"
+          }
+        },
+        "125de847-2ea1-4d4c-bd96-1ab21236182e": {
+          "type": "feature-item",
+          "settings": {
+            "image_url": "shopify://shop_images/tier1_tile_throw_pillows_desktop.jpg",
+            "image_small_url": "shopify://shop_images/tier1_button_throw_pillows.png",
+            "slide_title": "Throw Pillows",
+            "slide_url": "shopify://collections/accents-pillows"
+          }
+        },
+        "ec37d4c9-f7d2-461d-af0c-ae98b207cf16": {
+          "type": "feature-item",
+          "settings": {
+            "image_url": "shopify://shop_images/tier1_tile_blankets___throws_desktop.jpg",
+            "image_small_url": "shopify://shop_images/tier1_button_blankets_and_throws.png",
+            "slide_title": "Blankets & Throws",
+            "slide_url": "shopify://collections/throw-blankets"
+          }
+        },
+        "3406baf6-187d-4efb-a222-30aab299a8a6": {
+          "type": "feature-item",
+          "settings": {
+            "image_url": "shopify://shop_images/tier1_tile_bedding_desktop.jpg",
+            "image_small_url": "shopify://shop_images/tier1_button_bedding.png",
+            "slide_title": "Bedding",
+            "slide_url": "shopify://collections/modern-bedding"
+          }
+        },
+        "eabf6311-e859-43ec-8060-bfe591fbd47a": {
+          "type": "feature-item",
+          "settings": {
+            "image_url": "shopify://shop_images/tier1_tile_lighting_on_sale_desktop.jpg",
+            "image_small_url": "shopify://shop_images/tier1_button_lighting_on_sale_mobile.png",
+            "slide_title": "Decor on SALE",
+            "slide_url": "shopify://collections/modern-decor-on-sale"
+          }
+        }
+      },
+      "block_order": [
+        "31b623a7-4566-4fbf-81e8-1e52a120b1f6",
+        "53e275e9-a250-4ddf-a6a5-a4d980f698d6",
+        "2902dea4-0136-480d-ae03-352f315b8194",
+        "8fe8b618-6e4b-411e-9adc-0220e7dccb69",
+        "28bfff85-a1ee-4e8c-80cb-e25f5a5a5201",
+        "6699cf88-2fe2-4906-887f-e6751e618bae",
+        "8df319bc-6034-45c7-b953-ff9591457b0e",
+        "59d83c26-b31c-488a-b6aa-2bc741618efe",
+        "125de847-2ea1-4d4c-bd96-1ab21236182e",
+        "ec37d4c9-f7d2-461d-af0c-ae98b207cf16",
+        "3406baf6-187d-4efb-a222-30aab299a8a6",
+        "eabf6311-e859-43ec-8060-bfe591fbd47a"
+      ],
+      "settings": {
+        "header": "Featured Category",
+        "format_select": "four"
+      }
+    },
+    "homepage_value_prop_fjiBrf": {
+      "type": "homepage-value-prop",
+      "blocks": {
+        "content_pVT6pH": {
+          "type": "content",
+          "settings": {
+            "text": "30 DAY RETURNS*"
+          }
+        },
+        "content_HyW3xB": {
+          "type": "content",
+          "settings": {
+            "text": "100% PRICE MATCH"
+          }
+        },
+        "content_XgcXcT": {
+          "type": "content",
+          "settings": {
+            "text": "FREE SHIPPING OVER $50*"
+          }
+        },
+        "content_erHW7d": {
+          "type": "content",
+          "settings": {
+            "text": "WORLD CLASS SERVICE"
+          }
+        }
+      },
+      "block_order": [
+        "content_pVT6pH",
+        "content_HyW3xB",
+        "content_XgcXcT",
+        "content_erHW7d"
+      ],
+      "settings": {
+        "title": "Beautiful Design Curated Daily Since 2003",
+        "bg_color": "background-1"
+      }
+    },
+    "1654551687c50285b4": {
+      "type": "ss-recommendations",
+      "settings": {
+        "ss_profile_id": "24-tier1-decor",
+        "ss_collection_id": "",
+        "ss_alternate_title": "Best Selling Decor"
+      }
+    },
+    "lp-logo-lockups": {
+      "type": "lp-logo-lockups",
+      "blocks": {
+        "ae2c098f-ba02-405d-80e1-e4a76f9210bb": {
+          "type": "logo_lockup",
+          "settings": {
+            "logo_image": "shopify://shop_images/dhs_decor.jpg",
+            "logo_title": "Design House Stockholm",
+            "logo_url": "shopify://collections/design-house-stockholm"
+          }
+        },
+        "65b30b98-4bf7-4f27-b093-ad42fd1beab0": {
+          "type": "logo_lockup",
+          "settings": {
+            "logo_image": "shopify://shop_images/graham-and-brown_logo_decor.jpg",
+            "logo_title": "Graham & Brown Wallpaper",
+            "logo_url": "shopify://collections/graham-and-brown"
+          }
+        },
+        "1759c37c-d552-4ee1-8967-e48afef1e5d0": {
+          "type": "logo_lockup",
+          "settings": {
+            "logo_image": "shopify://shop_images/seletti_logo_decor.jpg",
+            "logo_title": "Seletti",
+            "logo_url": "shopify://collections/seletti"
+          }
+        },
+        "03caf4f0-4ed1-4146-a79c-90d25d9824de": {
+          "type": "logo_lockup",
+          "settings": {
+            "logo_image": "shopify://shop_images/areaware_logo_decor.jpg",
+            "logo_title": "Areaware",
+            "logo_url": "shopify://collections/areaware"
+          }
+        },
+        "da9e70d3-1117-4cd0-98cb-f0137e54404e": {
+          "type": "logo_lockup",
+          "settings": {
+            "logo_image": "shopify://shop_images/gan_rugs_decor_9ef42f36-5a5a-4ad1-8382-45d60ee9ed2c.jpg",
+            "logo_title": "GAN Rugs",
+            "logo_url": "shopify://collections/gan-rugs"
+          }
+        }
+      },
+      "block_order": [
+        "ae2c098f-ba02-405d-80e1-e4a76f9210bb",
+        "65b30b98-4bf7-4f27-b093-ad42fd1beab0",
+        "1759c37c-d552-4ee1-8967-e48afef1e5d0",
+        "03caf4f0-4ed1-4146-a79c-90d25d9824de",
+        "da9e70d3-1117-4cd0-98cb-f0137e54404e"
+      ],
+      "settings": {
+        "background_color": ""
+      }
+    },
+    "lp-half-page": {
+      "type": "lp-half-page",
+      "blocks": {
+        "857e1703-bbef-4809-b095-65ca5a86548f": {
+          "type": "half-page",
+          "settings": {
+            "item_image": "shopify://shop_images/planters.jpg",
+            "item_title": "10 Stylish Indoor Planters",
+            "item_body": "<p>Bringing joy to the planting season, and beyond, are our favorite indoor planters. These modern planters are beautifully primed to showcase flowers and greenery throughout the year.</p>",
+            "btn_text": "Read More",
+            "btn_url": "shopify://blogs/editors-picks/indoor-planters"
+          }
+        },
+        "dacc5b3f-d04b-4e0b-81d3-824559ff16fc": {
+          "type": "half-page",
+          "settings": {
+            "item_image": "shopify://shop_images/vase.jpg",
+            "item_title": "12 Gorgeous Contemporary Vases",
+            "item_body": "<p>Whether your style is less-is-more, or more-the-merrier, decorating is more fun with fresh flowers and greenery. The right contemporary vase can make all the difference, and we've rounded up a dozen gorgeous examples.</p>",
+            "btn_text": "Read More",
+            "btn_url": "shopify://blogs/editors-picks/contemporary-vases"
+          }
+        }
+      },
+      "block_order": [
+        "857e1703-bbef-4809-b095-65ca5a86548f",
+        "dacc5b3f-d04b-4e0b-81d3-824559ff16fc"
+      ],
+      "settings": {
+        "header": ""
+      }
+    },
+    "lp-reveal-content": {
+      "type": "lp-reveal-content",
+      "blocks": {
+        "ec5975e6-c2fa-430e-896b-277bcf083e75": {
+          "type": "seo_content",
+          "settings": {
+            "seo_header": "Use modern decor to accentuate and personalize each room in your home.",
+            "seo_content": "<p>Home decor is often the final decision when building a space that excites and inspires, while working to tie your entire home together. With the right pieces, every room in your home can be a carefully-curated dream come true. Modern home decor balances your space, adds personality, creates an ambiance totally unique to you, and makes a house feel like a home. At 2Modern, you’ll find decor that complements your elevated taste for modern style and makes each room a well-appointed, one-of-kind collection of meaningful pieces and beautiful accents.</p>"
+          }
+        },
+        "38688882-c2f5-45b0-989a-31bbe9437d31": {
+          "type": "seo_content",
+          "settings": {
+            "seo_header": "Choose the perfect decor to complement your modern home.",
+            "seo_content": "<p>Use a <a href=\"https://www.2modern.com/collections/accents-rugs\"><span style=\"text-decoration:underline\">modern rug</span></a> to act as an anchor piece for your room, bringing cohesion, comfort, texture, color, and style to any space in your home. With a variety of materials, colors, and sizes, it’s easy to find a floor covering that’s sure to complement and complete your interior design scheme.</p><p> </p><p>Choose a variety of <a href=\"https://www.2modern.com/collections/modern-mirrors\"><span style=\"text-decoration:underline\">mirrors</span></a> to reflect light, add dimension, and change the entire appearance of any room. Available in a number of styles, shapes, sizes, and colors, a mirror is an effortless way to open up a space and complement your other modern home decor.</p><p> </p><p><a href=\"https://www.2modern.com/collections/bathroom-accessories\"><span style=\"text-decoration:underline\">Bathroom accessories</span></a> like a chic jewelry stand, contemporary soap dispenser, or matching towel racks and toilet roll holders ensure a cohesive space that is both pleasing to the eye and functional for you. </p><p> </p><p>For comfort and personality in your sitting and sleeping spaces, you can’t beat a well-appointed selection of <a href=\"https://www.2modern.com/collections/accents-pillows\"><span style=\"text-decoration:underline\">pillows</span></a> and <a href=\"https://www.2modern.com/collections/throw-blankets\"><span style=\"text-decoration:underline\">throws</span></a>. Mix and match textures, colors, styles, sizes, and shapes to create an eclectic, layered look, or keep it complementary to bring your interior design into clear focus.</p><p> </p><p>Tabletop decor such as a decorative, yet functional modern desk clock, a chic and sculptural vase, a charming, artistic figurine or statue, a sleek, welcoming candle holder, office-friendly desk accessories, and other accent pieces create a well-designed look and put the finishing touch on every nook and cranny of your modern home.</p><p>A finishing touch for any room, <a href=\"https://www.2modern.com/collections/walls-wallpaper\"><span style=\"text-decoration:underline\">wallpaper</span></a> is a simple way to bring a whole new look and personality to your home. With a variety of patterns from toile, to geometric, and even tropical, 2Modern has you covered. </p>"
+          }
+        },
+        "af8cd69f-3deb-405c-a17b-6cb1a0fcb43f": {
+          "type": "seo_content",
+          "settings": {
+            "seo_header": "Bring your vision to life with contemporary home decor.",
+            "seo_content": "<p>Search for <a href=\"https://www.2modern.com/collections/art-deco-furniture-and-decor\"><span style=\"text-decoration:underline\">art deco</span></a> pieces for a home full of glamor and glitz. Complement your statement-making removable wallpaper by Tempaper with an artistic pendant light by Gubi and round out the design with a dramatic mirror by Urbia.</p><p> </p><p>Create a <a href=\"https://www.2modern.com/collections/mid-century-modern\"><span style=\"text-decoration:underline\">mid-century modern</span></a> design scheme within your contemporary home with ease. Try accenting mid-century pieces by Copeland Furniture with an eye-catching table lamp by Artemide pairing them with stunning decor from Alessi and iittala.</p><p> </p><p>Design a colorful and conversational bohemian-inspired household with a collection of chic, Boho accents brimming with relaxed and airy style. Anchor your room with a Nanimarquina rug, then use bright and bold decor by Currey & Company and Surya for an effortlessly eclectic ensemble.</p><p> </p><p>Incorporate <a href=\"https://www.2modern.com/collections/scandinavian-modern\"><span style=\"text-decoration:underline\">Scandinavian-style</span></a> decor into your modern home for a look that is full of simple, sophisticated, and clean-lined beauty. Bring Scandinavian design into your kitchen or dining room with tableware by Menu and Georg Jensen. Organize with true minimalist style using baskets by Muuto. Pair a Linie Design area rug with a decorative pot by iittala for an undeniably Nordic bedroom or living space.</p><p> </p><p>Make a striking and artistic choice with bold, <a href=\"https://www.2modern.com/collections/modern-avant-garde\"><span style=\"text-decoration:underline\">avant garde home accents</span></a>. From the uncommon to the peculiar, avant garde decor is conversational and unique and ideal for spaces both indoors and out. Opt for a sculptural planter paired with sleek poolside seating by Vondom, or incorporate a fun lighting or wall decor design by Seletti.</p><p> </p><p>Create a modern coastal oasis inside and outside your home with light and breezy decor. Select from a soothing and ocean-inspired collection of pieces, including pillows by Surya, vases by Currey and Company, tableware from Zafferano, and a statement-making mirror by Sika design for a cohesively coastal living space that is welcoming and restful.</p><p> </p><p>Craft a rustic and architecturally-inspired design scheme with <a href=\"https://www.2modern.com/collections/industrial-chic\"><span style=\"text-decoration:underline\">modern industrial</span></a> home decor accents. Pair a simple, yet structured modern lamp by Menu with a terrifically textured rug by Gus, then complete the look with a decorative throw cushion by GAN Rugs and a sumptuous leather pouf by Surya.</p><p> </p><p>Bring the breezy look of an island oasis home with a curated selection of <a href=\"https://www.2modern.com/collections/tropical-modern\"><span style=\"text-decoration:underline\">tropical home decor</span></a>. Set the tone with Tempaper wallpaper for a focal point, then accent it with textured, cool-toned pillows by Surya. Create a tropical kitchen or outdoor dining space with a whimsical set of tableware by Lladro complemented by outdoor string lights from Bulbrite.</p><p> </p><p>Build your farmhouse modern space with our collection of warm, cozy, and welcoming accents. Choose a Western-inspired hide rug by Surya, a farm-friendly Ethnicraft mirror, and simple, yet chic picture frames by Ferm Living to craft a modern farmhouse interior that is equal parts rustic and refined.</p>"
+          }
+        },
+        "3a0de05f-9dc9-4b0c-876c-79e60ec272f1": {
+          "type": "seo_content",
+          "settings": {
+            "seo_header": "Furnish your home with a thoughtful collection of modern furniture.",
+            "seo_content": "<p>At 2Modern, you’ll find a breathtaking selection of carefully curated modern decor to make your home a one-of-a-kind, personalized, and enjoyable place that is sure to delight and inspire.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "ec5975e6-c2fa-430e-896b-277bcf083e75",
+        "38688882-c2f5-45b0-989a-31bbe9437d31",
+        "af8cd69f-3deb-405c-a17b-6cb1a0fcb43f",
+        "3a0de05f-9dc9-4b0c-876c-79e60ec272f1"
+      ],
+      "settings": {}
+    }
+  },
+  "order": [
+    "lp-breadcrumbs",
+    "lp-hero",
+    "lp-sidebar",
+    "lp-shop-by-room",
+    "lp-shop-by-feature",
+    "homepage_value_prop_fjiBrf",
+    "1654551687c50285b4",
+    "lp-logo-lockups",
+    "lp-half-page",
+    "lp-reveal-content"
+  ]
+}

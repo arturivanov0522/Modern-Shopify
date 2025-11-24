@@ -1,0 +1,517 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "lp-breadcrumbs": {
+      "type": "lp-breadcrumbs",
+      "settings": {}
+    },
+    "lp-hero": {
+      "type": "lp-hero",
+      "settings": {
+        "intro_header": "Modern Furniture",
+        "intro_content": "",
+        "hero-type": "full",
+        "hero-image": "shopify://shop_images/tier1_banner_furniture_desktop_966437e3-f013-4c90-867c-6c34b102227b.jpg",
+        "hero-image-mobile": "shopify://shop_images/tier1_banner_furniture_mobile.jpg",
+        "hero-text-vertical-align": "bottom",
+        "hero-text-title": "",
+        "hero-text-content": "",
+        "hero-button-label": "",
+        "hero-button-url": "#",
+        "hero-text-color": "dark"
+      }
+    },
+    "lp-sidebar": {
+      "type": "lp-sidebar",
+      "blocks": {
+        "ea446c04-708e-485f-ba5b-7a4b32e93b46": {
+          "type": "sidebar-menu",
+          "settings": {
+            "menu_title": "Shop By Room",
+            "menu_title_url": "",
+            "menu": "tier1-furniture-menu-1"
+          }
+        },
+        "f1857d2f-4063-470e-878f-6d1ce9320e7a": {
+          "type": "sidebar-menu",
+          "settings": {
+            "menu_title": "Featured Category",
+            "menu_title_url": "",
+            "menu": "tier1-furniture-menu-2"
+          }
+        }
+      },
+      "block_order": [
+        "ea446c04-708e-485f-ba5b-7a4b32e93b46",
+        "f1857d2f-4063-470e-878f-6d1ce9320e7a"
+      ],
+      "settings": {}
+    },
+    "lp-shop-by-room": {
+      "type": "lp-shop-by-room",
+      "blocks": {
+        "05cb306b-064d-4987-839c-ebdd83e8fdd8": {
+          "type": "column-item",
+          "settings": {
+            "image_url": "shopify://shop_images/tier1_tile_living_room_desktop_1ad984bc-35ff-45ae-b2c8-813983c6aa16.jpg",
+            "image_small_url": "shopify://shop_images/tier1_button_living_room_935e1335-1c74-4e7c-8b90-8c288db57bd8.png",
+            "slide_title": "LIVING ROOM",
+            "slide_url": "shopify://collections/living-room-furniture"
+          }
+        },
+        "af7e68e1-ef4f-41ec-b00e-99acef9853fc": {
+          "type": "column-item",
+          "settings": {
+            "image_url": "shopify://shop_images/tier1_tile_dining_room_desktop.jpg",
+            "image_small_url": "shopify://shop_images/tier1_button_dining_room_56ba3991-954e-4483-a039-490985746735.png",
+            "slide_title": "DINING ROOM",
+            "slide_url": "shopify://collections/dining-room-furniture"
+          }
+        },
+        "5406e12c-6b96-4b31-a84c-9ef14d14a50b": {
+          "type": "column-item",
+          "settings": {
+            "image_url": "shopify://shop_images/tier1_tile_bedroom_desktop.jpg",
+            "image_small_url": "shopify://shop_images/tier1_button_bedroom.png",
+            "slide_title": "BEDROOM",
+            "slide_url": "shopify://collections/bedroom-furniture"
+          }
+        },
+        "b8297785-679d-49d3-9d00-349ea7b875ce": {
+          "type": "column-item",
+          "settings": {
+            "image_url": "shopify://shop_images/tier1_tile_office_desktop_77c9571f-3f5e-4501-beca-4b507b54ed76.jpg",
+            "image_small_url": "shopify://shop_images/tier1_button_office.png",
+            "slide_title": "OFFICE",
+            "slide_url": "shopify://collections/modern-office-furniture"
+          }
+        },
+        "2f2555b6-5dd6-41ea-bf8c-62fc6f210dc4": {
+          "type": "column-item",
+          "settings": {
+            "image_url": "shopify://shop_images/tier1_tile_game_room_desktop.jpg",
+            "image_small_url": "shopify://shop_images/tier1_button_game_room.png",
+            "slide_title": "GAME ROOM",
+            "slide_url": "shopify://collections/game-room-furniture"
+          }
+        }
+      },
+      "block_order": [
+        "05cb306b-064d-4987-839c-ebdd83e8fdd8",
+        "af7e68e1-ef4f-41ec-b00e-99acef9853fc",
+        "5406e12c-6b96-4b31-a84c-9ef14d14a50b",
+        "b8297785-679d-49d3-9d00-349ea7b875ce",
+        "2f2555b6-5dd6-41ea-bf8c-62fc6f210dc4"
+      ],
+      "settings": {
+        "header": "Shop by Room"
+      }
+    },
+    "lp-shop-by-feature": {
+      "type": "lp-shop-by-feature",
+      "blocks": {
+        "b6975be2-09ed-43ce-be09-bc3fe67c6c0b": {
+          "type": "feature-item",
+          "settings": {
+            "image_url": "shopify://shop_images/tier1_tile_sofas_desktop_19f0a7ee-9d94-4582-be18-ead539415b35.jpg",
+            "image_small_url": "shopify://shop_images/plp_sofas_541ab37e-ea74-4766-ac3a-308d28f3ba17.png",
+            "slide_title": "SOFAS",
+            "slide_url": "shopify://collections/furniture-sofas"
+          }
+        },
+        "76c782cb-3c0a-44d5-8a15-c9eec628acf1": {
+          "type": "feature-item",
+          "settings": {
+            "image_url": "shopify://shop_images/tier1_tile_lounge_chairs_desktop_343a15a3-0803-4ecb-948a-1fb3c9c82dbb.jpg",
+            "image_small_url": "shopify://shop_images/plp_lounge_chairs_811cc60d-a21f-4454-9865-bff6c40b4b98.png",
+            "slide_title": "LOUNGE CHAIRS",
+            "slide_url": "shopify://collections/furniture-lounge-chairs"
+          }
+        },
+        "580d1c63-d3b7-4e2e-bd70-6e0ab4a4c0a9": {
+          "type": "feature-item",
+          "settings": {
+            "image_url": "shopify://shop_images/coffee_table_furniture_c835a9e6-b37a-4193-b87e-9dd0632a5252.jpg",
+            "image_small_url": "shopify://shop_images/plp_coffee_tables.png",
+            "slide_title": "COFFEE TABLES",
+            "slide_url": "shopify://collections/coffee-tables"
+          }
+        },
+        "21b0184f-19f8-4c2d-9a42-6949c34d6a3a": {
+          "type": "feature-item",
+          "settings": {
+            "image_url": "shopify://shop_images/side_table_furniture.jpg",
+            "image_small_url": "shopify://shop_images/plp_side_and_accent_tables_6815b801-5ffe-40ef-bea1-bf25c42665f8.png",
+            "slide_title": "SIDE & ACCENT TABLES",
+            "slide_url": "shopify://collections/side-end-tables"
+          }
+        },
+        "089e0d2b-8f98-4a4c-a001-6678b35fccae": {
+          "type": "feature-item",
+          "settings": {
+            "image_url": "shopify://shop_images/tier1_tile_dining_tables_desktop.jpg",
+            "image_small_url": "shopify://shop_images/plp_dining_tables_50aca670-ead2-406d-9d04-2a1cf6838ad0.png",
+            "slide_title": "DINING TABLES",
+            "slide_url": "shopify://collections/dining-tables"
+          }
+        },
+        "a8a80fd9-79eb-41b8-b791-3821fb49add3": {
+          "type": "feature-item",
+          "settings": {
+            "image_url": "shopify://shop_images/tier1_tile_dining_chairs_desktop.jpg",
+            "image_small_url": "shopify://shop_images/plp_dining_chairs_ae89bcc6-196e-465d-a60e-83982b9e968e.png",
+            "slide_title": "DINING CHAIRS",
+            "slide_url": "shopify://collections/furniture-chairs"
+          }
+        },
+        "04e5590e-673c-4dfe-912f-d3c30447c2d8": {
+          "type": "feature-item",
+          "settings": {
+            "image_url": "shopify://shop_images/stools_furniture_761eeba8-e890-49f2-9f04-0aa307a6bdbd.jpg",
+            "image_small_url": "shopify://shop_images/plp_counter_and_bar_stools_d560c82c-c173-482c-9102-feb46beb00c8.png",
+            "slide_title": "BAR & COUNTER STOOLS",
+            "slide_url": "shopify://collections/furniture-counter-bar-stools"
+          }
+        },
+        "ded56667-c59a-4aa3-b86b-0700d04d4966": {
+          "type": "feature-item",
+          "settings": {
+            "image_url": "shopify://shop_images/tier1_tile_sideboards___buffets_desktop_0c2a9b23-a4f3-4682-9448-c47d4f6f663c.jpg",
+            "image_small_url": "shopify://shop_images/plp_sideboards_and_credenzas_8088fdcb-2b48-4be2-9496-bd44902889e0.png",
+            "slide_title": "Sideboards & Buffets",
+            "slide_url": "shopify://collections/cabinets-sideboards"
+          }
+        },
+        "03cf713d-857c-432b-9004-8453fea9e825": {
+          "type": "feature-item",
+          "settings": {
+            "image_url": "shopify://shop_images/desk_furniture.jpg",
+            "image_small_url": "shopify://shop_images/plp_desks_8ea3159f-4417-44a8-9c08-a9e114a1204b.png",
+            "slide_title": "Desks",
+            "slide_url": "shopify://collections/furniture-desks"
+          }
+        },
+        "6a422dc4-4a45-4454-8498-57ab46352f39": {
+          "type": "feature-item",
+          "settings": {
+            "image_url": "shopify://shop_images/tier1_tile_desk_chairs_desktop_8d0e18fd-5de9-4413-8249-214043902ff2.jpg",
+            "image_small_url": "shopify://shop_images/plp_office_chairs_036b71d4-69a4-42da-989e-4c6a3b150154.png",
+            "slide_title": "Desk Chairs",
+            "slide_url": "shopify://collections/furniture-office-chairs"
+          }
+        },
+        "1ee570df-ad7e-43a1-8595-c63df0af8bbf": {
+          "type": "feature-item",
+          "settings": {
+            "image_url": "shopify://shop_images/bench_furniture.jpg",
+            "image_small_url": "shopify://shop_images/plp_dining_benches_1d10760f-8e73-4f47-bfde-b00ade31f535.png",
+            "slide_title": "Benches",
+            "slide_url": "shopify://collections/furniture-benches"
+          }
+        },
+        "3ac3c624-7cfd-4d25-a205-a14e0cdc6d3b": {
+          "type": "feature-item",
+          "settings": {
+            "image_url": "shopify://shop_images/tier1_tile_tv___media_consoles_desktop.jpg",
+            "image_small_url": "shopify://shop_images/plp_media_consoles_c8ddafcb-3850-4f76-9ad4-b4fbfe8e28c3.png",
+            "slide_title": "TV & Media Consoles",
+            "slide_url": "shopify://collections/furniture-tv-media-consoles"
+          }
+        },
+        "44a51b36-e62d-4e11-88e0-754365b342ba": {
+          "type": "feature-item",
+          "settings": {
+            "image_url": "shopify://shop_images/tier1_tile_beds_desktop.jpg",
+            "image_small_url": "shopify://shop_images/plp_beds_98efb2c6-83c6-42a3-8bf6-9933eb47107c.png",
+            "slide_title": "BEDS",
+            "slide_url": "shopify://collections/modern-beds"
+          }
+        },
+        "73d7595e-dbe1-4d62-b8bd-329d8eb18125": {
+          "type": "feature-item",
+          "settings": {
+            "image_url": "shopify://shop_images/tier1_tile_dressers_desktop.jpg",
+            "image_small_url": "shopify://shop_images/plp_dressers_3ea48360-a5dc-4a8a-88a4-f97adf7d6ad7.png",
+            "slide_title": "Dressers",
+            "slide_url": "shopify://collections/modern-dressers"
+          }
+        },
+        "525e0a86-509b-49c0-a4a7-c4b6faa8bbdc": {
+          "type": "feature-item",
+          "settings": {
+            "image_url": "shopify://shop_images/nightstand_furniture.jpg",
+            "image_small_url": "shopify://shop_images/plp_nightstands_2aa88c06-974b-486a-ae12-ce734af534cb.png",
+            "slide_title": "nightstands",
+            "slide_url": "shopify://collections/modern-nightstands"
+          }
+        },
+        "d4c13fa7-8bab-430f-8791-2fde5cfd381b": {
+          "type": "feature-item",
+          "settings": {
+            "image_url": "shopify://shop_images/tier1_tile_lighting_on_sale_desktop.jpg",
+            "image_small_url": "shopify://shop_images/tier1_button_lighting_on_sale_mobile.png",
+            "slide_title": "FURNITURE on SALE",
+            "slide_url": "shopify://collections/modern-furniture-on-sale"
+          }
+        }
+      },
+      "block_order": [
+        "b6975be2-09ed-43ce-be09-bc3fe67c6c0b",
+        "76c782cb-3c0a-44d5-8a15-c9eec628acf1",
+        "580d1c63-d3b7-4e2e-bd70-6e0ab4a4c0a9",
+        "21b0184f-19f8-4c2d-9a42-6949c34d6a3a",
+        "089e0d2b-8f98-4a4c-a001-6678b35fccae",
+        "a8a80fd9-79eb-41b8-b791-3821fb49add3",
+        "04e5590e-673c-4dfe-912f-d3c30447c2d8",
+        "ded56667-c59a-4aa3-b86b-0700d04d4966",
+        "03cf713d-857c-432b-9004-8453fea9e825",
+        "6a422dc4-4a45-4454-8498-57ab46352f39",
+        "1ee570df-ad7e-43a1-8595-c63df0af8bbf",
+        "3ac3c624-7cfd-4d25-a205-a14e0cdc6d3b",
+        "44a51b36-e62d-4e11-88e0-754365b342ba",
+        "73d7595e-dbe1-4d62-b8bd-329d8eb18125",
+        "525e0a86-509b-49c0-a4a7-c4b6faa8bbdc",
+        "d4c13fa7-8bab-430f-8791-2fde5cfd381b"
+      ],
+      "settings": {
+        "header": "Featured Category",
+        "format_select": "four"
+      }
+    },
+    "homepage_value_prop_FRY6Tg": {
+      "type": "homepage-value-prop",
+      "blocks": {
+        "content_TGx3HX": {
+          "type": "content",
+          "settings": {
+            "text": "30 DAY RETURNS*"
+          }
+        },
+        "content_XMa9LB": {
+          "type": "content",
+          "settings": {
+            "text": "100% PRICE MATCH"
+          }
+        },
+        "content_4ejt4i": {
+          "type": "content",
+          "settings": {
+            "text": "FREE SHIPPING OVER $50*"
+          }
+        },
+        "content_bqLia4": {
+          "type": "content",
+          "settings": {
+            "text": "WORLD CLASS SERVICE"
+          }
+        }
+      },
+      "block_order": [
+        "content_TGx3HX",
+        "content_XMa9LB",
+        "content_4ejt4i",
+        "content_bqLia4"
+      ],
+      "settings": {
+        "title": "Beautiful Design Curated Daily Since 2003",
+        "bg_color": "background-1"
+      }
+    },
+    "165455210502b4758f": {
+      "type": "ss-recommendations",
+      "settings": {
+        "ss_profile_id": "24-tier1-furniture",
+        "ss_collection_id": "",
+        "ss_alternate_title": "Best Selling Furniture"
+      }
+    },
+    "lp-logo-lockups": {
+      "type": "lp-logo-lockups",
+      "blocks": {
+        "13a29a54-c7ec-4ad4-843f-b6862b960d1a": {
+          "type": "logo_lockup",
+          "settings": {
+            "logo_image": "shopify://shop_images/kartell_logo_furniture.jpg",
+            "logo_title": "Kartell",
+            "logo_url": "shopify://collections/kartell"
+          }
+        },
+        "78e1912f-8adf-48e8-ac2b-2ccc0e72e819": {
+          "type": "logo_lockup",
+          "settings": {
+            "logo_image": "shopify://shop_images/driade_logo_furniture.jpg",
+            "logo_title": "Driade",
+            "logo_url": "shopify://collections/driade"
+          }
+        },
+        "452e4c6a-036b-44d6-8b7a-25736548dbef": {
+          "type": "logo_lockup",
+          "settings": {
+            "logo_image": "shopify://shop_images/blu-dot_logo_furniture.jpg",
+            "logo_title": "Blu Dot",
+            "logo_url": "shopify://collections/blu-dot"
+          }
+        },
+        "33777b0b-95d4-4fd4-8f07-3c1c7b2bb080": {
+          "type": "logo_lockup",
+          "settings": {
+            "logo_image": "shopify://shop_images/fritz_hansen_furniture_821fcdad-922b-4a80-baec-ef61f5893280.jpg",
+            "logo_title": "Fritz Hansen",
+            "logo_url": "shopify://collections/fritz-hansen"
+          }
+        },
+        "b3873844-89fa-4f9e-9d68-c48bb19454d3": {
+          "type": "logo_lockup",
+          "settings": {
+            "logo_image": "shopify://shop_images/audo_copenhagen_furniture_9531c09c-0d1a-4f61-9364-bbe9ac8bf986.jpg",
+            "logo_title": "Audo Copenhagen",
+            "logo_url": "shopify://collections/audo-copenhagen"
+          }
+        },
+        "34a26717-3741-4f8f-bee3-f5cb9a6ab3ae": {
+          "type": "logo_lockup",
+          "settings": {
+            "logo_image": "shopify://shop_images/ethnicraft_furniture.jpg",
+            "logo_title": "Ethnicraft",
+            "logo_url": "shopify://collections/ethnicraft"
+          }
+        }
+      },
+      "block_order": [
+        "13a29a54-c7ec-4ad4-843f-b6862b960d1a",
+        "78e1912f-8adf-48e8-ac2b-2ccc0e72e819",
+        "452e4c6a-036b-44d6-8b7a-25736548dbef",
+        "33777b0b-95d4-4fd4-8f07-3c1c7b2bb080",
+        "b3873844-89fa-4f9e-9d68-c48bb19454d3",
+        "34a26717-3741-4f8f-bee3-f5cb9a6ab3ae"
+      ],
+      "settings": {
+        "background_color": "rgba(0,0,0,0)"
+      }
+    },
+    "lp-half-page": {
+      "type": "lp-half-page",
+      "blocks": {
+        "ef35c6f4-4442-461e-a687-0da7faa2d20f": {
+          "type": "half-page",
+          "settings": {
+            "item_image": "shopify://shop_images/dining_editorial.jpg",
+            "item_title": "20 Dining Room Ideas",
+            "item_body": "<p>Often the social center for the home , the dining room is a great space to express your style, skillfully reflecting the many ways in which you can use it. Peruse our picks for creating the modern dining room of your dreams.</p>",
+            "btn_text": "Read More",
+            "btn_url": "shopify://blogs/modern-how-to/dining-room-ideas"
+          }
+        },
+        "060771bc-8d93-413f-a6d6-4b0541050314": {
+          "type": "half-page",
+          "settings": {
+            "item_image": "shopify://shop_images/bedroom_editorial.jpg",
+            "item_title": "22 Dreamy Bedroom Ideas",
+            "item_body": "<p>The bedroom should always be a space for calm, respite, and uninhibited comfort. We’ve put together our list of inspired bedroom ideas to create a welcoming retreat you’ll enjoy night after night.</p>",
+            "btn_text": "Read More",
+            "btn_url": "shopify://blogs/modern-how-to/top-bedroom-ideas"
+          }
+        }
+      },
+      "block_order": [
+        "ef35c6f4-4442-461e-a687-0da7faa2d20f",
+        "060771bc-8d93-413f-a6d6-4b0541050314"
+      ],
+      "settings": {
+        "header": ""
+      }
+    },
+    "lp-reveal-content": {
+      "type": "lp-reveal-content",
+      "blocks": {
+        "8fbb30d0-75fc-4bea-bc01-4282cc1d6cb7": {
+          "type": "seo_content",
+          "settings": {
+            "seo_header": "Use modern furniture to create a welcoming, contemporary home.",
+            "seo_content": "<p>When it comes time to refresh your space with new furniture, it’s important to curate pieces that speak to your own personal, unique style. From the dining room to the bedroom and everywhere in between, modern furniture makes a stunning addition to your space. You’ll want to select furniture made with quality materials to ensure that you and your family can enjoy each piece for years to come. You’ll also want to find designs that give each room a one-of-a-kind, refined look. Finally, you’ll want every piece to serve a functional, intentional purpose. At 2Modern, you’ll find all the top brands and styles to make your house a well-appointed home.<br/></p>"
+          }
+        },
+        "e99ff381-c67f-4e94-abe9-6de9be1bbf52": {
+          "type": "seo_content",
+          "settings": {
+            "seo_header": "Living Room Furniture",
+            "seo_content": "<p>The perfect living room combines modern style, maximum comfort, and optimal functionality. Whether you’re searching for unique pieces to set your living room apart, <a href=\"https://www.2modern.com/collections/scandinavian-modern\" title=\"Modern Scandinavian\">Scandinavian</a> pieces for a minimalist approach, or <a href=\"https://www.2modern.com/collections/industrial-chic\" title=\"Industrial Chic\">mixed media industrial </a>pieces for a layered look, 2Modern has exactly what you’ve been looking for. Create an eclectic space by combining styles, or design a cohesive space by selecting coordinating furniture. Choose from sofas, lounge chairs, coffee tables, shelves, bookcases and more for an unparalleled modern living room.</p>"
+          }
+        },
+        "4d399c1d-da9c-4b66-bc51-8f5041470968": {
+          "type": "seo_content",
+          "settings": {
+            "seo_header": "Dining Room and Kitchen Furniture",
+            "seo_content": "<p>The kitchen and dining room are some of the most frequently-used, practical spaces in the home. Modern furniture can contribute to a more user-friendly, organized, edited space. Choose a <a href=\"https://www.2modern.com/collections/tropical-modern\" title=\"Tropical Modern\">tropical</a> or <a href=\"https://www.2modern.com/collections/coastal-chic-seaside-inspiration\" title=\"Modern Coastal\">coastal</a> <a href=\"https://www.2modern.com/collections/dining-tables\" title=\"Modern Dining Chairs\">dining table</a> and coordinating chairs for a light and airy environment. Welcome warmth and country-inspired charm into your home with a <a href=\"https://www.2modern.com/collections/modern-farmhouse\" title=\"Modern Farmhouse\">farmhouse-style</a> dining table and bench. Use contemporary bar stools to maximize the function of your island or counter space. Choose <a href=\"https://www.2modern.com/collections/mid-century-modern\" title=\"Mid-Century Modern Furniture\">mid-century modern</a> pieces to create a retro room. Whatever your aspirations, 2Modern has the styles to give your room a modern mood.</p>"
+          }
+        },
+        "b1bc7ae2-b0f6-48a1-a7e8-8ad6de65f388": {
+          "type": "seo_content",
+          "settings": {
+            "seo_header": "Bedroom Furniture",
+            "seo_content": "<p>Your bedroom should be a relaxing, inviting environment, and it should be filled with modern furniture that meets your every need. The perfect bedroom will contain ample storage, a comfortable bed, and an abundance of unique style. Perhaps your preferences lean toward the <a href=\"https://www.2modern.com/collections/modern-bohemian\" title=\"Bohemian Modern\">bohemian</a> because of the mix of textures and the light, natural elements, or maybe you love the look of a farmhouse room for its welcoming warmth. A luxurious modern bedroom filled with rich colors and opulent materials can make your bedroom feel like a five-star getaway. With our wide selection of beds, nightstands, dressers, benches, and more, your bedroom will become your new favorite space.</p>"
+          }
+        },
+        "36c56e0a-2623-4e01-97b4-e7fae5881500": {
+          "type": "seo_content",
+          "settings": {
+            "seo_header": "Office Furniture",
+            "seo_content": "<p>Who says your office has to be a stressful, cluttered environment? With modern office furniture, you can curate a space that combines organization and function with remarkable design. Opt for mid-century modern pieces for a hint of evocative style, or choose contemporary furniture to make your office more enjoyable. Inspire productivity with modern desks, office chairs, storage, and even desk lamps.</p>"
+          }
+        },
+        "389c1adb-d7d9-4007-b5cb-d95718331bb1": {
+          "type": "seo_content",
+          "settings": {
+            "seo_header": "Outdoor Furniture",
+            "seo_content": "<p>Your outdoor space can be an extension of your well-edited, modern indoor environment. Creating a contemporary outdoor hangout is easy with the variety of pieces available at 2Modern. Select outdoor dining tables, chairs, rug, lounge chairs, lighting, decor, and other elements to make your patio or pergola a more inviting and useful outdoor living and dining space.</p>"
+          }
+        },
+        "53769939-cf4d-4ec5-a203-6355ba832e21": {
+          "type": "seo_content",
+          "settings": {
+            "seo_header": "Chic Modern Furniture on a Budget",
+            "seo_content": "<p>For fabulous finds that won’t break the bank, peruse our curated collections of well-priced furniture to revamp your space without going off budget. Set the scene with a casual dining spot indoors or out with our <a href=\"https://www.2modern.com/collections/dining-tables-under-1000\"><span style=\"text-decoration:underline\">Dining Tables Under $1000</span></a> and pair with a couple seats from our collection of <a href=\"https://www.2modern.com/collections/dining-chairs-under-499\"><span style=\"text-decoration:underline\">Dining Chairs Under $499</span></a>, including iconic best sellers like the Panton Chair or Hot Mesh Chair. For a true designer steal, shop our <a href=\"https://www.2modern.com/collections/modern-furniture-on-sale-under-500\"><span style=\"text-decoration:underline\">Modern Furniture On Sale for Under $500</span></a> collection for a variety of indoor and outdoor designs ready to elevate your space at special 2Modern pricing. </p>"
+          }
+        },
+        "37c2c1fe-b0ad-4e71-900f-c4960abaae48": {
+          "type": "seo_content",
+          "settings": {
+            "seo_header": "Furnish your home with a thoughtful collection of modern furniture.",
+            "seo_content": "<p>Finding modern furniture online can be difficult, and finding stores that offer top brands, exceptional variety, and unbeatable customer service can be quite the undertaking. 2Modern brings you all of this and more! Shopping online for furniture has never been easier. With our unmatched selection of pieces for every room of your contemporary home, you’ll soon be enjoying a more beautiful, updated, and functional environment.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "8fbb30d0-75fc-4bea-bc01-4282cc1d6cb7",
+        "e99ff381-c67f-4e94-abe9-6de9be1bbf52",
+        "4d399c1d-da9c-4b66-bc51-8f5041470968",
+        "b1bc7ae2-b0f6-48a1-a7e8-8ad6de65f388",
+        "36c56e0a-2623-4e01-97b4-e7fae5881500",
+        "389c1adb-d7d9-4007-b5cb-d95718331bb1",
+        "53769939-cf4d-4ec5-a203-6355ba832e21",
+        "37c2c1fe-b0ad-4e71-900f-c4960abaae48"
+      ],
+      "settings": {}
+    }
+  },
+  "order": [
+    "lp-breadcrumbs",
+    "lp-hero",
+    "lp-sidebar",
+    "lp-shop-by-room",
+    "lp-shop-by-feature",
+    "homepage_value_prop_FRY6Tg",
+    "165455210502b4758f",
+    "lp-logo-lockups",
+    "lp-half-page",
+    "lp-reveal-content"
+  ]
+}

@@ -1,0 +1,65 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "category-listing": {
+      "type": "lp-category-listing",
+      "settings": {}
+    },
+    "lp-breadcrumbs": {
+      "type": "lp-breadcrumbs",
+      "settings": {}
+    },
+    "lp-hero": {
+      "type": "lp-hero",
+      "settings": {}
+    },
+    "lp-sidebar": {
+      "type": "lp-sidebar",
+      "settings": {}
+    },
+    "lp-shop-by-room": {
+      "type": "lp-shop-by-room",
+      "settings": {}
+    },
+    "lp-shop-by-feature": {
+      "type": "lp-shop-by-feature",
+      "settings": {}
+    },
+    "lp-logo-lockups": {
+      "type": "lp-logo-lockups",
+      "settings": {}
+    },
+    "lp-nosto-module": {
+      "type": "lp-nosto-module",
+      "settings": {}
+    },
+    "lp-half-page": {
+      "type": "lp-half-page",
+      "settings": {}
+    },
+    "lp-reveal-content": {
+      "type": "lp-reveal-content",
+      "settings": {}
+    }
+  },
+  "order": [
+    "category-listing",
+    "lp-breadcrumbs",
+    "lp-hero",
+    "lp-sidebar",
+    "lp-shop-by-room",
+    "lp-shop-by-feature",
+    "lp-logo-lockups",
+    "lp-nosto-module",
+    "lp-half-page",
+    "lp-reveal-content"
+  ]
+}
