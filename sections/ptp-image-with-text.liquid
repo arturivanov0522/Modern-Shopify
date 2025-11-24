@@ -1,0 +1,173 @@
+{% if section.blocks.size > 0 %}
+<div class="container">
+	<div class="feature-row-slider">
+  {% for block in section.blocks %}
+	  {% capture image_layout %}
+	    <div class="grid__item grid-6  grid-sm-12 feature-row__item feature-row__media">
+	      {% if block.settings.image != blank %}
+	      	{% if block.type == 'text-with-image' %}
+	      		{% capture img_id %}FeatureRowImage-{{ block.id }}{% endcapture %}
+		        {% capture wrapper_id %}FeatureRowImageWrapper-{{ block.id }}{% endcapture %}
+		        <div id="{{ wrapper_id }}" class="feature-row__image-wrapper js">
+		          <div class="responsive-image__wrapper" style="padding-top:{{ 1 | divided_by: block.settings.image.aspect_ratio | times: 100}}%;">
+                <picture>
+                  <source srcset="{{ block.settings.image | image_url: width: 1260, format: 'webp' }}" type="image/webp">
+                  <img id="{{ img_id }}"
+		                 class="responsive-image__image lazyload"
+		                 src="{{ block.settings.image | img_url }}"
+							        data-src="{{ block.settings.image | img_url: '768x768' }}"
+							        data-aspectratio="1"
+							        data-sizes="auto"
+		                 alt="{{ block.settings.image.alt | escape }}"
+                  >
+                </picture>
+		          </div>
+		        </div>
+		        <noscript>
+		          {{ block.settings.image | img_url: '768x768', scale: 2 | img_tag: block.settings.image.alt, 'feature-row__image' }}
+		        </noscript>
+		      {% else %}
+		      	<div class="rte__video-wrapper">
+				      <iframe class="video" src="{{ block.settings.image }}" frameborder="0"
+				          allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+				  	</div>
+	      	{% endif %}
+	      {% else %}
+	        {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
+	      {% endif %}
+	    </div>
+	  {% endcapture %}
+	  <div class="feature-row feature-row--media-{{ block.settings.align_image }}" data-slide="{{ forloop.index0 }}">
+		  <div class="grid grid-flex">
+
+		    <div class="grid__item grid-6 grid-sm-12 feature-row__item feature-row__text">
+		      {% if block.settings.text != blank %}
+		        <div class="feature-row__subtext h4">{{ block.settings.text }}</div>
+		      {% endif %}
+		      {% if block.settings.title != blank %}
+		        <div class="feature-row__subtext-title">{{ block.settings.title | escape }}</div>
+		      {% endif %}
+		      {% if block.settings.button_label != blank and block.settings.button_link != blank %}
+		        <a href="{{ block.settings.button_link }}" class="btn btn--primary">
+		          {{ block.settings.button_label | escape }}
+		        </a>
+		      {% endif %}
+
+		      <div class="tns-controls tns-controls--customize">
+		      	<button type="button" data-controls="prev" tabindex="-1">prev</button>
+		      	<button type="button" data-controls="next" tabindex="-1">next</button>
+		      </div>
+		      <div class="tns-nav--customize"  style="">
+		      	{% assign block_size = section.blocks.size %}
+		      	{% for i in (1..block_size) %}
+		      		<button type="button" data-nav="{{ i | minus: 1 }}" aria-label="Carousel Page {{ i }}" tabindex="-1" {% if forloop.first %} class="tns-nav-active"{% endif %}></button>
+		      	{% endfor %}
+		      </div>
+		    </div>
+		    {{ image_layout }}
+
+		  </div>
+		</div>
+	{% endfor %}
+	</div>
+</div>
+{% endif %}
+
+{% schema %}
+  {
+    "name": "Ptp Image & text slider",
+    "class": "ptp-section ptp-section--feature-slider",
+    "settings": [
+    ],
+    "blocks": [
+      {
+        "type": "text-with-image",
+        "name": "Text with image",
+        "settings": [
+        	{
+            "type": "image_picker",
+            "id": "image",
+            "label": "Image",
+            "info": "Upload at 768x768"
+          },
+          {
+            "type": "select",
+            "id": "align_image",
+            "label": "Image Horizontal alignment",
+            "default": "right",
+            "options": [
+              {"value": "left", "label": "Left"},
+              {"value": "right", "label": "Right"}
+            ]
+          },
+          {
+            "type": "text",
+            "id": "title",
+            "label": "Heading",
+            "default": "Talk about your brand"
+          },
+          {
+            "type": "richtext",
+            "id": "text",
+            "label": "Text",
+            "default": "<p>Use this text to share information about your brand with your customers. Describe a product, share announcements, or welcome customers to your store.</p>"
+          },
+          {
+		        "type": "text",
+		        "id": "button_label",
+		        "label": "Button label"
+		      },
+		      {
+		        "type": "url",
+		        "id": "button_link",
+		        "label": "Button link"
+		      }
+		    ]
+      },
+      {
+        "type": "text-with-video",
+        "name": "Text with video",
+        "settings": [
+        	{
+            "type": "text",
+            "id": "image",
+            "label": "YouTube or Vimeo link"
+          },
+          {
+            "type": "select",
+            "id": "align_image",
+            "label": "video Horizontal alignment",
+            "default": "right",
+            "options": [
+              {"value": "left", "label": "Left"},
+              {"value": "center", "label": "Centered"},
+              {"value": "right", "label": "Right"}
+            ]
+          },
+          {
+            "type": "text",
+            "id": "title",
+            "label": "Heading",
+            "default": "Talk about your brand"
+          },
+          {
+            "type": "richtext",
+            "id": "text",
+            "label": "Text",
+            "default": "<p>Use this text to share information about your brand with your customers. Describe a product, share announcements, or welcome customers to your store.</p>"
+          },
+          {
+		        "type": "text",
+		        "id": "button_label",
+		        "label": "Button label"
+		      },
+		      {
+		        "type": "url",
+		        "id": "button_link",
+		        "label": "Button link"
+		      }
+		    ]
+      }
+    ]
+  }
+{% endschema %}

@@ -1,0 +1,57 @@
+{{ 'customer.css' | asset_url | stylesheet_tag }}
+
+<section data-section-type="account-subpage">
+  <div class="container clearfix">
+    <div class="grid-flex">
+      <div class="account-sidebar">
+        {%- section 'account-nav' -%}
+      </div>
+      <div class="account-section">
+        <div class="addresses-list">
+          {% paginate customer.addresses by 20 %}
+            <div class="addresses-list__heading">
+              <h1 class="section__title h4">Saved Addresses</h1>
+              <div data-address>
+                <button type="button" class="btn btn--primary address-new" data-address-toggle>{{ 'customer.addresses.add_new' | t }}</button>
+                {%- render 'account-address-new' -%}
+              </div>
+            </div>
+
+            <div class="addresses-table">
+              {%- for address in customer.addresses -%}
+                {%- if address == customer.default_address -%}
+                  {%- render 'address-card' address: address -%}
+                  {%- break -%}
+                {%- endif -%}
+              {%- endfor -%}
+              {%- for address in customer.addresses -%}
+                {%- if address != customer.default_address -%}
+                  {%- render 'address-card' address: address -%}
+                {%- endif -%}
+              {%- endfor -%}
+            </div>
+            
+            <div class="mobile" data-address>
+              <button type="button" class="btn btn--primary address-new" data-address-toggle>{{ 'customer.addresses.add_new' | t }}</button>
+              {%- render 'account-address-new', suffix: 'bottom' -%}
+            </div>
+
+            {% if paginate.pages > 1 %}
+              {% include 'pagination' %}
+            {% endif %}
+          {% endpaginate %}
+        </div>
+        {%- section 'account-nav' -%}
+      </div>
+    </div>
+
+    {% if settings.ss_enable %}
+        <script type="searchspring/personalized-recommendations" profile="24-myaccount-personal">
+          options = { title: "Recommended For You" };
+        </script>
+    	<script type="searchspring/personalized-recommendations" profile="24-myaccount-recently-viewed">
+        	options = { title: "Recently Viewed" };
+    	</script>
+    {% endif %}
+  </div>
+</section>

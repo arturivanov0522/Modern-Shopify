@@ -1,0 +1,38 @@
+{% if section.settings.col_img_1 != blank and section.settings.col_img_2 != blank %}
+    <section>
+        <div class="columns__section--backsplash"></div>
+        <div class="">    
+            <div class="half-page-ads">
+                {% for i in (1..2) %}
+                  {% liquid 
+                    assign imgKey = 'col_img_' | append: i
+                    assign headerKey = 'col_header_' | append: i
+                    assign copyKey = 'col_copy_' | append: i
+                    assign linkKey = 'col_link_' | append: i
+                    assign buttonKey = 'col_button_' | append: i
+                  %}
+                  {% if section.settings[imgKey] != blank %}
+                      <div class="half-page-item">
+                          <div class="item-image-wrap">
+                              <img 
+                                src="{{ section.settings[imgKey] | img_url: '20x' }}" 
+                                data-src="{{ section.settings[imgKey] | img_url: 'master' }}" 
+                                data-sizes="auto" 
+                                class="item-image lazyload" 
+                                alt="{{ section.settings[imgKey].alt }}"
+                              />
+                          </div>
+                          <div class="item-content">
+                              <h3 class="page-header intro-header">{{ section.settings[headerKey] }}</h3>
+                              <div class="item-content-body">{{ section.settings[copyKey] }}</div>
+                              <a href="{{ section.settings[linkKey] }}" class="columns__three--learn-more">
+                                {{ section.settings[buttonKey] }}
+                              </a>
+                          </div>
+                      </div>
+                  {% endif %}
+                {% endfor %}   
+            </div>
+        </div>
+    </section>
+{% endif %}

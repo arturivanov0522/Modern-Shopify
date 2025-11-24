@@ -1,0 +1,50 @@
+{% comment %} 
+GTM - Google Tag Manager
+CHECKOUT VERSION
+Must load in at top of head 
+{% endcomment %}
+<script>
+window.dataLayer = window.dataLayer || [];
+
+{% comment %} Liquid + JS Variables {% endcomment %}
+var trackPageType = 'siteview';
+var trackViewType = '';
+
+var criteoEvent = '';
+var criteoItems = [];
+
+var idArray = [];
+var brandArray = [];
+var priceArray = [];
+
+{% for line_item in checkout.line_items %}
+{% comment %} Push Product Info to Arrays {% endcomment %}
+	criteoItems.push({
+		id: '{{ line_item.variant.id }}',
+		price: {{ line_item.price | money_without_currency | remove: "," }},
+		quantity: {{ line_item.quantity }}
+	});
+	idArray.push('{{ line_item.variant.id }}');
+	brandArray.push('{{ line_item.product.metafields.duoplane.brand }}');
+	priceArray.push({{ line_item.line_price }}/100);
+{% endfor %}
+
+{% comment %} Just JS Variables {% endcomment %}
+var deviceDetected = /iPad/.test(navigator.userAgent) ? 't' : /Mobile|iP(hone|od)|Android|BlackBerry|IEMobile|Silk/.test(navigator.userAgent) ? 'm' : 'd';
+
+dataLayer.push({
+	'event': 'site_wide_variables',
+	'siteType': deviceDetected,
+	'customeremail': '{{ customer.email }}',
+	'page_track_type': trackViewType,
+	'google_tag_params': {
+		'ecomm_prodid': idArray,
+		'ecomm_pagetype': trackPageType,
+		'ecomm_totalvalue': priceArray,
+		'brand_label': brandArray
+	},
+	'criteo_event': criteoEvent,
+	'criteo_product': criteoItems
+});
+</script>
+{% comment %} Google Tag Manager Script {% endcomment %}

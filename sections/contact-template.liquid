@@ -1,0 +1,178 @@
+<section data-section-id="{{ section.id }}" data-section-type="contact-template">
+  <h1 class="p-contact-title h1">{{ page.title }}</h1>
+
+  <div class="grid">
+    <div class="grid__item grid-12 grid-sm-12">
+      <div class="p-contact-info">
+
+        <div class="grid">
+          <div class="grid__item grid-12">
+            <div class="p-contact-desc">
+              {% if section.settings.contact_title != blank %}
+                <div class="h4">{{ section.settings.contact_title }}</div>
+              {% endif %}
+            </div>
+          </div>
+          <div class="grid__item grid-6 grid-md-12 grid-sm-12">
+            <div class="p-contact-phone">
+              {% if section.settings.phone_title1 != blank %}
+                <div class="p-contact__block-title">{{ section.settings.phone_title1 }}</div>
+              {% endif %}
+              <a href="tel:{{ section.settings.phone_number1 }}">{{ section.settings.phone_number1 }}</a>
+            </div>
+          </div>
+          <div class="grid__item grid-6 grid-md-12 grid-sm-12">
+            <div class="p-contact-email">
+              {% if section.settings.email_title != blank %}
+                <div class="p-contact__block-title">{{ section.settings.email_title }}</div>
+              {% endif %}
+              <a href="mailto:{{ section.settings.email }}">{{ section.settings.email }}</a>
+            </div>
+          </div>
+          <div class="grid__item grid-12">
+            <div class="p-contact-experience">
+              {% if section.settings.experience_hours_title != blank %}
+                <div class="p-contact__block-title">{{ section.settings.experience_hours_title }}</div>
+              {% endif %}
+              {{ section.settings.experience_hours_text }}
+            </div>
+          </div>
+        </div>
+        
+      </div>
+    </div>
+  </div>
+
+  {% if section.blocks.size > 0 and section.settings.enable_block_content %}
+    {% liquid 
+      assign split_number = section.blocks.size | modulo: 2
+      if split_number == 0
+        assign last = section.blocks.size | minus: 1
+      else
+        assign last = section.blocks.size
+      endif
+    %}
+    <div class="p-contact-contents">
+      {% for block in section.blocks %}
+        <div class="p-contact-grid{% cycle ' odd', ' even' %}{% unless forloop.index < last %} last{% endunless %}">
+          <div class="p-contact-grid-inner">
+            <div class="p-contact-grid__title h5">{{ block.settings.title }}</div>
+            {{ block.settings.text }}
+            <a class="btn btn--readmore" href="{{ block.settings.readmore_url }}">Read more</a>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  <div class="rte">
+    {{ page.content }}
+  </div>
+
+</section>
+
+{% schema %}
+  {
+    "name": "Contact Us Section",
+    "class": "p-contact content",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Header"
+      },
+      {
+        "type": "header",
+        "content": "Contact Information"
+      },
+      {
+        "type": "text",
+        "id": "contact_title",
+        "label": "Heading",
+        "default": "We're Here to Help"
+      },
+      {
+        "type": "richtext",
+        "id": "contact_text",
+        "label": "Text",
+        "default": "<p>For general inquiries or urgent matters, please contact our Customer Care team by phone.</p>"
+      },
+      {
+        "type": "header",
+        "content": "Phone (Toll Free)"
+      },
+      {
+        "type": "text",
+        "id": "phone_title1",
+        "label": "Heading",
+        "default": "Phone (Toll Free):"
+      },
+      {
+        "type": "text",
+        "id": "phone_number1",
+        "label": "Phone number",
+        "default": "1-888-222-4410"
+      },
+      {
+        "type": "header",
+        "content": "Customer Experience Hours"
+      },
+      {
+        "type": "text",
+        "id": "experience_hours_title",
+        "label": "Heading",
+        "default": "Customer Experience Hours:"
+      },
+      {
+        "type": "text",
+        "id": "experience_hours_text",
+        "label": "Phone number",
+        "default": "Monday - Friday: 6am - 4pm PST"
+      },
+      {
+        "type": "header",
+        "content": "Email"
+      },
+      {
+        "type": "text",
+        "id": "email_title",
+        "label": "Heading",
+        "default": "Email:"
+      },
+      {
+        "type": "text",
+        "id": "email",
+        "label": "Email address",
+        "default": "email@2modern.com"
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_block_content",
+        "label": "Enable blocks content",
+        "default": false
+      }
+    ],
+    "blocks": [
+      {
+        "type": "grid-content",
+        "name": "Grid Content",
+        "settings": [
+          {
+            "type": "text",
+            "id": "title",
+            "label": "Heading"
+          },
+          {
+            "type": "richtext",
+            "id": "text",
+            "label": "Text"
+          },
+          {
+            "type": "url",
+            "id": "readmore_url",
+            "label": "Readmore Url"
+          }
+        ]
+      }
+    ]
+  }
+{% endschema %}

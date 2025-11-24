@@ -1,0 +1,118 @@
+<META HTTP-EQUIV="Content-type" CONTENT="text/html; charset=UTF-8">
+<script src="https://www.google.com/recaptcha/api.js"></script>
+<script>
+ function timestamp() { var response = document.getElementById("g-recaptcha-response"); if (response == null || response.value.trim() == "") {var elems = JSON.parse(document.getElementsByName("captcha_settings")[0].value);elems["ts"] = JSON.stringify(new Date().getTime());document.getElementsByName("captcha_settings")[0].value = JSON.stringify(elems); } } setInterval(timestamp, 500); 
+</script>
+
+<div class="container">
+    <div id="trade-signup-form">
+        {% if section.settings.title != blank %}
+            <div class="ptp-section__title h4">
+                {{ section.settings.title }}
+            </div>
+        {% endif %}
+        <div class="apply-form-container">
+            <form method="POST" id="sf_trade_form" action="https://webto.salesforce.com/servlet/servlet.WebToLead?encoding=UTF-8" onsubmit="return validateRecaptcha();">
+                <input type=hidden name='captcha_settings' value='{"keyname":"Swatch2Modern","fallback":"true","orgId":"00Do0000000KndR","ts":""}'>
+                <input type=hidden name="oid" value="00Do0000000KndR">
+                <input id="recordType" name="recordType" value="012o0000000kTgj" type="hidden">
+                <input name="retURL" value="https://www.2modern.com/pages/thank-you-trade-lighting" type="hidden">
+
+                <div class="klaviyo_field_group">
+                    <div class="grid grid-flex">
+                        <div class="grid__item grid-6 grid-sm-12">
+                            <label for="first_name" class="visuallyhidden form-label">First Name:</label>
+                            <input id="first_name" maxlength="40" name="first_name" required="" placeholder="First Name" type="text" aria-label="First Name">
+                        </div>
+                        <div class="grid__item grid-6 grid-sm-12">
+                            <label for="last_name" class="visuallyhidden form-label">Last Name:</label>
+                            <input id="last_name" maxlength="80" name="last_name" required="" placeholder="Last Name" type="text" aria-label="Last Name">
+                        </div>
+                        <div class="grid__item grid-6 grid-sm-12">
+                            <label for="email" class="visuallyhidden form-label">Email Address:</label>
+                            <input id="email" maxlength="80" name="email" required="" placeholder="Email Address" type="email" aria-label="Email Address">
+                        </div>
+                        <div class="grid__item grid-6 grid-sm-12">
+                            <label for="phone" class="visuallyhidden form-label">Phone Number:</label>
+                            <input id="phone" maxlength="20" name="phone" required="" placeholder="Phone Number" type="text" aria-label="Phone Number">
+                        </div>
+                        <div class="grid__item grid-6 grid-sm-12">
+                            <label for="00No0000008X836" class="visuallyhidden form-label">Company Name:</label>
+                            <input id="00No0000008X836" maxlength="40" name="00No0000008X836" required="" placeholder="Company Name" type="text" aria-label="Company Name">
+                        </div>
+                        <div class="grid__item grid-6 grid-sm-12">
+                            <label for="00No0000008Wrtj" class="visuallyhidden form-label">Trade Profession:</label>
+                            <select id="00No0000008Wrtj" name="00No0000008Wrtj" required="">
+                                <option value="">Please Select</option>
+                                <option value="Architect or Designer">Architect or Designer</option>
+                                <option value="Commercial Business">Commercial Business</option>
+                                <option value="Contractor or Electrician">Contractor or Electrician</option>
+                                <option value="Distributor">Distributor</option>
+                                <option value="Government">Government</option>
+                                <option value="Landscape Designer/Architect">Landscape Designer/Architect</option>
+                                <option value="Non-Profit, University or School">Non-Profit, University or School
+                                </option>
+                                <option value="Purchasing Agent, Dealer, or Facility Manager">Purchasing Agent, Dealer, or Facility
+                                    Manager
+                                </option>
+                                <option value="Real Estate or Property Management">Real Estate or Property Management
+                                </option>
+                            </select>
+                        </div>
+                        <input id="00N5c00000FIzmn" maxlength="50" name="00N5c00000FIzmn" size="20" type="hidden" value="Pondi Sottile" />
+                    </div>
+                </div>
+                <div class="klaviyo_form_actions">
+                    <div class="g-recaptcha" data-sitekey="6Lf4TKEUAAAAAJQtrLkZroLG8TvkyTyj4DTpJg05" style="display: inline-block;"></div><br>
+                    <button id="btnSubmit"  aria-label="Apply Now" class="btn btn--primary klaviyo_submit_button" type="submit" style="margin-top: 10px;">
+                        Apply Now <i class="fa fa-angle-double-right" aria-hidden="true"></i>
+                    </button>
+                    <div class="trade-form-privacy"><a href="/pages/privacy">Privacy Policy</a></div>
+                </div>
+            </form>
+        </div>
+
+    </div>
+</div>
+<script>
+function validateRecaptcha() {
+    var response = grecaptcha.getResponse();
+    if (response.length === 0) {
+        alert("Please validate reCaptcha");
+        return false;
+    } else {
+        return true;
+    }
+}
+</script>
+
+{% schema %}
+{
+  "name": "Ptp Sign up form (Pondi)",
+  "class": "ptp-section ptp-section--apply-form",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Apply form for Pondi"
+    },
+    {
+      "type": "header",
+      "content": "Form success message"
+    },
+    {
+      "type": "text",
+      "id": "success_title",
+      "label": "Heading",
+      "default": "Thank you for contacting us!"
+    },
+    {
+      "type": "text",
+      "id": "success_text",
+      "label": "Text",
+      "default": "For urgent matters, please contact our Customer Care team by phone."
+    }
+  ]
+}
+{% endschema %}

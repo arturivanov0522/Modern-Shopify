@@ -1,0 +1,25 @@
+{% if section.settings.nosto-id != blank %}
+<div class="nosto-module">
+  <div class="nosto_element" id="{{ section.settings.nosto-id }}"></div>
+</div>
+{% endif %}
+{% schema %}
+  {
+    "name": "LP Nosto Module",
+    "settings": [
+		{
+      "type": "text",
+      "id": "nosto-id",
+      "label": "Nosto ID",
+      "default": "tier1page-nosto-1",
+		  "info": "tier1page-nosto-#"
+		}
+	],
+	"presets": [
+      {
+        "name": "LP Nosto Module",
+        "category": "Landing Page"
+      }
+    ]
+  }
+{% endschema %}

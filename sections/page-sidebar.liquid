@@ -1,0 +1,55 @@
+{% if section.blocks.size > 0 %}
+	<nav class="menu-sidebar">
+		<button class="menu-sidebar__toggle js-menu__sidebar--toggle"><span>Menu</span>
+		</button>
+		<div class="menu-sidebar__inner">
+			{% for block in section.blocks %}
+				{% if linklists[block.settings.menu].links.size > 0 %}
+					{% render 'page-sidebar-menu', menu: block.settings.menu %}
+				{% endif %}
+			{% endfor %}
+		</div>
+	</nav>
+	{% comment %}
+	<nav class="menu-sidebar menu-sidebar__mobile">
+	{% for block in section.blocks %}
+		{% if linklists[block.settings.menu].links.size > 0 %}
+			{% render 'page-sidebar-menu', menu: block.settings.menu %}
+		{% endif %}
+	{% endfor %}
+	</nav>
+	{% endcomment %}
+{% endif %}
+
+<style>
+  @media only screen and (max-width: 767px) {
+    .page-sidebar {
+      position: relative;
+      min-height: 76px;
+      width: 100%;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Page Sidebar",
+  "class": "page-sidebar",
+  "max_blocks": 4,
+  "settings": [
+  ],
+  "blocks": [
+	  {
+	    "type": "sidebar-menu",
+	    "name": "Menu",
+	    "settings": [
+		    {
+		      "type": "link_list",
+		      "id": "menu",
+		      "label": "Menu"
+		    }
+	    ]
+	  }
+  ]
+}
+{% endschema %}

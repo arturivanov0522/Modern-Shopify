@@ -1,0 +1,217 @@
+{% if section.settings.enable_border_top %}
+ <hr class="section-divider" /> 
+{% endif %}
+<section data-section-id="{{ section.id }}" data-section-type="hp-shop-by-grid">
+<div class="container">
+  <div class="hp-item-wrapper">
+    {% if section.settings.title != blank %}
+      <div class="section__title h4">
+        {{ section.settings.title }}
+      </div>
+    {% endif %}
+    <div class="grid {% if section.settings.masonry_layout %}masonry-layout{% else %}grid-flex{% endif %} hp-item-listing">
+    {% for block in section.blocks %}
+      {% case section.blocks.size %}
+        {% when 1 %}
+          {% assign grid_class = 'grid-12' %}
+          {% assign first_item_class = grid_class %}
+        {% when 2 %}
+          {% assign grid_class = 'grid-6 grid-sm-6' %}
+          {% assign first_item_class = grid_class %}
+        {% when 3 %}
+          {% assign grid_class = 'grid-4 grid-sm-6' %}
+          {% assign first_item_class = 'grid-6 grid-sm-12' %}
+        {% when 4 or 5 %}
+          {% assign grid_class = 'grid-3 grid-sm-6' %}
+          {% assign first_item_class = 'grid-6 grid-sm-12' %}
+        {% when 6 or 7 %}
+          {% assign grid_class = 'grid-4 grid-sm-6' %}
+          {% assign first_item_class = 'grid-6 grid-sm-12' %}
+        {% else %}
+          {% assign grid_class = 'grid-4 grid-sm-6' %}
+          {% assign first_item_class = 'grid-6 grid-sm-12' %}
+      {% endcase %}
+      {% if section.settings.masonry_layout == false %}
+        {% assign first_item_class = grid_class %}
+      {% elsif section.blocks.size > 2 %}
+        {% assign grid_class = 'grid-6 grid-sm-6' %}
+      {% endif %}
+
+      <div class="grid__item {% if section.settings.masonry_layout and forloop.first %}{{ first_item_class }}{% else %}{{ grid_class }}{% endif %}">
+        <div class="hp-item{% if section.settings.masonry_layout and forloop.first %} hp-item--first{% endif %}">
+          {% if block.settings.image != blank %}
+          <div class="hp-item__image">
+            <div class="responsive-image__wrapper">
+              {% if section.settings.masonry_layout and forloop.first %}
+                {%- assign img_url_webp = block.settings.image | img_url: '1x1' | replace: '_1x1.', '_{width}x.webp' -%}
+                {%- assign img_url_jpg = block.settings.image | img_url: '1x1' | replace: '_1x1.', '_{width}x.jpg' -%}
+                <picture>
+                    <source srcset="{{ block.settings.image | image_url: width: 580, format: 'webp' }}" type="image/webp">
+                    <source srcset="{{ block.settings.image | image_url: width: 580, format: 'jpg' }}" type="image/jpeg">
+                    <img 
+                        class="responsive-image__image lazyload{% if block.settings.image_mobile != blank %} hidden-mobile{% endif %}"
+                        src="{{ block.settings.image | image_url: width: 580, format: 'jpg' }}" 
+                        data-src="{{ img_url_webp }}" 
+                        data-widths="[180, 360, 540, 720, 900, 1080, 1296, 1512, 1728, 2048]"
+                        data-aspectratio="{{ block.settings.image.aspect_ratio }}"
+                        data-sizes="auto"
+                        loading="lazy"
+                        alt="{% if block.settings.title != blank %}{{ block.settings.title | escape }}{% endif %}">
+                </picture>
+                {% if block.settings.image_mobile != blank %}
+                  {%- assign img_url_webp = block.settings.image_mobile | img_url: '1x1' | replace: '_1x1.', '_{width}x.webp' -%}
+                  {%- assign img_url_jpg = block.settings.image_mobile | img_url: '1x1' | replace: '_1x1.', '_{width}x.jpg' -%}
+                  <picture>
+                      <source srcset="{{ block.settings.image_mobile | image_url: width: 340, format: 'webp' }}" type="image/webp">
+                      <source srcset="{{ block.settings.image_mobile | image_url: width: 340, format: 'jpg' }}" type="image/jpeg">
+                      <img 
+                          class="responsive-image__image lazyload hidden-desktop"
+                          src="{{ block.settings.image_mobile | image_url: width: 340, format: 'jpg' }}" 
+                          data-src="{{ img_url_webp }}" 
+                          data-widths="[180, 360, 540, 720]"
+                          data-aspectratio="{{ block.settings.image_mobile.aspect_ratio }}"
+                          data-sizes="auto"
+                          loading="lazy"
+                          alt="{% if block.settings.title != blank %}{{ block.settings.title | escape }}{% endif %}">
+                  </picture>
+                {% endif %}
+              {% else %}
+                {%- assign img_url_webp = block.settings.image | img_url: '1x1' | replace: '_1x1.', '_{width}x.webp' -%}
+                {%- assign img_url_jpg = block.settings.image | img_url: '1x1' | replace: '_1x1.', '_{width}x.jpg' -%}
+                <picture>
+                    <source srcset="{{ block.settings.image | image_url: width: 280, format: 'webp' }}" type="image/webp">
+                    <source srcset="{{ block.settings.image | image_url: width: 280, format: 'jpg' }}" type="image/jpeg">
+                    <img 
+                        class="responsive-image__image lazyload{% if block.settings.image_mobile != blank %} hidden-mobile{% endif %}"
+                        src="{{ block.settings.image | image_url: width: 280, format: 'jpg' }}" 
+                        data-src="{{ img_url_webp }}" 
+                        data-widths="[180, 360, 540, 720]"
+                        data-aspectratio="{{ block.settings.image.aspect_ratio }}"
+                        data-sizes="auto"
+                        loading="lazy"
+                        alt="{% if block.settings.title != blank %}{{ block.settings.title | escape }}{% endif %}">
+                </picture>
+                {% if block.settings.image_mobile != blank %}
+                  {%- assign img_url_webp = block.settings.image_mobile | img_url: '1x1' | replace: '_1x1.', '_{width}x.webp' -%}
+                  {%- assign img_url_jpg = block.settings.image_mobile | img_url: '1x1' | replace: '_1x1.', '_{width}x.jpg' -%}
+
+                  <picture>
+                      <source srcset="{{ block.settings.image_mobile | image_url: width: 160, format: 'webp' }}" type="image/webp">
+                      <source srcset="{{ block.settings.image_mobile | image_url: width: 160, format: 'jpg' }}" type="image/jpeg">
+                      <img 
+                          class="responsive-image__image lazyload hidden-desktop"
+                          src="{{ block.settings.image_mobile | image_url: width: 160, format: 'jpg' }}" 
+                          data-src="{{ img_url_webp }}" 
+                          data-widths="[180, 360, 540]"
+                          data-aspectratio="{{ block.settings.image_mobile.aspect_ratio }}"
+                          data-sizes="auto"
+                          loading="lazy"
+                          alt="{% if block.settings.title != blank %}{{ block.settings.title | escape }}{% endif %}">
+                  </picture>
+                {% endif %}
+              {% endif %}
+            </div>
+          </div>
+          {% endif %}
+          {% if block.settings.title != blank %}
+            <div class="hp-item__name"><span>{{ block.settings.title }}</span></div>
+          {% endif %}
+          {% if block.settings.text != blank %}
+            <div class="hp-item__description">{{ block.settings.text }}</div>
+          {% endif %}
+          {% if block.settings.button_label != blank and block.settings.button_link != blank %}
+            <a href="{{ block.settings.button_link }}" class="btn btn--readmore">
+              {{ block.settings.button_label | escape }}
+            </a>
+          {% endif %}
+        </div>
+      </div>
+
+      {% if section.settings.masonry_layout and section.blocks.size > 2 %}
+        {% if forloop.first %}
+          <div class="grid-flex grid-6 grid-sm-12">
+        {% endif %}
+        {% if forloop.last %}
+          </div>
+        {% endif %}
+      {% endif %}
+    {% endfor %}
+    </div>
+  </div>
+</div>
+</div>
+{% schema %}
+{
+  "name": "Shop by - Grid",
+  "class": "hp-section hp-section--sbg",
+  "max_blocks": 8,
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Shop by"
+    },
+    {
+      "type": "checkbox",
+      "id": "masonry_layout",
+      "label": "Enable masonry layout",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_border_top",
+      "label": "Enable border at top",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Item",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image",
+          "info": "Upload at 560 x 560, In masonry layout upload first item image at 1160 x 1440"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_mobile",
+          "label": "Image mobile",
+          "info": "Upload at 320 x 320, In masonry layout upload first item image at 680 x 320"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Item name"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Text",
+          "default": "<p>Use this text to share information about your brand with your customers. Describe a product, share announcements, or welcome customers to your store.</p>"
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "Button label"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "Button link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+        "name": "Shop by - Grid",
+        "category": "Home Page"
+    }
+  ],
+  "templates": ["index"]
+}
+{% endschema %}

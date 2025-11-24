@@ -1,0 +1,38 @@
+{% if section.settings.rec_collection_id and section.settings.rec_collection_id != '' %}
+  {% capture rec_options %}
+    options = {
+    	{% if section.settings.rec_collection_id %}categories : [{{ section.settings.rec_collection_id | escape | replace: '&#39;', '"' | replace: '&quot;', '"' }}]{% endif %}
+    }
+  {% endcapture %}
+{% endif %}
+
+{%- if section.settings.rec_profile_id -%}
+  <div class="container new-rec-style">
+    <script type="searchspring/personalized-recommendations" profile="{{ section.settings.rec_profile_id | escape }}">{{ rec_options }}</script>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Recommendation Module",
+  "class": "hp-section hp-section--recommend",
+  "presets": [
+    {
+      "name": "SearchSpring Recommendations #2"
+    }
+  ],
+  "settings": [
+    {
+      "type": "text",
+      "id": "rec_profile_id",
+      "label": "Profile ID"
+    },
+    {
+      "type": "text",
+      "id": "rec_collection_id",
+      "label": "Collection ID",
+      "info" : "Filter recommendations to a list of collection ids. The ids should be comma separated and have quotes around each value. Example: \"123456\"."
+    }
+  ]
+}
+{% endschema %}

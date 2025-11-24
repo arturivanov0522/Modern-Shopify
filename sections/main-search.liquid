@@ -1,0 +1,115 @@
+{{'section-search.css' | asset_url | stylesheet_tag }}
+
+<section data-section-id="{{ section.id }}" data-section-type="collection">
+<div class="container">
+{% if settings.ss_enable %}
+  <div class="search-header">
+    <h1 class="search-title">{% if search.performed %}Search Results for "{{ search.terms }}"{% else %}{{ 'general.search.title' | t }}{% endif %}</h1>
+  </div>
+
+  <div class="search-wrapper">
+      <div class="grid">
+          <div class="grid__item grid-3 grid-sm-12">
+              <div class="collection-sidebar">
+                  <div id="searchspring-sidebar">&nbsp;</div>
+              </div>
+          </div>
+          <div class="grid__item grid-9 grid-sm-12">
+              <div class="collection-content">
+                  <div id="searchspring-content">&nbsp;</div>
+              </div>
+          </div>
+      </div>
+  </div>
+  
+  <script type="searchspring/personalized-recommendations" profile="24-search-session">
+    options = { title: "You May Also Like" };
+  </script>
+  <script type="searchspring/personalized-recommendations" profile="24-search-recently-viewed">
+    options = { title: "Recently Viewed" };
+  </script>  
+{% else %}
+	<div class="search-header{% if search.results_count == 0 or search.performed == false %} no-result{% endif %}">
+		<h1 class="search-title">
+		{% if search.performed %}
+	      <span class="visually-hidden">{{ 'general.search.heading' | t: count: search.results_count }}:</span>
+	      {% if search.results_count > 0 %}
+	        {{ 'general.search.results_with_count' | t: terms: search.terms, count: search.results_count }}
+	      {% else %}
+	        {{ 'general.search.no_results_title' | t: terms: search.terms }}
+	      {% endif %}
+	    {% else %}
+	      {{ 'general.search.title' | t }}
+	    {% endif %}
+		</h1>
+		{% if search.performed and search.results_count == 0 %}
+			{% comment %}<p>{{ 'general.search.no_results_html' | t }}</p>{% endcomment %}
+			<div class="search-results--none">
+				<h4 class="suggest-title">Suggestions</h4>
+				<ul>
+					<li>Check for misspellings.</li>
+					<li>Remove possible redundant keywords (ie. "products").</li>
+					<li>Use other words to describe what you're looking for.</li>
+				</ul>
+				<p class="suggest-contact suggest-contact--title">If you're having trouble finding what you're looking for, please contact our Customer Care team.</p>
+				<p class="suggest-contact">888-222-4410 (toll free)</p>
+				<p class="suggest-contact">415-877-1557 (international calls)</p>
+				<p class="suggest-contact">Monday - Friday, 6:00 am - 4:00 pm PST</p>
+				<p class="suggest-contact">To contact us via email, click <a href="">here</a>.</p>
+				<a href="/" class="btn btn--continue-shopping btn--err-btn">Continue Shopping</a>
+			</div>
+		{% elsif search.performed == false  %}
+			<p>{{ 'general.search.no_performed_html' | t }}</p>
+			<a href="/" class="btn btn--continue-shopping btn--err-btn">Continue Shopping</a>
+		{% endif %}
+		{% if search.performed == false or search.performed and search.results_count == 0 %}
+            <script type="searchspring/personalized-recommendations" profile="24-search-session">
+              options = { title: "You May Also Like" };
+            </script>
+            <script type="searchspring/personalized-recommendations" profile="24-search-recently-viewed">
+              options = { title: "Recently Viewed" };
+            </script> 
+		{% endif %}
+	</div>
+	{% if search.performed and search.results_count > 0 %}
+	<div class="search-wrapper">
+		<div class="grid">
+			<div class="grid__item grid-3 grid-sm-12">
+				<div class="collection-sidebar">
+					{% render 'colection-filters' %}
+				</div>
+			</div>
+			<div class="grid__item {% if search.results_count == 0 %}grid-12{% else %}grid-9 grid-sm-12{% endif %}">
+				<div class="collection-content">
+					{% paginate search.results by 9 %}
+					{% render 'colection-toolbar', paginate: paginate %}
+					<div class="plp-products">
+						<div class="grid grid-flex">
+						
+							{% for product in search.results %}
+							<div class="grid__item grid-4 grid-md-6 grid-sm-6">
+							{% render 'plp-product-card', product: product %}
+							</div>
+							{% endfor %}
+						
+							<div class="grid__item grid-12">
+								{% render 'pagination', paginate: paginate %}
+							</div>
+						</div>
+					</div>
+					{% endpaginate %}
+				</div>
+			</div>
+		</div>
+	</div>
+  
+  <script type="searchspring/personalized-recommendations" profile="24-search-session">
+    options = { title: "You May Also Like" };
+  </script>
+  <script type="searchspring/personalized-recommendations" profile="24-search-recently-viewed">
+    options = { title: "Recently Viewed" };
+  </script>
+	{% endif %}
+{% endif %}
+</div>
+</section>

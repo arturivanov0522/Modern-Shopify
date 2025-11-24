@@ -1,0 +1,24 @@
+{% comment %}
+--------------------------------------
+This Files Usage
+--------------------------------------
+This is meant to be used in conjunction with klaviyo-retail-form.liquid, to set and control form variables 
+in one location, for many different forms. Also helps us keep track of form locations on site.
+
+--------------------------------------
+Klaviyo Checks and Variables to Set
+--------------------------------------
+klaviyo_list_id = Klaviyo List ID
+klaviyo_form_id = Whatever you want the form ID to be
+klaviyo_form_text_line1 = First line of text that accompanies sign up form
+klaviyo_form_text_line2 = Second line of text that accompanies sign up form
+klaviyo_button_text = Text for submit button to display
+{% endcomment %}
+
+{% liquid 
+  assign klaviyo_list_id = "HB4YF5"
+  assign klaviyo_form_id = "k-retail-form"
+  assign klaviyo_form_line1 = "Don't miss out again!"
+  assign klaviyo_form_line2 = "Sign up to get notified of upcoming sales."
+  assign klaviyo_button_text = "get notified >"
+%}

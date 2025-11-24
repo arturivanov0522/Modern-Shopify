@@ -1,0 +1,68 @@
+.section-subscribe-form {
+  display: flex;
+  align-items: center;
+  flex-flow: column;
+  padding: 37px 20px 52px;
+}
+
+.section-subscribe-form h3.h4 {
+  color: inherit;
+  text-align: center;
+  font-family: miller-banner;
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 36px; /* 120% */
+  margin-bottom: 24px;
+}
+
+.subscribe__form {
+  position: relative;
+}
+
+.klaviyo_messages {
+  text-align: center;
+  position: absolute;
+  top: calc(100% + 8px);
+  font-family: "miller-banner";
+  font-size: 15px;
+}
+
+.section-subscribe-form .subscribe-form-container,
+.section-subscribe-form .subscribe__form {
+  display: block;
+  max-width: 100%;
+  width: 100%;
+}
+
+.section-subscribe-form .subscribe-form-container .subscribe-form-field {
+  margin-bottom: 16px;
+  color: #545454;
+  font-family: "Open Sans";
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 21px; /* 150% */
+  box-shadow: inset 0 0 0 1px #bdbdbd;
+}
+
+.section-subscribe-form .klaviyo_submit_button {
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .section-subscribe-form .subscribe__form {
+    max-width: 450px;
+  }
+
+  .section-subscribe-form {
+    padding: 70px 20px;
+  }
+
+  .section-subscribe-form h3.h4 {
+    font-size: 30px;
+    margin-bottom: 32px;
+  }
+
+  .klaviyo_messages {
+    font-size: 17px;
+  }
+}

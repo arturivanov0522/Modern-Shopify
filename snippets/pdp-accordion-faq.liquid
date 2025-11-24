@@ -1,0 +1,12 @@
+{% if product.metafields.product_data.faq != blank %}
+  <div class="accordion__panel" id="product-faq">
+      <button class="accordion__title accordion__title--pdp-details" >
+        <span class="pdp-details__title">PRODUCT FAQ </span>
+      </button>
+      <div class="accordion__content">
+          <div class="details-content">
+            {{ product.metafields.product_data.faq }}
+          </div>
+        </div>
+    </div>
+{% endif %}

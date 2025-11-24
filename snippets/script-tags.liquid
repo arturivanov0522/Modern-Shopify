@@ -1,0 +1,137 @@
+{% comment %} 
+  Product scripts are loaded in multiple places, so they are captured here and output in those conditions
+{% endcomment %}
+{% capture productScripts %}
+  <script type="text/javascript" src="{{ 'lib.magiczoom.min.js' | asset_url }}" defer="defer"></script>
+  <script type="text/javascript" src="{{ 'lib.shopify-format-money.js' | asset_url }}" defer="defer"></script>
+  <script type="text/javascript" src="{{ 'lib.shopify-theme-product.js' | asset_url }}" defer="defer"></script>
+  <script type="text/javascript" src="{{ 'lib.shopify-theme-product-form.js' | asset_url }}" defer="defer"></script>
+  <script type="text/javascript" src="{{ 'sections.product.js' | asset_url }}" defer="defer"></script>
+{% endcapture %}
+{% capture productLinks %}
+  <link rel="prefetch" href="{{ 'lib.magiczoom.min.js' | asset_url }}" as="script">
+  <link rel="prefetch" href="{{ 'lib.shopify-format-money.js' | asset_url }}" as="script">
+  <link rel="prefetch" href="{{ 'lib.shopify-theme-product.js' | asset_url }}" as="script">
+  <link rel="prefetch" href="{{ 'lib.shopify-theme-product-form.js' | asset_url }}" as="script">
+  <link rel="prefetch" href="{{ 'sections.product.js' | asset_url }}" as="script">
+{% endcapture %}
+
+{% comment %} 
+  Template specific js loading
+{% endcomment %}
+{%- if layout == 'theme' -%}      
+  <script type="text/javascript" src="{{ 'jquery-3.7.1.min.js' | asset_url }}"></script>
+  <script type="text/javascript" src="{{ 'slick.min.js' | asset_url }}"></script> 
+
+  <script type="text/javascript" src="{{ 'lib.a11y.min.js' | asset_url }}" defer="defer"></script>
+  <script type="text/javascript" src="{{ 'lib.lazy-sizes.js' | asset_url }}" defer="defer"></script>
+  <script type="text/javascript" src="{{ 'lib.global-helpers.js' | asset_url }}" defer="defer"></script>
+  <script type="text/javascript" src="{{ 'lib.resize-observer.js' | asset_url }}" defer="defer"></script>
+  <script type="text/javascript" src="{{ 'lib.shopify-theme-sections.js' | asset_url }}" defer="defer"></script>
+  <script type="text/javascript" src="{{ 'lib.tiny-slider.js' | asset_url }}" defer="defer"></script>
+  <script type="text/javascript" src="{{ 'layout.theme.js' | asset_url }}" defer="defer"></script>
+  <script type="text/javascript" src="{{ 'app.js' | asset_url }}" defer="defer"></script>
+  <script type="text/javascript" src="{{ 'constants.js' | asset_url }}" defer="defer"></script>
+  <script type="text/javascript" src="{{ 'pubsub.js' | asset_url }}" defer="defer"></script>
+  <script type="text/javascript" src="{{ 'global.js' | asset_url }}" defer="defer"></script>
+{%- else -%}     
+  <script rel="prefetch" src="{{ 'jquery-3.7.1.min.js' | asset_url }}" as="script"></script>
+  <script rel="prefetch" src="{{ 'slick.min.js' | asset_url }}" as="script"></script> 
+
+  <link rel="prefetch" href="{{ 'lib.a11y.min.js' | asset_url }}" as="script">
+  <link rel="prefetch" href="{{ 'lib.lazy-sizes.js' | asset_url }}" as="script">
+  <link rel="prefetch" href="{{ 'lib.global-helpers.js' | asset_url }}" as="script">
+  <link rel="prefetch" href="{{ 'lib.resize-observer.js' | asset_url }}" as="script">
+  <link rel="prefetch" href="{{ 'lib.shopify-theme-sections.js' | asset_url }}" as="script">
+  <link rel="prefetch" href="{{ 'lib.tiny-slider.js' | asset_url }}" as="script">
+  <link rel="prefetch" href="{{ 'layout.theme.js' | asset_url }}" as="script">
+  <link rel="prefetch" href="{{ 'app.js' | asset_url }}" as="script">
+  <link rel="prefetch" href="{{ 'constants.js' | asset_url }}" as="script">
+  <link rel="prefetch" href="{{ 'pubsub.js' | asset_url }}" as="script">
+  <link rel="prefetch" href="{{ 'global.js' | asset_url }}" as="script">
+{%- endif -%}
+
+{%- if template == 'article' -%}
+  <script type="text/javascript" src="{{ 'template.article.js' | asset_url }}" defer="defer"></script>
+{%- else -%}
+  <link rel="prefetch" href="{{ 'template.article.js' | asset_url }}" as="script">
+{%- endif -%}
+
+{%- if template == 'blog' -%}
+  <script type="text/javascript" src="{{ 'template.blog.js' | asset_url }}" defer="defer"></script>
+{%- else -%}
+  <link rel="prefetch" href="{{ 'template.blog.js' | asset_url }}" as="script">
+{%- endif -%}
+
+{%- if template == 'cart' -%}
+  <script type="text/javascript" src="{{ 'template.cart.js' | asset_url }}" defer="defer"></script>
+{%- else -%}
+  <link rel="prefetch" href="{{ 'template.cart.js' | asset_url }}" as="script">
+{%- endif -%}
+
+{% comment %} 
+  Collection and Search use the same template 
+{% endcomment %}
+{%- if template == 'collection' or template == 'search' -%}
+  <script type="text/javascript" src="{{ 'lib.responsive-autoheight.min.js' | asset_url }}" defer="defer"></script>
+  <script type="text/javascript" src="{{ 'lib.read-more.js' | asset_url }}" defer="defer"></script>
+  <script type="text/javascript" src="{{ 'template.collection.js' | asset_url }}" defer="defer"></script>
+{%- else -%}
+  <link rel="prefetch" href="{{ 'lib.responsive-autoheight.min.js' | asset_url }}" as="script">
+  <link rel="prefetch" href="{{ 'lib.read-more.js' | asset_url }}" as="script">
+  <link rel="prefetch" href="{{ 'template.collection.js' | asset_url }}" as="script">
+{%- endif -%}
+
+{%- if template == 'gift_card' -%}
+  <script type="text/javascript" src="{{ 'lib.qr-code.min.js' | asset_url }}" defer="defer"></script>
+  <script type="text/javascript" src="{{ 'template.gift_card.js' | asset_url }}" defer="defer"></script>
+{%- else -%}
+  <link rel="prefetch" href="{{ 'lib.qr-code.min.js' | asset_url }}" as="script">
+  <link rel="prefetch" href="{{ 'template.gift_card.js' | asset_url }}" as="script">
+{%- endif -%}
+
+{%- if template == 'index' or template == 'page' -%}
+  <script type="text/javascript" src="{{ 'lib.responsive-autoheight.min.js' | asset_url }}" defer="defer"></script>  
+  {{ productScripts }}
+  <script type="text/javascript" src="{{ 'sections.hp-hero.js' | asset_url }}" defer="defer"></script>
+  <script type="text/javascript" src="{{ 'sections.hp-feature-slider.js' | asset_url }}" defer="defer"></script>
+  <script type="text/javascript" src="{{ 'sections.hp-shop-by.js' | asset_url }}" defer="defer"></script>
+  <script type="text/javascript" src="{{ 'sections.hp-hotspots.js' | asset_url }}" defer="defer"></script>
+  <script type="text/javascript" src="{{ 'template.index.js' | asset_url }}" defer="defer"></script>
+{%- else -%}
+  <link rel="prefetch" href="{{ 'lib.responsive-autoheight.min.js' | asset_url }}" as="script">
+  {{ productLinks }}
+  <link rel="prefetch" href="{{ 'sections.hp-hero.js' | asset_url }}" as="script">
+  <link rel="prefetch" href="{{ 'sections.hp-feature-slider.js' | asset_url }}" as="script">
+  <link rel="prefetch" href="{{ 'sections.hp-shop-by.js' | asset_url }}" as="script">
+  <link rel="prefetch" href="{{ 'sections.hp-hotspots.js' | asset_url }}" as="script">
+  <link rel="prefetch" href="{{ 'template.index.js' | asset_url }}" as="script">
+{%- endif -%}
+
+{%- if template == 'page' -%}
+  <script type="text/javascript" src="{{ 'sections.contact-template.js' | asset_url }}" defer="defer"></script>
+  <script type="text/javascript" src="{{ 'template.page.js' | asset_url }}" defer="defer"></script>
+{%- else -%}
+  <link rel="prefetch" href="{{ 'sections.contact-template.js' | asset_url }}" as="script">
+  <link rel="prefetch" href="{{ 'template.page.js' | asset_url }}" as="script">
+{%- endif -%}
+
+{%- if template == 'product' -%}
+  {{ productScripts }}
+{%- else -%}
+  {{ productLinks }}
+{%- endif -%}
+
+{%- if template == 'customers/addresses' -%}
+  <script type="text/javascript" src="{{ 'lib.shopify-addresses.js' | asset_url }}" defer="defer"></script>
+  <script type="text/javascript" src="{{ 'template.addresses.js' | asset_url }}" defer="defer"></script>
+{%- else -%}
+  <link rel="prefetch" href="{{ 'lib.shopify-addresses.js' | asset_url }}" as="script">
+  <link rel="prefetch" href="{{ 'template.addresses.js' | asset_url }}" as="script">
+{%- endif -%}
+
+{%- if template == 'customers/login' -%}
+  <script type="text/javascript" src="{{ 'template.login.js' | asset_url }}" defer="defer"></script>
+{%- else -%}
+  <link rel="prefetch" href="{{ 'template.login.js' | asset_url }}" as="script">
+{%- endif -%}

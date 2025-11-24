@@ -1,0 +1,519 @@
+
+{{ 'section-hp-hero.css' | asset_url | stylesheet_tag }}
+{%- style -%}
+  .section-{{ section.id }}-margin {
+    margin-top: {{ section.settings.margin_top | times: 0.75 | round: 0 }}px;
+    margin-bottom: {{ section.settings.margin_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 768px) {
+    .section-{{ section.id }}-margin {
+      margin-top: {{ section.settings.margin_top }}px;
+      margin-bottom: {{ section.settings.margin_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+{% assign background = nil %}
+{% assign background_mobile = nil %}
+{% if section.settings.image != blank %}
+	{% assign background = section.settings.image %}
+{% endif %}
+{% if section.settings.image_mobile != blank %}
+	{% assign background_mobile = section.settings.image_mobile %}
+{% endif %}
+{% if section.blocks.size > 0 %}
+
+<section data-section-id="{{ section.id }}" data-section-type="hero-slider" class="hp-hero hp-hero--{{ section.settings.hero_type }} {% if section.settings.overhang %}hp-hero--overhang{% endif %} section-{{ section.id }}-margin">
+	<div class="hp-hero-slider" tiny-slider>
+	  {% for block in section.blocks %}
+	  	{% assign block_bg = background %}
+	  	{% assign block_bg_m = background_mobile %}
+	  	{% if block.settings.image != blank %}
+	  		{% assign block_bg = block.settings.image %}
+	  	{% endif %}
+	  	{% if block.settings.image_mobile != blank %}
+	  		{% assign block_bg_m = block.settings.image_mobile %}
+	  	{% endif %}
+
+      {% capture image_layout %}
+		    <div class="hp-hero__media {% if section.settings.overhang == true %}js-auto-height{% endif %}">
+		      {% if block_bg != blank %}
+		      	{% if block.type == 'text-with-image' %}
+			        <div class="hp-hero__image-wrapper js">
+			        	{% if block_bg != blank %}
+                  {%- assign img_url = block_bg | img_url: '1x1' | replace: '_1x1.', '_{width}x.' -%}
+                  <picture>
+                      <source srcset="{{ block_bg | image_url: width: 1440, format: 'webp' }}" type="image/webp">
+                      <source srcset="{{ block_bg | image_url: width: 1440, format: 'jpg' }}" type="image/jpeg">
+                      <img 
+                          class="{% if block_bg_m != blank %} hidden-mobile{% endif %}{% unless forloop.index == 1 %} lazypreload{% endunless %}"
+                          src="{{ block_bg | image_url: width: 1440, format: 'jpg' }}" 
+                          data-src="{{ block_bg | image_url: width: 1440, format: 'webp' }}" 
+                          data-widths="[180, 360, 540, 720, 900, 1080, 1296, 1512, 1728, 2048, 2880]"
+                          data-aspectratio="{{ block_bg.aspect_ratio }}"
+                          data-sizes="auto"
+                          loading="lazy"
+                          alt="{{ block.settings.title | escape }}">
+                  </picture>
+
+			          {% endif %}
+			          {% if block_bg_m != blank %}
+                  {%- assign img_url = block_bg_m | img_url: '1x1' | replace: '_1x1.', '_{width}x.' -%}
+                  <picture>
+                      <source srcset="{{ block_bg_m | image_url: width: 375, format: 'webp' }}" type="image/webp">
+                      <source srcset="{{ block_bg_m | image_url: width: 375, format: 'jpg' }}" type="image/jpeg">
+                      <img 
+                          class="hero-slide__img-mobile{% unless i == 1 %} lazypreload{% endunless %}"
+                          src="{{ block_bg_m | image_url: width: 375, format: 'jpg' }}" 
+                          data-src="{{ block_bg_m | image_url: width: 375, format: 'webp' }}" 
+                          data-widths="[180, 360, 540, 720, 900]"
+                          data-aspectratio="{{ block_bg_m.aspect_ratio }}"
+                          data-sizes="auto"
+                          loading="lazy"
+                          alt="{{ block.settings.title | escape }}">
+                  </picture>
+			          {% endif %}
+			        </div>
+			        <noscript>
+			          {{ block_bg | img_url: '1440x526' | img_tag: block.settings.image.title, 'hp-hero__image hidden-mobile' }}
+                {% if block_bg_m != blank %}
+                  {{ block_bg_m | img_url: '375x' | img_tag: block.settings.image.title, 'hp-hero__image hidden-desktop' }}
+                {% endif %}
+			        </noscript>
+			      {% else %}
+			      	<div class="hp-hero__video">
+				      	<div class="rte__video-wrapper">
+                  {%- assign video_height = section.settings.slide_max_height -%}
+                  {%- assign video_height = section.settings.slide_max_height -%}
+                  {%- if section.settings.overhang == false -%}
+                    {%- assign video_height = section.settings.slide_max_height | minus: 80 -%}
+                  {%- endif -%}
+				      		{% if block_bg contains 'youtube.com' %}
+				      			<iframe class="youtube-video" src="{{ block_bg }}?enablejsapi=1&autoplay=0&mute=1&controls=0&showinfo=0&autohide=1&rel=0&loop=1&modestbranding=0&playsinline=1&background=1" frameborder="0"
+						          allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen width="{{video_height | divided_by: 9.0 | times: 16.0 }}" height="{{video_height}}"></iframe>
+                  {% elsif block_bg contains 'vimeo.com' %}
+                    <iframe src="{{block_bg}}?autoplay=1&muted=true&playsinline=true&loop=1&controls=false&autopause=0" frameborder="0" allow="autoplay; fullscreen" allowfullscreen width="{{video_height | divided_by: 9.0 | times: 16.0 }}" height="{{video_height}}"></iframe>
+				      		{% elsif block_bg contains 'wistia.net' %}
+                    <iframe src="{{block_bg}}?videoFoam=true&autoPlay=true&controlsVisibleOnLoad=false&muted=true&playsinline=true&endVideoBehavior=loop" allowtransparency="true" frameborder="0" scrolling="no" name="wistia_embed" allowfullscreen mozallowfullscreen webkitallowfullscreen oallowfullscreen msallowfullscreen width="{{video_height | divided_by: 9.0 | times: 16.0 }}" height="{{video_height}}"></iframe>
+                  {% else %}
+				      			<video width="100%" height="100%" autoplay loop="" muted="" playsinline>
+					            <source src="{{ block_bg }}" type="video/mp4">
+					            Your browser does not support the video tag.
+					          </video>
+				      		{% endif %}
+						  	</div>
+						  </div>
+		      	{% endif %}
+		      {% else %}
+		        {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
+		      {% endif %}
+		    </div>
+		  {% endcapture %}
+
+		  <div class="hp-hero-slide text-layout-{% if block.settings.align_layout_text == 'center' %}left{% else %}{{ block.settings.align_layout_text }}{% endif %} hero-type-{{ section.settings.hero_type }} {% if section.settings.text_container_overlay %}hp-hero-text-overlayed{% endif %}" data-slide="{{ forloop.index0 }}" data-block-id="{{block.id}}">
+      
+        <div class="container">
+        {% if section.settings.hero_type == 'grid' %}
+          <div class="hp-hero-type-grid text-layout-{% if block.settings.align_layout_text == 'center' %}left{% else %}{{ block.settings.align_layout_text }}{% endif %}">
+        {% endif %}         
+            {{ image_layout }}
+            <div class="hp-hero__text {% if section.settings.text_container_overlay %} hp-hero__text--overlay{% else %} hp-hero__text--below{% endif %} text-layout-{% if block.settings.align_layout_text == 'center' %}left{% else %}{{ block.settings.align_layout_text }}{% endif %} js-auto-height">
+                <!-- HC - 14 Apr '22 - link -->
+                {% unless block.settings.button_link2 != blank %}
+                  {% if block.settings.button_link != blank %}
+                    <a class="hc-hero-link" href="{{  block.settings.button_link }}"><span class="sr-only">{{  block.settings.title }}</span></a>
+                  {% endif %}
+                {% endunless %}
+                <div class="grid-flex">
+                    <div class="gradient color-{{ block.settings.bg_color }} hp-hero__text-inner text-width-{{block.settings.width_text}} text-layout-{% if block.settings.align_layout_text == 'center' %}left{% else %}{{ block.settings.align_layout_text }}{% endif %} text-align-{{ block.settings.align_text }}">
+                      {% if block.settings.subtitle != blank %}
+                        <div class="section__title--small">{{ block.settings.subtitle | escape }}</div>
+                      {% endif %}
+                      {% if block.settings.title != blank %}
+                      <div class="hp-hero__text-title h2">
+                          {{ block.settings.title }}
+                      </div>
+                      {% endif %}
+                      {% if block.settings.text != blank %}
+                        <div class="hp-hero__text-text">{{ block.settings.text }}</div>
+                      {% endif %}
+                      {% if block.settings.button_label != blank and block.settings.button_link != blank and block.settings.button_label2 != blank and block.settings.button_link2 != blank %}
+                        {% assign action_class = ' two-btns' %}
+                      {% else %}
+                        {% assign action_class = '' %}
+                      {% endif %}
+                      <div class="hp-hero__actions{{ action_class }}" style="{% if block.settings.align_text == 'right' %}justify-content:flex-end;{% elsif block.settings.align_text == 'center' %}justify-content:center;{% else %}justify-content:flex-start;{% endif %}">
+                        {% if block.settings.button_label != blank and block.settings.button_link != blank %}
+                          <a href="{{ block.settings.button_link }}" class="btn hp-hero__cta1 {% if block.settings.button_style == 'outline' %} btn--secondary {% else %} btn--primary {% endif %}">
+                            {{ block.settings.button_label | escape }}
+                          </a>
+                        {% endif %}
+                      </div>
+                      {% if section.settings.hero_type == 'full' and section.blocks.size > 1 %}
+                      <div class="tns-controls tns-controls--customize">
+                        <button type="button" data-controls="prev" tabindex="-1"><span class="icon-fallback-text">prev</span></button>
+                        <button type="button" data-controls="next" tabindex="-1"><span class="icon-fallback-text">next</span></button>
+                      </div>
+                      {% endif %}
+
+                    </div>
+                </div>
+                {%- if section.blocks.size > 1 -%}
+                  {%- if section.settings.hero_type == 'grid' -%}
+                  <div class="tns-controls tns-controls--customize">
+                    <div class="container">
+                          <button type="button" data-controls="prev" tabindex="-1"><span class="icon-fallback-text">prev</span></button>
+                          <button type="button" data-controls="next" tabindex="-1"><span class="icon-fallback-text">next</span></button>
+                      </div>
+                  </div>
+                  {%- endif -%}
+                {%- endif -%}
+            </div>
+          </div>
+        {% if section.settings.hero_type == 'grid' %}
+        </div>
+        {% endif %}
+			</div>
+	  {% endfor %}
+	</div>
+  {% assign slide_styles = '' %}
+  {%- if section.settings.slide_min_height != blank -%}
+    {%- capture slide_min_height -%}
+      min-height:{{ section.settings.slide_min_height }}px;
+    {%- endcapture -%}
+  {%- endif -%}
+  {%- if section.settings.slide_max_height != blank -%}
+    {%- capture slide_max_height -%}
+      max-height:{{ section.settings.slide_max_height }}px;
+    {%- endcapture -%}
+  {%- endif -%}
+  {%- assign slide_styles = slide_styles | append: slide_min_height | append: slide_max_height -%}
+  {% if section.blocks.size > 0 %}
+  <style type="text/css">
+    @media only screen and (min-width: 768px){
+      {% unless section.settings.overhang == false %}#shopify-section-{{ section.id  }} .hp-hero__media,{% endunless %}
+      #shopify-section-{{ section.id  }} .hp-hero__text{
+        {{ slide_styles }}
+      }
+    }
+  </style>
+  {% endif %}
+</section>
+{% endif %}
+{% schema %}
+  {
+    "name": "Hero Slideshow",
+    "class": "hp-section hp-section--hero",
+    "settings": [
+    	{
+        "type": "header",
+        "content": "Global image background"
+      },
+    	{
+        "type": "image_picker",
+        "id": "image",
+        "label": "Image",
+        "info": "Upload at 2880 x 1052 for Full width, 1440 x 1052 for Two Halfs layout, 1000x920 for Collage layout, 1160x1080 for Collage layout and Overhang"
+      },
+      {
+        "type": "image_picker",
+        "id": "image_mobile",
+        "label": "Image mobile",
+        "info": "Upload at 750 x 750"
+      },
+      {
+        "type": "header",
+        "content": "Global video background"
+      },
+      {
+        "type": "text",
+        "id": "video",
+        "label": "YouTube, Vimeo, Wistia or MP4 link",
+        "info": "if use video then image auto disabled"
+      },
+      {
+        "type": "select",
+        "id": "hero_type",
+        "label": "Hero type",
+        "default": "full",
+        "options": [
+          {"value": "full", "label": "Full width"},
+          {"value": "grid", "label": "Two Halfs"}
+        ]
+      },
+      {
+        "type": "number",
+        "id": "slide_min_height",
+        "label": "Custom slide min height",
+        "default": 526,
+        "info": "recommended height 526 for full width and two halfs layouts"
+      },
+      {
+        "type": "number",
+        "id": "slide_max_height",
+        "label": "Custom slide max height",
+        "default": 526,
+        "info": "recommended height 526 for full width and two halfs layouts"
+      },
+      {
+        "type": "checkbox",
+        "id": "text_container_overlay",
+        "label": "Text container show as overlay on mobile",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "overhang",
+        "label": "Media bottom overhang on desktop",
+        "default": true
+      },
+      {
+        "type": "header",
+        "content": "Section margin"
+      }, 
+      {
+        "type": "range",
+        "id": "margin_top",
+        "min": 0,
+        "max": 100,
+        "step": 4,
+        "unit": "px",
+        "label": "Top margin",
+        "default": 36
+      }, 
+      {
+        "type": "range",
+        "id": "margin_bottom",
+        "min": 0,
+        "max": 100,
+        "step": 4,
+        "unit": "px",
+        "label": "Bottom margin",
+        "default": 36
+      }
+    ],
+    "blocks": [
+      {
+        "type": "text-with-image",
+        "name": "Text with image",
+        "settings": [
+          {
+            "type": "color_scheme",
+            "id": "bg_color",
+            "label": "Background Color",
+            "default": "background-1"
+          },
+        	{
+            "type": "image_picker",
+            "id": "image",
+            "label": "Image",
+            "info": "Upload at 2880 x 1052 for Full width, 1440 x 1052 for Two Halfs layout, 1000x920 for Collage layout, 1160x1080 for Collage layout and Overhang"
+          },
+          {
+            "type": "image_picker",
+            "id": "image_mobile",
+            "label": "Image mobile",
+            "info": "Upload at 750 x 750"
+          },
+          {
+            "type": "select",
+            "id": "align_layout_text",
+            "label": "Text container Horizontal alignment",
+            "default": "left",
+            "options": [
+              {"value": "left", "label": "Left"},
+              {"value": "center", "label": "Centered"},
+              {"value": "right", "label": "Right"}
+            ]
+          },
+          {
+            "type": "select",
+            "id": "align_text",
+            "label": "Text alignment",
+            "default": "center",
+            "options": [
+              {"value": "left", "label": "Left"},
+              {"value": "center", "label": "Centered"},
+              {"value": "right", "label": "Right"}
+            ]
+          },
+          {
+            "type": "select",
+            "id": "width_text",
+            "label": "Text Block Width",
+            "default": "wide",
+            "options": [
+              {"value": "small", "label": "Small"},
+              {"value": "wide", "label": "Wide"}
+            ]
+          },
+          {
+            "type": "range",
+            "id": "opacity",
+            "min": 0,
+            "max": 100,
+            "step": 2,
+            "unit": "%",
+            "label": "Text Background Opacity",
+            "default": 100
+          },
+          {
+            "type": "text",
+            "id": "title",
+            "label": "Heading",
+            "default": "Essentials Collection"
+          },
+          {
+			      "type": "text",
+			      "id": "subtitle",
+			      "label": "Subtitle",
+			      "default": "Copeland"
+			    },
+          {
+            "type": "richtext",
+            "id": "text",
+            "label": "Text",
+            "default": "<p>Copeland's Essentials Collection features wood recovered from other Copeland furniture designs.</p>"
+          },
+          {
+		        "type": "text",
+		        "id": "button_label",
+		        "label": "Button label"
+		      },
+		      {
+		        "type": "url",
+		        "id": "button_link",
+		        "label": "Button link"
+		      },
+          {
+            "type": "select",
+            "id": "button_style",
+            "label": "Button style",
+            "options": [
+              {
+                "value": "outline",
+                "label": "Outline button"
+              },
+              {
+                "value": "solid",
+                "label": "Solid button"
+              }
+            ],
+            "default": "solid"
+          }
+		    ]
+      },
+      {
+        "type": "text-with-video",
+        "name": "Text with video",
+        "settings": [
+        	{
+            "type": "text",
+            "id": "image",
+            "label": "YouTube, Vimeo link, Wistia or MP4"
+          },
+          {
+            "type": "color_scheme",
+            "id": "bg_color",
+            "label": "Background Color",
+            "default": "background-1"
+          },
+          {
+            "type": "select",
+            "id": "align_layout_text",
+            "label": "Text container Horizontal alignment",
+            "default": "left",
+            "options": [
+              {"value": "left", "label": "Left"},
+              {"value": "center", "label": "Centered"},
+              {"value": "right", "label": "Right"}
+            ]
+          },
+          {
+            "type": "select",
+            "id": "align_text",
+            "label": "Text alignment",
+            "default": "center",
+            "options": [
+              {"value": "left", "label": "Left"},
+              {"value": "center", "label": "Centered"},
+              {"value": "right", "label": "Right"}
+            ]
+          },
+          {
+            "type": "select",
+            "id": "width_text",
+            "label": "Text Block Width",
+            "default": "wide",
+            "options": [
+              {"value": "small", "label": "Small"},
+              {"value": "wide", "label": "Wide"}
+            ]
+          },
+          {
+            "type": "range",
+            "id": "opacity",
+            "min": 0,
+            "max": 100,
+            "step": 2,
+            "unit": "%",
+            "label": "Text Background Opacity",
+            "default": 100
+          },
+          {
+            "type": "text",
+            "id": "title",
+            "label": "Heading",
+            "default": "Essentials Collection"
+          },
+          {
+			      "type": "text",
+			      "id": "subtitle",
+			      "label": "Subtitle",
+			      "default": "Copeland"
+			    },
+          {
+            "type": "richtext",
+            "id": "text",
+            "label": "Text",
+            "default": "<p>Copeland's Essentials Collection features wood recovered from other Copeland furniture designs.</p>"
+          },
+          {
+		        "type": "text",
+		        "id": "button_label",
+		        "label": "Button label"
+		      },
+		      {
+		        "type": "url",
+		        "id": "button_link2",
+		        "label": "Button link"
+		      },
+          {
+            "type": "select",
+            "id": "button_style",
+            "label": "Button style",
+            "options": [
+              {
+                "value": "outline",
+                "label": "Outline button"
+              },
+              {
+                "value": "solid",
+                "label": "Solid button"
+              }
+            ],
+            "default": "solid"
+          }
+		    ]
+      }
+    ],
+	  "presets": [
+	    {
+	        "name": "Hero Slideshow",
+	        "category": "Home Page"
+	    }
+	  ],
+    "templates": ["index"]
+  }
+{% endschema %}

@@ -1,0 +1,15 @@
+{% layout none %}
+
+{% for product in collection.products limit: 4 %}
+	<div class="grid__item grid-3 shopthelook-product">
+		<a href="{{ product.url | within: collection }}">
+			<div class="responsive-image__wrapper ">
+				<img src="{{ product.featured_image | img_url: '280x280' }}" data-src="{{ product.featured_image | img_url: '560x560' }}" class="responsive-image__image lazyload" alt="{{ product.title | escape }}" />
+			</div>
+			<p class="shopthelook-product__title">{{ product.title }}</p>
+		</a>
+	</div>
+{% endfor %}
+<div class="shopthelook-viewall">
+	<a class="btn btn--readmore shopthelook__link" href="{{ collection.url }}">View All {{ collection.title }}</a>
+</div>

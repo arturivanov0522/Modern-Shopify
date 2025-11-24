@@ -1,0 +1,105 @@
+  {% comment %} HC Adding fancybox inside the assets 31 May '22 {% endcomment %}
+	{{ 'fancybox.umd.js' | asset_url | script_tag }}
+	{{ 'fancybox.css' | asset_url | stylesheet_tag }}
+  {% comment %} <link rel="stylesheet" type="text/css" href="prebuild-assets/slick.css"/> {% endcomment %}
+  {% comment %} <!-- Add the slick-theme.css if you want default styling --> {% endcomment %}
+  {% comment %} <link rel="stylesheet" type="text/css" href="prebuild-assets/slick-theme.css"/> {% endcomment %}
+  {% comment %} <script type="text/javascript" src="scripts/libraries/slick.min.js"></script> {% endcomment %}
+  {% comment %} <script type="text/javascript" src="scripts/libraries/slick.min.js"></script> {% endcomment %}
+  <script>
+    /* HC Skip images with content none 30 May '22 */
+    const $mainSlider = $('.hc-main-slider');
+    const $thumbSlider = $('.hc-thumbnail-slider');
+
+    $(document).on('click', '.hc-label:not(.no-swatch-image)', function() {
+      const { image, fancy } = $(this).data();
+      if(!image.includes('none')){
+        $mainSlider.slick('unslick');
+        $mainSlider.slick(mainSliderSettings());
+        $mainSlider.slick('slickGoTo', 0);
+      }
+    });
+  
+    $(document).on('click', '.hc-thumbnail-wrap', function() {
+      const { type, fancy } = $(this).data();
+      $mainSlider.find('.hc-main-wrap:first-child .product-single__media').remove();
+      $(this).find('.product-single__media').clone().removeClass('hide').appendTo('.hc-main-slider .hc-main-wrap:first-child');
+    });
+
+    Fancybox.bind(".hc-thumbnail-slider-hidden .hc-thumbnail-wrap", {
+      groupAll: true,
+    });
+
+    $('.hc-main-wrap').on('click', function(){
+      const element = $(this).find('.product-single__media');
+      const { media, image } = element.data();
+      const selectedElement = $(`.hc-thumbnail-slider-hidden [data-media="${media}"]`).index();
+
+      Fancybox.fromOpener(".hc-thumbnail-slider-hidden .hc-thumbnail-wrap", {
+        startIndex:selectedElement
+      });
+      /* HC Showing current image from main slider inside the popup gallery 15 Nov '22 */
+      if(selectedElement === -1 || selectedElement === 0){
+        $('.fancybox__track').find('.fancybox__slide').first().find('img').attr('src', image )
+        let style = `background-image:url('${image}')`;
+        $('.carousel__track').find('.fancybox__thumb').first().attr('style', style )
+      }
+    })
+
+    $(document).ready(function () {
+      $thumbSlider.slick(thumbSliderSettings());
+      $mainSlider.slick(mainSliderSettings());
+    })
+
+    function thumbSliderSettings() {
+      return {
+        lazyLoad: 'progressive',
+        slidesToShow: 6,
+        slidesToScroll: 1,
+        draggable: false,
+        vertical: true,
+        infinite: false,
+        asNavFor: '.hc-main-slider',
+        arrows: true,
+        focusOnSelect: true,
+        prevArrow: `<div class="hc-arrow-left">${prevArrow}</div>`,
+        nextArrow: `<div class="hc-arrow-right">${nextArrow}</div>`,
+        responsive: [
+          {
+            breakpoint: 768,
+            settings: {
+              dots: false,
+              slidesToShow: 4,
+              vertical: false,
+              draggable: true
+            }
+          }
+        ]
+      }
+    }
+
+    function mainSliderSettings() {
+      return {
+        lazyLoad: 'progressive',
+        slidesToShow: 1,
+        slidesToScroll: 1,
+        fade: true,
+        infinite: false,
+        speed: 200,
+        focusOnSelect: true,
+        draggable: false,
+        asNavFor: '.hc-thumbnail-slider',
+        arrows: true,
+        responsive: [
+          {
+            breakpoint: 768,
+            settings: {
+              fade: false,
+              speed: 300,
+              draggable: true
+            }
+          }
+        ]
+      };
+    }
+</script>

@@ -1,0 +1,80 @@
+{% if section.settings.enable_border_top %}
+ <hr class="section-divider" /> 
+{% endif %}
+<div class="container">
+	<div class="custom-content">
+    {% if section.settings.title != blank %}
+		<div class="section__title--small">
+				{{ section.settings.title }}
+		</div>
+    {% endif %}
+    {% if section.settings.subtitle != blank %}
+    <div class="section__subtitle">
+        {{ section.settings.subtitle }}
+    </div>
+    {% endif %}
+		<div class="description">
+			{% if section.settings.description != blank %}
+				{{ section.settings.description }}
+			{% else %}
+		  	{{ page.content }}
+		  {% endif %}
+		</div>
+		{% if section.settings.button_label != blank and section.settings.button_link != blank %}
+      <a href="{{ section.settings.button_link }}" class="btn btn--primary">
+        {{ section.settings.button_label | escape }}
+      </a>
+    {% endif %}
+	</div>
+</div>
+
+{% schema %}
+{
+  "name": "Custom content",
+  "class": "hp-section hp-section--custom-content",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enable_border_top",
+      "label": "Enable border at top",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "About 2Modern"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Beautiful Design Curated Daily Since 2003"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Description",
+      "default": "<p>2Modern features beautiful design. Founded by Greg Finney in 2003, 2Modern is chock full of eye-catching modern furniture, contemporary lighting & home decor: modern chandeliers, Scandinavian designs, pendant lighting, leather sofas, marble wallpaper & more.</p>"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Read More"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    }
+  ],
+  "presets": [
+    {
+        "name": "Custom content",
+        "category": "Home Page"
+    }
+  ],
+  "templates": ["index"]
+}
+{% endschema %}

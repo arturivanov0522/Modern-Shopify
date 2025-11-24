@@ -1,0 +1,129 @@
+{{ 'section-img-with-text.css' | asset_url | stylesheet_tag }}
+{% render 'component-img-with-text', section: section %}
+{% schema %}
+{
+  "name": "Image with text",
+  "class": "section-img-with-text",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Image with text"
+    },
+    {
+      "type": "color_scheme",
+      "id": "img_color_scheme",
+      "label": "Background",
+      "default": "background-1"
+    },
+    {
+      "type":"text",
+      "id":"paddings_box",
+      "label":"Padding"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image",
+      "info": "Upload at 1440 x 1200"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_mobile",
+      "label": "Image mobile",
+      "info": "Upload at 750 x 750"
+    },
+    {
+      "type": "text",
+      "id": "video",
+      "label": "YouTube or Vimeo link"
+    },
+    {
+      "type": "select",
+      "label": "Image Width Compared to Text",
+      "id": "image_width",
+      "options": [
+          {
+              "value": "larger",
+              "label": "Larger"
+          },
+          {
+              "value": "equal",
+              "label": "Equal"
+          }
+      ],
+      "default": "larger"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Image alignment",
+      "default": "left",
+      "options": [
+          {
+              "value": "left",
+              "label": "Left"
+          },
+          {
+              "value": "right",
+              "label": "Right"
+          }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "text_align",
+      "label": "Text alignment",
+      "default": "left",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Subtitle"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Title"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>The desire to bring curated design to a wide range of discerning consumers—and a focus on the innovators and makers behind those objects—was the concept from which 2Modern emerged. Today, as company CEO, Greg's original vision remains intrinsic to the 2Modern brand and continues to inform the company’s growth and influence.</p>"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    }
+  ],
+  "presets": [{
+    "name": "Image with text",
+    "category": "Section"
+  }],
+  "disabled_on": {
+    "templates": ["index"]
+  }
+}
+{% endschema %}

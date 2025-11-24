@@ -1,0 +1,72 @@
+{{ 'section-footer.css' | asset_url | stylesheet_tag }}
+
+<div class="footer__section footer_icon-row gradient color-{{ section.settings.value_background_color }}">
+  <div class="footer__wrapper wrapper-icon-row">
+    {% for block in section.blocks %}
+      <div class="footer__column column-icon-row">
+        {% if block.settings.link != blank %}
+          <a href="{{ block.settings.link }}">
+        {% endif %}
+          <div class="column-icon">
+            <picture>
+              <source srcset="{{ block.settings.value_icon | image_url: width: 120, format: 'webp' }}" type="image/webp">
+              <img src="{{ block.settings.value_icon | img_url: '1x' }}" 
+                data-src="{{ block.settings.value_icon | img_url: '40x' }}" 
+                width="40"
+                height="{{ 40 | divided_by: block.settings.value_icon.aspect_ratio  }}"
+                alt="{% if block.settings.value_icon.alt != blank %}{{ block.settings.value_icon.alt }} {% else %} {{ block.settings.value_header }}{% endif %}" 
+                class="lazyload"
+              />
+            </picture>
+          </div>
+          <div>
+            <p class="column-title">{{ block.settings.value_header }}</p>
+          </div>
+        {% if block.settings.link != blank %}
+          </a>
+        {% endif %}
+      
+      </div>
+    {% endfor %}
+  </div>
+</div>
+
+{% schema %}
+  {
+   "name": "Footer top",
+   "settings": [
+    {
+      "type": "color_scheme",
+      "id": "value_background_color",
+      "label": "Background Color",
+      "default": "accent-1"
+    }
+   ],
+
+   "blocks": [
+    {
+      "type": "column",
+      "name": "Column",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "value_icon",
+          "label": "Image",
+          "info": "Upload at 40px 40px"
+        },
+        {
+          "type": "text",
+          "id": "value_header",
+          "label": "Header"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
+      ]
+    }
+    ]
+  }
+  
+{% endschema %}

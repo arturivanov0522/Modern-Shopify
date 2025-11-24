@@ -1,0 +1,256 @@
+    {% comment %} PRINT VIEW  {% endcomment %}
+    <div class="print-preview-container" id="print-sheet">
+      <div class="print-logo">
+        {{ '2Modern_logo_black-400px_250x@2x.png' | asset_url | img_tag }}
+      </div>
+      <div class="grid">
+        {% comment %}  PRINT VIEW  LEFT SECTION  {% endcomment %}
+        <div class="grid__item grid-6 pad-right">
+
+          <div class="print-header">
+            {% if brand != blank %}
+              <div class="pdp-brand-name">{{ brand }}</div>
+            {% endif %}
+            <div class="pdp-title h4">{{ product.title }}</div>
+          </div>
+
+          {% comment %} PRODUCT OPTIONS SECTION  {% endcomment %}
+          {% unless product.has_only_default_variant %}
+          <div class="print-block">
+            <div class="pdp-option-label print-section-title">
+              <strong class="product-options">
+                {% if product.selected_variant %}
+                  Product Options Selected
+                {% else %}
+                  Product Options Available
+                {% endif %}
+              </strong>
+            </div>
+            <div class="option-container">
+              {% if product.selected_variant %}
+                {% for option in product.options_with_values %}
+                  {% assign option_downcase = option.name | downcase %}
+                  {% assign option_index = forloop.index %}
+                  <div>
+                    <div class="label"><strong>{{ option.name }}</strong><span class="pdp-option-selected"></span></div>
+                    <ul class="options-list">
+                      <li><span>{{ option.selected_value }}</span></li>
+                    </ul>
+                  </div>
+                {% endfor %}
+              {% else %}
+                {% for option in product.options_with_values %}
+                  {% assign option_downcase = option.name | downcase %}
+                  {% assign option_index = forloop.index %}
+                  <div>
+                    <div class="label"><strong>{{ option.name }}</strong><span class="pdp-option-selected"></span></div>
+                    <ul class="options-list">
+                      {% capture option_label %}{{ option.name | downcase | replace: ' ', '-' | replace: '(', '-' | replace: ')', '-' | replace: '&', '-' | replace: '"', '-' | replace: "'", "-" | replace: "/", "-" | replace: ':', '-' | replace: '.', '-' | replace: '$', '-' }}{% endcapture %}
+                      {% for value in option.values %}
+                        {% assign option_value = value
+                          | downcase
+                          | replace: '_', '-'
+                          | replace: ',', '-'
+                          | replace: ' ', '-'
+                          | replace: '(', '-'
+                          | replace: ')', '-'
+                          | replace: '&', '-'
+                          | replace: '"', '-'
+                          | replace: "'", '-'
+                          | replace: '/', '-'
+                          | replace: ':', '-'
+                          | replace: '.', '-'
+                          | replace: '$', '-'
+                        %}
+                        {% capture option_value %}{{ value | downcase | replace: ' ', '-' | replace: '(', '-' | replace: ')', '-' | replace: '&', '-' | replace: '"', '-' | replace: "'", "-" | replace: "/", "-" | replace: ':', '-' | replace: '.', '-' | replace: '$', '-' }}{% endcapture %}
+                        <li>
+                          <span>{{ value }}</span>
+                        </li>
+                      {% endfor %}
+                    </ul>
+                  </div>
+                {% endfor %}
+              {% endif %}
+            </div>
+          </div>
+          {% endunless %}
+
+          {% comment %} SPECIFICATIONS VIEW  {% endcomment %}
+          <div class="print-block">
+            <div class="h4 print-section-title"><strong>Specifications</strong></div>
+            {% assign duo_metafields = product.metafields.duoplane %}
+
+            {% if duo_metafields.wallpaper_length
+              or duo_metafields.wallpaper_match
+              or duo_metafields.wallpaper_repeat
+              or duo_metafields.wallpaper_width %}
+                {% assign is_product_wallpaper = true %}
+            {% endif %}
+
+            {% if product.metafields.global.alpha_specifications != blank%}
+              <strong>{{ product.metafields.global.alpha_specifications }}</strong> 
+            {% elsif is_product_wallpaper %}
+              <ul>
+                <li>Roll Length: {{ duo_metafields.wallpaper_length }} (inches)</li>
+                <li>Roll Width: {{ duo_metafields.wallpaper_width }} (inches)</li>
+                {% if duo_metafields.wallpaper_repeat %}
+                    <li>Pattern Repeat: {{ duo_metafields.wallpaper_repeat }}</li>
+                {% endif %}
+                {% if duo_metafields.wallpaper_match %}
+                    <li>Pattern Match: {{ duo_metafields.wallpaper_match }}</li>
+                {% endif %}
+              </ul>
+            {% else %}
+              {% assign specifications_list = product.metafields.duoplane.specifications | split: '</ul>' %}
+                
+              {% if product.metafields.duoplane.specifications %}
+                <div class="page-accordion-wrapper">
+                  {% for item in specifications_list %}
+                    {% assign faq_page = item | split: '</ul>' %}
+                    {% if faq_page != blank %}
+                        <div class="specifications-list product-mb">
+                          <p>
+                            {{ faq_page[0]}}
+                          </p>
+                          {{ faq_page[1] | append: '</ul>'}}
+                        </div>
+                    {% endif %}
+                  {% endfor %}
+                </div>
+              {% endif %}
+            {% endif %}
+          </div>
+
+          {% if product.metafields.duoplane.material_rich_text != blank %}
+           <div class="print-block">
+            <div class="h4 print-section-title"><strong>Materials</strong></div>
+              <div class="product-mb">
+                <div>{{ product.metafields.duoplane.material_rich_text }}</div>
+              </div>
+           </div>
+          {% endif %}
+          
+          {% comment %} ADDITIONAL DETAILS VIEW  {% endcomment %}
+          <div class="print-block">
+            <div class="h4 print-section-title"><strong>Additional Details</strong></div>
+            <div class="">
+              <p class="m0"><strong>Product URL</strong></p>
+            </div>
+            <span class="print-url"><a href="{{ shop.url }}{{ product.url }}">{{ shop.url }}{{ product.url }}</a>
+            </span>
+            {% comment %} ITEM NUMBER VIEW  {% endcomment %}
+            <div class="mt-2">
+              <p class="m0"><strong>item #:</strong></p>
+            </div>
+            <span class="print-sku">
+              {% if product.selected_variant %}
+                {{ product.selected_variant.sku }}
+              {% else %}
+                {{ product.id }}
+              {% endif %}
+            </span>
+          </div>
+        </div>
+
+        {% comment %} PRINT VIEW  RIGHT SECTION  {% endcomment %}
+        <div class="grid__item grid-6">
+          <div class="print-main-img">
+            <div class="print-phone">Call us: 1-888-222-4410</div>
+            {% if product.selected_variant %}
+              {{ product.selected_variant.featured_image | img_url: '1024x' | img_tag }}
+              
+            {% else %}
+              {{ product.featured_image | img_url: '1024x' | img_tag }}
+            {% endif %}
+          </div>
+
+          {% comment %} BOTTOM NOTES SECTION {% endcomment %}
+          <div class="print-block">
+            <div class="print-notes">
+              <label for="print-notes" class="h4 notes-heading print-section-title">Notes</label>
+              <textarea id="print-notes" style="display:block;width:100%;margin-top:5px"></textarea>
+            </div>
+            <div class="print-notes-flex">
+              <div>
+                <span class="print-bottom-details-text">Prepared by:</span>
+              </div>
+              <div>
+                <p>Prepared for:</p>
+                <p>Project:</p>
+                <p>Room:</p>
+                <p>Placement:</p>
+                <p>Approval:</p>
+                <br>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+<style>
+#print-sheet {
+  padding: 0 10px;
+}
+#print-sheet ul li, #print-sheet p, #print-sheet div {
+  font-size: 12px;
+  line-height: 16px;
+}
+#print-sheet .pdp-brand-name {
+  margin-bottom: 0;
+  padding: 0;
+  font-size: 13px;
+  line-height: 20px;
+  display: block;
+  width: 100%;
+}
+#print-sheet .pdp-title {
+  margin-top: 0;
+  padding-top: 0;
+  font-size: 24px;
+  line-height: 30px;
+}
+#print-sheet .print-block {
+  margin-top: 15px;
+}
+#print-sheet .print-section-title {
+  margin-bottom: 0;
+  font-size: 13px;
+  line-height: 18px;
+  font-family: Brandon Grotesque,sans-serif;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-decoration: none;
+  text-transform: uppercase;
+  display: block;
+  border-bottom: solid 1px lightgray;
+  padding: 5px 0;
+  margin-bottom: 10px;
+}
+#print-sheet .label {
+    color: #252525;
+    font-family: Brandon Grotesque,sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    line-height: 2;
+    text-decoration: none;
+    text-transform: uppercase;
+}
+#print-sheet p {
+  margin: 0;
+  padding: 0;
+}
+#print-sheet .print-phone {
+  font-size: 14px;
+}
+#print-sheet .print-notes-flex p {
+  line-height: 30px;
+}
+#print-sheet .notes-heading {
+  border-bottom: none;
+  margin: 0;
+  padding: 0;
+}
+</style>

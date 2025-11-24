@@ -1,0 +1,153 @@
+{{ 'section-hp-3up.css' | asset_url | stylesheet_tag }}
+
+{% assign should_lazy = false %}
+{% if section.index > 2 %}
+  {% assign should_lazy = true %}
+{% endif %}
+
+{%- if section.blocks.size > 0 -%}
+  {%- if section.settings.enable_border_top -%}
+    <hr class="section-divider" /> 
+  {%- endif -%}
+  <section 
+    data-section-id="{{ section.id }}" 
+    data-section-type="hp-3up" 
+    class="gradient color-{{ section.settings.color_scheme }}"
+  >
+    <div class="container">
+      {%- if section.settings.title != blank -%}<div class="section__title h4">{{- section.settings.title -}}</div>{%- endif -%}
+      <div class="grid">
+        {%- for block in section.blocks -%}
+          {%- if block.settings.image != blank -%}
+            <style type="text/css">
+                [data-block-id="{{block.id}}"] .hp-section--3up__title {
+                  line-height: {{block.settings.title_line_height}}px;
+                  font-size: {{block.settings.title_font_size}}px;
+                  font-weight: 550;
+                }
+                [data-block-id="{{block.id}}"] .hp-section--3up__text {
+                  line-height: {{block.settings.text_line_height}}px;
+                  font-size: {{block.settings.text_font_size}}px;
+                }
+              </style>
+            <{% if block.settings.url != blank %}a href="{{block.settings.url}}"{% else %}div{% endif %} class="grid__item grid-4 grid-sm-12 text-{{block.settings.color}}" data-block-id="{{block.id}}">
+              
+              {% capture img_id %}FeatureRowImage-{{ block.id }}{% endcapture %} 
+              {% capture wrapper_id %}FeatureRowImageWrapper-{{ block.id }}{% endcapture %}
+              {%- assign img_url_webp = block.settings.image | img_url: '1x1' | replace: '_1x1.', '_{width}x.webp' -%}
+              {%- assign img_url_jpg = block.settings.image | img_url: '1x1' | replace: '_1x1.', '_{width}x.jpg' -%}
+
+              <div id="{{ wrapper_id }}" class="hp-feature-row__image-wrapper js">
+                  <div class="responsive-image__wrapper" style="padding-top:{{ 1 | divided_by: block.settings.image.aspect_ratio | times: 100}}%;">
+                      <picture>
+                          <source srcset="{{ block.settings.image | image_url: width: 380, format: 'webp' }}" type="image/webp">
+                          <img 
+                              id="{{ img_id }}"
+                              class="responsive-image__image {% if should_lazy %}lazyload{% endif %}"
+                              {% if should_lazy %}
+                                src="{{ img_url_webp }}"
+                                data-src="{{ block.settings.image | img_url: '380x', format: 'pjpg' }}"
+                              {% else %}
+                                src="{{ block.settings.image | img_url: '380x', format: 'pjpg' }}"
+                              {% endif %}                              
+                              width="570"
+                              height="{{ 570 | divided_by: block.settings.image.aspect_ratio }}"
+                              data-widths="[180, 360, 540, 720, 900]"
+                              data-aspectratio="{{ block.settings.image.aspect_ratio }}"
+                              data-sizes="auto"
+                              alt="{{ block.settings.title | escape }}">
+                      </picture>
+                  </div>
+              </div>
+              <noscript>
+                {{ block.settings.image | img_url: '380x480' | img_tag: block.settings.image.alt, 'feature-row__image' }}
+              </noscript>
+              {%- if block.settings.title != blank -%}<div class="hp-section--3up__title">{{- block.settings.title -}}</div>{%- endif -%}
+              {%- if block.settings.text != blank -%}<div class="hp-section--3up__text">{{- block.settings.text -}}</div>{%- endif -%}
+            {%- if block.settings.link_text != blank -%} <div class="btn btn--readmore">{{- block.settings.link_text -}}</div>{%- endif -%}
+            </{% if block.settings.url != blank %}a{% else %}div{% endif %}>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Homepage 3 Up",
+  "class": "hp-section hp-section--3up",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enable_border_top",
+      "label": "Enable border at top",
+      "default": false
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Background",
+      "default": "background-1"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Trending Styles"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Text with image",
+      "limit": 3,
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image",
+          "info": "Upload at 760 x 960"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "URL"
+        },
+        {
+          "type": "select",
+          "id": "color",
+          "label": "Text Color",
+          "default": "dark",
+          "options": [
+            {"value": "dark", "label": "Dark"},
+            {"value": "light", "label": "Light"}
+          ]
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text"
+        },
+        {
+          "type": "text",
+          "id": "link_text",
+          "label": "Link text",
+          "default": "SHOP THE LOOK"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Homepage 3 Up",
+      "category": "Home Page"
+    }
+  ]
+}
+{% endschema %}

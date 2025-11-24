@@ -1,0 +1,190 @@
+<script>
+  window.b2bAppSettings = {
+    formBgColor: "{{ section.settings.form_background_color }}",
+    bgImage: "{{ section.settings.background_image | image_url }}"
+  };
+</script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    function modifyShadowContent() {
+        const shadowHost = document.querySelector("#app-embed");
+
+        if (shadowHost) {
+            shadowHost.style.background = "transparent";
+        }
+
+        if (shadowHost?.shadowRoot) {
+            const shadowRoot = shadowHost.shadowRoot;
+
+            // Hide element with class starting with _formHeader_
+            const allElements = shadowRoot.querySelectorAll("[class]");
+            allElements.forEach(el => {
+                const classList = el.className.split(" ");
+            
+                // Hide <section> elements with class starting with _formHeader
+                if (
+                    el.tagName === "SECTION" &&
+                    classList.some(cls => cls.startsWith("_formHeader"))
+                ) {
+                    el.style.display = "none";
+                }
+            
+                // Show <div> elements with class starting with _formDisclaimer
+                if (
+                    el.tagName === "DIV" &&
+                    classList.some(cls => cls.startsWith("_formDisclaimer"))
+                ) {
+                    el.style.removeProperty("display");
+                    el.style.display = "block"; // fallback
+                    el.style.visibility = "visible";
+                    el.style.opacity = "1";
+                }
+            });
+
+            // Set background color on [data-sizing="form-wrapper"]
+            const formWrapper = shadowRoot.querySelector('form');
+            if (formWrapper) {
+              const bgColor = window.b2bAppSettings?.formBgColor || "#EAE2E0";
+              formWrapper.style.backgroundColor = bgColor;
+              formWrapper.style.padding = "20px";
+              formWrapper.style.borderRadius = "10px";
+              formWrapper.style.opacity = "0.5";
+              formWrapper.style.transition = "opacity 0.5s ease-in-out";
+              formWrapper.style.visibility = "hidden";
+            }
+
+            // Temporarily strip phone field to prevent Safari autofocus
+            const phoneInput = shadowRoot.querySelector('input[type="tel"]');
+            let originalType, originalName;
+            
+            if (phoneInput) {
+                originalType = phoneInput.getAttribute("type");
+                originalName = phoneInput.getAttribute("name");
+            
+                // Remove type and name so Safari ignores it
+                phoneInput.removeAttribute("type");
+                phoneInput.removeAttribute("name");
+            }
+
+          // Reveal the app embed gracefully
+          shadowHost.style.opacity = "1";
+          shadowHost.style.pointerEvents = "auto";
+
+          // Safari autofill fix — prevent unwanted auto-focus on phone input
+          setTimeout(() => {
+            if (formWrapper) {
+                formWrapper.style.visibility = "visible";
+                formWrapper.style.opacity = "1";
+              
+                // Restore phone input attributes after Safari is done
+                if (phoneInput && originalType && originalName) {
+                    phoneInput.setAttribute("type", originalType);
+                    phoneInput.setAttribute("name", originalName);
+                }
+            }
+        }, 500);
+            return true;
+        }
+
+        return false;
+    }
+
+    // Try modifying immediately
+    if (!modifyShadowContent()) {
+        let attempts = 0;
+        const maxAttempts = 20;
+
+        const interval = setInterval(() => {
+            if (modifyShadowContent() || attempts >= maxAttempts) {
+                clearInterval(interval);
+            }
+            attempts++;
+        }, 500);
+    }
+
+    // Observe for future changes
+    const shadowHost = document.querySelector("#app-embed");
+    if (shadowHost) {
+        const observer = new MutationObserver(() => {
+            modifyShadowContent();
+        });
+
+        observer.observe(shadowHost, { childList: true, subtree: true });
+    }
+});
+</script>
+
+{% style %}
+#MainContent {
+  background: linear-gradient(rgba(234, 226, 224, 0.5), rgba(234, 226, 224, 0.5)),
+              url('{{ section.settings.background_image | image_url }}') 
+              no-repeat center top / contain;
+  background-attachment: scroll;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: top center;
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  min-height: 100vh;
+  position: relative;
+  z-index: 0;
+}
+[id*="__section_richtext_"] h2 strong {
+  font-weight: normal;
+}
+#app-embed {
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+  transition: opacity 0.2s ease-in-out;
+}
+.shopify-section .content-container, 
+#app-embed
+{
+  background: transparent;
+}
+/* Media Queries */
+@media (max-width: 767px) {
+  [id*="__section_richtext_"] h2 strong {
+    display: block;
+  }
+}
+/* hide header elements */
+.header-shopinfo,
+.site-header__actions,
+.section-announcement,
+#header-search,
+#section-promotion,
+.site-navigation-wrapper,
+.shopify-section-group-footer-group:not([id$="__footer-legal"])
+{
+  display: none;
+}
+{% endstyle %}
+
+{% schema %}
+{
+  "name": "B2B App Extras",
+  "settings": [
+    {
+      "type": "color",
+      "id": "form_background_color",
+      "label": "Form Background Color",
+      "default": "#EAE2E0"
+    },
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "Background Image"
+    }
+  ],
+  "blocks": [],
+  "presets": [
+    {
+      "name": "B2B App Extras"
+    }
+  ]
+}
+{% endschema %}

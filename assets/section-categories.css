@@ -1,0 +1,112 @@
+.section-categories .tns-nav {
+  display: none;
+}
+
+.section-categories {
+  margin-bottom: 40px;
+}
+
+.section-categories
+  .hp-section--sbd
+  .tns-controls
+  button[disabled][data-controls="prev"] {
+  opacity: 1;
+  visibility: visible;
+  background: url("https://cdn.shopify.com/s/files/1/0265/0083/files/carousel-arrow-prev.svg?v=1695898332")
+    no-repeat 0 0;
+}
+
+.section-categories
+  .hp-section--sbd
+  .tns-controls
+  button[disabled][data-controls="next"] {
+  opacity: 1;
+  visibility: visible;
+  background: url("https://cdn.shopify.com/s/files/1/0265/0083/files/carousel-arrow-next.svg?v=1695898332")
+    no-repeat 0 0;
+}
+
+.section-categories .hp-dept-wrapper {
+  margin-right: -20px !important;
+}
+
+.section-categories .hp-dept-wrapper .h4 {
+  font-size: 25px;
+  font-weight: 400;
+  line-height: 32px; /* 128% */
+}
+
+.section-categories .hp-dept__name {
+  text-align: left;
+  font-size: 12px;
+  font-weight: 550;
+  line-height: 20px; /* 166.667% */
+  letter-spacing: 2px;
+}
+
+.section-categories .hp-dept .responsive-image__wrapper:before{
+    padding-bottom: 110%;
+}
+
+@media (min-width: 768px) {
+  .section-categories {
+    margin-bottom: 65px;
+  }
+
+  .section-categories .hp-dept-wrapper {
+    margin-right: 0 !important;
+  }
+
+  .section-categories .hp-dept-wrapper .h4 {
+    font-size: 30px;
+    line-height: 36px; /* 128% */
+  }
+
+  .section-categories .hp-dept__name {
+    text-align: center;
+    font-size: 14px;
+    line-height: 14px;
+  }
+}
+
+.hp-dept-listing .grid-3 .hp-dept {
+  padding-top: 0;
+}
+
+.hp-dept-wrapper [data-count="4"] {
+  margin-top: 0;
+}
+
+.hp-dept .responsive-image__wrapper:before {
+  padding-bottom: 110%;
+}
+
+.hp-dept__name {
+  line-height: 14px;
+  font-weight: 450;
+  color: rgb(var(--color-foreground));
+  padding-bottom: 16px;
+}
+
+@media only screen and (min-width: 768px) {
+  .hp-dept-wrapper .tns-nav {
+    margin-top: 30px;
+    display: flex;
+  }
+}
+
+.hp-dept-listing {
+  margin-left: -16px;
+}
+
+.hp-dept-listing .grid__item {
+  padding-left: 16px;
+}
+
+.hp-dept-listing__grid .grid__item {
+  padding-top: 32px;
+}
+
+.hp-dept-listing__grid {
+  margin-top: -32px;
+}

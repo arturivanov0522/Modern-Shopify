@@ -1,0 +1,78 @@
+{{ 'section-logo-list.css' | asset_url | stylesheet_tag }}
+
+{% render 'component-row-logo', section: section %}
+
+{% schema %}
+  {
+    "name": "Logo Brands",
+    "class": "section--logo-list",
+    "max_blocks": 8,
+    "settings": [
+      {
+        "type": "text",
+        "id": "title",
+        "label": "Title",
+        "default": "As Seen In"
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_border_top",
+        "label": "Enable border at top",
+        "default": false
+      },
+      {
+        "type": "color_scheme",
+        "id": "color_scheme",
+        "label": "Background",
+        "default": "background-1"
+      },
+      {
+        "type": "url",
+        "id": "logo_link_all",
+        "label": "Link Url"
+      },
+      {
+        "type": "text",
+        "id": "logo_btn_label",
+        "label": "Button Text",
+        "default": "See all"
+      }
+    ],
+    "blocks": [
+      {
+        "type": "icon",
+        "name": "Icon",
+        "settings": [
+          {
+            "type": "image_picker",
+            "id": "image",
+            "label": "Image",
+            "info": "Upload at 360 x 360"
+          },
+          {
+            "type": "url",
+            "id": "svg_image",
+            "label": "SVG Icon URL",
+            "info": "Upload your SVG in the admin and copy the hosted URL here"
+          },
+          {
+            "type": "text",
+            "id": "text",
+            "label": "Alt text"
+          },
+          {
+            "type": "url",
+            "id": "url",
+            "label": "Brand url"
+          }
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "name": "Logo Brands",
+        "category": "Section"
+      }
+    ]
+  }
+  {% endschema %}

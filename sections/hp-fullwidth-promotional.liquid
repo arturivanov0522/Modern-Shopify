@@ -1,0 +1,86 @@
+<div class="container">
+  <div class="grid grid-flex hp-sbc-container">
+  {% for block in section.blocks %}
+    {% case section.blocks.size %}
+      {% when 1 %}
+        {% assign grid_class = 'grid-12' %}
+      {% when 2 %}
+        {% assign grid_class = 'grid-6 grid-sm-12' %}
+      {% when 3 %}
+        {% assign grid_class = 'grid-4 grid-sm-12' %}
+      {% when 4 %}
+        {% assign grid_class = 'grid-3 grid-sm-12' %}
+      {% else %}
+        {% assign grid_class = 'grid-4 grid-sm-12' %}
+    {% endcase %}
+    <div class="grid__item {{ grid_class }}">
+      <div class="hp-sbc__item">
+        <div class="hp-sbc-text-wrapper">
+        {% if block.settings.title != blank %}
+          <div class="hp-sbc__title">
+              {{ block.settings.title }}
+          </div>
+        {% endif %}
+        {% if block.settings.text != blank %}
+          <div class="hp-sbc__text">{{ block.settings.text }}</div>
+        {% endif %}
+        </div>
+        {% if block.settings.button_label != blank and block.settings.button_link != blank %}
+        <div class="hp-sbc__action">
+          <a href="{{ block.settings.button_link }}" class="btn btn--readmore">
+            {{ block.settings.button_label | escape }}
+          </a>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  {% endfor %}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Full width promotional",
+  "class": "hp-section hp-section--sbc",
+  "max_blocks": 6,
+  "settings": [
+  ],
+  "blocks": [
+    {
+      "type": "category",
+      "name": "Category",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Heading",
+          "default": "New Arrivals"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Description",
+          "default": "<p>Our best selling brands</p>"
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "Button label"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "Button link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+        "name": "Full width promotional",
+        "category": "Home Page"
+    }
+  ],
+  "templates": ["index"]
+}
+{% endschema %}

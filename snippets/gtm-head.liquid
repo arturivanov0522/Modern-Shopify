@@ -1,0 +1,71 @@
+{% comment %} 
+GTM - Google Tag Manager
+Must load in at top of head 
+{% endcomment %}
+<script>
+window.dataLayer = window.dataLayer || [];
+
+{% comment %} Liquid + JS Variables {% endcomment %}
+var trackPageType = {% if site_homepage %}'home'{% elsif site_category %}'category'{% elsif site_product %}'product'{% elsif site_cart %}'cart'{% else %}'siteview'{% endif %};
+var trackViewType = {% if site_product or site_article %}'PageVisit'{% elsif site_search %}'Search'{% elsif site_category %}'ViewCategory'{% else %}''{% endif %};
+
+var criteoEvent = {% if site_homepage %}'viewHome'{% elsif site_category %}'viewList'{% elsif site_product %}'viewItem'{% elsif site_cart %}'viewBasket'{% else %}''{% endif %};
+var criteoItems = [];
+
+var idArray = [];
+var brandArray = [];
+var priceArray = [];
+
+{% if site_product %}
+{% comment %} Push Product Info to Arrays {% endcomment %}
+{% capture brand %}{{ product.metafields.duoplane.brand | strip }}{% endcapture %}
+criteoItems.push({ id: '{{ product.selected_or_first_available_variant.id }}' });
+	idArray.push('{{ product.selected_or_first_available_variant.id }}');
+	brandArray.push('{{ brand }}');
+	priceArray.push('{{ product.price | money_without_currency | remove: "," }}');
+
+{% elsif site_category %}
+	{% for product in collection.products | limit: 3 %}
+		criteoItems.push({ id: '{{ product.variants.first.id }}' });
+	{% endfor %}
+{% elsif site_cart %}
+{% comment %} Push Cart Products to Arrays {% endcomment %}
+	{% for line_item in cart.items %}
+		criteoItems.push({
+			id: '{{ line_item.variant.id }}',
+			price: {{ line_item.price | money_without_currency | remove: "," }},
+			quantity: {{ line_item.quantity }}
+		});
+		idArray.push('{{ line_item.variant.id }}');
+		brandArray.push('{{ line_item.product.metafields.duoplane.brand }}');
+		priceArray.push({{ line_item.line_price }}/100);
+	{% endfor %}
+{% endif %}
+
+{% comment %} Just JS Variables {% endcomment %}
+var deviceDetected = /iPad/.test(navigator.userAgent) ? 't' : /Mobile|iP(hone|od)|Android|BlackBerry|IEMobile|Silk/.test(navigator.userAgent) ? 'm' : 'd';
+
+dataLayer.push({
+	'event': 'site_wide_variables',
+	'siteType': deviceDetected,
+	'customeremail': '{{ customer.email }}',
+	'page_track_type': trackViewType,
+	'google_tag_params': {
+		'ecomm_prodid': idArray,
+		'ecomm_pagetype': trackPageType,
+		'ecomm_totalvalue': priceArray,
+		'brand_label': brandArray
+	},
+	'criteo_event': criteoEvent,
+	'criteo_product': criteoItems
+});
+  
+{% if site_product %}
+dataLayer.push({
+	'event': 'productDetail',
+	'productid': '{{ product.id }}'
+});
+{% endif %}
+</script>
+
+{% comment %} Google Tag Manager Script {% endcomment %}

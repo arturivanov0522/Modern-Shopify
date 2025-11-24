@@ -1,0 +1,55 @@
+{{ 'section-subscribe-form.css' | asset_url | stylesheet_tag }}
+
+<div class="color-{{ section.settings.color_scheme }} gradient">
+  {% render 'component-subscribe-form', section: section %}
+</div>
+
+{% schema %}
+{
+  "name": "Subscribe Form",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Subscribe Form"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Background",
+      "default": "background-1"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_subscribe_form",
+      "label": "Show subscribe form",
+      "default": true,
+      "info": "Subscribe Form"
+    },
+    {
+      "type": "text",
+      "id": "success_message",
+      "label": "Success message",
+      "default": "Success! Thank you for subscribing.",
+      "info": "Subscribe Form"
+    },
+    {
+      "type": "text",
+      "id": "form_title",
+      "label": "Title",
+      "default": "Get on the List for the Latest",
+      "info": "Subscribe Form"
+    },
+    {
+      "type": "text",
+      "id": "form_btn_label",
+      "label": "Button label",
+      "default": "Sign up now",
+      "info": "Subscribe Form"
+    }
+  ],
+  "presets": [{
+    "name": "Subscribe Form",
+    "category": "Section"
+  }]
+}
+{% endschema %}

@@ -1,0 +1,65 @@
+.btn.btn--primary{
+    padding: 12px 20px;
+    font-family: "Brandon Grotesque";
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 24px;
+    letter-spacing: 2px;
+    margin: 0 auto;
+    min-width: 155px;
+}
+
+.logo__row--header {
+    color: inherit;
+    margin-bottom: 20px;
+    text-align: center;
+    font-family: "Brandon Grotesque";
+    font-size: 14px;
+    font-weight: 450;
+    line-height: 14px; /* 100% */
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.logo__row--wrapper {
+    display: flex;
+    flex-flow: column;
+    align-items: center;
+    padding-bottom: 0;
+}
+
+.logo__row--flex {
+    margin-bottom: 26px;
+    width: 100%;
+}
+
+.logo__row {
+    padding: 40px 20px 45px;
+}
+
+.logo__row--flex .flex__item img {
+  width: 100%;
+}
+
+@media (max-width: 767px) {
+  .logo__row--flex .flex__item {
+
+  }
+}
+
+@media (min-width: 768px) {
+    .logo__row {
+        padding: 70px 20px 65px;
+    }
+
+    .logo__row--flex {
+        margin-bottom: 46px;
+        width: 90%;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .logo__row--flex .flex__item {
+      width: 16.6%; 
+    }    
+}

@@ -1,0 +1,1153 @@
+{%- liquid
+  assign gift_card_recipient_feature_active = false
+  assign show_dynamic_checkout = false
+  if section.settings.show_dynamic_checkout and gift_card_recipient_feature_active == false
+    assign show_dynamic_checkout = true
+  endif
+-%}
+
+{% comment %} Brand Info 
+NOTE: See if we should 'handleize' brand_url instead of using replace
+{% endcomment %}
+{% capture brand %}{{ product.metafields.duoplane.brand | strip }}{% endcapture %}
+{% capture brand_url %}{{ brand | replace: '+','and' | replace: '.', '-' | replace: ' ','-' | replace:  '&', 'and' | replace: "'", "-" | replace: ':', '-' | downcase | strip }}{% endcapture %}
+{% comment %} Tag Powered Data {% endcomment %}
+{% comment %} Check for coupon messaging {% endcomment %}
+{% if product.metafields.duoplane.coupon_message %}
+  {% assign coupon = true %}
+  {% capture coupon_message %}{{ product.metafields.duoplane.coupon_message }}{% endcapture %}
+{% endif %}
+{% capture private_promo_code %}{{ product.metafields.product_data.private_promo_code }}{% endcapture %}
+
+{% comment %} Set up list of promo codes to send to PO {% endcomment %}
+{% capture promo_codes %}{% unless customer.b2b? %}{{ coupon_message | append: ' ' }}{{ private_promo_code }}{% endunless %}{% endcapture %}
+
+{% comment %}Klaviyo back in stock{% endcomment %}
+{% assign BIS_enable = true %}
+
+{% for tag in product.tags %}
+  {% assign t = tag | downcase %}
+  {% comment %} Add "More Options Available" Messaging to PDP {% endcomment %}
+  {% if t == "more options" %}{% assign more_options_available = true %}{% endif %}
+
+  {% comment %} Remove Add to Cart button from Product {% endcomment %}
+  {% if t == "no cart button" %}{% assign remove_addtocart = true %}{% endif %}
+
+  {% comment %} Check if product is a Pre-Order {% endcomment %}
+  {% if t == "pre-order" %}{% assign pre_order = true %}{% endif %}
+
+  {% comment %} Shipping Methods and Freight Fee {% endcomment %}
+  {% if t == "ship: idpr" %}{% assign ship_idpr = true %}{% endif %}
+  {% if t == "ship: comp idpr" %}{% assign ship_comp_idpr = true %}{% endif %}
+  {% if t == "ship: wgd" %}{% assign ship_wgd = true %}{% endif %}
+  {% if t == "ship: comp wgd" %}{% assign ship_comp_wgd = true %}{% endif %}
+  {% if t == "ship: wgd assembly" %}{% assign ship_wgd_assembly = true %}{% endif %}
+  {% if t == "freight fee" %}{% assign freight_fee = true %}{% endif %}
+  {% if t == "order confirmation delay" %}{% assign order_conf_delay = true %}{% endif %}
+
+  {% comment %} Product Features {% endcomment %}
+  {% if tag == "Feature: Quick Ship" %}{% assign quickship = true %}{% endif %}
+  {% if tag == "Feature: Eco Friendly" %}{% assign eco_friendly = true %}{% endif %}
+  {% if tag == "Feature: Made in USA" %}{% assign american_made = true %}{% endif %}
+  {% if tag == "Feature: Handmade" %}{% assign handmade = true %}{% endif %}
+  {% if tag == "Feature: Energy Star" %}{% assign energystar = true %}{% endif %}
+  {% if tag == "Feature: UL Listed" %}{% assign ullisted = true %}{% endif %}
+  {% if tag == "Feature: ADA Compliant" %}{% assign ada_compliant = true %}{% endif %}
+  {% if tag contains "Feature:" %}{% assign has_features = true %}{% endif %}
+  {% if tag == "Feature: Natural Flaws" %}{% assign natural_flaws = true %}{% endif %}
+
+  {% comment %} Designates returns not accepted for this product {% endcomment %}
+  {% assign non_returnable = false %}
+  {% if tag == "No Returns" %}{% assign non_returnable = true %}{% endif %}
+
+  {% comment %} Determines which banners to show {% endcomment %}
+  {% if tag == "Exclusive" %}{% assign exclusive_product = true %}{% endif %}
+  {% if tag == "Exclusive Sale" %}{% assign exclusive_sale = true %}{% endif %}
+  {% if tag == "On Sale" %}{% assign on_sale = true %}{% endif %}
+  {% if tag == "New" %}{% assign new_product = true %}{% endif %}
+  {% if tag == "Best Seller" %}{% assign best_seller = true %}{% endif %}
+  {% if tag contains "Editor's Pick" %}{% assign editors_pick = true %}{% endif %}
+  {% if t contains "promo:" %}{% assign promo = true %}{% assign promo_text = tag | split: ':' | last %}{% endif %}
+  {% if t == "final sale" %}{% assign final_sale = true %}{% endif %}
+  {% if t contains "last call:" %}
+  {% assign lastcall = true %}
+    {% capture lastcall_date %}{{ t | remove: "last call: " | date }}{% endcapture %}
+    {% capture todays_date %}{{ "today" | date: "%Y-%m-%d" }}{% endcapture %}
+  {% endif %}
+
+  {% comment %} Swatch Request 6/04/19 {% endcomment %}
+  {% if tag == "Swatch Request" %}{% assign swatch_request = true %}{% endif %}
+
+  {% if tag contains 'Label:' %}
+    {% assign pdp_label = true %}
+    {% assign pdp_label_text =  tag | split: ':' %}
+    {% assign pdp_label_text = pdp_label_text | last | strip %}
+  {% endif %}
+
+  {% comment %} Determine if this is an Open Box item {% endcomment %}
+  {% if tag == "Feature: Open Box" %}{% assign openbox = true %}{% endif %}
+
+{% endfor %}
+{% assign custom_made = false %} {% comment %} custom made / made to order product {% endcomment %}
+{% assign gift_card = false %}
+{% if product.gift_card? %}
+  {% assign gift_card = true %}
+{% endif %}
+
+<div class="pdp-buybox__meta">
+
+  <div class="pdp-buybox__meta-top">
+
+    {% comment %} {% assign current_variant = product.selected_or_first_available_variant %} {% endcomment %}
+    {% assign current_variant = product.first_available_variant %}
+    {% assign selected_variant = product.selected_variant %}
+
+    {% comment %}
+    Find out what the lowest priced variant is.
+    Base the logic for initial prices from this product (retail price, metafield prices etc...)
+    {% endcomment %}
+    {% if is_b2b %}
+      {% for variant in product.variants %}
+        {% if variant.available %}
+          {% if variant.price < current_variant.price %}
+            {% assign current_variant = variant %}
+          {% endif %}
+        {% endif %}
+      {% endfor %}
+      
+      {% assign startingProduct = current_variant %}
+      {% if selected_variant %}
+        {% assign startingProduct = selected_variant %}
+      {% endif %}
+
+      {% comment %}
+      Start with the metafields from the first variant. If a variant is already selected these variables will get updated in the next few lines of code.
+      {% endcomment %}
+      {% assign retail_price_string = startingProduct.metafields.b2b_data.retail_price %}
+      {% assign retail_compare_at_price_string = startingProduct.metafields.b2b_data.retail_compare_at %}
+      {% assign retail_price_split = retail_price_string | split: '.' %}
+      {% assign retail_compare_at_price_split = retail_compare_at_price_string | split: '.' %}
+
+      {% if retail_price_split[1].size == 1 %}
+        {% assign retail_price = startingProduct.metafields.b2b_data.retail_price | remove: '.' | append: '0' | times: 1 %}
+      {% else %}
+        {% assign retail_price = startingProduct.metafields.b2b_data.retail_price | remove: '.' | times: 1 %}
+      {% endif %}
+
+      {% if retail_compare_at_price_split[1].size == 1 %}
+        {% assign retail_compare_at_price = startingProduct.metafields.b2b_data.retail_compare_at | remove: '.' | append: '0' | times: 1 %}
+      {% else %}
+        {% assign retail_compare_at_price = startingProduct.metafields.b2b_data.retail_compare_at | remove: '.' | times: 1 %}
+      {% endif %}
+
+      {% comment %}
+      Find the retail and retail compare at prices of the variant with the lowest price
+      This is for page init state
+      {% endcomment %}
+      {% if selected_variant %}
+        {% assign b2b_price = selected_variant.price %}
+      {% elsif product.price_varies %}
+        {% assign b2b_price = product.price_min %}
+      {% else %}
+        {% assign b2b_price = product.selected_or_first_available_variant.price %}
+      {% endif %}
+    {% endif %}
+    
+    {% comment %}
+    {% if product.has_only_default_variant or product.options.size == 1 %}
+      {% assign selected_variant = current_variant %}
+    {% endif %}
+    {% endcomment %}
+    {% if product.has_only_default_variant %}
+      {% assign selected_variant = current_variant %}
+    {% endif %}
+
+    {% capture pdp_labels %}
+      <div class="pdp-label">
+        {% if exclusive_product %}
+          <span class="pdp-label__text pdp-label__text--exclusive">Exclusive</span>
+        {% elsif exclusive_sale %}
+          <span class="pdp-label__text pdp-label__text--exclusive-sale">Exclusive Sale</span>
+        {% elsif on_sale %}
+          <span class="pdp-label__text pdp-label__text--on-sale">Sale</span>
+        {% elsif new_product %}
+          <span class="pdp-label__text pdp-label__text--new-product">New</span>
+        {% elsif best_seller %}
+          <span class="pdp-label__text pdp-label__text--best-seller">Best Seller</span>
+        {% elsif editors_pick %}
+            <span class="pdp-label__text pdp-label__text--editors-pick">Editor's Pick</span>
+        {% elsif pdp_label %}
+          <span class="pdp-label__text pdp-label__text--customLabel">{{ pdp_label_text }}</span>
+        {% endif %}
+      </div>
+    {% endcapture %}
+
+    {% if gift_card %}
+      <div class="pdp-label">
+        <span class="pdp-label__text pdp-label__text--gift-card">Great Gift</span>
+      </div>
+    {% else %}
+
+      {% comment %}
+      These are temporarily disabled entirely for B2B until further notice
+      {% if is_b2b %}
+        {% if retail_compare_at_price > b2b_price or retail_price > b2b_price or best_seller or pdp_label or new_product or editors_pick %}
+          {{ pdp_labels }}
+        {% endif %}
+      {% else %}
+        {% if exclusive_product or exclusive_sale or on_sale or best_seller or pdp_label or new_product or editors_pick %}
+          {{ pdp_labels }}
+        {% endif %}
+      {% endif %}
+      {% endcomment %}
+
+      {% unless is_b2b %}
+        {% if exclusive_product or exclusive_sale or on_sale or best_seller or pdp_label or new_product or editors_pick %}
+          {{ pdp_labels }}
+        {% endif %}
+      {% endunless %}
+
+    {% endif %}
+
+    {% unless gift_card %}
+      {% unless remove_addtocart %}
+        {% unless is_b2b %}
+          <div class="pdp-wishlist-heart">{% render 'swym-product-view', product: product %}
+            <a href="javascript:void(0);" aria-label="Add to Wishlist" class="btn--wishlist wishlist-pdp-heart product_{{product.id}}  swym-add-to-wishlist" productid="{{ product.id }}" data-swaction="addToWishlist" data-product-id="{{ product.id | json }}">
+              {% render 'icon-heart' %}
+            </a>
+          </div>
+          <script>
+            function swymCallbackFn(swat) {
+              const wishlistBtn = document.querySelector('.pdp-wishlist-heart [data-swaction="addToWishlist"]');
+              swat.evtLayer.addEventListener(swat.JSEvents.removedFromWishlist, function(evt){
+                swat.initializeActionButtons(".pdp-wishlist-heart");
+                if (wishlistBtn) {
+                  wishlistBtn.classList.remove('swym-added');
+                }
+              });
+              swat.evtLayer.addEventListener(swat.JSEvents.addedToWishlist, function(evt){
+                if (wishlistBtn) {
+                  wishlistBtn.classList.add('swym-added');
+                }
+              });
+            }
+            if (!window.SwymCallbacks) {
+              window.SwymCallbacks = [];
+            }
+            window.SwymCallbacks.push(swymCallbackFn);
+          </script>
+        {% endunless %}
+      {% endunless %}
+    {% endunless %}
+  </div>
+  <h1>
+    {% if brand != blank %}
+      <a class="pdp-brand-name" href="/collections/{{ brand_url }}">{{ brand }}</a>
+    {% endif %}
+    <span class="pdp-title h4">{{ product.title }}</span>
+  </h1>
+  {% if product.metafields.product_data.tagline != blank %}
+    <div class="pdp-tagline">
+      {{ product.metafields.product_data.tagline }}
+    </div>
+  {% endif %}
+
+  {% render 'pdp-review-stars' %}
+
+    <div class="pdp-price-container">
+      {% if is_b2b %}
+        <div class="pdp-price{% if selected_variant.compare_at_price > selected_variant.price and on_sale or product.compare_at_price_max > product.price and selected_variant == nil and on_sale%} pdp-price--sale{% endif %}{% if gift_card %} pdp-price--giftcard{% endif %}" data-price-wrapper {% if is_b2b %}data-product-url="{{ product.url }}"{% endif %}>
+      {% else %}
+        <div class="pdp-price{% if selected_variant.compare_at_price > selected_variant.price or product.compare_at_price_max > product.price and selected_variant == nil %} pdp-price--sale{% endif %}{% if gift_card %} pdp-price--giftcard{% endif %}" data-price-wrapper>
+      {% endif %}
+
+      {% if is_b2b %}
+        {% capture regular_pricing_scenario %}
+          <span class="visually-hidden" data-compare-text>{{ 'products.product.regular_price' | t }}</span>
+          <span class="b2b_sale-price" data-product-price>
+            {% if selected_variant %}
+              {{ selected_variant.price | money }}
+            {% elsif product.price_varies %}
+              <i>from</i> {{ product.price_min | money }}
+            {% else %}
+              {{ product.price | money }}
+            {% endif %}
+          </span>
+        {% endcapture %}
+
+        {% capture regular_pricing_scenario_red %}
+          <span class="visually-hidden" data-compare-text>{{ 'products.product.regular_price' | t }}</span>
+          <span class="b2b_sale-price {% if on_sale %}red{% endif %}" data-product-price>
+            {% if selected_variant %}
+              {{ selected_variant.price | money }}
+            {% elsif product.price_varies %}
+              <i>from</i> {{ product.price_min | money }}
+            {% else %}
+              {{ product.price | money }}
+            {% endif %}
+          </span>
+        {% endcapture %}
+
+        {% capture trade_badge %}
+          {% if b2b_price <= retail_price or b2b_price <= retail_compare_at_price %}
+            <span class="trade-badge">Trade Price</span>
+          {% endif %}
+        {% endcapture %}
+
+        {% capture on_sale_show_compare %}
+          {{ regular_pricing_scenario_red }}
+          <span class="visually-hidden" data-compare-text>{{ 'products.product.regular_price' | t }}</span>
+          <s data-compare-price>{{ retail_compare_at_price | money }}</s>
+          {{ trade_badge }}
+        {% endcapture %}
+      
+        {% capture no_sale_show_compare %}
+          {{ regular_pricing_scenario }}
+          <span class="visually-hidden" data-compare-text>{{ 'products.product.regular_price' | t }}</span>
+          <s data-compare-price>{{ retail_compare_at_price | money }}</s>
+          {{ trade_badge }}
+        {% endcapture %}
+
+        {% if b2b_price < retail_price %}
+          {% if on_sale %}
+            {% if retail_compare_at_price and retail_compare_at_price > b2b_price %}
+              {{ on_sale_show_compare }}
+            {% else %}
+              {{ regular_pricing_scenario_red }}
+              <s data-compare-price>{{ retail_price | money }}</s>
+              {{ trade_badge }}
+            {% endif %}
+          {% else %}
+            {% if retail_compare_at_price and retail_compare_at_price > b2b_price %}
+              {{ no_sale_show_compare }}
+            {% else %}
+              {{ regular_pricing_scenario }}
+                <s data-compare-price>{{ retail_price | money }}</s>
+              {{ trade_badge }}
+            {% endif %}
+          {% endif %}
+        {% elsif b2b_price == retail_price %}
+          {% if on_sale %}
+            {% if retail_compare_at_price and retail_compare_at_price > b2b_price %}
+              {{ on_sale_show_compare }}
+            {% else %}
+              {{ regular_pricing_scenario }}
+            {% endif %}
+          {% else %}
+            {% comment %} show a regular pricing situation {% endcomment %}
+            {% if retail_compare_at_price and retail_compare_at_price > b2b_price %}
+              {{ no_sale_show_compare }}
+            {% else %}
+              {% comment %} otherwise, show a regular pricing situation {% endcomment %}
+              {{ regular_pricing_scenario }}
+            {% endif %}            
+          {% endif %}
+        {% elsif b2b_price > retail_price %}
+          {% if on_sale %}
+            {% if retail_compare_at_price and retail_compare_at_price > b2b_price %}
+              {{ on_sale_show_compare }}
+            {% elsif retail_compare_at_price == b2b_price %}
+              {{ regular_pricing_scenario }}
+            {% else %}
+              <span class="b2b_sale-price" data-product-price>{{ b2b_price | money }}</span>
+              <span class="visually-hidden" data-compare-text>{{ 'products.product.regular_price' | t }}</span>
+              {{ trade_badge }}
+            {% endif %}
+          {% else %}
+            {{ regular_pricing_scenario }}
+          {% endif %}
+        {% else %}
+        {{ regular_pricing_scenario }}
+        {% endif %}
+
+        {% if is_b2b %}
+          <input id="order-type" type="hidden" name="properties[Order Type]" value="B2B">
+        {% endif %}
+
+      {% else %}
+        <span data-product-price>
+          {% if selected_variant %}
+            {{ selected_variant.price | money }}
+          {% elsif product.price_varies %}
+            <i>from</i> {{ product.price_min | money }}
+          {% else %}
+            {{ product.price | money }}
+          {% endif %}
+        </span>
+        {% if product.compare_at_price_max > product.price %}
+          <span class="visually-hidden" data-compare-text>{{ 'products.product.regular_price' | t }}</span>
+          <s data-compare-price>
+            {% if selected_variant != nil and selected_variant.compare_at_price > selected_variant.price %}
+              {{ selected_variant.compare_at_price | money }}
+            {% elsif selected_variant == nil and product.compare_at_price_max > product.price %}
+              {{ product.compare_at_price | money }}
+            {% endif %}
+          </s>
+        {% endif %}
+      {% endif %}
+    </div>
+
+    {% if promo %}
+      <div class="pdp-label">
+         <span class="pdp-label__text pdp-label__text--bundle-save">{{ promo_text }}</span>
+      </div>
+    {% elsif final_sale %}
+      <div class="pdp-label">
+        <span class="pdp-label__text pdp-label__text--final-sale">Final Sale</span>
+      </div>
+    {% endif %}
+
+  </div>
+
+</div>
+
+{% unless customer.b2b? %}
+  <div class="pdp-login-trade">
+    <a href="/customer_identity/login?return_to={{ request.path | url_encode }}" rel="nofollow">Login</a> or <a href="/pages/trade-program" rel="nofollow">Apply</a> to view Trade pricing
+  </div>
+{% endunless %}
+  
+{% comment %} Set up Price to Show on Landing, conditional check below {% endcomment %}
+{% assign landing_price = product.price %}
+{% comment %} Check if price varies, and if it does set the minimum price for landing price {% endcomment %}
+{% if product.price_varies %}
+  {% assign price_varies = true %}
+  {% assign landing_price = product.price_min %}
+{% endif %}
+
+{% assign low_stock_alert = settings.product_low_stock_alert | default: 0 | times: 1 %}
+
+<product-form data-section-id="{{ section.id }}" {% if remove_addtocart %}class="remove-button"{% endif %}>
+  {% form 'product', product, data-product-form: '', data-product-handle: product.handle, data-low-stock: low_stock_alert, data-bis-enable: BIS_enable, class: 'pdp-product-form product-single-form', data-enable-history-state: "true" %}
+    {% unless product.has_only_default_variant %}
+      <variant-radios
+        id="variant-radios-{{ section.id }}"
+        class="pdp-options-container"
+        data-section="{{ section.id }}"
+        data-url="{{ product.url }}"
+        {% if update_url == false %}
+          data-update-url="false"
+        {% endif %}
+        {{ block.shopify_attributes }}>
+        {% for option in product.options_with_values %}
+          {% assign option_downcase = option.name | downcase %}
+          {% assign has_images = true %}
+          {% assign option_index = forloop.index %}
+          <fieldset class="pdp-option-wrapper js">
+            <legend class="sr-only">Swatch Options </legend>
+            <div class="pdp-option-label">
+              <div for="Option{{ option.position }}" class="pdp-option-label--container"><strong>{{ option.name }}:</strong><span class="pdp-option-selected"></span></div>
+              {% if forloop.first == true and swatch_request == true %}
+                  <span class="swatch__link-handle" tabindex="0">
+                    Get Swatches
+                  </span>
+              {% endif %}
+            </div>
+            <div class="pdp-option-selectors{% if has_images %} pdp-option-with-image{% else %} pdp-option-no-image{% endif %}">
+            {% capture option_label %}{{ option.name | downcase | replace: ' ', '-' | replace: '(', '-' | replace: ')', '-' | replace: '&', '-' | replace: '"', '-' | replace: "'", "-" | replace: "/", "-" | replace: ':', '-' | replace: '.', '-' | replace: '$', '-' }}{% endcapture %}
+            {% for value in option.values %}
+              {% if forloop.first %}
+                <input type="radio" id="Option{{ option.position }}-select" class="hide" hidden name="options[{{ option.name }}]" value=""{% if selected_variant == nil %} checked{% endif %} data-option-index="option{{ option_index }}" style="display:none !important;">
+                <label class="hide" hidden for="Option{{ option.position }}-select">
+                  <span>Select {{ option.name }}</span>
+                </label>
+              {% endif %}
+              
+              {% assign option_image = 'swatch-' | append: value | handleize | append: '.jpg' %}
+              {% capture option_image_swatch %}{{ option_image | file_img_url: '60x60', format: 'pjpg' }}{% endcapture %}
+              {% capture option_image_swatch_small %}{{ option_image | file_img_url: '10x10', format: 'pjpg' }}{% endcapture %}
+
+              {% comment %}Fallback image for swatches{% endcomment %}
+              {% assign option_value = value | downcase | replace: '_', '-' | replace: ',', '-'| replace: ' ', '-' | replace: '(', '-' | replace: ')', '-' | replace: '&', '-' | replace: '"', '-' | replace: "'", "-" | replace: "/", "-" | replace: ':', '-' | replace: '.', '-' | replace: '$', '-' %}
+              {% capture option_value %}{{ value | downcase | replace: ' ', '-' | replace: '(', '-' | replace: ')', '-' | replace: '&', '-' | replace: '"', '-' | replace: "'", "-" | replace: "/", "-" | replace: ':', '-' | replace: '.', '-' | replace: '$', '-' }}{% endcapture %}
+              {% capture option_image_file_name %}{{ option_label }}-{{ option_value }}.{% endcapture %}
+              {% capture filenamecheck %}{{ option_image_file_name }}jpg{% endcapture %}
+              {% if filenamecheck contains '-.jpg' %}
+                {% capture option_image_file_name %}{{ filenamecheck | remove: '-.jpg' | append: '.' }}{% endcapture %}
+              {% endif %}
+
+              {% assign images = product.images %}
+              {% assign option_image_fallback = '' %}
+              {% assign option_image_viewer = '' %}
+              {% assign option_image_viewer_zoom = '' %}
+              {% assign option_image_viewer_id = '' %}
+
+              <!-- HC - Product page adjustments - 03 May '22 -->
+              {% for image in images %}
+                {% if image.src contains option_image_file_name %}
+                  {% capture option_image_fallback %}{{ image | img_url: '60x60', crop: 'center', format: 'pjpg' }}{% endcapture %}
+                  {% capture option_image_hover %}{{ image | img_url: '250x250', crop: 'center', format: 'pjpg' }}{% endcapture %}
+                  {% capture option_image_viewer %}{{ image | img_url: '1024x1024', format: 'pjpg' }}{% endcapture %}
+                  {% capture option_image_viewer_zoom %}{{ image | img_url: 'master', format: 'pjpg' }}{% endcapture %}
+                  {% capture option_image_viewer_id %}{{ image.id }}{% endcapture %}
+                  {% capture image_check %}{{ image.src }}{% endcapture %}
+
+                  {% assign hc_variant = image.variants.first %}
+                  {% assign hc_image = image | img_url: '580x' %}
+                  {% assign hc_fancy = image | img_url: 'master' %}
+                  {% break %}
+                {% endif %}
+              {% endfor %}
+              {% comment %}End fallback image for swatches{% endcomment %}
+
+              <input 
+                type="radio" 
+                id="Option{{ option.position }}-{{ value | handleize }}" 
+                name="options[{{ option.name }}]" 
+                value="{{ value | escape }}"
+                {% if selected_variant != nil and option.selected_value == value %} checked{% endif %} 
+                data-option-index="option{{ option_index }}" 
+                data-viewer-image="{{ option_image_viewer }}" 
+                data-viewer-image-zoom="{{ option_image_viewer_zoom }}" 
+                data-viewer-image-id="{{ option_image_viewer_id }}" 
+                style="display:none !important;" 
+                aria-hidden="true" 
+              >
+              
+              <label 
+                tabindex="0" 
+                class="hc-label" 
+                data-fancy="{{ hc_fancy }}" 
+                data-image="{{ hc_image }}" 
+                for="Option{{ option.position }}-{{ value | handleize }}" 
+                data-src="{{ option_image_fallback }}" 
+                fallback="{{ option_image_fallback }}" 
+                title="{{ value | escape }}"
+              >
+                  {% if option_image_fallback != '' %}
+                    <img
+                        class="hide" 
+                        data-src="{{ option_image_fallback }}"
+                        data-select-position="{{ product_option.position }}"
+                        data-option-position="{{ forloop.index }}"
+                        alt="{{ product.title | strip_html | escape }} {{ product_option.name | strip_html | escape }} option {{ value | strip_html | escape }}"
+                    />
+                    <div class="swatch-image-box data-desktop-only" data-hover-image="{{ option_image_hover }}">
+                      <img 
+                        alt="{{ value }}" 
+                        class="swatch-image-hover" 
+                        data-hover-img 
+                        style="opacity: 0; pointer-events: none;" 
+                        aria-hidden="true"
+                      >
+                      <div class="option-name">{{ option.name }}</div>
+                      <div class="variant-name">{{ value }}</div>
+                    </div>
+                   <span class="label-hidden">{{ value }}</span>
+                  {% else %}
+                    <span>{{ value }}</span>
+                  {% endif %}
+              </label>
+            {% endfor %}
+            </div>
+          </fieldset>
+        {% endfor %}
+        <script type="application/json">
+          {{ product.variants | json }}
+        </script>
+      </variant-radios>
+    {% else %}
+      {% assign option = product.options_with_values[0] %}
+      <div class="pdp-options-container hide">
+        <label for="Option{{ option.position }}-{{ option.values[0] | handleize }}">
+          {{ option.name }} 
+        </label>
+        <input type="radio" id="Option{{ option.position }}-{{ option.values[0] | handleize }}" name="options[{{ option.name }}]" value="{{ option.values[0] | escape }}" checked data-option-index="option1" />
+      </div>
+    {% endunless %}
+
+    <noscript>
+      <select id="product-select" name="id" title="select variant">
+        {% for variant in product.variants %}
+          <option
+            {% if variant == current_variant %}selected="selected"{% endif %}
+            {% unless variant.available %}disabled="disabled"{% endunless %}
+            value="{{ variant.id }}">
+              {{ variant.title }}
+          </option>
+        {% endfor %}
+      </select>
+    </noscript>
+
+    {% assign variant_made_to_order = '' %}
+
+    {%- capture variant_returnable -%}
+    {
+      {%- for variant in product.variants -%}
+        {%- assign allow_returns = true -%}
+        {%- assign no_r = variant.metafields.variant_data.no_returns | downcase | strip | default: "false" -%}
+        {%- assign made_to_order = variant.metafields.variant_data.made_to_order | downcase | strip | default: "false" -%}
+        {%- if made_to_order == 'true' -%}
+          {%- assign variant_made_to_order = variant_made_to_order | append: ','  | append: variant.id -%}
+        {%- endif -%}
+        {%- if made_to_order == "true" or no_r == "true" -%}
+          {%- assign allow_returns = false -%}
+        {%- endif -%}
+        "{{variant.id}}": "{{ allow_returns }}"{%- unless forloop.last -%},{%- endunless -%}
+      {%- endfor -%}
+    }
+    {%- endcapture -%}
+
+    {% assign variant_made_to_order = variant_made_to_order | replace_first: ',','' %}
+    <script type="application/json" data-variant-returnable-json>{{ variant_returnable }}</script>
+    {% if remove_addtocart %}
+      <div class="pdp-unavailable-msg">
+        <strong>Out of stock</strong>
+      </div>
+      {% else %}
+      <div class="pdp-unavailable-msg hide">
+        <strong>Selection Not Available.</strong> This option or combination of options is not currently available. Please select another option.
+      </div>
+    {% endif %}
+
+  {% comment %} BOF Last Call Check and Show {% endcomment %}
+    {%- if lastcall -%}
+
+      {% capture lastcall_date_check %}{{ lastcall_date | date: '%s' }}{% endcapture %}
+      {% capture todays_date_check %}{{ todays_date | date: '%s' }}{% endcapture %}
+
+      {% if todays_date_check < lastcall_date_check %}
+        {% assign show_lastcall = true %}
+      {% elsif todays_date_check == lastcall_date_check %}
+        {% assign show_lastcall = true %}
+      {% else %}
+        {% assign show_lastcall = false %}
+      {% endif %}
+
+      {%- if show_lastcall -%}
+        {%- assign lastcall_month = lastcall_date | date: '%B' -%}
+        {%- assign lastcall_day = lastcall_date | date: "%-d" -%}
+
+          <div class="pdp_lastcall">Last Call: Sale Ends {{ lastcall_month }} 
+          {%- case lastcall_day -%}
+            {%- when "1" or "21" or "31" -%}{{ lastcall_day }}st
+            {%- when "2" or "22" -%}{{ lastcall_day }}nd
+            {%- when "3" or "23" -%}{{ lastcall_day }}rd
+            {%- else -%}{{ lastcall_day }}th
+        {%- endcase -%}!</div>
+      {%- endif -%}
+
+    {%- endif -%}
+
+    <p class="pdp-stock-message">
+      {% if low_stock_alert > 0 and current_variant.inventory_quantity == low_stock_alert and current_variant.inventory_policy != 'continue' and current_variant.inventory_management != blank %}
+        Low Stock
+      {% elsif current_variant.inventory_quantity > 0 and low_stock_alert > 0 and current_variant.inventory_quantity < low_stock_alert and current_variant.inventory_policy != 'continue' and current_variant.inventory_management != blank %}
+        {{ current_variant.inventory_quantity }} Left in Stock
+      {% elsif current_variant.available == false and BIS_enable == false %}
+        {{ 'products.product.sold_out' | t }}
+      {% endif %}
+    </p>
+  {% comment %} EOF Last Call Check and Show {% endcomment %}
+
+      {% capture data_cartItems_json %}{%- for item in cart.items -%}{%- unless item.variant.inventory_management == blank or item.variant.inventory_policy == 'continue' -%},"{{item.id}}":"{{ item.quantity }}"{%- endunless -%}{%- endfor -%}{% endcapture %}
+      <script type="application/json" data-cartItems-json>{ {{ data_cartItems_json | remove_first: ',' }} }</script>
+      <div class="pdp-addtocart-container {% unless current_variant.available %} {% if BIS_enable %} bis-show {% endif %} {% endunless %}" >
+        
+        <span class="message-soldout">THIS ITEM IS OUT OF STOCK</span>
+      
+        <div class="grid grid-flex">
+          {% if is_b2b %}
+            <div class="pdp-price
+              {% if
+                  current_variant.compare_at_price > current_variant.price
+                or
+                  b2b_price < retail_price or b2b_price < retail_compare_at_price
+                or
+                  b2b_price == retail_price and retail_compare_at_price and retail_compare_at_price > b2b_price
+              %}
+                {% if on_sale %}pdp-price--sale{% endif %}
+              {% endif %}"
+              data-price-wrapper
+            >
+          {% else %}
+            <div class="pdp-price{% if current_variant.compare_at_price > current_variant.price or b2b_price < retail_price or b2b_price == retail_price and on_sale and retail_compare_at_price and retail_compare_at_price > b2b_price %} pdp-price--sale {% endif %}" data-price-wrapper>
+          {% endif %}
+            <span data-product-price>
+              {% if selected_variant %}
+                {{ selected_variant.price | money }}
+              {% elsif product.price_varies %}
+                {{ product.price_min | money }}
+              {% else %}
+                {{ product.price | money }}
+              {% endif %}
+            </span>
+          </div>
+          <div class="pdp-quantity">
+            <label class="quantity__input-label pdp-quantity__label label-hidden" for="Quantity">{{ 'products.product.quantity' | t }}:</label>
+            <div class="quantity__input-wrapper pdp-quantity__input-wrapper">
+              <button class="js--qty-adjuster js--add">{% render 'icon-chevron-up' %}<span class="visually-hidden">Increase item quantity by one</span></button>
+              <input class="quantity__input pdp-quantity__input js--qty-num" type="number" id="Quantity" name="quantity" value="1" min="1" {% unless current_variant.inventory_management == blank or current_variant.inventory_policy == 'continue' %}max="{{ current_variant.inventory_quantity }}"{% endunless %} oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*?)\..*/g, '$1');">
+              <button class="js--qty-adjuster js--minus">{% render 'icon-chevron-down' %}<span class="visually-hidden">Reduce item quantity by one</span></button>
+            </div>
+          </div>
+          <div class="pdp-addtocart">
+            <input type="hidden" name="id" value="{{ selected_variant.id }}" />
+            {% if remove_addtocart %}
+              <button
+                type="button"
+                name="add"
+                class="btn btn--addtocart btn--primary is-unavailable"
+                disabled="disabled">
+                  <span>Out of Stock</span>
+              </button>
+            {% else %}
+              <button
+                id = "ProductSubmitButton-{{ section_id }}"
+                type="submit"
+                name="add"
+                class="btn btn--addtocart btn--primary{% unless current_variant.available %} is-unavailable{% endunless %} product-form__submit button button--full-width {% if show_dynamic_checkout %}button--secondary{% else %}button--primary{% endif %}"
+                data-submit-button
+                {% if BIS_enable and current_variant.available == false %} style="display: none;"{% endif %}
+                {% unless current_variant.available %}disabled="disabled"{% endunless %}>
+                  <span data-submit-button-text>
+                    {% if selected_variant == nil %}
+                      Make a Selection
+                    {% elsif current_variant.available %}
+                      {{ 'products.product.add_to_cart' | t }}
+                    {% elsif BIS_enable %}
+                      {{ 'products.product.notify' | t }}
+                    {% else %}
+                      {{ 'products.product.sold_out' | t }}
+                    {% endif %}
+                  </span>
+              </button>
+              {% if BIS_enable %} 
+                <a class="btn btn--addtocart btn--primary klaviyo-bis-trigger {% if current_variant.available %}hide{% endif %}" href="#" style="width: 100%;">
+                  {{ 'products.product.notify_html' | t }}
+                </a>
+              {% endif %}
+            {% endif %}
+          </div>
+        </div> 
+      </div>
+
+    {%- if show_dynamic_checkout -%}
+      <div class="dynamic-buttons">
+        {{ form | payment_button }}     
+      </div>
+    {%- endif -%} 
+
+    <style>
+      .dynamic-buttons {
+        margin-top: 10px;
+        margin-bottom: 10px;
+      }
+    </style>
+
+    {% comment %} Coupon and Coupon Messaging {% endcomment %}
+    {% unless customer.b2b? %}
+      {% if coupon %}
+        <div class="pdp-coupon-message">
+          <span>Promo Code</span> {{ coupon_message }}
+        </div>
+      {% endif %}
+    {% endunless %}
+
+    {% if ship_idpr or ship_comp_idpr or ship_wgd or ship_comp_wgd or ship_wgd_assembly %}
+      {% assign shipping_nonstandard = true %}
+    {% endif %}
+
+    {% comment %} Set up "2M Internal Tracking" Notes {% endcomment %}
+    {% capture tracking_notes %}{% if shipping_nonstandard %}-IDPR {% endif %}{% if freight_fee %}-FF {% endif %}{% if ship_wgd_assembly %}-WGDA {% endif %}{% endcapture %}
+    {%- capture variants_data -%}
+    { {%- for variant in product.variants -%}
+      "{{variant.id}}": {"vendor_notes": {{ variant.metafields.variant_data.vendor_notes | json }}}{%- unless forloop.last -%},{%- endunless -%}
+    {%- endfor -%} }
+    {%- endcapture -%}
+    <script type="application/json" data-variants-data-json>{{ variants_data }}</script>
+
+    {% if selected_variant == nil %}
+      {% assign vendor_notes = '' %}
+    {% elsif current_variant.available %}
+      {% assign vendor_notes = current_variant.metafields.variant_data.vendor_notes %}
+    {% endif %}
+
+    {% comment %} 
+    -----------------------------
+    Important Developer Note 
+    -----------------------------
+    Production should always be entering data in at the product's variant level, including for default variants.
+    If Production follows this order, then only the logic commented with PREFERRED: runs. 
+    Everything else is a fallback as some products are still using legacy fields (e.g. product availability).
+    {% endcomment %}
+
+    {% comment %} Sets up the classes we use over and over again in the below divs {% endcomment %}
+    {% capture shipping_div_classes %}addtocart-info addtocart-shipping-time{% endcapture %}
+    {% if selected_variant == nil %}
+      {% assign selected_variant = product.selected_variant %}
+      {% if product.has_only_default_variant %}
+          {% assign selected_variant = product.selected_or_first_available_variant %}
+      {% endif %}
+    {% endif %}
+
+    {% if selected_variant != nil %}
+      {% comment %} Get Variant Level Shipping Data {% endcomment %}
+      {% assign backorder_date = selected_variant.metafields.variant_shipping.backorder_date %}
+      {% assign stock_notes = selected_variant.metafields.variant_shipping.stock_notes %}
+      {% assign ship_date_begin = selected_variant.metafields.variant_shipping.ship_date_begin | plus: 0 %}
+      {% assign ship_date_end = selected_variant.metafields.variant_shipping.ship_date_end | plus: 0 %}
+      {% assign warehouse_florida = false %}
+      {% assign warehouse_utah = false %}
+      {% assign warehouse_newyork = false %}
+      {% assign warehouse_stock = false %}
+      {% assign single_ship_value = false %}
+      
+      {% comment %} Logic to Show User-Friendly Shipping Date Range; uses above variables {% endcomment %}
+      {% comment %}begin shipping day logic{% endcomment %}
+      
+      {% comment %} Set up Stock Notes language {% endcomment %}
+      {% if stock_notes or backorder_date %} 
+        {% assign ship_date_text = "Usually ships in" %}
+      {% else %}
+        {% assign ship_date_text = "Ships in" %}
+      {% endif %}
+
+      {% comment %} Starts here if range is detected to be longer than 7-14 days {% endcomment %}
+      {% if ship_date_begin >= 7 and ship_date_end >= 14 %}
+
+        {% comment %} Captures data so we can determine whether to show shipping range by days or weeks {% endcomment %}
+        {% assign date_beginning = ship_date_begin | divided_by: 7 %}
+        {% assign date_ending = ship_date_end | divided_by: 7 %}
+
+        {% if date_beginning == date_ending %}
+          {% assign single_ship_value = true %}
+        {% endif %}
+
+        {% comment %} Sets the language used for the range type displayed; here its weeks {% endcomment %}
+        {% assign range_type = "weeks" %}
+
+      {% else %}
+      {% comment %} Otherwise range is less than 7-14 days and we can just use basic captured data {% endcomment %}
+        {% assign date_beginning = ship_date_begin %}
+        {% assign date_ending = ship_date_end %}
+
+        {% if date_beginning == date_ending %}
+          {% assign single_ship_value = true %}
+        {% endif %}
+
+        {% assign range_type = "business days" %}
+        {% if date_ending == 1 %}{% assign range_type = "business day" %}{% endif %}
+
+      {% endif %}
+
+      {% comment %} Check Backorder Date contents {% endcomment %}
+      {% if backorder_date == "-" %}
+        {% unless stock_notes %}
+          {% assign backorder_date = false %}
+          {% assign ship_date_text = "Ships in" %}
+        {% endunless %}
+      {% endif %}
+      {% comment %}end shipping day logic{% endcomment %}
+      {% comment %} Check if the backorder date is a timestamp and fix it {% endcomment %}
+      {% if backorder_date.size > 6 %}
+
+        {% if backorder_date contains '-' %}
+            {% assign backorder_date = backorder_date | replace: '-','/' %}
+        {% endif %}
+
+        {% assign check_dates = backorder_date | split: '/' %}
+
+        {% if check_dates[0].size > 2 %}
+          {% capture backorder_date %}{{ backorder_date | date: '%m/%d/%Y' }}{% endcapture %}
+        {% endif %}
+      {% else %}
+        {% assign backorder_date = false %}
+      {% endif %}
+      {% comment %}end backorder date logic{% endcomment %}
+
+      {% capture warehouse_ny_check %}{{ selected_variant.metafields.variant_data.in_stock_newyork }}{% endcapture %}
+      {% capture warehouse_fl_check %}{{ selected_variant.metafields.variant_data.in_stock_florida }}{% endcapture %}
+      {% capture warehouse_ut_check %}{{ selected_variant.metafields.variant_data.in_stock_utah }}{% endcapture %}
+
+      {% if warehouse_ny_check == 'true' %}
+        {% assign warehouse_newyork = true %}
+        {% assign warehouse_stock = true %}
+        {% assign date_beginning = 5 %}
+        {% assign date_ending = 7 %}
+        {% assign range_type = 'business days' %}
+        {% assign ship_date_text = 'Ships in ' %}
+        {% assign single_ship_value = false %}
+      {% endif %}
+
+      {% unless warehouse_newyork %}
+        {% if warehouse_fl_check == 'true' %}
+          {% assign warehouse_florida = true %}
+          {% assign warehouse_stock = true %}
+          {% assign date_beginning = 5 %}
+          {% assign date_ending = 7 %}
+          {% assign range_type = 'business days' %}
+          {% assign ship_date_text = 'Ships in ' %}
+          {% assign single_ship_value = false %}
+        {% endif %}
+
+        {% if warehouse_ut_check == 'true' %}
+          {% assign warehouse_utah = true %}
+          {% assign warehouse_stock = true %}
+          {% assign date_beginning = 5 %}
+          {% assign date_ending = 7 %}
+          {% assign range_type = 'business days' %}
+          {% assign ship_date_text = 'Ships in ' %}
+          {% assign single_ship_value = false %}
+        {% endif %}
+      {% endunless %}
+      
+      {% comment %} Set up the Promise Date text for PO Notes {% endcomment %}
+      {% capture promise_date %}{% unless warehouse_stock %}{% if backorder_date %}{% if pre_order %}Pre-Order{% else %}Backordered{% endif %}. Scheduled to ship by {{ backorder_date }}.{% elsif stock_notes %}{{ stock_notes }}{% endif %}{% endunless %} {% if warehouse_stock %}In Stock. {% endif %}{% unless ship_date_text contains 'Usually' %}{{ ship_date_text }} {% unless single_ship_value %}{{ date_beginning }}-{% endunless %}{{ date_ending }} {{ range_type }}.{% endunless %}{% endcapture %}
+    {% endif %}
+
+    <div id="atc-line-item-props" class="line-item-properties hide">
+      {% if promo_codes != '' and promo_codes != ' ' %}
+        <label for="line-item_vendor-promo-code">VENDOR Promo Code</label>
+        <input id="line-item_vendor-promo-code" name="properties[_VENDOR Promo Code]" value="{{ promo_codes }}" />
+      {% endif %}
+      {% if vendor_notes != blank and vendor_notes != '' %}
+        <label for="line-item_vendor-notes">VENDOR Notes</label>
+        <input id="line-item_vendor-notes" name="properties[_VENDOR Notes]" value="{{ vendor_notes }}" />
+      {% endif %}
+      <label for="line-item_promise-date">VENDOR Promise Date</label>
+      <input id="line-item_promise-date" name="properties[Shipping Time]" value="{{ promise_date }}" />
+      {% if tracking_notes != '' and tracking_notes != ' ' %}
+        <label for="line-item_internal-tracking">2M Internal Tracking</label>
+        <input id="line-item_internal-tracking" name="properties[_2M Internal Tracking]" value="{{ tracking_notes }}" />
+      {% endif %}
+      {% if customer.b2b? %}
+        <label for="line-item_order-type">Order Type</label>
+        <input id="line-item_order-type" name="properties[_Order Type]" value="B2B" />
+      {% endif %}
+    </div>
+
+  {% endform %}
+</product-form>
+
+{% comment %}PDP shipping information{% endcomment %}
+<div class="pdp-buybox__content pdp-shipping-wrapper">
+  {% comment %} Default Shipping Method Text; conditional checks and variations below {% endcomment %}
+  {% assign ship_text = "Ships via 2Modern Standard Delivery" %}
+  {% assign shipping_cost_text = "Shipping Cost" %}
+  {% comment %} Check if Product ships via method that's not "2Modern Standard Delivery" {% endcomment %}
+  {% if ship_idpr or ship_comp_idpr or ship_wgd or ship_comp_wgd or ship_wgd_assembly %}
+    {% assign shipping_nonstandard = true %}
+  {% endif %}
+
+  {% comment %} Set up "2M Internal Tracking" Notes {% endcomment %}
+  {% capture tracking_notes %}{% if shipping_nonstandard %}-IDPR {% endif %}{% if freight_fee %}-FF {% endif %}{% if ship_wgd_assembly %}-WGDA {%endif%}{% endcapture %}
+
+  {% comment %} Shipping Costs {% endcomment %}
+  {% if product.metafields.duoplane.shipping_cost %}
+    {% assign shipping_cost = product.metafields.duoplane.shipping_cost | times:100 | money %}
+    {% if shipping_cost == "$0.00" %}{% assign free_shipping = true %}{% endif %}
+  {% else %}
+    {% assign free_shipping = false %}
+  {% endif %}
+
+  {% comment %} If Brand charging mandatory Freight Fee, change Shipping Cost Text to reflect {% endcomment %}
+  {% unless free_shipping %}
+    {% if freight_fee %}
+      {% assign shipping_cost_text = brand | append: " Freight Fee" %}
+    {% endif %}
+  {% endunless %}
+
+  {% if shipping_nonstandard %}
+    {% capture ship_text %}
+      <strong>Ships via:</strong> 
+      {% if ship_idpr %}{% if free_shipping %}Free {% endif %}Inside Delivery & Package Removal 
+      {% elsif ship_comp_idpr %}Complimentary Inside Delivery & Package Removal 
+      {% elsif ship_wgd %}{% if free_shipping %}Free {% endif %} White Glove Delivery 
+      {% elsif ship_comp_wgd %}Complimentary White Glove Delivery 
+      {% elsif ship_wgd_assembly %}{% if free_shipping %}Free {% endif %} White Glove Delivery with Assembly
+      {% else %} Standard Delivery{% endif %}
+    {% endcapture %}
+  {% endif %}
+
+  {% comment %} Availability, Shipping Time, Stock Notes Logic {% endcomment %}
+  {% comment %} Check if Parent product has shipping dates populated {% endcomment %}
+  {% if product.metafields.shipping.ship_date_begin and product.metafields.shipping.ship_date_end %}
+    {% assign has_parent_ship_dates = true %}
+  {% endif %}
+
+  {% comment %} Check if Product level metafields have stock notes populated {% endcomment %}
+  {% if product.metafields.shipping.stock_notes %}
+    {% assign has_parent_stock_notes = true %}
+  {% endif %}
+
+  {% comment %} Check Variant level metafields for shipping and stock notes {% endcomment %}
+  {% unless product.has_only_default_variant %}
+    {% for variant in product.variants %}
+      {% comment %} Shipping Lead Time {% endcomment %}
+      {% if variant.metafields.variant_shipping.ship_date_begin and variant.metafields.variant_shipping.ship_date_end %}
+        {% assign has_variant_ship_dates = true %}
+      {% endif %}
+      {% comment %} Stock Notes {% endcomment %}
+      {% if variant.metafields.variant_shipping.stock_notes %}
+        {% assign has_variant_stock_notes = true %}
+      {% endif %}
+    {% endfor %}
+  {% endunless %}
+
+  {% comment %} Shipping Cost Icon {% endcomment %}
+  {% if free_shipping %}
+    {% assign icon_ship_cost = 'icon-box-usd' %}
+  {% elsif freight_fee %}
+    {% assign icon_ship_cost = 'icon-file-invoice' %}
+  {% else %}
+    {% assign icon_ship_cost = 'icon-truck' %}
+  {% endif %}
+
+  {% comment %} Shipping Time Icon {% endcomment %}
+  {% assign icon_ship_time_default = 'icon-clock' %}
+  {% if quickship %}
+    {% assign icon_ship_time = 'icon-shipping-fast' %}
+  {% else %}
+    {% assign icon_ship_time = 'icon-clock' %}
+  {% endif %}
+
+  {% comment %} Shipping Method Icon {% endcomment %}
+  {% assign icon_ship_method = 'icon-truck' %}
+
+
+
+  <ul>
+  {% unless gift_card %}
+    {% if shipping_nonstandard %}
+      <li>{% render 'icon-shipping' %} {{ ship_text }}</li>
+    {% endif %}
+    {% comment %} Shipping Price {% endcomment %}
+    <li>
+        {% render 'icon-file-invoice' %} <strong>{{ shipping_cost_text }}:</strong> {% if free_shipping %}Free Shipping{% else %}{{ shipping_cost }}{% endif %}
+    </li>
+    {% comment %} Shipping Time {% endcomment %}
+    <li class="pdp-shipping-info">
+    {% if selected_variant != nil %}
+      <div class="{{ shipping_div_classes }} variant-shipping-time" id="variant-shipping-{{ selected_variant.id }}" data-promise-date="{{ promise_date }}">
+        {% render 'icon-clock' %} <strong>Shipping Time:</strong> <span>{% unless warehouse_stock %}{% if backorder_date %}<span class="backorder-date">{% if pre_order %}Available for pre-order{% else %}Backordered{% endif %}. Scheduled to ship {{ backorder_date }}.</span>{% elsif stock_notes %}<span class="stock-note">{{ stock_notes }}</span>{% endif %}{% endunless %} {% if warehouse_stock %}<span class="pdp-in-stock">In Stock.</span> {% endif %}{% unless ship_date_text contains 'Usually' %}{{ ship_date_text }} {% unless single_ship_value %}{{ date_beginning }}-{% endunless %}{{ date_ending }} {{ range_type }}.{% endunless %}</span>
+      </div>
+    {% else %}
+      <div class="shipping-must-select">
+        {% render 'icon-clock' %} <strong>Shipping Time:</strong> Please make a selection.
+      </div>
+    {% endif %}
+    </li>
+  {% else %}
+    <li>
+      {% render 'icon-clock' %} <strong>Shipping Time:</strong> Immediately via email
+    </li>
+  {% endunless %}
+
+  {% comment %} Stock Notes {% endcomment %}
+
+  {% comment %} Value Prop Messaging
+  If returnable, shows "Shop with Confidence". If not, then "100% Price Match" {% endcomment %}
+  {% if gift_card == false %}
+  {% assign nonreturnable_check = product.selected_or_first_available_variant.metafields.variant_data.no_returns | downcase | strip | default: "false" %}
+  {% if nonreturnable_check == 'true' %}
+    {% assign non_returnable = true %}
+  {% endif %}
+   {% unless product.selected_or_first_available_variant %}
+     {% assign non_returnable = true %}
+   {% endunless %}
+
+  {% comment %} Custom Made Notice {% endcomment %}
+  {% assign made_to_order = product.selected_or_first_available_variant.metafields.variant_data.made_to_order | downcase %}
+  {% if made_to_order == 'true' or first%}
+    {% assign custom_made = true %} 
+  {% endif %}
+
+  {% unless openbox %}
+  <li>
+      <span data-variant-non-returnable {% if non_returnable == false and custom_made == false %} style="display: none;"{% endif %}>{% render 'icon-tag' %} <strong>100% Price Match</strong></span>
+      <span data-variant-returnable {% if non_returnable or custom_made %} style="display: none;"{% endif %}>{% render 'icon-secure' %} <strong>Shop with Confidence:</strong> 30 Day Returns</span>
+  </li>
+  {% endunless %}
+  {% endif %}
+  <li class="pdp-references">
+    <span>#</span>
+    <span id="reference-sku"><strong>SKU: </strong> <span class="renderSku2-js">{% if selected_variant %}{{ selected_variant.sku }}{% else %}Make a selection{% endif %}</span>
+  </li>
+
+  <li class="pdp-view-details" id="click_view_details" style="cursor:pointer;">
+    {% render 'icon-view-details' %} <strong>View Product Details</strong>
+  </li>
+  </ul>
+
+  {% if is_b2b %}
+    <button id="print-specs-b2b" onClick="printSpecs();">
+      Print Spec Sheet
+    </button>
+
+  {% endif %}
+
+</div>
+
+{% unless openbox %}
+  {% unless gift_card %}
+    <div class="pdp-buybox__content tooltip-flex-container tooltip__container {% if custom_made != true or selected_variant == nil %} hide{% endif %}" tooltip-watch data-made-to-order="{{ variant_made_to_order }}">
+      <div class="pdp-custom-order__icon">
+        {% render 'icon-custom-order' %}
+      </div>
+      <div class="pdp-custom-order__text tooltip__container--activate">
+        <span class="pdp-buybox__title tooltip-title">This Product is Made to Order</span>
+        <div class="question-placeholder">{% render 'icon-question' %}</div> 
+      </div>
+      <div class="tooltip__container--box hidden" tooltip-box>
+        <h3 class="tooltip-title">MADE TO ORDER</h3>
+        <p class="tooltip-message">This product option is made-to-order, non-cancellable, and excluded from our 30-day return policy.</p>
+        <div class="tooltip-close" tooltip-close>{% render 'icon-close' %}</div>
+      </div>
+    </div>
+  {% endunless %}
+{% endunless %} 
+
+<style>
+.pdp-option-selectors label {
+  position: relative;
+}
+.swatch-image-box {
+  display: none;
+  position: absolute;
+  top: -10px;  
+  left: 50%;
+  transform: translateX(-50%) translateY(-100%);  
+  width: 250px;
+  height: auto;
+  padding: 10px;
+  text-align: left;  
+  background-color: white;  
+  border: 2px solid #ddd;  
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.3);
+  z-index: 9999;
+}
+.swatch-image-box .option-name {
+  margin-top: 10px;
+  font-size: 14px;
+  font-weight: bold;
+  color: #333;
+}
+.swatch-image-box .variant-name {
+  margin-top: 5px;
+  font-size: 12px;
+  color: #555;
+}
+.pdp-option-selectors label:hover .swatch-image-box {
+  display: block;
+}
+.pdp-option-selectors label:hover .swatch-image-box::after {
+  display: none; 
+}
+.pdp-option-selectors label:hover {
+  z-index: 9999; 
+}
+.pdp-option-with-image label img.swatch-image-hover {
+  width: 250px;  
+  height: 250px;  
+  object-fit: cover;
+  display: block;
+  margin: 0 auto; 	
+}
+@media only screen and (max-width: 767px) {
+ .pdp-option-selectors label:hover .swatch-image-box.data-desktop-only { display: none; }
+}
+</style>
+
+<script defer src="{{ 'pdp-load-hover-img.js' | asset_url }}"></script>

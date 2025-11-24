@@ -1,0 +1,26 @@
+{%- render 'account-nav' -%}
+{% schema %}
+  {
+    "name": "Contact Us",
+    "settings": [
+      {
+        "type": "richtext",
+        "id": "text",
+        "label": "Text",
+        "default": "<p>Need assistance? We’re here to help you.</p>"
+      },
+      {
+        "type": "text",
+        "id": "button_text",
+        "label": "Button text",
+        "default": "Contact Us"
+      },
+      {
+        "type": "url",
+        "id": "button_url",
+        "label": "Button Url",
+        "default": "/"
+      }
+    ]
+  }
+{% endschema %}

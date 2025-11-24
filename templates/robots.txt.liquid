@@ -1,0 +1,38 @@
+# we use Shopify as our ecommerce platform
+{%- comment -%}
+# Caution! Please read https://help.shopify.com/en/manual/promoting-marketing/seo/editing-robots-txt before proceeding to make changes to this file.
+{% endcomment %}
+{% for group in robots.default_groups %}
+  {{- group.user_agent -}}
+
+  {% for rule in group.rules %}
+    {{- rule -}}
+  {% endfor %}
+
+{%- if group.user_agent.value == '*' -%}
+  {{ '# Block customer login paths' }}
+  {{ 'Disallow: /customer_identity/' }}
+  {{ '# Block Elevar tracking routes' }}
+  {{ 'Disallow: /a/elevar' }}
+  {{ '# Block Nosto tracking params' }}
+  {{ 'Disallow: /*?nosto' }}
+  {{ 'Disallow: /*&nosto' }}
+  {{ '# Block atom feed' }}
+  {{ 'Disallow: /*.atom$' }}
+  {{ '# Prevent weird phcursor query from being indexed' }}
+  {{ 'Disallow: /*?phcursor=' }}
+{%- endif -%}
+
+  {%- if group.sitemap != blank -%}
+    {{ group.sitemap }}
+  {%- endif -%}
+{% endfor %}
+
+User-agent: PowerMapper
+Disallow: /pages/trade-program
+Disallow: /products/chesterfield-plaid-wallpaper
+Disallow: /products/trippy-wallpaper
+Disallow: /pages/cookie-policy
+Disallow: /blogs/modern-how-to/choose-a-dining-table
+Disallow: /pages/ccpa
+Disallow: /wpm*

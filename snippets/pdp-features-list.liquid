@@ -1,0 +1,156 @@
+{% liquid
+
+assign features_str = ''
+for tag in tags
+  case tag
+    when 'Best Seller'
+      assign features_str = features_str | append: '01,' | append: tag | append: '||'
+    when 'GTK: Award Winner'
+      assign features_str = features_str | append: '02,' | append: tag | append: '||'
+    when 'Iconic Design'
+      assign features_str = features_str | append: '03,' | append: tag | append: '||'
+    when 'GTK: Sustainable Brand'
+      assign features_str = features_str | append: '04,' | append: tag | append: '||'
+    when 'Limited Edition'
+      assign features_str = features_str | append: '05,' | append: tag | append: '||'
+    when 'GTK: Statement Maker'
+      assign features_str = features_str | append: '06,' | append: tag | append: '||'
+    when 'GTK: Cult Find'
+      assign features_str = features_str | append: '07,' | append: tag | append: '||'
+    when 'GTK: Standout Style'
+      assign features_str = features_str | append: '08,' | append: tag | append: '||'
+    when 'Feature: Quick Ship'
+      assign features_str = features_str | append: '09,' | append: tag | append: '||'
+    when 'GTK: Space Saving'
+      assign features_str = features_str | append: '10,' | append: tag | append: '||'
+    when 'GTK: Multifunctional Design'
+      assign features_str = features_str | append: '11,' | append: 'GTK: Multifunctional' | append: '||'
+    when 'Feature: Eco Friendly'
+      assign features_str = features_str | append: '12,' | append: 'Feature: Eco-Friendly' | append: '||'
+    when 'Feature: FSC Certified'
+      assign features_str = features_str | append: '13,' | append: tag | append: '||'
+    when 'Feature: Handmade'
+      assign features_str = features_str | append: '14,' | append: tag | append: '||'
+    when 'Material: Solid Wood'
+      assign features_str = features_str | append: '15,' | append: tag | append: '||'
+    when 'GTK: Perfect Gift'
+      assign features_str = features_str | append: '16,' | append: tag | append: '||'
+    when 'GTK: Mid-Century Modern'
+      assign features_str = features_str | append: '17,' | append: 'GTK: Mid-Century' | append: '||'
+    when 'Scandinavian Style'
+      assign features_str = features_str | append: '18,' | append: 'Scandi Style' | append: '||'
+    when 'Rechargeable'
+      assign features_str = features_str | append: '19,' | append: tag | append: '||'
+    when 'Dimmable'
+      assign features_str = features_str | append: '20,' | append: tag | append: '||'
+    when 'GTK: Smart Enabled'
+      assign features_str = features_str | append: '21,' | append: tag | append: '||'
+    when 'Outdoor Rated'
+      assign features_str = features_str | append: '22,' | append: 'Indoor/Outdoor' | append: '||'
+    when 'Feature: Made in USA'
+      assign features_str = features_str | append: '23,' | append: tag | append: '||'
+    when 'GTK: Made in Austria'
+      assign features_str = features_str | append: '24,' | append: tag | append: '||'
+    when 'GTK: Made in Europe'
+      assign features_str = features_str | append: '25,' | append: tag | append: '||'
+    when 'GTK: Made in France'
+      assign features_str = features_str | append: '26,' | append: tag | append: '||'
+    when 'GTK: Made in Germany'
+      assign features_str = features_str | append: '27,' | append: tag | append: '||'
+    when 'GTK: Made in Italy'
+      assign features_str = features_str | append: '28,' | append: tag | append: '||'
+    when 'GTK: Made in Spain'
+      assign features_str = features_str | append: '29,' | append: tag | append: '||'
+    when 'GTK: Made in the Netherlands'
+      assign features_str = features_str | append: '30,' | append: tag | append: '||'
+    when 'Portable'
+      assign features_str = features_str | append: '31,' | append: tag | append: '||'
+    when 'Damp Rated'
+      assign features_str = features_str | append: '32,' | append: tag | append: '||'
+    when 'Wet Rated'
+      assign features_str = features_str | append: '33,' | append: tag | append: '||'
+    when 'GTK: Stain Resistant'
+      assign features_str = features_str | append: '34,' | append: tag | append: '||'
+    when 'Assembly: Fully Assembled'
+      assign features_str = features_str | append: '35,' | append: tag | append: '||'
+    when 'Assembly: Some Assembly Required'
+      assign features_str = features_str | append: '36,' | append: 'Assembly: Light Assembly' | append: '||'
+    when 'GTK: Custom Options'
+      assign features_str = features_str | append: '37,' | append: tag | append: '||'
+    when 'GTK: Matching Options'
+      assign features_str = features_str | append: '38,' | append: tag | append: '||'
+    when 'Feature: Fair Trade Certified'
+      assign features_str = features_str | append: '39,' | append: 'Feature: Fair Trade' | append: '||'
+    when 'Vegan'
+      assign features_str = features_str | append: '40,' | append: tag | append: '||'
+    when 'LED'
+      assign features_str = features_str | append: '42,' | append: 'LED Compatible' | append: '||'
+    when 'Feature: Energy Efficient'
+      assign features_str = features_str | append: '43,' | append: tag | append: '||'
+    when 'Feature: UL Listed'
+      assign features_str = features_str | append: '44,' | append: tag | append: '||'
+    when 'GTK: One-of-a-Kind'
+      assign features_str = features_str | append: '45,' | append: tag | append: '||'
+    when 'GTK: Luxury Designer'
+      assign features_str = features_str | append: '46,' | append: tag | append: '||'
+    when 'GTK: Stackable'
+      assign features_str = features_str | append: '47,' | append: tag | append: '||'
+    when 'GTK: UV Resistant'
+      assign features_str = features_str | append: '48,' | append: tag | append: '||'
+    when 'GTK: USB Chargeable'
+      assign features_str = features_str | append: '49,' | append: tag | append: '||'
+    when 'GTK: USB Charging Port'
+      assign features_str = features_str | append: '50,' | append: tag | append: '||'
+    when 'GTK: B Corp'
+      assign features_str = features_str | append: '51,' | append: 'GTK: Certified B Corp' | append: '||'
+    when 'GTK: Climate Neutral'
+      assign features_str = features_str | append: '52,' | append: 'GTK: Climate Neutral' | append: '||'
+    else
+      if tag contains 'Material: Recycled'
+        assign features_str = features_str | append: '13,' | append: 'Material: Recycled Material' | append: '||'
+      elsif tag == 'Ship: IDPR' or tag == 'Ship: Comp IDPR' or tag == 'Ship: WGD' or tag == 'Ship: WGD Assembly'
+        assign features_str = features_str | append: '41,' | append: 'Inside Delivery' | append: '||'
+      endif
+  endcase
+endfor
+
+assign features_arr =  features_str | split: '||' | sort | uniq
+assign limit = 6
+if product.metafields.duoplane.warranty_rich_text
+  assign limit = 5
+endif
+
+for t in features_arr
+  if forloop.index > limit
+    break
+  endif
+  assign tag = t | split: ',' | last
+  #Product Features
+  if tag contains "Feature:"
+    assign icon = tag | split: 'Feature:' | last | strip
+    render 'pdp-feature-icon', icon: icon, tag: 'Feature:'
+  elsif tag contains "GTK:"
+    assign icon = tag | split: 'GTK:' | last | strip
+    render 'pdp-feature-icon', icon: icon, tag: 'GTK:'
+  elsif tag == 'Inside Delivery'
+    # tag == 'Ship: IDPR' or tag == 'Ship: Comp IDPR' or tag == 'Ship: WGD'endcomment
+    assign icon = 'Inside Delivery'
+    render 'pdp-feature-icon', icon: icon, tag: 'Ship:'
+  elsif tag contains "Material:"
+    assign icon = tag | split: 'Material:' | last | strip
+    render 'pdp-feature-icon', icon: icon, tag: 'Material:'
+  elsif  tag contains "Assembly:"
+    assign icon = tag | split: 'Assembly:' | last | strip
+    render 'pdp-feature-icon', icon: icon, tag: 'Assembly:'
+  else
+    assign icon = tag
+    render 'pdp-feature-icon', icon: icon
+  endif
+endfor
+
+if product.metafields.duoplane.warranty_rich_text
+  assign icon = 'Warranty Included'
+  render 'pdp-feature-icon', icon: icon
+endif
+
+%}

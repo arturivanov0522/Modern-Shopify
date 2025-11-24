@@ -1,0 +1,104 @@
+{{ 'section-hc-triple-cta-buttons.css' | asset_url | stylesheet_tag }}
+<div class="container">
+  <div class="grid grid-flex hp-sbc-container">
+    {% liquid 
+      case section.blocks.size
+        when 1
+          assign grid_class = 'grid-4 grid-sm-12'
+        when 2
+          assign grid_class = 'grid-4 grid-sm-12'
+        when 3
+          assign grid_class = 'grid-4 grid-sm-12'
+      endcase
+    %}
+    {% if section.blocks.size > 0 %}
+      {% for block in section.blocks %}
+        <div class="grid__item {{ grid_class }}">
+          {% liquid           
+            assign heading = block.settings.heading
+            assign sub_heading = block.settings.sub_heading
+            assign icon = block.settings.icon
+            assign link = block.settings.link
+          %}
+          <div class="hc-content gradient color-{{ section.settings.color_scheme }}{% if icon != blank %} align-left{% endif %}">
+            {% if link != blank %}
+              <a href="{{ link }}" >
+            {% endif  %}
+            {% if icon != blank %}
+            	<div class="icon-wrapper">
+                  <img src="{{ icon | img_url:'100x' }}" alt="{{ icon.alt | escape }}"/>
+            	</div>
+            {% endif %}
+            {% if heading != blank or sub_heading != blank %}
+            <div class="content-wrapper">
+              {% if heading != blank %}
+                <span class="h4">{{ heading }}</span>
+              {% endif %}
+              {% if sub_heading != blank %}
+                <span {% if icon != blank %}class="h4"{% endif %}>{{ sub_heading }}</span>
+              {% endif %} 
+            </div>
+            {% endif %}
+            {% if link != blank %}
+              </a>
+            {% endif  %}
+          </div>
+        </div>
+      {% endfor %}
+    {% endif %}
+  </div>
+</div>
+
+{% schema %}
+{
+	"name": "Triple CTA Buttons",
+	"class": "hp-section--sbc--alt",
+	"max_blocks": 3,
+	"settings": [
+		{
+			"type": "header",
+			"content": "Style"
+		},
+		{
+			"type": "color_scheme",
+			"id": "color_scheme",
+			"label": "Background",
+			"default": "background-2"
+		}
+	],
+	"blocks": [
+		{
+			"type": "cta",
+			"name": "cta",
+			"settings": [
+				{
+					"type": "text",
+					"id": "heading",
+					"label": "Heading"
+				},
+				{
+					"type": "text",
+					"id": "sub_heading",
+					"label": "Sub Heading"
+				},
+				{
+					"type": "image_picker",
+					"id": "icon",
+					"label": "Icon"
+				},
+				{
+					"type": "url",
+					"id": "link",
+					"label": "Link"
+				}
+			]
+		}
+	],
+	"presets": [
+		{
+			"name": "Triple CTA Buttons",
+			"category": "Home Page"
+		}
+	]
+}
+{% endschema %}

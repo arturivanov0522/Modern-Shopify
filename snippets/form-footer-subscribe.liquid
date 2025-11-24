@@ -1,0 +1,46 @@
+
+
+
+<form id="email_signup" class="subscribe__form custom_footer_input klaviyo_gdpr_embed_HB4YF5" action="//manage.kmail-lists.com/subscriptions/subscribe" data-ajax-submit="//manage.kmail-lists.com/ajax/subscriptions/subscribe" method="GET" novalidate="novalidate" onsubmit="_gaq.push(['_trackEvent', 'Email Sign Up', 'Form Submit', 'Footer']);">
+  <div class="subscribe-form-container">
+    <input type="hidden" name="g" value="HB4YF5">
+    <input type="hidden" name="$fields" value="$consent">
+    <input type="hidden" name="$list_fields" value="$consent">
+    <input id="k_id_email"  class="subscribe-form-field" type="email" value="" name="email" aria-label="Enter Your Email Address" placeholder="Enter your email address" />
+    <button id="klaviyo_submit_button" type="submit" role="button" aria-label="Klaviyo submit button" class="klaviyo_submit_button submit-icon">{% include 'icon-subscribe-submit' %}</button> 
+  </div>
+  <div class="klaviyo_messages">
+    <div class="error_message" style="display:none;"></div>
+    <!-- <div class="success_message" style="display:none;"></div> -->
+  </div>
+</form>
+
+
+
+<script type="text/javascript" src="//www.klaviyo.com/media/js/public/klaviyo_subscribe.js"></script>
+<script type="text/javascript">
+  KlaviyoSubscribe.attachToForms('#email_signup', {
+    hide_form_on_success: false,
+    custom_success_message: true,
+    // success_message: "Success! Thankyou for subscribing",
+    extra_properties: {
+      $source: '$embed',
+      $method_type: "Klaviyo Form",
+      $method_id: 'embed',
+      $consent_version: 'Embed default text'
+    },
+    success: function() {
+      let text = document.getElementById("k_id_email");
+      setTimeout(() => {
+        text.value = "Success! Thank you for signing up.";
+        document.querySelector('.subscribe-form-field').classList.add('success-text');
+      },0);
+        
+      setTimeout(function(){ 
+          text.value = "";
+          //document.querySelector('.success_message').style.display = "none";
+          document.querySelector('.subscribe-form-field').classList.remove('success-text');
+      }, 6000);
+    }
+  });
+</script>

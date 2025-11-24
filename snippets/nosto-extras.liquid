@@ -1,0 +1,105 @@
+<script type="text/javascript" async src="https://cdn.jsdelivr.net/npm/tiny-slider@2.9.3/dist/tiny-slider.min.js"></script>
+
+<script type="text/javascript">
+(function(){
+	var count = 0;
+	var t = window.setInterval(function(){
+		count ++;
+		if( typeof nostojs != 'undefined' && typeof tns != 'undefined' ) {
+			clearInterval(t);
+			nostojs(function(api){
+				api.listen('postrender', function(event) {
+			    const nostoElements = document.querySelectorAll('.nosto_element .nosto_carousel');
+					
+				  nostoElements.forEach(el => {
+				  	//el.closest('.nosto-module').classList.add('container');
+				  	let images = el.querySelectorAll('.img-container .owl-lazy');
+				  	images.forEach(img =>{
+				  		img.setAttribute('data-src', img.getAttribute('src'));
+				  		img.removeAttribute('src');
+				  	});
+
+				    var slider = tns({
+					    container: el,
+					    items: 2,
+			        gutter: 0,
+			        slideBy: 'page',
+			        center: false,
+			        autoplay: false,
+			        controls: true,
+			        nav: true,
+			        navPosition: 'bottom',
+			        mouseDrag: true,
+			        lazyload: true,
+			        lazyloadSelector: '.owl-lazy',
+			        preventScrollOnTouch: 'auto',
+			        responsive: {
+			            768: {
+			              items: 4,
+			            }
+			        }
+					  });
+
+					  var info = slider.getInfo();
+		        for (var i = 0; i < info.slideItems.length ; i++) {
+		        	let el = info.slideItems[i];
+		        	el.removeAttribute('tabindex');
+		        	if ( i >= parseInt(info.index) && i < (parseInt(info.index) + parseInt(info.slideBy)) ) {
+		            el.querySelector('a').removeAttribute('tabindex');
+		          }else{
+		            el.querySelector('a').setAttribute('tabindex', '-1');
+		          }
+		        }
+
+					  slider.events.on('indexChanged', function(info, eventName){
+			        var info = slider.getInfo();
+			        for (var i = 0; i < info.slideItems.length ; i++) {
+			        	let el = info.slideItems[i];
+			        	el.removeAttribute('tabindex');
+			        	if ( i >= parseInt(info.index) && i < (parseInt(info.index) + parseInt(info.slideBy)) ) {
+			            el.querySelector('a').removeAttribute('tabindex');
+			          }else{
+			            el.querySelector('a').setAttribute('tabindex', '-1');
+			          }
+			        }
+			      });
+				  });
+
+				  document.querySelectorAll('.nosto_element').forEach(el =>{
+				  	if( !el.hasChildNodes()) {
+				      el.parentNode.removeChild(el);
+				    }
+				  })
+			  });
+			});
+
+			//Script for event tracking
+			let nostoEls = document.querySelectorAll('.nosto_element');
+			nostoEls.forEach(el => {
+				el.addEventListener('click', (e) => {
+					//e.preventDefault();
+					if( e.target.classList.contains('product-item') || e.target.closest('.product-item') ){
+						//var nostorecommendationid = $(this).parents().eq(5).attr('id');
+						var nostorecommendationid = el.getAttribute('id');
+						var p_item;
+						if ( e.target.classList.contains('product-item') ) {
+							p_item = e.target;
+						}else{
+							p_item = e.target.closest('.product-item');
+						}
+					  var nostoproductid = p_item.getAttribute('data-productid');
+						//console.log(nostorecommendationid,nostoproductid); return;
+					  nostojs(function(api){
+					     var request = api.createRecommendationRequest()
+					       .setProducts([{product_id: nostoproductid}], nostorecommendationid)
+					       .load();
+					  });
+					}
+				})
+			})
+		}else if( count > 10 ){
+			clearInterval(t);
+		}
+	},500);
+})();
+</script>

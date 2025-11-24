@@ -1,0 +1,6 @@
+# Disable a check
+TemplateLength:
+  enabled: false
+  severity: suggestion
+  ignore:
+  - assets/additions.css.liquid

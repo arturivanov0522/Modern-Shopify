@@ -1,0 +1,31 @@
+{% capture imageBg %} {{ section.settings.image_link | img_url : '2400x'}}{% endcapture %}
+<div class="container">
+  <div class="rte__video-wrapper" style="background-image: url({{ imageBg }});">
+      <iframe class="video" src="{{ section.settings.video_link }}" frameborder="0"
+          allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+  </div>
+</div>
+  {% schema %}
+    {
+    "name": "Ptp Full-width Video",
+    "class": "ptp-section ptp-section--video",
+    "settings": [
+      {
+            "type": "header",
+            "content": "Settings"
+      },
+      {
+          "type": "text",
+          "id": "video_link",
+          "label": "YouTube or Vimeo video URL"
+      },
+      {
+          "type": "image_picker",
+          "id": "image_link",
+          "label": "Image",
+          "info": "1600 x 900px recommended"
+      }
+    ]
+  }
+  
+  {% endschema %}

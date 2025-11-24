@@ -1,0 +1,54 @@
+{{ 'image-width-text-slider.css' | asset_url | stylesheet_tag }}
+
+{% if product.metafields.product_details.details_copy_1 or product.metafields.product_details.details_header_1 %}
+  <section class="pdp__image-text lazyload hp-section--feature-slider" {% if section.settings.image_text_bg != blank %}data-bgset="{{ section.settings.image_text_bg }}"{% endif %}>
+    <div class="image__text-wrap editorial-slider" tiny-slider>
+      
+        {% if product.metafields.product_details.details_header_1 != blank and product.metafields.product_details.details_copy_1 != blank %}
+          <div class="hp-feature-row media-align-right">
+            <div class="hp-feature-row-wrap">
+              <div class="hp-feature-row__text js-auto-height">
+                  <div class="image__text-col image__text-col--text-well">
+                    <div class="text-well-wrap">
+                      <h3 class="well-header section__title--small">{{ product.metafields.product_details.details_header_1 }}</h3>
+                      <p class="well-body hp-feature-row__subtext h4">{{ product.metafields.product_details.details_copy_1 }}</p>
+                    </div>
+                  </div>
+              </div>
+              <div class="image__text-col image__text-col--image-well hp-feature-row__media">
+                {% if product.metafields.product_details.details_image_1 %}
+                  <picture>
+                    <source srcset="{{ product.metafields.product_details.details_image_1 | format: 'webp' }}" type="image/webp">
+                    <img data-src="{{ product.metafields.product_details.details_image_1 }}" data-sizes="auto" class="lazyload" alt="{{ product.metafields.product_details.details_image_1_alt | default: product.title | escape }}"/>
+                  </picture>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+        {% endif %}
+        {% if product.metafields.product_details.details_header_2 != blank and product.metafields.product_details.details_copy_2 != blank %}
+          <div class="hp-feature-row media-align-right">
+            <div class="hp-feature-row-wrap">
+              <div class="hp-feature-row__text js-auto-height">
+                <div class="image__text-col image__text-col--text-well">
+                    <div class="text-well-wrap">
+                      <h3 class="well-header section__title--small">{{ product.metafields.product_details.details_header_2 }}</h3>
+                      <p class="well-body hp-feature-row__subtext h4">{{ product.metafields.product_details.details_copy_2 }}</p>
+                    </div>
+                </div>
+              </div>
+              <div class="image__text-col image__text-col--image-well hp-feature-row__media ">
+                {% if product.metafields.product_details.details_image_2 %}
+                  <picture>
+                    <source srcset="{{ product.metafields.product_details.details_image_2 | format: 'webp' }}" type="image/webp">
+                    <img data-src="{{ product.metafields.product_details.details_image_2 }}" data-sizes="auto" class="lazyload" alt="{{ product.metafields.product_details.details_image_2_alt | default: product.title | escape }}" />
+                  </picture>
+                {% endif %}
+              </div>
+                  
+            </div>
+          </div>
+        {% endif %}
+        </div>
+  </section>
+{% endif %}

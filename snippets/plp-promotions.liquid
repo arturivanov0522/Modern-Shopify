@@ -1,0 +1,8 @@
+{%- if collection.metafields["global"]["promotion-text"] != blank -%}
+{% assign bg_color = collection.metafields["global"]["promotion-bg-color"] %}
+<div class="plp-promotions"{% if bg_color != blank %} style="background-color:{{ collection.metafields["global"]["promotion-bg-color"] }}"{% endif %}>
+	<div class="plp-promotion">
+		{{ collection.metafields["global"]["promotion-text"] }}
+	</div>
+</div>
+{%- endif -%}

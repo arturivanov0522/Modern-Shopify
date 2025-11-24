@@ -1,0 +1,205 @@
+{% capture brand %}{{ product.metafields.duoplane.brand | strip }}{% endcapture %}
+
+{% assign gift_card = false %}
+{% if product.gift_card? %}
+  {% assign gift_card = true %}
+{% endif %}
+
+{% assign is_b2b = section.settings.is_b2b %}
+
+{{ 'product.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
+
+{% render 'shogun-products', content: product %}
+{{ product.metafields.shogun.above }}
+<div class="breadcrumbs-wrapper container">
+  {% include 'breadcrumbs' %}
+</div>
+
+<section data-section-id="{{ section.id }}" data-section-type="product">
+  <div id="pdp-product-wrap" class="pdp-product">
+    {% comment %} PRINT VIEW  {% endcomment %}
+    {% include 'print-sheet' %}
+    {% comment %} DESKTOP VIEW  {% endcomment %}
+    <div class="container desktop-preview-container">
+      <div class="grid">
+        <div class="grid__item grid-7 grid-md-12 grid-sm-12 is-sticky">
+          <div class="pdp-product__image-container">
+            {% render 'pdp-hc-gallery' %}
+          </div>
+        </div>
+        <div class="grid__item grid-5 grid-md-12 grid-sm-12 buybox-main-container">
+          <div class="pdp-product__buybox-container">
+            {% render 'pdp-buybox-ab-test', product: product, is_b2b: is_b2b %}
+            {% render 'pdp-accordion-swatch-request' %}
+            {% if gift_card %}
+              {% if product.description != blank %}
+                <div class="reveal-content-seo">
+                  <div class="pdp-buybox__content">
+                    <div class="pdp-buybox__title">Product Overview</div>
+                    <div>
+                      {{ product.description }}
+                    </div>
+                  </div>
+                </div>
+              {% endif %}
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  {% unless product == empty %}
+    <script type="application/json" data-product-json>
+      {{ product | json }}
+    </script>
+    <script type="application/json" data-product-options-json>
+      {{ product.options_with_values | json }}
+    </script>
+  {% endunless %}
+</section>
+
+{% capture pdp_features_list %}
+  {% render 'pdp-features-list', tags: product.tags %}
+{% endcapture %}
+{% assign feature_list_li = pdp_features_list | split: '<li>' %}
+{% assign feature_list_li_count = feature_list_li.size | minus: 1 %}
+{% if pdp_features_list contains '<li><svg' and feature_list_li_count > 1 %}
+  {% assign hide_rec_divider = true %}
+{% endif %}
+
+{% if settings.ss_enable %}
+  <div id="gclid-recommendations" style="margin-top: 30px; min-height: 300px; border-top: solid 1px #EDEDED;{% unless hide_rec_divider %} border-bottom: solid 1px #EDEDED;{% endunless %}">
+    <div class="container">
+      <script type="searchspring/personalized-recommendations" profile="pdp-top-similar">
+        seed = '{{ product.variants[0].sku }}';
+        options = { title: 'Similar Products' };
+      </script>
+    </div>
+</div>
+{% endif %}
+
+<div id="product_details_area"></div>
+
+{% if pdp_features_list contains '<li><svg' and feature_list_li_count > 1 %}
+  <div class="pdp-buybox__content pdp-buybox-features">
+    <div class="container">
+      <ul>
+        {{ pdp_features_list }}
+      </ul>
+    </div>
+  </div>
+{% endif %}
+
+{% include 'pdp-accordion', is_b2b: is_b2b %}
+
+{% unless gift_card %}
+  {% render 'pdp-value-props' %}
+{% endunless %}
+
+{% include 'pdp-editorial' %}
+
+{% if settings.ss_enable %}
+  <div class="container">
+    <script type="searchspring/personalized-recommendations" profile="24-product-cross-sell">
+      seed = '{{ product.variants[0].sku }}';
+      options = { title: 'You May Also Like' };
+    </script>
+  </div>
+{% endif %}
+
+{% unless gift_card %}
+  {% comment %}PDP Expert Advice{% endcomment %}
+
+  {% comment %}Discover Similar Products{% endcomment %}
+  {% comment %} Get number of Categories product is in {% endcomment %}
+  {% assign category_count = product.collections.size | plus: 0 %}
+  {% assign showSection = false %}
+  {% for collection in product.collections %}
+    {% assign display_category = collection.metafields.category.display_pdp | downcase %}
+    {% if display_category == 'true' %}
+      {% assign showSection = true %}
+    {% endif %}
+  {% endfor %}
+
+  {% if showSection %}
+    <div class="container">
+      <div class="pdp-buybox__content pdp-similar-products accordion">
+        <a href="javascript:void(0);" class="">
+          <span class="pdp-buybox__title">Category Best Sellers</span>
+        </a>
+        <ul class="category-listing {% if category_count > 3 %}sort-listing{% endif %}">
+          {% for collection in product.collections %}
+            {% assign display_category = collection.metafields.category.display_pdp | downcase %}
+            {% if display_category == 'true' %}
+              <li>
+                <a href="{{ collection.url }}" title="{{ collection.title }}">{{ collection.title }}</a>
+              </li>
+            {% endif %}
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  {% endif %}
+{% endunless %}
+
+{% render 'pdp-reviews' %}
+
+<script>
+  function printSpecs() {
+    window.print();
+  }
+</script>
+
+<script>
+  // Scroll to details div when View Product Details clicked
+document.getElementById('click_view_details').addEventListener('click', function() {
+    const targetElement = document.getElementById('product_details_area');
+
+    // Add temporary padding to simulate the offset
+    targetElement.style.scrollMarginTop = '140px';
+
+    // Scroll into view with smooth behavior
+    targetElement.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start'
+    });
+});
+</script>
+
+{{ product.metafields.shogun.below }}
+
+{% schema %}
+{
+  "name": "Product pages",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Buy Buttons"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_dynamic_checkout",
+      "default": true,
+      "label": "Show dynamic checkout buttons",
+      "info": "Using the payment methods available on your store, customers see their preferred option, like PayPal or Apple Pay. [Learn more](https:\/\/help.shopify.com\/manual\/using-themes\/change-the-layout\/dynamic-checkout)"
+    },
+    {
+      "type": "header",
+      "content": "Social Sharing"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_share_buttons",
+      "label": "Show social sharing buttons",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "is_b2b",
+      "label": "Use B2B properties?",
+      "default": false
+    }
+  ]
+}
+{% endschema %}

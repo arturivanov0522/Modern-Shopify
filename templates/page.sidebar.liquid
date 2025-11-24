@@ -1,0 +1,17 @@
+{%- assign background_image = page.metafields["global"]["hero-image"] -%}
+{%- assign mobile_image = page.metafields["global"]["hero-image-mobile"] -%}
+
+{% render 'page-hero', background_image: background_image, mobile_image: mobile_image %}
+<div class="container">
+	<div class="page-container page-container__sidebar">
+		<div class="sidebar">
+			{% section 'page-sidebar' %}
+		</div>
+		<div class="content content--right">
+			<h1 class="page-title">{{ page.title }}</h1>
+			<div class="rte">
+			  {{ page.content }}
+			</div>
+		</div>
+	</div>
+</div>

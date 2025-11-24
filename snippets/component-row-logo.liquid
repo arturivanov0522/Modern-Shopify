@@ -1,0 +1,51 @@
+{% if section.settings.enable_border_top %}
+    <hr class="section-divider" /> 
+{% endif %}
+<section class="logo__row color-{{ section.settings.color_scheme }} gradient">
+    <div class="logo__row--wrapper">
+        {% if section.settings.title != blank %}
+            <h2 class="logo__row--header">
+                {{ section.settings.title }}
+            </h2>
+        {% endif %}
+        <div class="logo__row--flex">
+            {% for block in section.blocks %}
+                {% if block.settings.image != blank or block.settings.svg_image != blank %}
+                    {% assign image_url = block.settings.image | img_url: '300x300' %}
+                    {% assign small_image_url = block.settings.image | img_url: '20x20' %}
+                    {% if block.settings.svg_image != blank %}
+                        {% assign image_url = block.settings.svg_image %}
+                        {% assign small_image_url = image_url %}
+                    {% endif %}
+                    {% if block.settings.url != blank %}
+                        <a href="{{ block.settings.url }}" class="flex__item">
+                    {% else %}
+                        <div class="flex__item">
+                    {% endif %}
+                        {% if block.settings.svg_image != blank %}
+                            <img src="{{ image_url }}" alt="{% if block.settings.text != blank %}{{ block.settings.text }}{% else %}{% endif %}" class="lazyload" />
+                        {% else %}
+                            {%- assign img_url = block.settings.image | img_url: '1x1' | replace: '_1x1.', '_{width}x.' -%}
+                            <picture>
+                              <source srcset="{{ block.settings.image | image_url: width: 360, format: 'webp' }}" type="image/webp">
+                              <img
+                                class="lazyload"
+                                src="{{ block.settings.image | img_url: '180x' }}"
+                                data-src="{{ img_url }}"
+                                data-widths="[180, 360]"
+                                data-aspectratio="{{ block.settings.image.aspect_ratio }}"
+                                data-sizes="auto"
+                                alt="{% if block.settings.text != blank %}{{ block.settings.text }}{% else %}{% endif %}">
+                            </picture>
+                        {% endif %}
+                    {% if block.settings.url != blank %}
+                        </a>
+                    {% else %}
+                        </div>
+                    {% endif %}
+                {% endif %}
+            {% endfor %}
+        </div>
+        <a class="btn btn--primary" href="{{ section.settings.logo_link_all }}">{{ section.settings.logo_btn_label }}</a>
+    </div>
+</section>

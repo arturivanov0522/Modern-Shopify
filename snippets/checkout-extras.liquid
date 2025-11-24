@@ -1,0 +1,10 @@
+<style>
+  .dexter-collapsable:not(.dexter-opened) .field__input { display: none !important; } 
+  .dexter-collapsable label.field__label { cursor: pointer !important; pointer-events: all !important; text-transform:uppercase; text-decoration:underline; } 
+  .dexter-collapsable label::after {  content: ' +' !important; text-decoration: underline; }
+  .dexter-collapsable.dexter-opened label::after { content: ' -' !important; }
+</style>
+
+<script>
+function modifyOptionalFields() {var fields = ['company', 'address2']; fields.forEach((field) => {var $field = document.querySelector('[data-address-field="'+field+'"].field'); if($field === null) {return; } else if($field.classList.contains('dexter-collapsable')) {return; } var $label = $field.querySelector('label'); if($label === null) {return; } $label.addEventListener('click', function(e){e.preventDefault(); var $wrappingField = this.closest('.field'); $wrappingField.classList.toggle ('dexter-opened'); var $useInput = $wrappingField.querySelector('input'); $useInput.focus(); $useInput.setSelectionRange(1000,1000); return false; }); $field.classList.add('dexter-collapsable'); }); } try { modifyOptionalFields(); } catch(e) { console.error(e); } window.optionalFieldsInterval = setInterval(() => {try { modifyOptionalFields(); } catch(e) { console.error(e); } }, 10); function addOptionalText() {var fields = ['company']; fields.forEach((field) => {var $label = document.querySelector('[data-address-field="'+field+'"].field label'); if($label === null) {return; } if($label.querySelector('span') === null) {$label.innerHTML += ' <span>(OPTIONAL)</span> '; } }); } try { addOptionalText(); } catch(e) { console.error(e); } window.optionalInterval = setInterval(function() {try { addOptionalText(); } catch(e) { console.error(e); } }, 10);
+</script>

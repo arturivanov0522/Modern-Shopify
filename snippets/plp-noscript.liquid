@@ -1,0 +1,24 @@
+<noscript>
+{% paginate collection.products by 96 %}
+  {% render 'colection-toolbar', paginate: paginate %}
+  <div class="plp-products">
+    <div class="grid grid-flex">
+      {% for product in collection.products %}
+        {% if forloop.index == cta_position and ctas_html != '' %}
+          {{ ctas_html }}
+        {% endif %}
+        <div class="grid__item {{ pdp_grid_class }}">
+          {% render 'plp-product-card-noscript', product: product, imagesize: imagesize %}
+        </div>
+        {% if forloop.index < cta_position and forloop.last %}
+          {{ ctas_html }}
+        {% endif %}
+      {% endfor %}
+
+      <div class="grid__item grid-12">
+        {% render 'pagination', paginate: paginate %}
+      </div>
+    </div>
+  </div>
+{% endpaginate %}
+</noscript>

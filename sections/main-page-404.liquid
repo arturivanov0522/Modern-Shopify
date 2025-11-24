@@ -1,0 +1,38 @@
+<section data-section-id="{{ section.id }}" data-section-type="collection">
+    <div class="container">
+        <div class="search-header no-result search-result err-result">
+            <h1 class="search-title err-title">{{ 'general.404.title' | t }}</h1>
+            <!-- <p>{{ 'general.404.subtext_html' | t }}</p> -->
+            <a href="{{ section.settings.link_url }}" class="btn btn--continue-shopping btn--err-btn">{{ section.settings.link_text }}</a>
+        </div>
+      
+      {% if settings.ss_enable %}
+      	<script type="searchspring/personalized-recommendations" profile="24-404-trending">
+        	options= { title : "Trending Now" };
+      	</script>
+      	<script type="searchspring/personalized-recommendations" profile="24-404-session">
+          options= { title : "Recommended For You" };
+        </script>
+      {% endif %}
+    </div>
+</section>
+
+
+{% schema %}
+{
+    "name": "404 Settings",
+    "settings": [
+        {
+            "type": "url",
+            "id": "link_url",
+            "label": "Link"
+        },
+        {
+            "type": "text",
+            "id": "link_text",
+            "label": "Button Text",
+            "default": "Continue Shopping"
+        }
+    ]
+}
+{% endschema %}

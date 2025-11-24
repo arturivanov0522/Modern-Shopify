@@ -1,0 +1,135 @@
+{% assign should_lazy = false %}
+{% if section.index > 2 %}
+  {% assign should_lazy = true %}
+{% endif %}
+
+{% if section.settings.enable_border_top %}
+ <hr class="section-divider" /> 
+{% endif %}
+<section class="gradient color-{{ section.settings.color_scheme }}">
+<div class="container">
+  {% if section.settings.title != blank %}
+    <div class="section__title--small center">
+      {{ section.settings.title }}
+    </div>
+  {% endif %}
+  <div class="grid grid-flex featured-icon-container">
+  {% for block in section.blocks %}
+    <div class="grid__item grid-2 grid-md-6 grid-sm-6">
+      {% if block.settings.image != blank or block.settings.svg_image != blank %}
+        {% assign image_url = block.settings.image | img_url: '300x300' %}
+        {% assign small_image_url = block.settings.image | img_url: '20x20' %}
+        {% if block.settings.svg_image != blank %}
+          {% assign image_url = block.settings.svg_image %}
+          {% assign small_image_url = image_url %}
+        {% endif %}
+        {% if block.settings.url != blank %}
+        <a href="{{ block.settings.url }}" class="featured-icon">
+        {% else %}
+        <div class="featured-icon">
+        {% endif %}
+          <div class="featured-icon__image">
+            {% if block.settings.svg_image != blank %}
+              <img
+                {% if should_lazy %}
+                  data-src="{{ image_url }}"
+                  src="{{ image_url }}"
+                {% else %}
+                  src="{{ image_url }}"
+                {% endif %}              
+                alt="{% if block.settings.text != blank %}{{ block.settings.text }}{% else %}{% endif %}"
+                {% if should_lazy %}class="lazyload"{% endif %}
+              />
+            {% else %}
+              {%- assign img_url = block.settings.image | img_url: '1x1' | replace: '_1x1.', '_{width}x.' -%}
+              <img
+                {% if should_lazy %}
+                  class="lazyload"
+                  src="{{ img_url }}"
+                  data-src="{{ block.settings.image | img_url: '180x' }}"
+                {% else %}
+                  src="{{ block.settings.image | img_url: '180x' }}"
+                {% endif %}
+                data-widths="[180, 360]"
+                width="160"
+                height="160"
+                data-aspectratio="{{ block.settings.image.aspect_ratio }}"
+                data-sizes="auto"
+                alt="{% if block.settings.text != blank %}{{ block.settings.text }}{% else %}{% endif %}">
+            {% endif %}
+          </div>
+        {% if block.settings.url != blank %}
+        </a>
+        {% else %}
+        </div>
+        {% endif %}
+      {% endif %}
+    </div>
+  {% endfor %}
+  </div>
+</div>
+</section>
+{% schema %}
+{
+  "name": "Featured icons",
+  "class": "hp-section hp-section--featured-icons",
+  "max_blocks": 8,
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "As Seen In"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_border_top",
+      "label": "Enable border at top",
+      "default": false
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Background",
+      "default": "background-1"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "icon",
+      "name": "Icon",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image",
+          "info": "Upload at 360 x 360"
+        },
+        {
+          "type": "url",
+          "id": "svg_image",
+          "label": "SVG Icon URL",
+          "info": "Upload your SVG in the admin and copy the hosted URL here"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Alt text"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "Brand url"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+        "name": "Featured icons",
+        "category": "Home Page"
+    }
+  ],
+  "templates": ["index"]
+}
+{% endschema %}

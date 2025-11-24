@@ -1,0 +1,90 @@
+{{ 'section-featured-article.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 768px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+<section class="featured-blog gradient color-{{ section.settings.color_scheme }} section-{{ section.id }}-padding">
+  {% if section.settings.title != blank %}
+    <h2 class="section__title h4">{{ section.settings.title | escape }}</h2>
+  {% endif %}
+
+  {%- assign articles = section.settings.blog.articles -%}
+  <div class="grid grid-flex">
+    {% for article in articles limit: 2 %}
+      <div class="grid__item grid-6 grid-sm-12">
+        {% render 'article-grid-item' with article: article, blog: section.settings.blog, show_blog_title: section.settings.show_blog_title %}
+      </div>
+    {% endfor %}
+  </div>
+</section>
+
+{% schema %}
+  {
+    "name": "Featured blog",
+    "settings": [
+      {
+        "type": "color_scheme",
+        "id": "color_scheme",
+        "label": "Background",
+        "default": "background-1"
+      },
+      {
+        "type": "checkbox",
+        "id": "show_blog_title",
+        "label": "Show blog title",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "title",
+        "label": "Heading"
+      },
+      {
+        "id": "blog",
+        "type": "blog",
+        "label": "Blog"
+      },
+      {
+        "type": "header",
+        "content": "Section padding"
+      }, 
+      {
+        "type": "range",
+        "id": "padding_top",
+        "min": 0,
+        "max": 100,
+        "step": 4,
+        "unit": "px",
+        "label": "Top padding",
+        "default": 36
+      }, 
+      {
+        "type": "range",
+        "id": "padding_bottom",
+        "min": 0,
+        "max": 100,
+        "step": 4,
+        "unit": "px",
+        "label": "Bottom padding",
+        "default": 36
+      }
+    ],
+    "presets": [
+      {
+        "name": "Featured blog",
+        "category": "Blog"
+      }
+    ]
+  }
+{% endschema %}

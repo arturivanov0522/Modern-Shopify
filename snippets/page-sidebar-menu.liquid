@@ -1,0 +1,8 @@
+{% if linklists[menu].title != blank %}
+	<h3 class="menu-sidebar__title">{{ linklists[menu].title }}</h3>
+{% endif %}
+<ul class="menu-sidebar__list">
+{% for link in linklists[menu].links %}
+  <li class="menu-sidebar__item"><a href="{{ link.url }}" class="menu-sidebar__link{% if link.active %} menu-sidebar__active{% endif %}">{{ link.title }}</a></li>
+{% endfor %}
+</ul>

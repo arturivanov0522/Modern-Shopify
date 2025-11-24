@@ -1,0 +1,61 @@
+<section>
+  {% assign page_url = shop.secure_url | append: request.path %}
+  <div class="lp-category-listing grid-flex clearfix">
+    {% for block in section.blocks %}
+      {% if block.settings.title != blank %}
+        {% assign category_link = block.settings.url | split: '?' | first %}
+        {% assign active_class = '' %}
+        {% if page_url == category_link or request.path == category_link %}
+          {% assign active_class = ' lp-category__item--active' %}
+        {% endif %}
+        <div class="lp-category">
+          {% if block.settings.url != blank %}
+            <a class="lp-category__item{{ active_class }}" href="{{ block.settings.url }}">
+          {% else %}
+            <p class="lp-category__item{{ active_class }}">
+          {% endif %}
+            {{ block.settings.title }}
+          {% if block.settings.url != blank %}
+            </a>
+          {% else %}
+            </p>
+          {% endif %}
+        </div>
+      {% endif %}
+    {% endfor %}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "LP Categories List",
+  "class": "lp-categories-list",
+  "max_blocks": 8,
+  "settings": [
+  ],
+  "blocks": [
+	  {
+	    "type": "category",
+	    "name": "Category",
+	    "settings": [
+		    {
+		      "type": "text",
+		      "id": "title",
+		      "label": "Category title"
+		    },
+	      {
+		      "type": "url",
+		      "id": "url",
+		      "label": "Url"
+		    }
+	    ]
+	  }
+  ],
+  "presets": [
+    {
+        "name": "LP Categories List",
+        "category": "Landing Page"
+    }
+  ],
+  "templates": ["page"]
+}
+{% endschema %}

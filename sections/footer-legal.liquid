@@ -1,0 +1,50 @@
+
+<div class="footer__section footer_legal-row gradient color-{{ section.settings.background_color }}">
+  <div class="footer__wrapper wrapper-legal-row">
+    <div class="wrapper__legal-top">
+      <div class="footer__column column-legal-row legal-row-text">
+        {% assign year = 'now' | date: "%Y" %}
+        {{ section.settings.copywrite_text | replace: '[now]', year }}
+      </div>
+      <div class="footer__column column-legal-row legal-row-text">
+        <ul class="footer__menu linklist-inline legal-menu">
+          {% for link in linklists[section.settings.copywrite_menu].links %}
+              <li><a href="{{ link.url }}" class="legal-menu-item" alt="Link to {{ link.title }}">{{ link.title }}</a></li>
+          {% endfor %}
+          <li class="legal-menu-item cookie-settings" style="cursor: pointer;">
+            <button class="legal-menu-item" style="background: none; border: none;" onclick="Osano.cm.showDrawer('osano-cm-dom-info-dialog-open')">Cookie Preferences</button>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__column column-legal-row legal-row-badges">
+      {% include 'footer-badges' %}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+  {
+    "name": "Footer Legal",
+    "settings": [
+      {
+        "type": "text",
+        "id": "copywrite_text",
+        "label": "Copyright Text",
+        "default": "© 2003-2021 2Modern · San Francisco, CA"
+      },
+      {
+        "type": "link_list",
+        "id": "copywrite_menu",
+        "label": "Copyright Menu",
+        "default": "main-menu"
+      },
+      {
+        "type": "color_scheme",
+        "id": "background_color",
+        "label": "Background Color",
+        "default": "background-2"
+      }
+    ]
+  }
+{% endschema %}

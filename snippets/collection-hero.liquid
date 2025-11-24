@@ -1,0 +1,15 @@
+{% liquid 
+  assign collection_metafields_global = collection.metafields["global"]
+  assign background_image = collection_metafields_global["hero-image"]
+%}
+
+{% if background_image %}
+	<div class="collection-hero {% unless brand %}full-width{% endunless %}" role="banner">
+    <div class="collection-hero__background">
+      <picture>
+        <source srcset="{{ background_image | format: 'webp' }}" type="image/webp">
+        <img src="{{ background_image }}" alt="{{ collection.title }}" />
+      </picture>
+    </div>
+	</div>
+{% endif %}

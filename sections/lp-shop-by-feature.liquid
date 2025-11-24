@@ -1,0 +1,102 @@
+
+{% unless section.blocks.size == 0 %}
+<section class="lp-shop-by-feature shop-by-slider section-wrapper">
+    <div class="inner-section-wrapper inner-section-wrapper--border-top xs-inner-wrapper">
+        <h1 class="page-header">{{section.settings.header }}</h1>
+        {% assign item_limit = section.settings.limit_number %}
+        {% assign format_class = 'feature-three-up' %}
+        {% if section.settings.format_select == "four" %}
+            {% assign format_class = 'feature-four-up' %}
+        {% elsif section.settings.format_select == "three" %}
+            {% assign format_class = 'feature-three-up' %}
+        {% elsif section.settings.format_select == "two" %}
+            {% assign format_class = 'feature-two-up' %}
+        {% endif %}
+        <div class="shop-feature-row {{ format_class }}">
+            {% for block in section.blocks %}
+                    <a href="{{ block.settings.slide_url }}" class="feature-row-item" >
+                        <div class="feature-image-wrapper">
+                            {% assign image_mobile = block.settings.image_small_url %}
+                            <picture>
+                              <source srcset="{{ block.settings.image_url | image_url: width: 300, format: 'webp' }}" type="image/webp">
+                              <img src="{{ block.settings.image_url | img_url: '20x' }}" data-src="{{ block.settings.image_url | img_url: '600x600' }}" data-sizes="auto" alt="{{ block.settings.slide_title }}" class="feature-item-image lazyload{% if image_mobile != blank %} hidden-xsmall{% endif %}" />
+                            </picture>
+                            {% if image_mobile != blank %}
+                              <picture>
+                                <source srcset="{{ image_mobile | image_url: width: 100, format: 'webp' }}" type="image/webp">
+                                <img src="{{ image_mobile | img_url: '1x1' }}" data-src="{{ image_mobile | img_url: '48x48' }}" data-sizes="auto" alt class="feature-item-image lazyload hidden-xsmall-up" />
+                              </picture>
+                            {% endif %}
+                        </div>
+                        <h5 class="feature-item-title">{{block.settings.slide_title}}</h5>
+                    </a>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endunless%}
+
+
+{% schema %}
+{
+    "name": "LP Shop By Feature",
+    "class": "sec-lp-shop-by-feature",
+    "max_blocks": 16,
+    "settings": [
+        {
+            "type": "text",
+            "id": "header",
+            "label": "Header"
+        },
+        {
+            "type": "radio",
+            "id": "format_select",
+            "label": "Column Format",
+            "options": [
+                { "value": "two", "label": "Two Up" },
+                { "value": "three", "label": "Three Up" },
+                { "value": "four", "label": "Four Up" }
+            ],
+            "default": "three",
+            "info": "Number of columns used in grid"
+        }
+    ],
+    "blocks": [
+	  {
+	    "type": "feature-item",
+	    "name": "Product Tile",
+	    "settings": [
+		    {
+		      "type": "image_picker",
+		      "id": "image_url",
+		      "label": "Image",
+              "info": "Upload at 280px 280px"
+		    },
+            {
+              "type": "image_picker",
+              "id": "image_small_url",
+              "label": "Image Mobile",
+              "info": "Upload at 48px 48px"
+            },
+            {
+                "type": "text",
+                "id": "slide_title",
+                "label": "Title"
+            },
+            {
+                "type": "url",
+                "id": "slide_url",
+                "label": "Link"
+            }
+	    ]
+	  }
+    ],
+    "presets": [
+        {
+            "name": "LP Shop By Feature",
+            "category": "Landing Page"
+        }
+    ],
+    "templates": ["page"]
+}
+{% endschema %}

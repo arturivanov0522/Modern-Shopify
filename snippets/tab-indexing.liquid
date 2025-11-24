@@ -1,0 +1,63 @@
+<script>
+
+  //Force tab index on item that loads dynamically after page loads
+  function forceFacetTab() {
+    let facets=document.querySelectorAll('.klaviyo-close-form');
+    for(let i=0;i<facets.length;i++) {
+      facets[i].setAttribute('title', 'close form');
+
+    }
+
+    let svg=document.querySelectorAll('.klaviyo-close-form svg');
+    for(let i=0;i<svg.length;i++) {
+      svg[i].removeAttribute('role');
+      svg[i].removeAttribute('aria-labelledby');
+    }
+  }
+
+  function forceFacetTab2() {
+    let facets=document.querySelectorAll('.osano-cm-dialog__close');
+    for(let i=0;i<facets.length;i++) {
+      facets[i].setAttribute('title', 'Close this dialog');
+
+    }
+    let svg=document.querySelectorAll('.osano-cm-window__dialog svg, .osano-cm-window__widget svg');
+    for(let i=0;i<svg.length;i++) {
+      svg[i].removeAttribute('role');
+      svg[i].removeAttribute('aria-labelledby');
+    }
+  }
+
+  var MaxTime=15000;
+  var totalTime=0;
+  function IntervalSearchK() {
+    if(document.getElementsByClassName('osano-cm-dialog__close').length>0) {
+      forceFacetTab2();
+    }
+
+    if(document.getElementsByClassName('klaviyo-close-form').length>0) {
+      forceFacetTab();
+    } else if(totalTime<MaxTime) {
+      setTimeout(IntervalSearchK, 10);
+      totalTime+=10;
+    }
+  }
+  IntervalSearchK();
+
+
+  function keyToClick() {
+    let newfocusableElems=document.querySelectorAll('a, [tabindex="0"], button:not([disabled]), textarea:not([disabled]), input[type="text"]:not([disabled]), input[type="radio"]:not([disabled]), input[type="checkbox"]:not([disabled]), select:not([disabled])');
+
+    for(let i=0;i<newfocusableElems.length;i++) {
+      newfocusableElems[i].addEventListener('keydown', (e) => {
+        if(e.key=="Enter") {
+          e.target.click();
+          //OR e.currentTarget.click();
+        }
+      })
+    }
+  }
+
+  keyToClick();
+
+</script>

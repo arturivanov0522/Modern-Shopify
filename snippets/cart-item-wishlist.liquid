@@ -1,0 +1,163 @@
+<div class="cart-swym-wishlist-container">
+<div class="cart-swym-wishlist">
+	<div class="cart__title h4">Wishlist</div>
+	<div id="wishlist-items" class="grid grid-flex wishlist-items-slider hide"></div>
+	<div class="swym-wishlist-login hide">
+		<div class="swym-wishlist-login__text"><span>To see your wishlist items please</span> <a href="/account/login?checkout_url=/cart" class="accounts-textlink">Login</a></div>
+	  <a href="/" onclick='history.back();' class="btn btn--primary btn--continue-shopping">Continue Shopping</a>
+	</div>
+	<script type="text/javascript">
+	window.addEventListener('DOMContentLoaded', function(){
+	  // product card markup
+	  const product_card_template = document.querySelector('[data-product-card]');
+	  const login_wrapper = document.querySelector('.cart-swym-wishlist .swym-wishlist-login');
+	  var productTileMarkup = product_card_template.innerHTML;
+	  function swymCallbackFn(){
+	  	if ( !window._swat.platform.isLoggedIn() ) {
+	  		login_wrapper.classList.remove('hide');
+	  		return;
+	  	}
+	  	login_wrapper ? login_wrapper.parentNode.removeChild(login_wrapper) : 0;
+	    var wishlistItemsContainer = document.getElementById("wishlist-items");
+	    wishlistItemsContainer.classList.remove('hide');
+	    if(wishlistItemsContainer){
+	      window._swat.fetch(function(wishlistProducts) {
+	      	var length = wishlistProducts.length;
+	      	var i = 0;
+	      	wishlistProducts = length > 12 ? wishlistProducts.slice(0, 12) : wishlistProducts;
+	      	length = length > 12 ? 12 : length;
+	      	wishlistProducts.forEach(product =>{
+	      		window._swat.fetchProductForItem(product, function(item){
+		      		i++;
+		      		let product = item.listItem;
+		      		product.hasCompareOrice = false;
+		      		if( item.variantDetail.op && item.variantDetail.op != null ){
+		      			product.hasCompareOrice = true;
+		      			product.op = item.variantDetail.op;
+		      		}
+		      		let tags = item.productDetail.tags;
+		      		tags.forEach(t => {
+		      			if (t.indexOf('Brand:') != -1 ) {
+		      				product.pbr = t.split(':').slice(-1)[0];
+		      			}
+		      			if (t.indexOf('Label:') != -1 ) {
+		      				product.label = t.split(':').slice(-1)[0];
+		      			}
+		      			if (t.indexOf('Definition:') != -1 ) {
+		      				product.definition = t.split(':').slice(-1)[0];
+		      			}
+		      		});
+		      		product.available = item.variantDetail.available;
+
+	            product.isInCart = _swat.platform.isInDeviceCart(product.epi);
+	            var renderedProductTile = SwymUtils.renderTemplateString(productTileMarkup, product);
+							wishlistItemsContainer.insertAdjacentHTML( 'beforeend', renderedProductTile );
+
+							if( i == length && i > 0){
+		      			initWishlistSlider();
+		      			attachClickListeners();
+		      		}
+		      	});
+	      	})
+	      });
+	    } else {
+    	}
+	  }
+
+	  function initWishlistSlider(){
+
+  		const event = document.createEvent('HTMLEvents');
+			event.initEvent('initWishlistSlider', false, true);
+			// Dispatch the event.
+			window.dispatchEvent(event);
+	  }
+
+	  function attachClickListeners(){
+	  	const wishlistATC = document.querySelectorAll('.btn-wisthlist-atc');
+	  	wishlistATC.forEach( atc => {
+	  		atc.addEventListener('click', (e) => {
+	  			e.preventDefault();
+			    var productId = e.target.getAttribute("data-product-id");
+			    var variantId = e.target.getAttribute("data-variant-id");
+			    var du = e.target.getAttribute("data-url");
+			     e.target.innerHTML = "Adding..";
+			     window._swat.replayAddToCart(
+			       {empi: productId, du: du},
+			       variantId,
+			       function() {
+			         e.target.innerHTML = "Added to cart";
+			         window.location.reload();
+			       },
+			       function(e) {
+			         console.log(e);
+			       }
+			     );
+	  		})
+	  	})
+	  }
+
+	  if(!window.SwymCallbacks){
+	    window.SwymCallbacks = [];
+	  }
+	  window.SwymCallbacks.push(swymCallbackFn);
+	  
+	
+	});
+	</script>
+	<script type="application/json" data-product-card id="data-product-card">
+	{% raw %}
+	<div class="grid__item grid-3">
+	<div class="product-card collection-slide" productid="{{empi}}" data-url="{{du}}" data-variant-id="{{epi}}">
+		<div class="product-card__label">
+			{{#hasCompareOrice}}<span class="label label--sale">Sale</span>{{/hasCompareOrice}}
+			{{^hasCompareOrice}}
+				{{#label}}
+      	<span class="label label--on-sale">{{label}}</span>
+      	{{/label}}
+      {{/hasCompareOrice}}
+    </div>
+	  <a class="product-card__image" 
+	    href="{{du}}"
+	    data-primary-image="{{iu}}" data-expand="-200">
+	    <div class="responsive-image__wrapper ">
+	      <img class="featured-image responsive-image__image lazyload"
+	        src="{{iu}}"
+	        data-src="{{iu}}"
+	        data-aspectratio="1"
+	        data-sizes="auto"
+	        tabindex="-1"
+	        alt="{{dt}}">
+	    </div>
+	  </a>
+	  <div class="product-info">
+	  	{{#pbr}}
+	  	<p class="product-card__brand">{{pbr}}</p>
+	  	{{/pbr}}
+	  	<h3 class="product-card__title">
+	  		<a href="{{du}}">{{dt}}</a>
+	  	</h3>
+	  	{{#definition}}
+	  	<p class="product-card__sale-treatment">
+  		{{ definition }}
+  		</p>
+  		{{/definition}}
+	  	<p class="product-card__price">
+	  		<span{{#hasCompareOrice}} class="sale-price"{{/hasCompareOrice}}>
+	  		{{#hasCompareOrice}}${{pr}} <s>${{op}}</s>{{/hasCompareOrice}}
+	  		{{^hasCompareOrice}}${{pr}}{{/hasCompareOrice}}
+	  		</span>
+	    </p>
+	  </div>
+	  <a href="#" data-product-id="{{empi}}" data-url="{{du}}" data-variant-id="{{epi}}" class="btn btn--primary btn-wisthlist-atc{{^available}} disabled{{/available}}">
+	  	{{#available}}
+				{{#isInCart}}Added to cart{{/isInCart}}
+				{{^isInCart}}Add to cart{{/isInCart}}
+			{{/available}}
+			{{^available}}{% endraw %}{{ 'products.product.sold_out' | t }}{% raw %}{{/available}}
+		</a>
+	</div>
+	</div>
+	{% endraw %}
+	</script>
+</div>
+</div>

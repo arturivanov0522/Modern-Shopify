@@ -1,0 +1,15 @@
+{%- render 'cart-drawer', is_b2b: section.settings.show_b2b_price -%}
+
+{% schema %}
+  {
+    "name": "Cart Drawer",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "show_b2b_price",
+        "label": "Show B2B pricing?",
+        "default": false
+      }
+    ]
+  }
+{% endschema %}

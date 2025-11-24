@@ -1,0 +1,88 @@
+
+{% unless section.blocks.size != 2 %}
+<section class="section-wrapper">
+    <div class="inner-section-wrapper inner-section-wrapper--border-top vert-pad-lg">
+        <div class="half-page-ads">
+            
+            {% for block in section.blocks %}
+                <div class="half-page-item">
+                    <div class="item-image-wrap">
+                      <picture>
+                        <source srcset="{{ block.settings.item_image | image_url: width: 1000, format: 'webp' }}" type="image/webp">
+                        <img class="item-image lazyload" src="{{ block.settings.item_image | img_url: '20x', format: 'pjpg' }}" data-src="{{ block.settings.item_image | img_url: '600x' }}" data-sizes="auto" alt="{{ block.settings.item_title }}" />
+                      </picture>
+                    </div>
+                    <div class="item-content">
+                        <h4 class="page-header intro-header">{{ block.settings.item_title }}</h4>
+                        <div class="item-content-body">{{ block.settings.item_body }}</div>
+                        <div class="button-center-align">  
+                            <div class="button-align-wrapper">   
+                                <a class="btn btn--primary button-style-lg button" href="{{ block.settings.btn_url }}" >
+                                    {{ block.settings.btn_text }} <span class="sr-only"> about {{ block.settings.item_title }}</span> 
+                                </a>
+                            </div>  
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+            
+        </div>
+    </div>
+</section>
+{% endunless%}
+
+
+{% schema %}
+{
+    "name": "LP Half Page ADs",
+    "settings": [
+        {
+            "type": "text",
+            "id": "header",
+            "label": "Header"
+        }
+    ],
+    "blocks": [
+	  {
+	    "type": "half-page",
+	    "name": "Half Page ADs",
+	    "settings": [
+		    {
+		      "type": "image_picker",
+		      "id": "item_image",
+		      "label": "Image",
+              "info": "Upload at 580px 400px"
+		    },
+            {
+                "type": "text",
+                "id": "item_title",
+                "label": "Title"
+            },
+            {
+                "type": "richtext",
+                "id": "item_body",
+                "label": "Body Copy"
+            },
+            {
+                "type": "text",
+                "id": "btn_text",
+                "label": "Button Text",
+                "default": "Read More"
+            },
+            {
+                "type": "url",
+                "id": "btn_url",
+                "label": "Link"
+            }
+	    ]
+	  }
+    ],
+    "presets": [
+        {
+            "name": "LP Half Page ADs",
+            "category": "Landing Page"
+        }
+    ],
+    "templates": ["page"]
+}
+{% endschema %}

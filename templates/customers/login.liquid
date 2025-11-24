@@ -1,0 +1,175 @@
+{% comment %}
+<div class="form-success hide" data-reset-success>
+    {{ 'customer.recover_password.success' | t }}
+    {{ form.errors | default_errors }}
+</div>
+{% endcomment %}
+
+<section class="accounts-page-login">
+    <div class="accounts-page-wrapper{% if shop.checkout.guest_login %} double-columns{% endif %}" data-login-form>
+
+      <div class="accounts-column">
+        <div class="column-wrapper">
+          <div class="accounts-form-wrapper">
+            {% form 'customer_login', class: 'data-validate-form' %}
+              <div class="accounts-form-info-wrap">
+                <!-- <h1>{{ 'customer.login.title' | t }}</h1> -->
+                <div class="form-success hide reset-form-success-message" data-reset-success>
+                    {{ 'customer.recover_password.success' | t }}
+                </div>
+                <h1 class="accounts-header">{{ 'customer.login.sign_in' | t }}</h1>
+                {% if settings.b2b_login_link and settings.b2b_login_url != blank %}
+                  <p>{{ 'customer.login.b2b_login' | t }} <a href="{{ settings.b2b_login_url }}">{{ 'customer.login.sign_in_here' | t }}</a></p>
+                {% endif %}
+                {{ form.errors | default_errors }}
+              </div>
+
+              <div class="form-group">
+                <label for="CustomerEmail" class="accounts-form-label">
+                  {{ 'customer.login.email' | t }}:
+                </label>
+                <input
+                  type="email"
+                  name="customer[email]"
+                  id="CustomerEmail"
+                  class="{% if form.errors contains 'email' %}input-error{% endif %} form-control accounts-form-field"
+                  placeholder="{{ 'customer.login.email' | t }}"
+                  spellcheck="false"
+                  autocomplete="off"
+                  autocapitalize="off"
+                  required
+                  autofocus
+                >
+              </div>
+
+              {% if form.password_needed %}
+                <div class="form-group">
+                  <label for="CustomerPassword" class="accounts-form-label">{{ 'customer.login.password' | t }}:</label>
+                  <input
+                    type="password"
+                    name="customer[password]"
+                    id="CustomerPassword"
+                    class="{% if form.errors contains 'password' %}input-error{% endif %} form-control accounts-form-field"
+                    placeholder="{{ 'customer.login.password' | t }}"
+                    required 
+                    data-pristine-minlength="10"
+                  >
+              {% endif %}
+              </div>
+              <input type="submit" class="button accounts-submit-btn" value="{{ 'customer.login.sign_in' | t }}">
+
+              <!-- <a href="/" class="accounts-textlink">{{ 'customer.login.cancel' | t }}</a> -->
+
+              {% if form.password_needed %}
+                <!-- <a class="accounts-textlink" href="/account/login#recover" data-recover-toggle>{{ 'customer.login.forgot_password' | t }}</a> -->
+                <a class="accounts-textlink" href="#recover" data-recover-toggle>FORGOT PASSWORD</a>
+              {% endif %}
+            {% endform %}
+
+            <div class="signup-box" style="">
+              <p class="accounts-subheader">Don't have an account yet?</p>
+              <a class="" href="/account/register">Create an account</a>
+            </div>
+
+            <style>
+              .signup-box {
+                display:flex;
+                align-items:center;
+                justify-content: center;
+                background: #e1e1e1;
+                padding: 10px 5px;
+                margin-top: 25px;
+              }
+              .signup-box p {
+                margin: 0;
+                color: #252525;
+              }
+              .signup-box a {
+                display: inline-block;
+                margin-left: 10px;
+                color: #252525;
+                text-decoration: underline;
+              }
+              .signup-box a:hover {
+                color: #368090;
+              }
+            </style>
+
+
+          </div>
+        </div>
+      </div>
+
+      {% if shop.checkout.guest_login %}
+        <div class="accounts-column guest-border">
+          <div class="column-wrapper">
+            <div class="accounts-guest">
+              <h1 class="accounts-header">Continue as Guest</h1>
+              <p class="accounts-subheader subhead-margin-40">Don’t want to sign up? No problem.</p>
+              {% form 'guest_login' %}
+                <input type="submit" class="button accounts-submit-btn" value="CONTINUE TO CHECKOUT">
+              {% endform %}
+            </div>
+          </div>
+        </div>
+      {% endif %}
+    </div>
+
+
+
+
+
+    <div class="accounts-page-wrapper hide" data-recover-form>
+      <div class="accounts-column">
+        <div class="column-wrapper">
+          <div class="accounts-form-wrapper">
+            {% form 'recover_customer_password', class: 'data-validate-form' %}
+              <div class="single-column-wrapper mobile-account-spacing">
+                <div class="accounts-form-info-wrap">
+                  <h1 class="accounts-header">Reset Password</h1>
+                  <p class="accounts-subheader">Please enter your email address below. You will receive a link to reset your password.</p>
+                  {% comment %}<h2>{{ 'customer.recover_password.title' | t }}</h2>
+                  <p>{{ 'customer.recover_password.subtext' | t }}</p>{% endcomment %}
+                  {{ form.errors | default_errors }}
+                </div>
+
+                  {% if form.posted_successfully? %}
+                      <span class="hide" data-form-state></span>
+                  {% endif %}
+                  <div class="form-group">
+                  <label for="RecoverEmail" class="accounts-form-label">
+                      {{ 'customer.recover_password.email' | t }}:
+                  </label>
+                  <input type="email"
+                      name="email"
+                      id="RecoverEmail"
+                      class="form-control accounts-form-field"
+                      placeholder="{{ 'customer.recover_password.email' | t }}"
+                      spellcheck="false"
+                      autocomplete="off"
+                      autocapitalize="off"
+                      required>
+                  </div>
+                  <input type="submit" class="button accounts-submit-btn" value="{{ 'customer.recover_password.submit' | t }}">
+
+                  <!-- <button type="button" data-recover-toggle>
+                      {{ 'customer.recover_password.cancel' | t }}
+                  </button> -->
+                  <a class="accounts-textlink" href="#" data-recover-toggle>CANCEL</a>
+              </div>
+            {% endform %}
+          </div>
+        </div>
+      </div>
+    </div>
+    {% comment %}
+        {% if shop.checkout.guest_login %}
+            <h2>{{ 'customer.login.guest_title' | t }}</h2>
+
+            {% form 'guest_login' %}
+              <input type="submit" class="button" value="{{ 'customer.login.guest_continue' | t }}">
+            {% endform %}
+        {% endif %}
+    </div>
+    {% endcomment %}
+</section>

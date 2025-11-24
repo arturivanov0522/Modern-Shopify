@@ -1,0 +1,71 @@
+{% comment %} 
+TODO: Merge, or create snippet for markup and render it for all
+faq-accordion-one
+faq-accordion-two
+faq-accordion-three {% endcomment %}
+
+<div class="accordion__section">
+    <h2 class="accordion__section-header help__faqs-title">{{ section.settings.page_header }}</h2>
+    <div class="accordion__section-wrapper accordion">
+        {% for block in section.blocks %}
+            <div class="accordion__panel">
+                <div class="accordion__title accordion__title--faq-details">
+                    <span class="pdp-details__title">{{ block.settings.section_title }}</span>
+                </div>
+                <div class="accordion__content">
+                    <div class="faq-accordion-content">
+                        <div class="details-content">
+                            {{ block.settings.section_content }}
+                            {% if block.settings.section_link != blank %}
+                            <a href="{{ block.settings.section_link }}" class="read-more-btn faqs-read-more-btn">{{ block.settings.section_link_title }}</a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+
+{% schema %}
+  {
+    "name": "FAQs Section Two",
+    "settings": [
+      {
+        "type": "text",
+        "id": "page_header",
+        "label": "Page Header",
+        "default": "Shipping"
+      }
+    ],
+    "blocks": [
+      {
+        "type": "accordion_section_two",
+	    "name": "Accordion Section Two",
+        "settings": [
+            {
+                "type": "text",
+                "id": "section_title",
+                "label": "Section Title"
+            },
+            {
+                "type": "richtext",
+                "id": "section_content",
+                "label": "Section Content"
+            },
+            {
+                "type": "url",
+                "id": "section_link",
+                "label": "Section Link"
+            },
+            {
+                "type": "text",
+                "id": "section_link_title",
+                "label": "Link Title",
+                "default": "READ MORE"
+            }
+        ]
+      }
+    ]
+  }
+{% endschema %}

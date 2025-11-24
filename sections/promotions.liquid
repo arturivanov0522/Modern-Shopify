@@ -1,0 +1,86 @@
+{{ 'announcement.css' | asset_url | stylesheet_tag }}
+
+{% if section.blocks.size > 0 %}
+{% if section.settings.home_page_only == false or template.name == 'index' %}
+<section id="section-promotion" data-section-id="{{ section.id }}" data-section-type="promotion-bar">
+  <div class="promotionBar gradient color-{{ section.settings.background_color }}">
+  	{% for block in section.blocks %}
+  		{%- if block.settings.text != blank and block.settings.enable -%}
+			<div class="promotionBar__Wrapper">
+				{% unless block.settings.link != blank and block.settings.text contains '</a>' %}
+					<a href="{{ block.settings.link }}">
+				{% endunless %}
+					{{ block.settings.text }}
+				{% unless block.settings.link != blank and block.settings.text contains '</a>' %}
+					</a>
+				{% endunless %}
+			</div>
+		{%- endif -%}
+		{% unless forloop.last == true %}
+			<span class="promotionBar__divide">|</span>
+		{% endunless %}
+  	{% endfor %}
+  </div>
+</section>
+<style>
+{% if section.settings.bar_color != blank %}
+.promotionBar__Wrapper a,
+.promotionBar__Wrapper p, 
+.promotionBar__divide{
+  color: {{ section.settings.bar_color }};
+}
+{% endif %}
+</style>
+
+{% endif %}
+{% endif %}
+{% schema %}
+{
+  "name": "Promotions",
+  "max_blocks": 3,
+  "settings": [
+  	{
+      "type": "header",
+      "content": "Promotions"
+    },
+    {
+      "type": "checkbox",
+      "id": "home_page_only",
+      "label": "Show on home page only",
+      "default": false
+    },
+    {
+      "type": "color_scheme",
+      "id": "background_color",
+      "label": "Promotions Background Color",
+      "default": "accent-1"
+    }
+  ],
+  "blocks": [
+	  {
+	    "type": "promotion",
+	    "name": "Promotion",
+	    "settings": [
+	    	{
+	        "type": "checkbox",
+	        "id": "enable",
+	        "label": "Show promotion",
+	        "default": true
+	      },
+		    {
+	        "type": "richtext",
+	        "id": "text",
+	        "label": "promotion text",
+	        "default": "<p>promotion</p>"
+	      },
+	      {
+	        "type": "url",
+	        "id": "link",
+	        "label": "promotion link",
+	        "info": "Optional"
+	      }
+	    ]
+	  }
+  ]
+}
+{% endschema %}

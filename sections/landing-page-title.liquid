@@ -1,0 +1,19 @@
+<h1 class="help__faqs-header">{{ section.settings.page_header }}</h1>
+
+
+
+
+
+{% schema %}
+  {
+    "name": "Page Title",
+    "settings": [
+      {
+        "type": "text",
+        "id": "page_header",
+        "label": "Page Header",
+        "default": "Help & FAQ"
+      }
+    ]
+  }
+{% endschema %}

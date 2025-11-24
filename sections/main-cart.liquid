@@ -1,0 +1,365 @@
+<section data-section-id="{{ section.id }}" data-section-type="cart">
+  <div class="container">
+    <div class="cart-wrapper{% if cart.item_count == 0 %} cart--empty center{% endif %}">
+
+      {% if cart.item_count != 0 %}
+        <form action="/cart" method="post" novalidate class="cart-form">
+          <!-- HC Adjusting content heading on checkout page 27 may '22 -->
+          <div class="grid grid-flex">
+            <div class="grid__item grid-12 grid-sm-12">
+              <div class="cart__header">
+                <div class="hc-mobile-checkout">
+                  <button type="submit" name="checkout" class="btn btn--primary btn--checkout"><span>Continue to</span>Checkout</button>
+                </div>
+                <h1 class="cart__title h4">{{ 'cart.general.title' | t }}</h1>
+                {% render 'cart-badges' %}
+              </div>
+            </div>
+          </div>
+          <div class="grid grid-flex">
+            <div class="grid__item grid-8 grid-sm-12">
+              <div class="cart-content">
+                <div class="cart-content__header">
+                  <span>{{ cart.item_count }} Items</span>
+                  <span></span>
+                  <span>Shipping</span>
+                  <span>Price</span>
+                  <span>Quantity</span>
+                </div>
+                {% assign shipping_total = 0 %}
+                {% for item in cart.items %}
+                  {% assign on_sale = false %}
+                  {% if item.product.tags contains 'On Sale' %}
+                    {% assign on_sale = true %}
+                  {% endif %}
+                  {% assign ship_date_text = blank %}
+                  {% capture shipping_price %}{{ item.product.metafields.duoplane.shipping_cost | times: 100 }}{% endcapture %}
+                  {% capture shipping_price %}{{ shipping_price | times: item.quantity }}{% endcapture %}
+                  {% capture shipping_total %}{{ shipping_total | plus: shipping_price }}{% endcapture %}
+                  {% capture brand %}{{ item.product.metafields.duoplane.brand | strip }}{% endcapture %}
+                  {% capture brand_url %}{{ brand | replace: '+', 'and' | replace: '.', '-' | replace: ' ', '-' | replace: '&', 'and' | replace: "'", "-" | replace: ':', '-' | downcase | strip }}{% endcapture %}
+
+                  {% comment %} setting up stock notes and lead time {% endcomment %}
+                  {% assign stock_notes = item.variant.metafields.variant_shipping.stock_notes %}
+                  {% assign backorder_date = item.variant.metafields.variant_shipping.backorder_date %}
+                  {% assign ship_date_begin = item.variant.metafields.variant_shipping.ship_date_begin | plus: 0 %}
+                  {% assign ship_date_end = item.variant.metafields.variant_shipping.ship_date_end | plus: 0 %}
+            
+                  {% include 'shipping-day-logic', product: item.product %}
+                  {% include 'backorder-date-logic' %}
+      
+                  <div class="cart-item">
+                    <div class="cart-item__image-wrapper">
+                      <a href="{{ item.url | within: collections.all }}">
+                        <div class="responsive-image__wrapper" style="padding-top:100%;">
+                          <img
+                            class="responsive-image__image lazyload"
+                            src="{{ item | img_url: '80x80' }}"
+                            data-src="{{ item | img_url: '240x240' }}"
+                            data-aspectratio="1"
+                            data-sizes="auto"
+                            alt="{{ item.title | escape }}"
+                          >
+                        </div>
+                      </a>
+                    </div>
+                    <div class="cart-item__meta">
+                        <a href="{{ item.url | within: collections.all }}"
+                            class="cart-item__title">{{ item.product.title }}</a>
+                        {% if brand != blank %}
+                            <p class="cart-item__brand">By {{ brand }}</p>
+                        {% endif %}
+                        {% unless item.product.has_only_default_variant %}
+                            <div class="cart-item-options-wrapper">
+                                {% for option in item.options_with_values %}
+                                    <p class="cart-item__option"><span
+                                                class="cart-item__option-name">{{ option.name }}:</span><span
+                                                class="cart-item__option-value">{{ option.value }}</span>
+                                    </p>
+                                {% endfor %}
+                            </div>
+                        {% endunless %}
+                    </div>
+                    <div class="cart-item__shipping">
+                        {% if shipping_price != "0" %}
+                            {{ shipping_price | money }}
+                        {% else %}
+                            Free
+                        {% endif %}
+                    </div>
+                      
+                    {% if section.settings.show_b2b_price %}
+                      {% assign b2b_price = item.price %}
+                      {% assign retail_price_string = item.variant.metafields.b2b_data.retail_price %}
+                      {% assign retail_compare_at_price_string = item.variant.metafields.b2b_data.retail_compare_at %}
+                      {% assign retail_price_split = retail_price_string | split: '.' %}
+                      {% assign retail_compare_at_price_split = retail_compare_at_price_string | split: '.' %}
+
+                      {% if retail_price_split[1].size == 1 %}
+                        {% assign retail_price = item.variant.metafields.b2b_data.retail_price | remove: '.' | append: '0' | times: 1 %}
+                      {% else %}
+                        {% assign retail_price = item.variant.metafields.b2b_data.retail_price | remove: '.' | times: 1 %}
+                      {% endif %}
+
+                      {% if retail_compare_at_price_split[1].size == 1 %}
+                        {% assign retail_compare_at_price = item.variant.metafields.b2b_data.retail_compare_at | remove: '.' | append: '0' | times: 1 %}
+                      {% else %}
+                        {% assign retail_compare_at_price = item.variant.metafields.b2b_data.retail_compare_at | remove: '.' | times: 1 %}
+                      {% endif %}
+                      
+                      <div class="cart-item__price{% if b2b_price < retail_price and on_sale or b2b_price < retail_compare_at_price and on_sale %} cart-item__price--sale{% elsif b2b_price == retail_price and retail_compare_at_price > b2b_price and on_sale %} cart-item__price--sale{% else %} {% endif %} hidden-mobile">
+                        {% if item.price < retail_price %}
+                          {% if on_sale %}
+                            {% if retail_compare_at_price and retail_compare_at_price > b2b_price %}
+                              <span class="red">{{ item.price | money }}</span>
+                              <s>{{ retail_compare_at_price | money }}</s>
+                            {% else %}
+                              {{ item.price | money }}
+                              <s>{{ retail_price | money }}</s>
+                            {% endif %}
+                          {% else %}
+                            {{ item.price | money }}
+                            <s>{{ retail_price | money }}</s>
+                          {% endif %}
+                        {% elsif item.price == retail_price %}
+                          {% if on_sale %}
+                            {% if retail_compare_at_price and retail_compare_at_price > b2b_price %}
+                              {{ item.price | money }}
+                              <s>{{ retail_compare_at_price | money }}</s>
+                            {% else %}
+                              {{ item.price | money }}
+                            {% endif %}
+                          {% else %}
+                            {{ item.price | money }}
+                          {% endif %}
+                        {% elsif item.price > retail_price %}
+                          {% if on_sale %}
+                            {% if retail_compare_at_price and retail_compare_at_price > item.price %}
+                              <span class="red">{{ item.price | money }}</span>
+                              <s>{{ retail_compare_at_price | money }}</s>
+                            {% elsif retail_compare_at_price == item.price %}
+                              {{ item.price | money }}
+                            {% else %}
+                              {{ item.price | money }}
+                              <s>{{ retail_price | money }}</s>
+                            {% endif %}
+                          {% else %}
+                            {{ item.price | money }}
+                          {% endif %}
+                        {% else %}
+                          {{ item.price | money }}
+                        {% endif %}
+                      </div>
+
+                    {% else %}
+
+                      <div class="cart-item__price{% if item.original_price != item.price or item.price < item.variant.compare_at_price %} cart-item__price--sale{% endif %} hidden-mobile">
+                        {% if item.original_price != item.price or item.price < item.variant.compare_at_price %}
+                          <span class="visually-hidden">{{ 'cart.label.discounted_price' | t }}</span>
+                          {{ item.final_price | money }}
+                          <span class="visually-hidden">{{ 'cart.label.original_price' | t }}</span>
+                          {% if item.original_price != item.price %}
+                              <s>{{ item.price | money }}</s>
+                          {% else %}
+                              <s>{{ item.variant.compare_at_price | money }}</s>
+                          {% endif %}
+                        {% else %}
+                          {{ item.price | money }}
+                        {% endif %}
+                      </div>
+
+                    {% endif %}
+
+                    <div class="cart-item__action">
+                        <div class="quantity__input-wrapper cart-quantity__input-wrapper">
+                            <button class="js--qty-adjuster js--add">{% render 'icon-chevron-up' %}
+                                <span class="visually-hidden">Increase item quantity by one</span>
+                            </button>
+                            <input class="quantity__input cart-quantity__input js--qty-num"
+                                    type="number" name="updates[]"
+                                    oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*?)\..*/g, '$1');"
+                                    id="updates_{{ item.key }}" value="{{ item.quantity }}"
+                                    data-value="{{ item.quantity }}" min="0"
+                                    {% unless item.variant.inventory_management == blank or item.variant.inventory_policy == 'continue' %}max="{{ item.variant.inventory_quantity }}"{% endunless %}
+                                    aria-label="{{ 'cart.general.item_quantity' | t }}">
+                            <button class="js--qty-adjuster js--minus">{% render 'icon-chevron-down' %}
+                                <span class="visually-hidden">Reduce item quantity by one</span>
+                            </button>
+                        </div>
+                        <a class="cart-item__remove hidden-desktop"
+                            href="/cart/change?line={{ forloop.index }}&amp;quantity=0">{{ 'cart.general.remove' | t }}</a>
+                        <div class="cart-item__price{% if item.original_price != item.price %} cart-item__price--sale{% endif %} hidden-desktop">
+                            {% if item.original_price != item.price %}
+                                <span class="visually-hidden">{{ 'cart.label.discounted_price' | t }}</span>
+                                {{ item.price | money }}
+                                <span class="visually-hidden">{{ 'cart.label.original_price' | t }}</span>
+                                <s>{{ item.original_price | money }}</s>
+                            {% else %}
+                                {{ item.price | money }}
+                            {% endif %}
+                        </div>
+                    </div>
+                  </div>
+
+                  <div class="cart-item cart-item--actions">
+                    <div>
+                      <a class="cart-item__remove hidden-mobile" href="/cart/change?line={{ forloop.index }}&amp;quantity=0">{{ 'cart.general.remove' | t }}</a>
+                    </div>
+                    <div id="misc-notes-container">
+                      {% if item.product.tags contains "2M Warehouse: Open Box" %}
+                        <div class="cart-item__openbox">
+                          <b>All Open Box Sales are Final.</b>
+                        </div>
+                      {% endif %}
+<div class="cart-item__ship_notes">
+  <span class="cart-item__stock-notes">
+    {%- for property in item.properties -%}
+          {%- assign property_first_char = property.first | slice: 0 -%}
+          {%- if property.last != blank and property_first_char != '_' -%}
+            {%- if property.first contains 'VENDOR Promise Date' or property.first contains 'Shipping Time' -%}
+              {{ property.last }}
+            {%- endif -%}
+          {%- endif -%}
+    {%- endfor -%}
+  </span>
+</div>
+                    </div>
+                  </div>
+                {% endfor %}
+              </div>
+              {% include 'reviews-testimonials-widget' %}
+              {% if settings.cart_notes_enable %}
+                <div class="cart__notes">
+                  <label for="CartSpecialInstructions">{{ 'cart.general.note' | t }}</label>
+                  <textarea name="note" id="CartSpecialInstructions" placeholder="{{ 'cart.general.note_placeholder' | t }}">{{ cart.note }}</textarea>
+                </div>
+              {% endif %}
+            </div>
+            <div class="grid__item grid-4 grid-sm-12">
+              <div class="cart-summary">
+                <h2 class="cart-summary__title">Order Summary</h2>
+                <div class="cart-summary-row">
+                  <label>Subtotal </label><span id="fc-subtotal-price-value">{{ cart.original_total_price | money }}</span>
+                </div>
+                <div class="cart-summary-row cart__shipping">
+                  <label>Shipping </label>
+                  <span class="fc-order-detail-shipping">
+                    {% if shipping_total != "0" %}
+                      {{ shipping_total | money_with_currency }}
+                    {% else %}
+                      Free
+                    {% endif %}
+                  </span>
+                </div>
+                <div class="cart-summary-row">
+                    <label>Taxes<sup>*</sup> </label><span>——</span>
+                </div>
+                <div class="cart-summary-row cart__total">
+                    {% assign total_price = cart.total_price | plus: shipping_total %}
+                    <label>Total </label><span
+                            id="fc-total-price-value">{{ total_price | money }}</span>
+                </div>
+                {% if cart.total_discounts > 0 %}
+                    <div class="cart-summary-row cart__savings">
+                        <label>{{ 'cart.general.savings' | t }}</label>
+                        <span class="cart__savings-amount">{{ cart.total_discounts | money }}</span>
+                    </div>
+                {% endif %}
+                <div class="cart-checkout-action">
+                    <input type="hidden" name="update" value="{{ 'cart.general.update' | t }}">
+                    <button type="submit" name="checkout" class="btn btn--primary btn--checkout"><span>Continue to</span>
+                        Checkout
+                    </button>
+                </div>
+                {% if additional_checkout_buttons %}
+                    <div class="additional-checkout-header"><span>Or</span></div>
+                    <div class="cart_paypal" id="addtl-payment-buttons" role="group">
+                        {{ content_for_additional_checkout_buttons }}
+                    </div>
+                {% endif %}
+                <div class="cart__disclaimer">
+                    <p>Shipping & taxes calculated at checkout</p>
+                </div>
+              </div>
+                {% if section.blocks.size > 0 and section.settings.enable_block_content %}
+                    <div class="cart__additional-contents">
+                        {% for block in section.blocks %}
+                            <div class="accordion">
+                                <div class="accordion__panel{% if forloop.first %} accordion__panel--active{% endif %}">
+                                    <div class="accordion__title accordion__title--faq-details">
+                                        <span class="pdp-details__title">{{ block.settings.title }}</span>
+                                    </div>
+                                    <div class="accordion__content">
+                                        {{ block.settings.text }}
+                                    </div>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+
+            </div>
+          </div>
+        </form>
+      {% comment %}Cart empty{% endcomment %}
+      {% else %}
+        <div class="cart__header">
+            <h1 class="cart__title h4">{{ 'cart.general.title' | t }}</h1>
+        </div>
+        <div class="cart-content">
+            <div class="cart-empty__text">There are no items in your cart.</div>
+            <a href="/" onclick='history.back();' class="btn btn--primary btn--continue-shopping">Continue
+                Shopping</a>
+        </div>
+      {% endif %}
+
+      {% if settings.ss_enable %}
+          <script type="searchspring/personalized-recommendations" profile="24-cart-cross-sell">
+              options= { title : "You May Also Like" };
+          </script>
+          <script type="searchspring/personalized-recommendations" profile="24-cart-session">
+            options= { title : "Recommended For You" };
+        </script>
+      {% endif %}
+
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Cart additional content",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enable_block_content",
+      "label": "Enable blocks content",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_b2b_price",
+      "label": "Show B2B pricing?",
+      "default": false
+    }
+  ],
+  "blocks": [
+    {
+      "type": "accordion-content",
+      "name": "Accordion Content",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Heading"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Text"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

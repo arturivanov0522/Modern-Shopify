@@ -1,0 +1,86 @@
+{%- if customer -%}
+	{% capture ss_shopper_config %} 
+		shopper = { id: "{{ customer.id }}" };
+	{% endcapture %}
+{%- endif -%}
+
+{% assign ss_defer_config = ' defer' %}
+{%- if collection.handle and template contains 'collection' -%}
+	{% assign ss_defer_config = '' %}
+	{%- if collection.handle != settings.ss_collection_handle -%}
+		{% capture ss_collection_config %} 
+			collection = { id: "{{ collection.id }}", name: "{{ collection.title | replace: '"', '&quot;' }}", handle: "{{ collection.handle }}" };
+		{% endcapture %}
+	{%- endif -%}	
+{%- endif -%}
+
+{%- if current_tags -%}
+	{% capture ss_tags_config %}
+		tags = "{{ current_tags | join: '|' | replace: '"', '&quot;' }}";
+	{% endcapture %}
+{%- endif -%}
+
+{%- if template -%}
+	{% capture ss_template_config %}
+		template = "{{ template }}";
+	{% endcapture -%}
+{%- endif -%}
+
+{% capture ss_money_config %}
+	format = "{{ shop.money_format }}";
+{% endcapture %}
+
+{%- if collection.metafields['global']['product-per-row'] -%}
+	{% capture ss_row_config %} perRow="{{ collection.metafields['global']['product-per-row'] }}"{% endcapture %}
+{%- endif -%}
+
+{%- if collection.metafields.custom.displayed_sub_categories -%}
+  {%- if collection.metafields.custom.displayed_sub_categories_2 -%}
+	{% capture ss_categories_config %} categories="{{ collection.metafields.custom.displayed_sub_categories.value | concat: collection.metafields.custom.displayed_sub_categories_2.value | join: "|" }}"{% endcapture %}
+  {%- else -%}
+    {% capture ss_categories_config %} categories="{{ collection.metafields.custom.displayed_sub_categories.value | join: "|" }}"{% endcapture %}
+  {%- endif -%}
+{%- endif -%}
+
+
+{% comment %}Searchspring Script{% endcomment %}
+<script src="https://snapui.searchspring.io/{{ settings.ss_site_id }}/bundle.js" id="searchspring-context"{{ ss_defer_config }}>
+	{{ ss_shopper_config }}{{ ss_collection_config }}{{ ss_tags_config }}{{ ss_template_config }}{{ ss_money_config }}{{ ss_row_config }}{{ ss_categories_config }}
+</script>
+
+{% comment %} SS scrollRestoration is not functioning properly. Override it. {% endcomment %}
+<script>
+  // Disable browser scrollRestoration
+  if ('scrollRestoration' in history) {
+    history.scrollRestoration = 'manual';
+  }
+  (function($){
+    // Before leaving a PLP store the current scroll position and the current collection
+    var currentCollection = "{{ collection.handle }}";
+    console.log(currentCollection);
+    $( window ).on( "beforeunload", function() {
+      if($('body').hasClass('template-collection')){
+        localStorage.setItem("collectionPos", window.pageYOffset);
+        localStorage.setItem("returnCollection", currentCollection);
+      }
+    });
+    $( window ).on( "load", function() {
+      // Delete the stored scroll position if you've left the PLP/PDP
+      if(!$('body').hasClass('template-product') && !$('body').hasClass('template-collection')){
+        localStorage.removeItem("collectionPos");
+        localStorage.removeItem("returnCollection");
+      }
+      // If navigating back to the previous PLP from the PDP scroll to stored position
+      if($('body').hasClass('template-collection')){
+        if(localStorage.getItem('collectionPos') && localStorage.getItem('returnCollection') == currentCollection){
+          setTimeout(function(){
+            $('html, body').scrollTop(localStorage.getItem("collectionPos"))
+          }, 400);
+        } else {
+          localStorage.removeItem("collectionPos");
+          localStorage.removeItem("returnCollection");
+        }
+      }
+    });
+  })(jQuery); 
+</script>  

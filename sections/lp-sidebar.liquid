@@ -1,0 +1,70 @@
+{% if section.blocks.size > 0 %}
+<nav class="lp-menu-sidebar">
+	<div class="lp-menu-sidebar__inner">
+		{% for block in section.blocks %}
+			{% if linklists[block.settings.menu].links.size > 0 %}
+			<div class="lp-menu-container">
+				{% assign menu = block.settings.menu %}
+				{% if linklists[menu].title != blank or block.settings.menu_title != blank %}
+					<h3 class="lp-menu__title">
+						{% if block.settings.menu_title_url != blank %}
+						<a href="{{ block.settings.menu_title_url }}">
+						{% endif %}
+							{% if block.settings.menu_title != blank %}
+								{{ block.settings.menu_title }}
+							{% elsif linklists[menu].title != blank %}
+								{{ linklists[menu].title }}
+							{% endif %}
+						{% if block.settings.menu_title_url != blank %}
+						</a>
+						{% endif %}
+					</h3>
+				{% endif %}
+				<ul class="lp-menu__list">
+				{% for link in linklists[menu].links %}
+				  <li class="lp-menu__item"><a href="{{ link.url }}" class="lp-menu__link{% if link.active %} lp-menu__link--active{% endif %}">{{ link.title }}</a></li>
+				{% endfor %}
+				</ul>
+			</div>
+			{% endif %} 
+		{% endfor %}
+	</div>
+</nav>
+{% else %}
+<style>
+	.lp-sidebar{display: none;}.lp-content{width: 100%;padding-left: 20px;}
+</style>
+{% endif %}
+{% schema %}
+{
+  "name": "LP Page Sidebar",
+  "class": "lp-sidebar-section",
+  "max_blocks": 4,
+  "settings": [
+  ],
+  "blocks": [
+	  {
+	    "type": "sidebar-menu",
+	    "name": "Menu",
+	    "settings": [
+	    	{
+            "type": "text",
+            "id": "menu_title",
+            "label": "Menu title"
+        },
+        {
+            "type": "url",
+            "id": "menu_title_url",
+            "label": "Custom menu title url"
+        },
+		    {
+		      "type": "link_list",
+		      "id": "menu",
+		      "label": "Menu"
+		    }
+	    ]
+	  }
+  ],
+  "templates": ["page"]
+}
+{% endschema %}

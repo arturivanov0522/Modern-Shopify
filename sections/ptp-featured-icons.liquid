@@ -1,0 +1,57 @@
+<div class="container">
+  <div class="grid grid-flex ptp-featured-icon-container">
+  {% for block in section.blocks %}
+    <div class="grid__item grid-2 grid-md-6 grid-sm-6">
+      {% if block.settings.image != blank or block.settings.svg_image != blank %}
+        {% assign image_url = block.settings.image | img_url: '300x300' %}
+        {% assign small_image_url = block.settings.image | img_url: '20x20' %}
+        {% if block.settings.svg_image != blank %}
+          {% assign image_url = block.settings.svg_image %}
+          {% assign small_image_url = image_url %}
+        {% endif %}
+        <div class="ptp-icon">
+          <div class="ptp-icon__image">
+            <picture>
+              <source srcset="{{ block.settings.image | image_url: width: 320, format: 'webp' }}" type="image/webp">
+              <img {% unless block.settings.svg_image != blank %}src="{{ small_image_url }}" data-src="{{ image_url }}" data-sizes="auto"{% else %}data-src="{{ image_url }}"{% endunless %} alt="{% if block.settings.text != blank %}{{ block.settings.text }}{% else %}{% endif %}" class="lazyload" />
+            </picture>
+          </div>
+        </div>
+      {% endif %}
+    </div>
+  {% endfor %}
+  </div>
+</div>
+{% schema %}
+{
+  "name": "Ptp Featured icons",
+  "class": "ptp-section ptp-section--featured-icons",
+  "max_blocks": 8,
+  "settings": [],
+  "blocks": [
+    {
+      "type": "icon",
+      "name": "Icon",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image",
+          "info": "Upload at 180x180"
+        },
+        {
+          "type": "url",
+          "id": "svg_image",
+          "label": "SVG Icon URL",
+          "info": "Upload your SVG in the admin and copy the hosted URL here"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Alt text"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

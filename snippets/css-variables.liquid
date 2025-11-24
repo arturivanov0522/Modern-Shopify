@@ -1,0 +1,98 @@
+<style>
+
+  {{ settings.font_heading | font_face }}
+  {{ settings.font_body | font_face }}
+
+  {%- assign font_body_semibold = settings.font_body | font_modify: 'weight', '600' -%}
+  {%- assign font_body_italic = settings.font_body | font_modify: 'style', 'italic' -%}
+
+  {{ font_body_bold | font_face }}
+  {{ font_body_bold_italic | font_face }}
+
+  {%- assign font_body_bold = settings.font_body | font_modify: 'weight', 'bolder' -%}
+  {%- assign font_body_bold_italic = font_body_bold | font_modify: 'style', 'italic' -%}
+
+  {{ font_body_bold | font_face }}
+  {{ font_body_semibold | font_face }}
+  {{ font_body_italic | font_face }}
+  {{ font_body_bold_italic | font_face }}
+
+  @font-face {
+    font-family: "Brandon Grotesque";
+    font-style: normal;
+    font-weight: normal;
+    src: url({{ 'BrandonGrotesque.woff2' | asset_url }}) format("woff2"),
+         url({{ 'BrandonGrotesque.woff' | asset_url }}) format("woff");
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "Brandon Grotesque";
+    font-style: italic;
+    font-weight: normal;
+    src: url({{ 'BrandonGrotesque-italic.woff2' | asset_url }}) format("woff2"),
+         url({{ 'BrandonGrotesque-italic.woff' | asset_url }}) format("woff");
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "Brandon Grotesque";
+    font-style: normal;
+    font-weight: 500;
+    src: url({{ 'BrandonGrotesque-Medium.woff2' | asset_url }}) format("woff2"),
+         url({{ 'BrandonGrotesque-Medium.woff' | asset_url }}) format("woff");
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "Brandon Grotesque";
+    font-style: italic;
+    font-weight: 500;
+    src: url({{ 'BrandonGrotesque-MediumItalic.woff2' | asset_url }}) format("woff2"),
+         url({{ 'BrandonGrotesque-MediumItalic.woff' | asset_url }}) format("woff");
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "Brandon Grotesque";
+    font-style: normal;
+    font-weight: bold;
+    src: url({{ 'BrandonGrotesque-Bold.woff2' | asset_url }}) format("woff2"),
+         url({{ 'BrandonGrotesque-Bold.woff' | asset_url }}) format("woff");
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "Brandon Grotesque";
+    font-style: italic;
+    font-weight: bold;
+    src: url({{ 'BrandonGrotesque-Bolditalic.woff2' | asset_url }}) format("woff2"),
+         url({{ 'BrandonGrotesque-Bolditalic.woff' | asset_url }}) format("woff");
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: miller-banner;
+    font-style: normal;
+    font-weight: normal;
+    src:  url('https://cdn.shopify.com/s/files/1/0265/0083/files/miller-banner.woff2') format("woff2"), 
+          url('https://cdn.shopify.com/s/files/1/0265/0083/files/miller-banner.woff') format("woff");
+    font-display: swap;
+  }
+
+  :root {
+    --color-main-background: {{ settings.color_main_bg }};
+    --color-checkout-button: {{ settings.checkout_button_color }};
+    --color-checkout-button-focus: #493843;
+  }
+
+    :root {
+    --color-accent: {{ settings.color_accent }};
+    --color-body-text: {{ settings.color_body_text }};
+    --color-main-background: {{ settings.color_main_bg }};
+    --color-border: {{ settings.color_body_text | color_lighten: 50 }};
+
+    --font-heading: {{ settings.font_heading.family }}, {{ settings.font_heading.fallback_families }};
+    --font-body: {{ settings.font_body.family }}, {{ settings.font_body.fallback_families }};
+    --font-body-weight: {{ settings.font_body.weight }};
+    --font-body-style: {{ settings.font_body.style }};
+    --font-body-bold-weight: {{ font_body_bold.weight | default: 'bold' }};
+    --color-checkout-button: {{ settings.checkout_button_color }};
+    --color-checkout-button-focus: #493843;
+  }
+</style>

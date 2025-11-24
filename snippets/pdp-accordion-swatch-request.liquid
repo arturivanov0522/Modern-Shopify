@@ -1,0 +1,278 @@
+{% comment %} Swatch Request 6/04/19 {% endcomment %}
+{% if product.tags contains "Swatch Request" %}{% assign swatch_request = true %}{% endif %}
+{% if swatch_request == true %}
+  {% comment %} Swatch Request Form {% endcomment %}
+  <div id="js-swatch-anchor" style="display: none;">
+  
+    <div class="modal-overlay"></div>
+
+    <div class="modal-wrap">
+      {% comment %}BEGIN SWATCH CODE{% endcomment %}
+      <META HTTP-EQUIV="Content-type" CONTENT="text/html; charset=UTF-8">
+      <script src="https://www.google.com/recaptcha/api.js"></script>
+      <script>
+      function timestamp() { var response = document.getElementById("g-recaptcha-response"); 
+                            if (response == null || response.value.trim() == "") {
+                              var elems = JSON.parse(document.getElementsByName("captcha_settings")[0].value);
+                              elems["ts"] = JSON.stringify(new Date().getTime());
+                              document.getElementsByName("captcha_settings")[0].value = JSON.stringify(elems); 
+                            } } setInterval(timestamp, 500); 
+      </script>
+      
+      <span class="btn-close" tabindex="0">{% render 'icon-close' %}</span>
+      <h4> Request Swatches </h4>
+
+      <div class="swatch_form_copy">
+        Complimentary swatches are available for this product. Please fill out the form below to request up to five swatches.
+        If you have any questions, please contact us at <a href="tel:(888) 222-4410">(888) 222-4410</a>
+      </div>
+
+      <div class="sample-form-container" id="pdp-swatch-request-form">
+        <form name="pdp_swatch_request" id="contact_swatch_request" action="https://webto.salesforce.com/servlet/servlet.WebToLead?encoding=UTF-8" method="POST">
+          <input type="hidden" name="oid" value="00Do0000000KndR">
+          <input type="hidden" name="retURL" value="{{ product.url }}">
+          <input type="hidden" name='captcha_settings' value='{"keyname":"Swatch2Modern","fallback":"true","orgId":"00Do0000000KndR","ts":""}'>
+          
+        <div class="swatch_req_fieldgroup">
+          <div class="swatch_req_fieldgroup--field-label swatchreq-infofield swatchreq-field">
+            <label for="first_name" class="visually-hidden">First name</label>
+            <input tabindex="0" class="styled__input fieldgroup--input" id="first_name" name="first_name" placeholder="First name" type="text" required autofocus>
+          </div>
+      
+          <div class="swatch_req_fieldgroup--field-label swatchreq-infofield swatchreq-field">
+            <label for="last_name" class="visually-hidden">Last name</label>
+            <input tabindex="0" class="styled__input fieldgroup--input" id="last_name" name="last_name" placeholder="Last name" type="text" required>
+          </div>
+          <div class="swatch_req_fieldgroup--field-label swatchreq-infofield swatchreq-field">
+            <label for="email" class="visually-hidden"> Email</label>
+            <input tabindex="0" class="styled__input fieldgroup--input" id="email" name="email" spellcheck="false" placeholder="Email" type="email" required>
+          </div>
+      
+        </div>
+
+        <div class="swatch_req_fieldgroup">
+        
+          <div class="swatch_req_fieldgroup--field-label swatchreq-infofield swatchreq-field">
+            <label for="phone" class="visually-hidden">Phone</label>
+            <input onchange="this.value = phoneFormat(this.value)" tabindex="0" class="styled__input fieldgroup--input" id="phone" name="phone" placeholder="Phone" type="tel" pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" required>
+          </div>
+
+          <div class="swatch_req_fieldgroup--field-label swatchreq-infofield swatchreq-field">
+            <label for="00No0000008X836" class="visually-hidden">Comany</label>
+            <input tabindex="0" class="styled__input fieldgroup--input" id="00No0000008X836" name="00No0000008X836" placeholder="Company" type="text">
+          </div>
+      
+          <div class="swatch_req_fieldgroup--field-label swatchreq-infofield swatchreq-field">
+            <label for="street" class="visually-hidden"> Street </label>
+            <input tabindex="0" class="styled__input fieldgroup--input" id="street" name="street" placeholder="Address" type="text" required>
+          </div>
+        </div>
+        <div class="swatch_req_fieldgroup">
+          <div class="swatch_req_fieldgroup--field-label swatchreq-infofield swatchreq-field">
+            <label for="city" class="visually-hidden">City</label>
+            <input tabindex="0" class="styled__input fieldgroup--input" id="city" name="city" placeholder="City" type="text" required>
+          </div>
+
+          <div class="swatch_req_fieldgroup--field-label swatchreq-infofield swatchreq-field">
+            <label for="state_code" class="visually-hidden">State code</label>
+            <select tabindex="0" class="styled__input fieldgroup--input custom__input--select" id="state_code" name="state_code" class="swatchreq-selection" required>
+              <option value="">Select State</option>
+              <option value="AL">AL</option>
+              <option value="AK">AK</option>
+              <option value="AR">AR</option>
+              <option value="AZ">AZ</option>
+              <option value="CA">CA</option>
+              <option value="CO">CO</option>
+              <option value="CT">CT</option>
+              <option value="DC">DC</option>
+              <option value="DE">DE</option>
+              <option value="FL">FL</option>
+              <option value="GA">GA</option>
+              <option value="HI">HI</option>
+              <option value="IA">IA</option>
+              <option value="ID">ID</option>
+              <option value="IL">IL</option>
+              <option value="IN">IN</option>
+              <option value="KS">KS</option>
+              <option value="KY">KY</option>
+              <option value="LA">LA</option>
+              <option value="MA">MA</option>
+              <option value="MD">MD</option>
+              <option value="ME">ME</option>
+              <option value="MI">MI</option>
+              <option value="MN">MN</option>
+              <option value="MO">MO</option>
+              <option value="MS">MS</option>
+              <option value="MT">MT</option>
+              <option value="NC">NC</option>
+              <option value="NE">NE</option>
+              <option value="NH">NH</option>
+              <option value="NJ">NJ</option>
+              <option value="NM">NM</option>
+              <option value="NV">NV</option>
+              <option value="NY">NY</option>
+              <option value="ND">ND</option>
+              <option value="OH">OH</option>
+              <option value="OK">OK</option>
+              <option value="OR">OR</option>
+              <option value="PA">PA</option>
+              <option value="RI">RI</option>
+              <option value="SC">SC</option>
+              <option value="SD">SD</option>
+              <option value="TN">TN</option>
+              <option value="TX">TX</option>
+              <option value="UT">UT</option>
+              <option value="VT">VT</option>
+              <option value="VA">VA</option>
+              <option value="WA">WA</option>
+              <option value="WI">WI</option>
+              <option value="WV">WV</option>
+              <option value="WY">WY</option>
+            </select>
+          </div>
+          <div class="swatch_req_fieldgroup--field-label swatchreq-infofield swatchreq-field">
+            <label for="zip" class="visually-hidden">Zip</label>
+            <input tabindex="0" class="styled__input fieldgroup--input" id="zip" name="zip" placeholder="Zip Code" inputmode="numeric" pattern="^(?(^00000(|-0000))|(\d{5}(|-\d{4})))$" required>
+          </div>
+        </div>
+
+        <input type="hidden" id="country_code" name="country_code" value="US" />
+    
+          <div class="swatch_req_fieldgroup swatchreq-field swatchreq-chooseswatch">
+            <fieldset class="swatches-container">
+              <legend>Please choose your samples:</legend>
+              <div class="swatch_well--grid">
+                {% for product_option in product.options_with_values %}  
+                  {% comment %}{{ product_option }}{% endcomment %}      
+                  {% if product_option.position == 1 %}
+                    {% for value in product_option.values %}
+                
+                      {% capture option_value %}{{ value | downcase | replace: '_', '-' | replace: ',', '-'| replace: ' ', '-' | replace: '(', '-' | replace: ')', '-' | replace: '&', '-' | replace: '"', '-' | replace: "'", "-" | replace: "/", "-" | replace: ':', '-' | replace: '.', '-' | replace: '$', '-' }}{% endcapture %}
+                      {% capture option_image_file_name %}{{ option_label }}-{{ option_value }}.{% endcapture %}                                   
+          
+                      {% assign images = product.media | where: "media_type", "image" %}
+                      {% for image in images %}
+                          {% if image.src contains option_image_file_name %}
+                              {% capture option_image_swatch %}{{ image | img_url: '43x43', crop: 'center', format: 'pjpg' }}{% endcapture %}
+                              {% capture option_image_viewer %}{{ image | img_url: '420x420', format: 'pjpg' }}{% endcapture %}
+                              {% capture option_image_modal %}{{ image | img_url: '800x800', format: 'pjpg' }}{% endcapture %}
+                              {% capture image_check %}{{ image.src }}{% endcapture %}
+                          {% endif %}
+
+                          {%comment %} Extra consideration for products ending with a special character. Not ideal. Team shouldn't let titles end with spec char.{% endcomment %}
+                          {% capture filenamecheck %}{{ option_image_file_name }}jpg{% endcapture %}
+                          {% if filenamecheck contains '-.jpg' %}
+                              {% capture option_image_file_name %}{{ filenamecheck | remove: '-.jpg' | append: '.' }}{% endcapture %}
+                          {% endif %}
+                      {% endfor %}
+          
+                      {% if image_check contains option_image_file_name %}
+                        <label class="swatchreq-selection" id="{{ value | handleize }}" tabindex="0">
+                          <input type="checkbox" class="check chooseswatch_color swatch_checkbox" for="{{ value | handleize }}"
+                            data-variant-name="{{ value }}" name="sample_color {{ value | handleize }}" multiple tabindex="-1" />
+                          <div class="checkbox"></div>
+                          <span class="swatch_name">{{ value }}</span>
+                          <img class="swatch_thumb" alt="Sample color {{ value }}" src="{{ option_image_swatch }}"  alt="{{ product.title | escape }}"/>
+                        </label>
+                      {% endif %}
+                    {% endfor %}
+                  {% endif %}
+                {% endfor %}
+              </div>
+            </fieldset>
+          </div>
+          
+          
+          <div class="swatch_req_fieldgroup" style="display: none;">
+            <div class="swatch_req_fieldgroup--field-label swatch_req_fieldgroup--field-label--full-width swatchreq-field field_text_area">
+              <label class="fieldgroup--label" for="user_comments">Comments:</label>
+              <textarea class="styled__input fieldgroup--input" id="user_comments" tabindex="0" name="user_comments" rows="5" cols="50"></textarea>
+            </div>
+          </div>
+
+          <input type="hidden" id="description" name="description" value="" />
+          
+          <div class="field_hidden" style="display:none;">
+            <label for="lead_source">Swatch Request</label>
+            <input id="00No0000009N0sN" name="00No0000009N0sN" type="text" value="{{ product.title | escape}}" aria-label="product title" />
+            <input id="00No0000009N0sS" name="00No0000009N0sS" type="text" value="{{ canonical_url }}" aria-label="canonical url" />
+            <input id="lead_source" name="lead_source" id="lead_source" type="text" value="Swatch Request" aria-label="Swatch Request" />
+            <input type="hidden" id="recordType" name="recordType" value="012o0000000kVvh" />
+            <input type="hidden" id="00N1J00000FLupq" name="00N1J00000FLupq" value="">{% comment %}GCLID{% endcomment %}
+          </div>
+          <label class="hide" for="g-recaptcha-response">recaptcha response</label>
+          
+          <div class="swatch_req_captcha g-recaptcha" data-sitekey="6Lf4TKEUAAAAAJQtrLkZroLG8TvkyTyj4DTpJg05" data-callback="callback"></div>
+          
+          <button class="swatch_req_submit btn btn--primary disabled" tabindex="0" name="submit" type="submit" id="submit-swatchreq" data-submit="...Sending" disabled>
+            Request Swatches
+          </button>
+          
+          <div id="thank-you-swatch-form" style="display:none;">
+            <h3>Thank you.</h3>
+            <p>Your swatch request has been submitted.</p>
+          </div>
+        </form>
+      </div>
+    </div>
+
+  </div>
+
+<style>
+  button.disabled {
+    pointer-events: none;
+    opacity: .5;
+  }
+  #thank-you-swatch-form {
+    text-align: center;
+    font-size: 16px;
+    margin-top: 25px;
+  }
+  #thank-you-swatch-form h3 {
+    font-family: Brandon Grotesque, sans-serif;
+    font-size: 20px;
+    line-height: 24px;
+    margin: 0 0 5px 0;
+  }
+  #thank-you-swatch-form p {
+    font-size: 13px;
+    line-height: 18px;
+  }
+</style>
+
+<script type="text/javascript">
+  var checks = document.querySelectorAll(".check");
+  var max = 5;
+
+  for (var i = 0; i < checks.length; i++)
+    checks[i].onclick = selectiveCheck;
+    //checks[i].onkeydown = keytoClick;
+
+  function selectiveCheck (event) {
+    var checkedChecks = document.querySelectorAll(".check:checked");
+    if (checkedChecks.length >= max + 1)
+      return false;
+  }
+
+  // Captcha status check
+  function callback(){
+    if(grecaptcha.getResponse().length !== 0){
+      $('button').removeClass('disabled').attr('disabled', false);
+    }
+  }
+
+  function phoneFormat(input){
+    if(!input || isNaN(input)) return `enter only numeric values`
+    if(typeof(input) !== 'string') input = input.toString()
+    if(input.length === 10){
+      return input.replace(/(\d{3})(\d{3})(\d{4})/, "$1-$2-$3");
+    } else if(input.length < 10) {
+      return 'enter a 10 digit number'
+    } else if(input.length > 10) {
+      return 'enter a 10 digit number'
+    } else {
+      return 'something went wrong'
+    }
+  }
+</script>
+{% endif %}

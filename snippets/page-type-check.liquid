@@ -1,0 +1,76 @@
+{% comment %}
+===================================================
+IMPORTANT NOTE
+===================================================
+This file must be included early on in theme.liquid
+Many other snippets rely on this snippet!
+{% endcomment %}
+
+{% comment %} Define Page Types we'll check and assign {% endcomment %}
+{% assign site_wishlist = false %} {% comment %} Wishlist {% endcomment %}
+{% assign site_article = false %} {% comment %} Articles {% endcomment %}
+{% assign site_blog = false %} {% comment %} Blog Indexes & Archives {% endcomment %}
+{% assign site_cart = false %} {% comment %} Cart {% endcomment %}
+{% assign site_homepage = false %} {% comment %} Homepage {% endcomment %}
+{% assign site_page = false %} {% comment %} Pages {% endcomment %}
+{% assign site_category = false %} {% comment %} Category PLPs, Tier 2+ {% endcomment %}
+{% assign site_giftcard = false %} {% comment %} Gift Card Page {% endcomment %}
+{% assign site_product = false %} {% comment %} PDP {% endcomment %}
+{% assign site_404 = false %} {% comment %} 404 {% endcomment %}
+{% assign site_account = false %} {% comment %} Any customer account page {% endcomment %}
+{% assign site_search = false %} {% comment %} SearchSpring result pages, see note in logic {% endcomment %}
+
+{% comment %} Determines page we are on using template checks and assigns type {% endcomment %}
+{% if template contains "wishlist" %}
+	{% assign site_wishlist = true %}
+	{% assign page_type = 'site_wishlist' %}
+{% elsif template contains "article" and  template.name == 'article' %}
+	{% assign site_article = true %}
+	{% assign page_type = 'site_article' %}
+{% elsif template contains "blog" and template.name == 'blog' %}
+	{% assign site_blog = true %}
+	{% assign page_type = 'site_blog' %}
+{% elsif template == "cart" %}
+	{% assign site_cart = true %}
+	{% assign page_type = 'site_cart' %}
+{% elsif template contains "collection" %}
+	{% assign site_category = true %}
+	{% assign page_type = 'site_category' %}
+{% elsif template contains "tier-1-category" %}
+	{% assign site_category = true %}
+	{% assign page_type = 'site_category' %}
+{% elsif template contains "page.tier1-" %}
+	{% assign site_category = true %}
+	{% assign page_type = 'site_category' %}
+{% elsif template contains "customers" %}
+	{% assign site_account = true %}
+	{% assign page_type = 'site_account' %}
+{% elsif template contains "account" %}
+	{% assign site_account = true %}
+	{% assign page_type = 'site_account' %}
+{% elsif template contains "page" %}
+	{% assign site_page = true %}
+	{% assign page_type = 'site_page' %}
+{% elsif template == "gift_card" %}
+	{% assign site_giftcard = true %}
+	{% assign page_type = 'site_giftcard' %}
+{% elsif template contains "product" %}
+	{% assign site_product = true %}
+	{% assign page_type = 'site_product' %}
+{% elsif template contains "404" %}
+	{% assign site_404 = true %}
+	{% assign page_type = 'site_404' %}
+{% elsif template == "index" %}
+	{% assign site_homepage = true %}
+	{% assign page_type = 'site_homepage' %}
+{% elsif template contains "list-collections" %} {% comment %} the /collections page {% endcomment %}
+	{% assign site_page = true %}
+    {% assign page_type = 'site_page' %}
+{% elsif template contains "search" %}
+	{% assign site_search = true %}
+	{% assign page_type = 'site_search' %}
+{% else %}
+	{% comment %} All of the above logic should catch all scenarios, so all that is left is SearchSpring's search page. We do this because Shopify has no way to simply grab the page url. You'd have to define it for each template type anyways. {% endcomment %}
+	{% assign site_search = true %}
+	{% assign page_type = 'site_search' %}
+{% endif %}

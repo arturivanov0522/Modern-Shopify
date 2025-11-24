@@ -1,0 +1,163 @@
+{%- if tag == 'GTK:' -%}
+	<li>
+    {%- liquid 
+      if icon == 'Sustainable Brand'
+        render 'icon-sustainable-brand'
+      elsif icon == 'Award Winner'
+        render 'wwli_icon_award_winner'
+      elsif icon == 'Statement Maker'
+        render 'wwli_icon_hidden_gem'
+      elsif icon == 'Cult Find'
+        render 'wwli_icon_sparkle'
+      elsif icon == 'Standout Style'
+        render 'wwli_icon_eye_catching'
+      elsif icon == 'Space Saving'
+        render 'wwli_icon_modular'
+      elsif icon == 'Multifunctional'
+        render 'wwli_icon_fully_assembled'
+      elsif icon == 'Perfect Gift'
+        render 'wwli_icon_gift'
+      elsif icon == 'Mid-Century'
+        render 'wwli_icon_iconic'
+      elsif icon == 'Smart Enabled'
+        render 'wwli_icon_smart_enabled'
+      elsif icon == 'Made in Austria'
+        render 'wwli_icon_austria'
+      elsif icon == 'Made in Europe'
+        render 'wwli_icon_europe'
+      elsif icon == 'Made in France'
+        render 'wwli_icon_france'
+      elsif icon == 'Made in Germany'
+        render 'wwli_icon_germany'
+      elsif icon == 'Made in Italy'
+        render 'wwli_icon_italy'
+      elsif icon == 'Made in Spain'
+        render 'wwli_icon_spain'
+      elsif icon == 'Made in the Netherlands'
+        render 'wwli_icon_netherlands'
+      elsif icon == 'Stain Resistant'
+        render 'wwli_icon_stain_resistant'
+      elsif icon == 'Custom Options'
+        render 'wwli_icon_color'
+      elsif icon == 'Matching Options'
+        render 'wwli_icon_stack'
+      elsif icon == 'One-of-a-Kind'
+        render 'wwli_icon_one_of_a_kind'
+      elsif icon == 'Luxury Designer'
+        render 'wwli_icon_luxury_designer'
+      elsif icon == 'Stackable'
+        render 'wwli_icon_stackable'
+      elsif icon == 'UV Resistant'
+        render 'wwli_icon_uv_resistant'
+      elsif icon == 'USB Chargeable'
+        render 'wwli_icon_usb_chargeable'
+      elsif icon == 'USB Charging Port'
+        render 'wwli_icon_usb_charging_port'
+      elsif icon == 'Certified B Corp'
+        render 'gtk_icon_bcorp'
+      elsif icon == 'Climate Neutral'
+        render 'gtk_icon_climate_neutral'
+      endif
+      
+      echo icon
+    -%}
+
+	</li>
+{%- elsif tag == 'Feature:' -%}
+	<li>
+    {%- liquid 
+
+      if icon == 'Quick Ship'
+        render 'wwli_icon_quick_ship'
+      elsif icon == 'Eco-Friendly'
+        render 'wwli_icon_eco_friendly'
+      elsif icon == 'FSC Certified'
+        render 'wwli_icon_fsc_certified'
+      elsif icon == 'Handmade'
+        render 'wwli_icon_handcrafted'
+      elsif icon == 'Made in USA'
+        render 'wwli_icon_made_in_the_usa'
+      elsif icon == 'Fair Trade'
+        render 'wwli_icon_fair_trade_certified'
+      elsif icon == 'Energy Efficient'
+        render 'wwli_icon_energy_efficient'
+      elsif icon == 'UL Listed'
+        render 'wwli_icon_ul_listed'
+      endif
+      
+      echo icon
+    -%}
+	</li>
+{%- elsif tag == 'Assembly:' -%}
+	<li>
+    {%- liquid 
+      if icon == 'Fully Assembled'
+        render 'wwli_icon_fully_assembled'
+      elsif icon == 'Light Assembly'
+        render 'wwli_icon_some_assembly_required'
+      endif
+      echo icon
+    -%}
+	</li>
+{%- elsif tag == 'Material:' -%}
+	<li>
+    {%- liquid 
+      if icon == 'Recycled Material'
+        render 'wwli_icon_recycled_material'
+      elsif icon == 'Solid Wood'
+        render 'wwli_icon_solid_wood'
+      endif
+      echo icon
+    -%}
+	</li>
+{%- else -%}
+<li>
+  {%- liquid 
+    case icon
+      when 'Best Seller'
+        render 'wwli_icon_limited_edition'
+        echo icon
+      when 'Iconic Design'
+        render 'wwli_icon_iconic_design'
+        echo icon
+      when 'Limited Edition'
+        render 'wwli_icon_limited_edition'
+        echo icon
+      when 'Scandi Style'
+        render 'wwli_icon_scandi_style'
+        echo icon
+      when 'Rechargeable'
+        render 'wwli_icon_rechargeable'
+        echo icon
+      when 'Dimmable'
+        render 'wwli_icon_dimmable'
+        echo icon
+      when 'Indoor/Outdoor'
+        render 'wwli_icon_outdoor_rated'
+        echo icon
+      when 'Portable'
+        render 'wwli_icon_portable'
+        echo icon
+      when 'Damp Rated'
+        render 'wwli_icon_damp_rated'
+        echo icon
+      when 'Wet Rated'
+        render 'wwli_icon_wet_rated'
+        echo icon
+      when 'Vegan'
+        render 'wwli_icon_vegan'
+        echo icon
+      when 'LED Compatible'
+        render 'wwli_icon_led_compatible'
+        echo icon
+      when 'Inside Delivery'
+        render 'wwli_icon_inside_delivery_and_debris_removal'
+        echo icon
+      when 'Warranty Included'
+        render 'wwli_icon_warranty'
+        echo icon
+      
+    endcase
+  -%}
+</li>
+{%- endif -%}

@@ -1,0 +1,101 @@
+{% comment %}
+Logic for PB Data: Fetch and Map PBNO Variant Data
+{% endcomment %}
+
+<script>
+(function() {
+
+  {% comment %} IIFE does the following:
+    1. Defines metafield and price data within this scope only
+    2. Finds the product form
+    3. Adds event listener to the form
+
+    Make sure to REFERENCE DOCUMENTATION for PB Settings before making changes to obfuscation
+    Note that pbFactor and pbModifier need to be USABLE as numbers, but should not be READABLE as plain numbers!
+  {% endcomment %}
+
+  const pbFactor = parseFloat(atob("MC43"));
+  const pbModifier = parseInt(String.fromCharCode(50, 53));
+
+  {% comment %} Get the default variant ID to use for single-variant products {% endcomment %}
+  const defaultVariantId = {{ product.selected_or_first_available_variant.id }};
+
+  {% comment %} Define data for each variant {% endcomment %}
+  const variantData = {
+    {% for variant in product.variants %}
+      "{{ variant.id }}": {
+        "pbno": "{{ variant.metafields.ops_data.pbno | escape }}",
+        "price": {{ variant.price | divided_by: 100.0 }}
+      }
+      {% unless forloop.last %},{% endunless %}
+    {% endfor %}
+  };
+
+  {% comment %} Finds the product form {% endcomment %}
+  const productForm = document.querySelector('form[data-product-form]');
+  
+  if (productForm) {
+    {% comment %} Adds event listener to the form {% endcomment %}
+    productForm.addEventListener('submit', function(event) {
+
+      {% comment %} Determines the variant ID {% endcomment %}
+      let selectedVariantId;
+
+      {% if product.variants.size > 1 %}
+
+        {% comment %} Case: Product has multiple variants so get the selected ID from the URL {% endcomment %}
+        const urlParams = new URLSearchParams(window.location.search);
+        selectedVariantId = urlParams.get('variant');
+
+      {% else %}
+
+        {% comment %} Case: Product has a single variant so use the default ID {% endcomment %}
+        selectedVariantId = defaultVariantId.toString();
+
+      {% endif %}
+
+      let finalPbnoValue = null;
+      
+      if (selectedVariantId) {
+        const selectedVariantData = variantData[selectedVariantId];
+
+        if (selectedVariantData) {
+          const pbnoMetafield = selectedVariantData.pbno;
+
+          {% comment %} Case 1: pbno metafield has a value {% endcomment %}
+          if (pbnoMetafield && pbnoMetafield.trim() !== '') {
+            finalPbnoValue = pbnoMetafield;
+          
+          {% comment %} Case 2: pbno metafield is missing or empty {% endcomment %}
+          } else {
+            const variantValue = selectedVariantData.price;
+            
+            {% comment %} Formats the PB to use with the obfuscated values {% endcomment %}
+            const factoredValue = ((variantValue * pbFactor) * pbModifier).toFixed(2);
+            
+            finalPbnoValue = factoredValue.toString();
+          }
+        }
+      }
+
+      if (finalPbnoValue !== null) {
+        {% comment %} Checks for old input and removes it before populating a new one {% endcomment %}
+        const oldInput = productForm.querySelector('input[name="properties[_pbno]"]');
+        if (oldInput) {
+          oldInput.remove();
+        }
+        const hiddenInput = document.createElement('input');
+        hiddenInput.type = 'hidden';
+        hiddenInput.name = 'properties[_pbno]';
+        hiddenInput.value = finalPbnoValue;
+
+        productForm.appendChild(hiddenInput);
+      } else {
+        {% comment %} Skips {% endcomment %}
+      }
+    });
+  } else {
+    {% comment %} Product Form is not found {% endcomment %}
+  }
+})();
+</script>

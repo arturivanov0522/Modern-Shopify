@@ -1,0 +1,479 @@
+{%- comment -%}
+  This is a required section for the Shopify Theme Store.
+  It is available in the "Header" section in the theme editor.
+
+  Theme Store required settings
+  - Show announcement
+  - Text: message to announce
+  - Link: link of the announcement bar
+
+  Theme Store optional settings
+  - Home page only: only shows on the home page
+{%- endcomment -%}
+
+{{ 'component-cart-drawer.css' | asset_url | stylesheet_tag }}
+{{ 'component-cart.css' | asset_url | stylesheet_tag }}
+{{ 'component-totals.css' | asset_url | stylesheet_tag }}
+{{ 'component-price.css' | asset_url | stylesheet_tag }}
+{{ 'component-discounts.css' | asset_url | stylesheet_tag }}
+{{ 'component-loading-overlay.css' | asset_url | stylesheet_tag }}
+
+<script src="{{ 'cart-drawer.js' | asset_url }}" defer="defer"></script>
+
+<section data-section-id="{{ section.id }}" data-section-type="header" class="site-header gradient color-{{ section.settings.color_scheme }}" role="banner">
+  <header>
+    <div class="container">
+      <div class="site-header-wrapper">
+        <button class="header-menu-button js-mobile-nav-toggle" href="#" data-menu-toggle>
+          <div class="header-menu-button__icon" tabindex="-1">
+            <span class="icon-open">{% render 'icon-hamburger' %}</span>
+            <span class="icon-close">{% render 'icon-close' %}</span>
+            <span class="visually-hidden">Menu</span>
+          </div>
+        </button>
+        {% if template.name == 'index' %}
+        <h1 class="site-header__logo">
+        {% else %}
+        <div class="site-header__logo">
+        {% endif %}
+          <a href="/" class="logo-image {% if section.settings.logo_color_invert %}logo-invert{% endif %}">
+            {% if section.settings.logo != blank %}
+              {% capture image_size %}{{ section.settings.logo_max_width }}x{% endcapture %}
+              {%- assign logo_height = section.settings.logo_max_width | divided_by: section.settings.logo.aspect_ratio -%}
+              <picture>
+                <source srcset="{{ section.settings.logo | image_url: width: 500, format: 'webp' }}" type="image/webp">
+                <img 
+                  width="{{ section.settings.logo_max_width }}"
+                  height="{{logo_height}}"
+                  src="{{ section.settings.logo | img_url: image_size }}"
+                  srcset="{{ section.settings.logo | img_url: image_size }} 1x, {{ section.settings.logo | img_url: image_size, scale: 2 }} 2x"
+                  alt="{{ section.settings.logo.alt | default: shop.name }}"
+                />
+              </picture>
+              {% if template.name == 'index' %}<span class="visually-hidden">{{ shop.name }}</span>{% endif %}
+            {% else %}
+              {{ shop.name }}
+            {% endif %}
+          </a>
+        {% if template.name == 'index' %}
+        </h1>
+        {% else %}
+        </div>
+        {% endif %}
+        <div class="header-shopinfo hidden-mobile">
+          {% comment %}
+          {% if section.settings.shopinfo_title != blank %}
+          <div class="header-shopinfo__title">{{ section.settings.shopinfo_title }}</div>
+          <div class="header-shopinfo__phone"><a href="tel:{{ section.settings.shopinfo_phone }}">{{ section.settings.shopinfo_phone }}</a></div>
+          <div class="header-shopinfo__openhours">{{ section.settings.shopinfo_openhours }}</div>
+          {% endif %}
+          {% endcomment %}
+          <form class="header-search-form" action="/search" method="get" role="search">
+            <label for="Search-{{ section.id }}-mobile" class="label-hidden">
+              {{ 'general.search.placeholder' | t }}
+            </label>
+            {% if settings.ss_enable %}
+              <input type="hidden" name="type" value="product" /> 
+              <input type="search"
+                name="q"
+                id="Search-{{ section.id }}-mobile"
+                class="site-header-search__input suggestions__trigger-js" 
+                value="{{ search.terms | escape }}"
+                placeholder="{{ 'general.search.placeholder' | t }}" 
+                data-icons=".site-header-search__button"
+              >
+            {% else %}
+              <input type="search"
+                name="q"
+                id="Search-{{ section.id }}-mobile"
+                class="site-header-search__input suggestions__trigger-js" 
+                value="{{ search.terms | escape }}"
+                placeholder="{{ 'general.search.placeholder' | t }}"
+                search-input
+                data-drawer=".suggest__drawer"  
+                data-icons=".site-header-search__button"
+              >
+            {% endif %}
+            <button type="submit"{% if settings.ss_enable == false %} search-button{% endif %} search-button class="site-header-search__button">
+              <span search-icon class="search__icon-js search--search-js active">{% render 'icon-search' %}</span>
+              <span search-icon class="search__icon-js search--close-js">{% render 'icon-close' %}</span>
+              <span class="visually-hidden">Search</span>
+            </button>
+          </form>
+        </div>
+        
+        <div class="site-header__actions">
+          <ul class="header-actions">
+            {% comment %}
+            <li class="header-actions__item hidden-mobile">
+              <a href="/search" class="Link js-toggle-search" data-action="toggle-search">{% render 'icon-search' %}<span class="hidden-mobile hidden-tablet">Search</span></a>
+            </li>{% endcomment %}
+            
+            {% if section.settings.show_tradeprogram %}
+              <li class="header-actions__item header-actions__item--trade">
+                <a href="/pages/trade-program" class="Link header-trade-link" title="Trade">
+                  <span>Trade</span> <span class="desktop-trade-text">Login</span>
+                </a>
+              </li>
+            {% endif %}
+            {% if customer.b2b? %}
+              <li class="header-actions__item header-actions__item--design">
+                <a href="/pages/design-services" class="Link header-design-link" title="Design Services">
+                  <span class="desktop-design-text">Design</span> <span>Services</span>
+                </a>
+              </li>
+            {% endif %}
+            {% if section.settings.show_wishlist %}
+              <li class="header-actions__item">
+                <a href="/pages/wishlist" class="Link" title="Wishlist">{% render 'icon-heart' %}</a>
+              </li>
+            {% endif %}
+            {% if shop.customer_accounts_enabled %}
+            <li class="header-actions__item header-actions__item--user">
+              {% if customer %}
+                {% if customer.b2b? %}
+                  <a href="https://shopify.com/2650083/account" class="Link"  title="My Account">{% render 'icon-user' %}</a>
+                {% else %}
+                  <a href="/account" class="Link"  title="My Account">{% render 'icon-user' %}</a>
+                {% endif %}
+              {% else %}
+                <a href="/account/login" class="Link"  title="Sign In">{% render 'icon-user' %}</a>
+              {% endif %}
+            </li>
+            {% endif %}
+
+            <li class="header-actions__item">
+              <a href="{{ routes.cart_url }}" aria-labelledby="Cart" class="Link Link--cart{% if cart.item_count > 0 %} Link--cart-active{% endif %}" id="cart-icon-bubble">
+                {% render 'icon-cart' %}
+                {%- if cart != empty -%}
+                  <div class="cart-count-bubble">
+                    <span class="hidden-mobile hidden-tablet">{% unless cart.item_count == 0 %}({{ cart.item_count }}){% endunless %}</span>
+                  </div>
+                {%- endif -%}
+                <span class="visually-hidden">Cart</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    {% unless settings.ss_enable %}
+      {% include 'search-suggest-drawer' %}
+    {% endunless %}
+    <div class="site-navigation-wrapper">
+        {% render 'header-navigation' %}
+    </div>
+    <div id="header-search" class="site-header-search">
+      <div class="site-header-search__inner">
+        <form action="/search" method="get" role="search" search-form>
+          <!-- <label for="Search-{{ section.id }}" class="label-hidden">
+            {{ 'general.search.placeholder' | t }}
+          </label> -->
+          {% if settings.ss_enable %}
+            <input type="hidden" name="type" value="product" />
+            <input type="search"
+              name="q"
+              id="Search-{{ section.id }}"
+              class="site-header-search__input suggestions__trigger-js" 
+              value="{{ search.terms | escape }}"
+              placeholder="{{ 'general.search.placeholder' | t }}"
+              data-icons=".site-header-search__button" aria-label="search"
+            >
+          {% else %}
+            <input type="search"
+              name="q"
+              id="Search-{{ section.id }}"
+              class="site-header-search__input suggestions__trigger-js" 
+              value="{{ search.terms | escape }}"
+              placeholder="{{ 'general.search.placeholder' | t }}"
+              search-input
+              data-drawer=".suggest__drawer"  
+              data-icons=".site-header-search__button" aria-label="search"
+            >
+          {% endif %}
+          <button type="submit"{% if settings.ss_enable == false %} search-button{% endif %} search-button class="site-header-search__button">
+            <span search-icon class="search__icon-js mobile--search--search-js active">{% render 'icon-search' %}</span>
+            <span search-icon class="search__icon-js mobile--search--close-js ">{% render 'icon-close' %}</span>
+            <span class="visually-hidden">Search</span>
+          </button>
+        </form>
+      </div>
+    </div>
+    <div class="mobile-navigation-wrapper">
+      {% render 'header-navigation-mobile' %}
+    </div>
+  </header>
+</section>
+{% if section.settings.logo != blank %}
+  <style>
+    .logo-image {
+      display: block;
+      max-width: 100%;
+      width: {{ section.settings.logo_max_width }}px;
+    }
+  </style>
+{% endif %}
+
+{% schema %}
+  {
+    "name": "Header",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Header"
+      },
+      {
+      "type": "color_scheme",
+        "id": "color_scheme",
+        "label": "Background",
+        "default": "background-1"
+      },
+      
+      {
+        "type": "checkbox",
+        "id": "logo_color_invert",
+        "label": "Logo color invert when apply background color dark",
+        "default": false
+      },
+      {
+        "type": "image_picker",
+        "id": "logo",
+        "label": "Logo image"
+      },
+      {
+        "type": "range",
+        "id": "logo_max_width",
+        "min": 50,
+        "max": 300,
+        "step": 10,
+        "unit": "px",
+        "label": "Custom logo width",
+        "default": 200 
+      },
+      {
+        "type": "link_list",
+        "id": "menu",
+        "label": "Menu",
+        "default": "main-menu"
+      },
+      {
+        "type": "checkbox",
+        "id": "show_tradeprogram",
+        "label": "Show Trade Program",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "show_wishlist",
+        "label": "Show Wishlist",
+        "default": true
+      }      
+    ],
+    "blocks": [
+      {
+        "type": "menu",
+        "name": "Mega Menu",
+        "settings": [
+          {
+            "type": "header",
+            "content": "Main Menu"
+          },
+          {
+            "type": "text",
+            "id": "title",
+            "label": "Main menu title"
+          },
+          {
+            "type": "checkbox",
+            "id": "use_shop_all",
+            "label": "Use Shop All link?"
+          },
+          {
+            "type": "html",
+            "id": "item_as_heading",
+            "label": "Menu item as heading type",
+            "info": "enter list menu item separate by comma"
+          },
+          {
+            "type": "header",
+            "content": "Menu 1"
+          },
+          {
+            "type": "text",
+            "id": "menu_title1",
+            "label": "Menu 1 Title"
+          },
+          {
+            "type": "checkbox",
+            "id": "hide_menu_title1",
+            "label": "Hide menu title",
+            "default": true
+          },
+          {
+            "type": "link_list",
+            "id": "menu_list1",
+            "label": "Menu 1 Linklist"
+          },
+          {
+            "type": "header",
+            "content": "Menu 2"
+          },
+          {
+            "type": "text",
+            "id": "menu_title2",
+            "label": "Menu 2 Title"
+          },
+          {
+            "type": "checkbox",
+            "id": "hide_menu_title2",
+            "label": "Hide menu title",
+            "default": true
+          },
+          {
+            "type": "link_list",
+            "id": "menu_list2",
+            "label": "Menu 2 Linklist"
+          },
+          {
+            "type": "header",
+            "content": "Menu 3"
+          },
+          {
+            "type": "text",
+            "id": "menu_title3",
+            "label": "Menu 3 Title"
+          },
+          {
+            "type": "checkbox",
+            "id": "hide_menu_title3",
+            "label": "Hide menu title",
+            "default": true
+          },
+          {
+            "type": "link_list",
+            "id": "menu_list3",
+            "label": "Menu 3 Linklist"
+          },
+          {
+            "type": "header",
+            "content": "Menu 4"
+          },
+          {
+            "type": "text",
+            "id": "menu_title4",
+            "label": "Menu 4 Title"
+          },
+          {
+            "type": "checkbox",
+            "id": "hide_menu_title4",
+            "label": "Hide menu title",
+            "default": true
+          },
+          {
+            "type": "link_list",
+            "id": "menu_list4",
+            "label": "Menu 4 Linklist"
+          },
+          {
+            "type": "header",
+            "content": "Menu 5"
+          },
+          {
+            "type": "text",
+            "id": "menu_title5",
+            "label": "Menu 5 Title"
+          },
+          {
+            "type": "checkbox",
+            "id": "hide_menu_title5",
+            "label": "Hide menu title",
+            "default": true
+          },
+          {
+            "type": "link_list",
+            "id": "menu_list5",
+            "label": "Menu 5 Linklist"
+          },
+          {
+            "type": "header",
+            "content": "CTA 1"
+          },
+          {
+            "type": "text",
+            "id": "CTA_title1",
+            "label": "CTA 1 Title"
+          },
+          {
+            "type": "url",
+            "id": "CTA_url1",
+            "label": "CTA 1 URL"
+          },
+          {
+            "type": "image_picker",
+            "id": "CTA_image1",
+            "label": "CTA 1 Image",
+            "info": "Recommended size: 280x180"
+          },
+          {
+            "type": "image_picker",
+            "id": "CTA_image_hvr1",
+            "label": "CTA 1 Hover Image",
+            "info": "Recommended size: 280x180"
+          },
+          {
+            "type": "header",
+            "content": "CTA 2"
+          },
+          {
+            "type": "text",
+            "id": "CTA_title2",
+            "label": "CTA 2 Title"
+          },
+          {
+            "type": "url",
+            "id": "CTA_url2",
+            "label": "CTA 2 URL"
+          },
+          {
+            "type": "image_picker",
+            "id": "CTA_image2",
+            "label": "CTA 2 Image",
+            "info": "Recommended size: 280x180"
+          },
+          {
+            "type": "image_picker",
+            "id": "CTA_image_hvr2",
+            "label": "CTA 2 Hover Image",
+            "info": "Recommended size: 280x180"
+          },
+          {
+            "type": "header",
+            "content": "CTA 3"
+          },
+          {
+            "type": "text",
+            "id": "CTA_title3",
+            "label": "CTA 3 Title"
+          },
+          {
+            "type": "url",
+            "id": "CTA_url3",
+            "label": "CTA 3 URL"
+          },
+          {
+            "type": "image_picker",
+            "id": "CTA_image3",
+            "label": "CTA 3 Image",
+            "info": "Recommended size: 280x180"
+          },
+          {
+            "type": "image_picker",
+            "id": "CTA_image_hvr3",
+            "label": "CTA 3 Hover Image",
+            "info": "Recommended size: 280x180"
+          }
+        ]
+      }
+    ]
+  }
+{% endschema %}

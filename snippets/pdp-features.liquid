@@ -1,0 +1,57 @@
+{% if product.metafields.global.feats_a_title and product.metafields.global.feats_a_copy %}
+<section class="product__details-features">
+	<div class="features-wrap">
+
+    {% if product.metafields.global.feats_section_title != blank %}
+      <h3 class="features-header">
+        {{ product.metafields.global.feats_section_title }}
+      </h3>
+    {% endif %}
+
+    {% if product.metafields.global.feats_a_title != blank or product.metafields.global.feats_a_copy != blank %}
+      <div class="features-col">
+    
+        {% if product.metafields.global.feats_a_title != blank%}
+          <h4 class="features-title">{{ product.metafields.global.feats_a_title }}</h4>
+        {% endif %}
+        {% if product.metafields.global.feats_a_copy != blank%}
+          <p class="features-body">{{ product.metafields.global.feats_a_copy }}</p>
+        {% endif %}
+      </div>
+    {% endif %}
+
+    {% if product.metafields.global.feats_b_title != blank or product.metafields.global.feats_b_copy != blank %}
+      <div class="features-col">
+        {% if product.metafields.global.feats_b_title != blank%}
+          <h4 class="features-title">{{ product.metafields.global.feats_b_title }}</h4>
+        {% endif %}
+        {% if product.metafields.global.feats_b_copy != blank%}
+          <p class="features-body">{{ product.metafields.global.feats_b_copy }}</p>
+        {% endif %}
+      </div>
+    {% endif %}
+
+    {% if product.metafields.global.feats_c_title != blank or product.metafields.global.feats_c_copy != blank %}
+      <div class="features-col">
+        {% if product.metafields.global.feats_c_title != blank%}
+          <h4 class="features-title">{{ product.metafields.global.feats_c_title }}</h4>
+        {% endif %}
+        {% if product.metafields.global.feats_c_copy != blank%}
+          <p class="features-body">{{ product.metafields.global.feats_c_copy }}</p>
+        {% endif %}
+      </div>
+    {% endif %}
+
+    {% if product.metafields.global.feats_d_title != blank or product.metafields.global.feats_d_copy != blank %}
+      <div class="features-col">
+        {% if product.metafields.global.feats_d_title != blank%}
+          <h4 class="features-title">{{ product.metafields.global.feats_d_title }}</h4>
+        {% endif %}
+        {% if product.metafields.global.feats_d_copy != blank%}
+          <p class="features-body">{{ product.metafields.global.feats_d_copy }}</p>
+        {% endif %}
+      </div>
+    {% endif %}
+	</div>
+</section>
+{% endif %}

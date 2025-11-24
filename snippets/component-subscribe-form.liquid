@@ -1,0 +1,41 @@
+{% if section.settings.show_subscribe_form %}
+    <section class="section-subscribe-form">
+        {% if section.settings.form_title != blank %}
+            <h3 class="h4">{{ section.settings.form_title }}</h3>
+        {% endif %}
+        <form id="s_email_signup" class="subscribe__form klaviyo_gdpr_embed_HB4YF5" action="//manage.kmail-lists.com/subscriptions/subscribe" data-ajax-submit="//manage.kmail-lists.com/ajax/subscriptions/subscribe" method="GET" novalidate="novalidate" onsubmit="_gaq.push(['_trackEvent', 'Email Sign Up', 'Form Submit', 'Footer']);">
+            <div class="subscribe-form-container">
+                <input type="hidden" name="g" value="HB4YF5">
+                <input type="hidden" name="$fields" value="$consent">
+                <input type="hidden" name="$list_fields" value="$consent">
+                <input id="k_id_signup"  class="subscribe-form-field" type="email" value="" name="email" aria-label="Email Address" placeholder="Email Address" />
+                <button id="klaviyo_submit_button" type="submit" role="button" aria-label="Klaviyo submit button" class="klaviyo_submit_button btn btn--primary block__heading--block-heading">{{section.settings.form_btn_label}}</button> 
+            </div>
+            <div class="klaviyo_messages">
+                <div class="error_message" style="display:none;"></div>
+                <div class="success_message" style="display:none;"></div>
+            </div>
+        </form>
+    </section>
+    
+    {% assign success_message = section.settings.success_message %}
+    <script type="text/javascript" src="//www.klaviyo.com/media/js/public/klaviyo_subscribe.js"></script>
+    <script type="text/javascript">
+    KlaviyoSubscribe.attachToForms('#s_email_signup', {
+        hide_form_on_success: false,
+        custom_success_message: false,
+        success_message: "{{ success_message }}",
+        extra_properties: {
+        $source: '$embed',
+        $method_type: "Klaviyo Form",
+        $method_id: 'embed',
+        $consent_version: 'Embed default text'
+        },
+        success: function() {
+            setTimeout(function(){ 
+                document.querySelector('.success_message').style.display = "none";
+            }, 3000);
+        }
+    });
+    </script>
+{% endif %}
