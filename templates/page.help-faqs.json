@@ -1,0 +1,162 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "page-sidebar": {
+      "type": "page-sidebar",
+      "blocks": {
+        "738b012c-95a7-4086-ae5d-f76b72545bd9": {
+          "type": "sidebar-menu",
+          "settings": {
+            "menu": "help"
+          }
+        },
+        "8082d934-dffb-4732-923f-4d340f67527b": {
+          "type": "sidebar-menu",
+          "settings": {
+            "menu": "learn-more"
+          }
+        },
+        "b0a2ecbe-f6fa-4b2d-904d-36ed1019f98c": {
+          "type": "sidebar-menu",
+          "settings": {
+            "menu": "professionals"
+          }
+        },
+        "a5a6caad-4c34-4537-b032-3401b88672d1": {
+          "type": "sidebar-menu",
+          "settings": {
+            "menu": "other"
+          }
+        }
+      },
+      "block_order": [
+        "738b012c-95a7-4086-ae5d-f76b72545bd9",
+        "8082d934-dffb-4732-923f-4d340f67527b",
+        "b0a2ecbe-f6fa-4b2d-904d-36ed1019f98c",
+        "a5a6caad-4c34-4537-b032-3401b88672d1"
+      ],
+      "settings": {}
+    },
+    "landing-page-title": {
+      "type": "landing-page-title",
+      "settings": {
+        "page_header": "Help & FAQ"
+      }
+    },
+    "faq-accordion-one": {
+      "type": "faq-accordion-one",
+      "blocks": {
+        "a6c5d1cf-5617-4629-b907-8523409298a5": {
+          "type": "accordion_section_one",
+          "settings": {
+            "section_title": "How Can I Place An Order?",
+            "section_content": "<p><strong>Online Orders</strong></p><p>- New 2Modern customers will have the option of filling out a \"New Customer Registration” form upon checkout.</p><p>- New registration information will be safely saved in our database once the transaction is complete.</p><p>- Returning customers to 2Modern.com will log in as “Returning Customer.”</p><p><strong>Phone Orders</strong></p><p>Phone orders may be placed with our Award-Winning Customer Care team:</p><p>- 1-888-222-4410 (toll free)</p><p>- 1-415-877-1557 (international calls)</p><p>- Monday-Friday 9:00 am - 4:00 pm PST</p>",
+            "section_link": "",
+            "section_link_title": ""
+          }
+        }
+      },
+      "block_order": [
+        "a6c5d1cf-5617-4629-b907-8523409298a5"
+      ],
+      "settings": {
+        "page_header": "Ordering"
+      }
+    },
+    "faq-accordion-two": {
+      "type": "faq-accordion-two",
+      "blocks": {
+        "f312f012-7514-48d8-b122-a807758dd70b": {
+          "type": "accordion_section_two",
+          "settings": {
+            "section_title": "What Types Of Payment Do You Accept?",
+            "section_content": "<p>2Modern currently accepts the following payment methods:</p><p>- VISA, Master Card, Discover, American Express</p><p>- Apple Pay</p><p>- Paypal Express Checkout</p><p>- Easy monthly payments with Affirm</p>",
+            "section_link": "shopify://pages/2modern-design-milk-living-room-giveaway",
+            "section_link_title": ""
+          }
+        },
+        "2984291d-2f75-4a98-a55b-31bb06cd994b": {
+          "type": "accordion_section_two",
+          "settings": {
+            "section_title": "Do You Charge Sales Tax?",
+            "section_content": "<p>2Modern is required by law to charge sales tax on orders within certain states. State and local taxes will be clearly displayed during the checkout process (after you enter your zip code).</p>",
+            "section_link": "",
+            "section_link_title": ""
+          }
+        },
+        "7e64a471-31e1-427d-a7bb-a13ea1bb939d": {
+          "type": "accordion_section_two",
+          "settings": {
+            "section_title": "Do You Offer Price Matching?",
+            "section_content": "<p>2Modern will match the price of identical products offered by select online competitors at a lower price, or we will refund the price difference. Terms and conditions are as follows:</p><p>- Sales to consumers (does not apply to business to business).</p><p>- Price matches may be requested at time of purchase or within 7 days after purchase.</p><p>- If you find a current lower price within 7 days after purchase, please contact <a href=\"https://www.2modern.com/pages/email-customer-service\" title=\"2Modern Customer Care\">2Modern Customer Care</a>. See below for more information.</p>",
+            "section_link": "",
+            "section_link_title": ""
+          }
+        },
+        "86c3fddb-445f-48dd-9f5b-626490eee62a": {
+          "type": "accordion_section_two",
+          "settings": {
+            "section_title": "Are There Any Limitations to the Price Match Guarantee?",
+            "section_content": "<p>- The product must be sold and fulfilled by one of our select online competitors (<a href=\"https://cdn.shopify.com/s/files/1/0265/0083/files/2Modern_Competitor_List.pdf\">listed here</a>) located in the United States who is also a manufacturer’s authorized dealer for the product. Please note, our list of competitors does not include, and our policy does not apply to, showrooms or offline competitors.</p><p>- The price for an item must be listed and valid at the time of price We reserve the right to verify a competitor’s advertised price and the availability of the item. If 2Modern is not able to verify the lower price, we may decline the request.</p><p>- The item must be the identical item, brand name, size, weight, color, quantity and model number. It must be in stock at the time of Price Match.</p><p>- Offers must match the retailer’s primary website and must meet all other price match criteria.</p><p>- Please document the online price by providing a link to the product on the competitor’s website to <a href=\"https://www.2modern.com/pages/email-customer-service\" title=\"2Modern Customer Care\">2Modern Customer Care</a>. Original receipts or packing slips are required for price adjustments after purchase.</p><p>- This Price Match policy does not apply to products shipped outside of the continental United States.</p><p>- No rain checks will be issued for items out of stock to match a competitor’s price.</p><p>- We reserve the right to limit quantities of price matches per identical item, per customer, for any price matches.</p>",
+            "section_link": "",
+            "section_link_title": ""
+          }
+        },
+        "02d03bdb-7dc5-46c7-b86f-27c95b57fb56": {
+          "type": "accordion_section_two",
+          "settings": {
+            "section_title": "Are There Any Exclusions to the Price Match Guarantee?",
+            "section_content": "<p>2Modern’s Price Match Policy does not apply to:</p><p>- Clearance, closeout, liquidation sales, damaged, used, open package, refurbished, pre-owned, or rent/lease to own items, storewide or category promotions, offers advertised as % or $ off, non-branded items, or “gated websites” (where prices only display on website after guests log in).</p><p>- Pricing due to typographical errors, competitor flash sales, doorbusters/lightning sales, coupon offers, loyalty cards, promotional codes, credit card offers, gift card offers, financing, service offers, bundled offers, sales tax promotions, free items, rebates or mail-in offers.</p><p>- Any seller not on this <a href=\"https://cdn.shopify.com/s/files/1/0265/0083/files/2Modern_Competitor_List.pdf\" title=\"Online Competitors List\">list of select online competitors</a>.</p><p>- 2Modern promotional codes or competitor site-wide promotional codes cannot be combined with price match.</p><p>- Price matches and price adjustments to any competitors will not be valid from Thanksgiving Day through the entire week after Thanksgiving, ending on the second Sunday after Thanksgiving Holiday.</p>",
+            "section_link": "",
+            "section_link_title": ""
+          }
+        }
+      },
+      "block_order": [
+        "f312f012-7514-48d8-b122-a807758dd70b",
+        "2984291d-2f75-4a98-a55b-31bb06cd994b",
+        "7e64a471-31e1-427d-a7bb-a13ea1bb939d",
+        "86c3fddb-445f-48dd-9f5b-626490eee62a",
+        "02d03bdb-7dc5-46c7-b86f-27c95b57fb56"
+      ],
+      "settings": {
+        "page_header": "Payment Options"
+      }
+    },
+    "faq-accordion-three": {
+      "type": "faq-accordion-three",
+      "blocks": {
+        "e41096df-874d-4e65-b10e-8d88eab5cdc4": {
+          "type": "accordion_section_three",
+          "settings": {
+            "section_title": "Is My Information Safe?",
+            "section_content": "<p>2Modern utilizes the latest technology for shopping and e-commerce security. We have multiple layers of protection from the best security-providers the internet has to offer. We have implemented this rigorous security system to protect all of our customer's information.</p><p>All orders are transmitted over secure Internet connections using SSL (Secure Sockets Layer) encryption technology. This technology is secured by Digicert and Shopify. All of your personal information including your credit card information and sign-in password are stored in encrypted format at all times (even from our own employees).</p><p>This website, and all user information is further protected by a multi-layer firewall based security system. Visa, Mastercard, Discover, American Express and Paypal/Verisign also take significant security measures to protect your information.</p>",
+            "section_link": "",
+            "section_link_title": ""
+          }
+        }
+      },
+      "block_order": [
+        "e41096df-874d-4e65-b10e-8d88eab5cdc4"
+      ],
+      "settings": {
+        "page_header": "Safety and Security"
+      }
+    }
+  },
+  "order": [
+    "page-sidebar",
+    "landing-page-title",
+    "faq-accordion-one",
+    "faq-accordion-two",
+    "faq-accordion-three"
+  ]
+}

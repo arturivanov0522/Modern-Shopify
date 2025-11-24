@@ -1,0 +1,542 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "lp-breadcrumbs": {
+      "type": "lp-breadcrumbs",
+      "settings": {}
+    },
+    "lp-hero": {
+      "type": "lp-hero",
+      "settings": {
+        "intro_header": "Modern Outdoor Living",
+        "intro_content": "",
+        "hero-type": "full",
+        "hero-image": "shopify://shop_images/tier1_banner_outdoor_desktop.jpg",
+        "hero-image-mobile": "shopify://shop_images/tier1_banner_60101_mobile.jpg",
+        "hero-text-vertical-align": "top",
+        "hero-text-title": "",
+        "hero-text-content": "",
+        "hero-button-label": "",
+        "hero-button-url": "",
+        "hero-text-color": "dark"
+      }
+    },
+    "lp-sidebar": {
+      "type": "lp-sidebar",
+      "blocks": {
+        "b356664a-273a-4c0b-9f02-98fe244972a7": {
+          "type": "sidebar-menu",
+          "settings": {
+            "menu_title": "Shop By Category",
+            "menu_title_url": "",
+            "menu": "tier1-outdoor-menu-1"
+          }
+        },
+        "880e272a-06a8-4db8-af53-0b8e39eda8d9": {
+          "type": "sidebar-menu",
+          "settings": {
+            "menu_title": "Featured Furniture & Decor Categories",
+            "menu_title_url": "",
+            "menu": "tier1-outdoor-menu-2"
+          }
+        },
+        "dc01f2ca-87aa-4eaf-b0bf-43654fdf172d": {
+          "type": "sidebar-menu",
+          "settings": {
+            "menu_title": "Featured Lighting Categories",
+            "menu_title_url": "",
+            "menu": "tier-1-outdoor-sidebar-menu-3-ehouse"
+          }
+        }
+      },
+      "block_order": [
+        "b356664a-273a-4c0b-9f02-98fe244972a7",
+        "880e272a-06a8-4db8-af53-0b8e39eda8d9",
+        "dc01f2ca-87aa-4eaf-b0bf-43654fdf172d"
+      ],
+      "settings": {}
+    },
+    "lp-shop-by-room": {
+      "type": "lp-shop-by-room",
+      "blocks": {
+        "0c079806-ec2d-46a5-a4f3-38b8cad1d3d9": {
+          "type": "column-item",
+          "settings": {
+            "image_url": "shopify://shop_images/tier1_tile_outdoor_furniture_desktop_f92c8ba8-6191-4751-815c-a8c8e4039491.jpg",
+            "image_small_url": "shopify://shop_images/tier1_button_outdoor_furniture_469d5ce4-4925-4f63-bb6f-17d5452b7e7c.png",
+            "slide_title": "Outdoor Furniture",
+            "slide_url": "shopify://collections/outdoor-furniture"
+          }
+        },
+        "8f584ab7-0a5d-4942-b794-e691e35e8af2": {
+          "type": "column-item",
+          "settings": {
+            "image_url": "shopify://shop_images/tier1_tile_outdoor_lighting_desktop_36c1e30d-ff01-4bf8-92b8-d75213b9ca57.jpg",
+            "image_small_url": "shopify://shop_images/tier1_button_outdoor_lighting_a44e054c-ed39-4562-ada7-106eba517640.png",
+            "slide_title": "Outdoor Lighting",
+            "slide_url": "shopify://collections/outdoor-lighting"
+          }
+        },
+        "f5c12104-69c1-4009-a609-483936384c70": {
+          "type": "column-item",
+          "settings": {
+            "image_url": "shopify://shop_images/tier1_tile_outdoor_decor_desktop_c4548c18-910a-41d6-a553-c87f8acb820a.jpg",
+            "image_small_url": "shopify://shop_images/tier1_button_outdoor_decor.png",
+            "slide_title": "Outdoor Decor",
+            "slide_url": "shopify://collections/outdoor-accessories"
+          }
+        }
+      },
+      "block_order": [
+        "0c079806-ec2d-46a5-a4f3-38b8cad1d3d9",
+        "8f584ab7-0a5d-4942-b794-e691e35e8af2",
+        "f5c12104-69c1-4009-a609-483936384c70"
+      ],
+      "settings": {
+        "header": "Shop By Category"
+      }
+    },
+    "lp-shop-by-feature": {
+      "type": "lp-shop-by-feature",
+      "blocks": {
+        "e5d5bc58-9231-4a13-bee4-10b7f98d1900": {
+          "type": "feature-item",
+          "settings": {
+            "image_url": "shopify://shop_images/tier1_tile_outdoor_lounge_chairs_desktop_2518e67d-482e-4483-96a4-d4373d50f4a1.jpg",
+            "image_small_url": "shopify://shop_images/plp_outdoor_lounge_chairs_8d66b61f-efd8-454a-891c-8cd72be41f95.png",
+            "slide_title": "Outdoor Lounge Chairs",
+            "slide_url": "shopify://collections/outdoor-lounge-chairs"
+          }
+        },
+        "9bb3a1fe-e9e4-4096-a79c-0f6a957a62b5": {
+          "type": "feature-item",
+          "settings": {
+            "image_url": "shopify://shop_images/tier1_tile_outdoor_sofas_desktop_8fd63230-8c51-4120-9117-d45e91a2bfb9.jpg",
+            "image_small_url": "shopify://shop_images/plp_outdoor_sofas_e2e663d2-193a-4234-9148-4887fbcac779.png",
+            "slide_title": "Outdoor Sofas",
+            "slide_url": "shopify://collections/outdoor-sofas"
+          }
+        },
+        "10c62bdc-402f-4909-975b-d10fdff54651": {
+          "type": "feature-item",
+          "settings": {
+            "image_url": "shopify://shop_images/tier1_tile_outdoor_chaises_desktop.jpg",
+            "image_small_url": "shopify://shop_images/plp_outdoor_chaise_lounges_cf789ec2-ece9-4e48-96a6-ba774c52cad4.png",
+            "slide_title": "Outdoor Chaises",
+            "slide_url": "shopify://collections/modern-outdoor-chaise-lounges"
+          }
+        },
+        "701a910f-d8a9-45a5-a9ce-0f9e6dd20e92": {
+          "type": "feature-item",
+          "settings": {
+            "image_url": "shopify://shop_images/tier1_tile_outdoor_coffee_tables_desktop.jpg",
+            "image_small_url": "shopify://shop_images/plp_outdoor_coffee_tables_12466880-a79d-46b3-a689-3923210af651.png",
+            "slide_title": "Outdoor Coffee Tables",
+            "slide_url": "shopify://collections/modern-outdoor-coffee-tables"
+          }
+        },
+        "e8eb570b-81f0-4548-99aa-74de567446d1": {
+          "type": "feature-item",
+          "settings": {
+            "image_url": "shopify://shop_images/tier1_tile_outdoor_dining_tables_desktop.jpg",
+            "image_small_url": "shopify://shop_images/plp_outdoor_dining_tables_272e0deb-3512-45ea-bdf7-2a111d728bc6.png",
+            "slide_title": "Outdoor Dining Tables",
+            "slide_url": "shopify://collections/modern-outdoor-dining-tables"
+          }
+        },
+        "c3f65471-f633-4bbb-a441-b440df59e778": {
+          "type": "feature-item",
+          "settings": {
+            "image_url": "shopify://shop_images/tier1_tile_outdoor_dining_chairs_desktop_1b876645-a5cd-48ef-9622-75c365fda25f.jpg",
+            "image_small_url": "shopify://shop_images/plp_outdoor_dining_chairs_ea77ce13-60d6-45e1-b76a-236ea4ad53fc.png",
+            "slide_title": "Outdoor Dining Chairs",
+            "slide_url": "shopify://collections/modern-outdoor-dining-chairs"
+          }
+        },
+        "49dce8be-ff6d-4323-abc9-6e21a021faf2": {
+          "type": "feature-item",
+          "settings": {
+            "image_url": "shopify://shop_images/tier1_tile_outdoor_bar___counter_stools_desktop.jpg",
+            "image_small_url": "shopify://shop_images/tier1_button_outdoor_stools.png",
+            "slide_title": "Outdoor Stools",
+            "slide_url": "shopify://collections/modern-outdoor-stools"
+          }
+        },
+        "602cd3dc-dff5-4a5c-b674-28512f362d2f": {
+          "type": "feature-item",
+          "settings": {
+            "image_url": "shopify://shop_images/tier1_tile_outdoor_benches_desktop.jpg",
+            "image_small_url": "shopify://shop_images/plp_outdoor_benches_0bb6e027-d545-4d18-a14e-753dea3b53b2.png",
+            "slide_title": "Outdoor Benches",
+            "slide_url": "shopify://collections/outdoor-benches"
+          }
+        },
+        "c88213a5-1c7d-468e-99de-00f9a57359cf": {
+          "type": "feature-item",
+          "settings": {
+            "image_url": "shopify://shop_images/tier1_tile_outdoor_planters_desktop.jpg",
+            "image_small_url": "shopify://shop_images/tier1_button_outdoor_planters.png",
+            "slide_title": "Outdoor Planters",
+            "slide_url": "shopify://collections/outdoor-planters"
+          }
+        },
+        "cd46cf84-faae-41e2-8b82-71e30a87c942": {
+          "type": "feature-item",
+          "settings": {
+            "image_url": "shopify://shop_images/tier1_tile_outdoor_rugs_desktop.jpg",
+            "image_small_url": "shopify://shop_images/tier1_button_outdoor_rugs.png",
+            "slide_title": "Outdoor Rugs",
+            "slide_url": "shopify://collections/modern-outdoor-rugs-mats"
+          }
+        },
+        "a971f585-685b-44a1-8e13-0ec4504e9bbf": {
+          "type": "feature-item",
+          "settings": {
+            "image_url": "shopify://shop_images/tier1_tile_outdoor_umbrellas_desktop.jpg",
+            "image_small_url": "shopify://shop_images/tier1_button_outdoor_umbrellas.png",
+            "slide_title": "Outdoor Umbrellas",
+            "slide_url": "shopify://collections/modern-outdoor-umbrellas"
+          }
+        },
+        "5e331d0a-f55c-4156-90ed-4ba31cc6a8d4": {
+          "type": "feature-item",
+          "settings": {
+            "image_url": "shopify://shop_images/tier1_tile_outdoor_fireplaces___pits_desktop_7584f150-13c5-440d-899a-ba3bcd1acdf3.jpg",
+            "image_small_url": "shopify://shop_images/tier1_button_outdoor_fireplaces_and_pits.png",
+            "slide_title": "Outdoor Fireplaces & Pits",
+            "slide_url": "shopify://collections/outdoor-fireplaces-pits"
+          }
+        },
+        "99cf73b9-4a66-412d-9612-6ffd8dca767e": {
+          "type": "feature-item",
+          "settings": {
+            "image_url": "shopify://shop_images/tier1_tile_lighting_on_sale_desktop.jpg",
+            "image_small_url": "shopify://shop_images/tier1_button_lighting_on_sale_mobile.png",
+            "slide_title": "All Outdoor on SALE",
+            "slide_url": "shopify://collections/outdoor-on-sale"
+          }
+        }
+      },
+      "block_order": [
+        "e5d5bc58-9231-4a13-bee4-10b7f98d1900",
+        "9bb3a1fe-e9e4-4096-a79c-0f6a957a62b5",
+        "10c62bdc-402f-4909-975b-d10fdff54651",
+        "701a910f-d8a9-45a5-a9ce-0f9e6dd20e92",
+        "e8eb570b-81f0-4548-99aa-74de567446d1",
+        "c3f65471-f633-4bbb-a441-b440df59e778",
+        "49dce8be-ff6d-4323-abc9-6e21a021faf2",
+        "602cd3dc-dff5-4a5c-b674-28512f362d2f",
+        "c88213a5-1c7d-468e-99de-00f9a57359cf",
+        "cd46cf84-faae-41e2-8b82-71e30a87c942",
+        "a971f585-685b-44a1-8e13-0ec4504e9bbf",
+        "5e331d0a-f55c-4156-90ed-4ba31cc6a8d4",
+        "99cf73b9-4a66-412d-9612-6ffd8dca767e"
+      ],
+      "settings": {
+        "header": "Featured Furniture & Decor Categories",
+        "format_select": "four"
+      }
+    },
+    "1638548638a185c28f": {
+      "type": "lp-shop-by-feature",
+      "blocks": {
+        "3e29d0af-8b97-4fc5-9ec7-784201814bac": {
+          "type": "feature-item",
+          "settings": {
+            "image_url": "shopify://shop_images/tier1_tile_outdoor_ceiling_lights_desktop_1df29dfe-177e-4f6e-8051-6099624ce744.jpg",
+            "image_small_url": "shopify://shop_images/plp_outdoor_flush_mounts_a58d122c-51d6-4884-b767-42690b9f62c8.png",
+            "slide_title": "Outdoor Ceiling Lights",
+            "slide_url": "shopify://collections/lighting-outdoor-ceiling-lights"
+          }
+        },
+        "13aeee26-222f-4e9b-bc29-d70e1de133e8": {
+          "type": "feature-item",
+          "settings": {
+            "image_url": "shopify://shop_images/tier1_tile_outdoor_wall_lights_desktop_60d28ec6-eb92-485c-bc1c-561de54d4812.jpg",
+            "image_small_url": "shopify://shop_images/plp_outdoor_wall_lights_b913d73e-f6cc-4ee0-bc25-e17e55f84db8.png",
+            "slide_title": "Outdoor Wall Lights",
+            "slide_url": "shopify://collections/lighting-outdoor-wall-lights"
+          }
+        },
+        "a0dd4d3a-415c-4015-82d9-f2ca6d1c8439": {
+          "type": "feature-item",
+          "settings": {
+            "image_url": "shopify://shop_images/tier1_tile_outdoor_table_lamps_desktop_ed743a29-0ffc-4c92-8b4d-1eb0d5db5cfb.jpg",
+            "image_small_url": "shopify://shop_images/plp_outdoor_table_lamps_65c636c4-c616-44c3-9407-5fffbc64ceb5.png",
+            "slide_title": "Outdoor Table Lamps",
+            "slide_url": "shopify://collections/outdoor-table-lamps"
+          }
+        },
+        "1787e59a-ffcf-4bc1-b4b5-ef171860e82b": {
+          "type": "feature-item",
+          "settings": {
+            "image_url": "shopify://shop_images/tier1_tile_outdoor_floor_lamps_desktop_aa595948-7247-4ff2-bf31-1111f3865466.jpg",
+            "image_small_url": "shopify://shop_images/tier1_button_outdoor_floor_lamps_1a864987-034a-4225-bb38-72e795d0b001.png",
+            "slide_title": "Outdoor Floor Lamps",
+            "slide_url": "shopify://collections/lighting-outdoor-floor-lamps"
+          }
+        },
+        "d29306d9-ca7c-47db-9fab-0e14b5ae2ed2": {
+          "type": "feature-item",
+          "settings": {
+            "image_url": "shopify://shop_images/tier1_tile_landscape_lighting_desktop.jpg",
+            "image_small_url": "shopify://shop_images/plp_landscape_lighting_1c168e41-6ef5-4028-b622-f51a2a6ce1f4.png",
+            "slide_title": "Landscape Lighting",
+            "slide_url": "shopify://collections/landscape-lighting"
+          }
+        },
+        "86d452b0-07fb-48a2-b6f6-4402ba9bf3ab": {
+          "type": "feature-item",
+          "settings": {
+            "image_url": "shopify://shop_images/tier1_tile_outdoor_fans_desktop.jpg",
+            "image_small_url": "shopify://shop_images/plp_outdoor_fans_with_lights_31c8e504-1f42-47c4-9512-4f13ed398a67.png",
+            "slide_title": "Outdoor Fans",
+            "slide_url": "shopify://collections/outdoor-fans"
+          }
+        },
+        "ff86c9d3-1d58-4e80-b710-48309d30126a": {
+          "type": "feature-item",
+          "settings": {
+            "image_url": "shopify://shop_images/tier1_tile_lighting_on_sale_desktop.jpg",
+            "image_small_url": "shopify://shop_images/tier1_button_lighting_on_sale_mobile.png",
+            "slide_title": "Outdoor Lighting on SALE",
+            "slide_url": "shopify://collections/modern-outdoor-lighting-on-sale"
+          }
+        }
+      },
+      "block_order": [
+        "3e29d0af-8b97-4fc5-9ec7-784201814bac",
+        "13aeee26-222f-4e9b-bc29-d70e1de133e8",
+        "a0dd4d3a-415c-4015-82d9-f2ca6d1c8439",
+        "1787e59a-ffcf-4bc1-b4b5-ef171860e82b",
+        "d29306d9-ca7c-47db-9fab-0e14b5ae2ed2",
+        "86d452b0-07fb-48a2-b6f6-4402ba9bf3ab",
+        "ff86c9d3-1d58-4e80-b710-48309d30126a"
+      ],
+      "settings": {
+        "header": "Featured Lighting Categories",
+        "format_select": "four"
+      }
+    },
+    "homepage_value_prop_87C3wT": {
+      "type": "homepage-value-prop",
+      "blocks": {
+        "content_4F7ywD": {
+          "type": "content",
+          "settings": {
+            "text": "30 DAY RETURNS*"
+          }
+        },
+        "content_EGBkM4": {
+          "type": "content",
+          "settings": {
+            "text": "100% PRICE MATCH"
+          }
+        },
+        "content_ndPTkr": {
+          "type": "content",
+          "settings": {
+            "text": "FREE SHIPPING OVER $50*"
+          }
+        },
+        "content_mBBArG": {
+          "type": "content",
+          "settings": {
+            "text": "WORLD CLASS SERVICE"
+          }
+        }
+      },
+      "block_order": [
+        "content_4F7ywD",
+        "content_EGBkM4",
+        "content_ndPTkr",
+        "content_mBBArG"
+      ],
+      "settings": {
+        "title": "Beautiful Design Curated Daily Since 2003",
+        "bg_color": "background-1"
+      }
+    },
+    "1654552729e95e076f": {
+      "type": "ss-recommendations",
+      "settings": {
+        "ss_profile_id": "24-tier1-outdoor",
+        "ss_collection_id": "",
+        "ss_alternate_title": "Best Selling Outdoor Products"
+      }
+    },
+    "lp-logo-lockups": {
+      "type": "lp-logo-lockups",
+      "blocks": {
+        "a688d89c-4d2b-4d44-8942-f47b1460f62c": {
+          "type": "logo_lockup",
+          "settings": {
+            "logo_image": "shopify://shop_images/loll-designs_logo_outdoor_c039be4f-765f-4d60-93d3-524c35887520.jpg",
+            "logo_title": "Loll Outdoor Furniture",
+            "logo_url": "shopify://collections/loll-designs"
+          }
+        },
+        "f9f0bb35-ddda-45d1-9a16-84dd8c7eae2e": {
+          "type": "logo_lockup",
+          "settings": {
+            "logo_image": "shopify://shop_images/vondom_logo_outdoor.jpg",
+            "logo_title": "Vondom Outdoor Furniture",
+            "logo_url": "shopify://collections/vondom"
+          }
+        },
+        "7d4e28dc-9dc2-4995-b13d-a6e7d8877923": {
+          "type": "logo_lockup",
+          "settings": {
+            "logo_image": "shopify://shop_images/modern-forms_logo_outdoor_6851f9d3-befb-4977-8a57-a18cf8b530fc.jpg",
+            "logo_title": "Modern Forms Outdoor Lighting",
+            "logo_url": "shopify://collections/modern-forms-outdoor-lighting"
+          }
+        },
+        "fae88df6-cda1-4f6b-8e2d-66f8e4036e12": {
+          "type": "logo_lockup",
+          "settings": {
+            "logo_image": "shopify://shop_images/fermob_logo_outdoor.jpg",
+            "logo_title": "Fermob",
+            "logo_url": "shopify://collections/fermob"
+          }
+        },
+        "ccdfbfc5-0605-4a18-9ed2-20da445c48f0": {
+          "type": "logo_lockup",
+          "settings": {
+            "logo_image": "shopify://shop_images/hinkley_logo_outdoor.jpg",
+            "logo_title": "Hinkley Outdoor Lighting",
+            "logo_url": "shopify://collections/hinkley-outdoor-lighting"
+          }
+        },
+        "66873d09-f82d-4cc4-b80b-2327e9209598": {
+          "type": "logo_lockup",
+          "settings": {
+            "logo_image": "shopify://shop_images/cane-line_logo_outdoor.jpg",
+            "logo_title": "Cane-line Outdoor",
+            "logo_url": "shopify://collections/cane-line"
+          }
+        }
+      },
+      "block_order": [
+        "a688d89c-4d2b-4d44-8942-f47b1460f62c",
+        "f9f0bb35-ddda-45d1-9a16-84dd8c7eae2e",
+        "7d4e28dc-9dc2-4995-b13d-a6e7d8877923",
+        "fae88df6-cda1-4f6b-8e2d-66f8e4036e12",
+        "ccdfbfc5-0605-4a18-9ed2-20da445c48f0",
+        "66873d09-f82d-4cc4-b80b-2327e9209598"
+      ],
+      "settings": {
+        "background_color": ""
+      }
+    },
+    "lp-half-page": {
+      "type": "lp-half-page",
+      "blocks": {
+        "615a4f78-69dc-422a-b808-ee8ab9dc59ce": {
+          "type": "half-page",
+          "settings": {
+            "item_image": "shopify://shop_images/chairs.jpg",
+            "item_title": "Top 10 Modern Patio Chairs",
+            "item_body": "<p>Long summer days means longer hours spent relaxing and unwinding under the sun—and comfortable outdoor patio chairs from which to do it. </p>",
+            "btn_text": "Read More",
+            "btn_url": "shopify://blogs/editors-picks/modern-patio-chairs"
+          }
+        },
+        "34e83c8a-6cb9-4806-b0bb-0d7991372dec": {
+          "type": "half-page",
+          "settings": {
+            "item_image": "shopify://shop_images/patio.jpg",
+            "item_title": "6 Breezy-Beautiful Patio Decor Ideas",
+            "item_body": "<p>Turn your outdoor space into the most inviting room under the sun by focusing on a few central elements.</p>",
+            "btn_text": "Read More",
+            "btn_url": "shopify://blogs/modern-how-to/6-breezy-beautiful-patio-decor-ideas"
+          }
+        }
+      },
+      "block_order": [
+        "615a4f78-69dc-422a-b808-ee8ab9dc59ce",
+        "34e83c8a-6cb9-4806-b0bb-0d7991372dec"
+      ],
+      "settings": {
+        "header": ""
+      }
+    },
+    "lp-reveal-content": {
+      "type": "lp-reveal-content",
+      "blocks": {
+        "902cc98f-24b2-4fd4-897c-c7c7abb309e4": {
+          "type": "seo_content",
+          "settings": {
+            "seo_header": "Use modern outdoor furniture to create a natural extension of your home.",
+            "seo_content": "<p>Whether your home overlooks the seaside or you live the urban life, furnishing your outdoor space is good for your mind and body. Selecting contemporary outdoor furniture that works best for you, your space, your climate, and your lifestyle is one of the exciting parts of creating a chic outdoor living or dining area. Shop 2Modern for everything you need from top to bottom to ensure your patio, porch, pergola or terrace has all the comforts you need to be stylish, cozy and welcoming. Consider a <a href=\"https://www.2modern.com/collections/modern-outdoor-rugs\">modern outdoor rug</a>, <a href=\"https://www.2modern.com/collections/outdoor-planters\">planters</a>, <a href=\"https://www.2modern.com/collections/accents-pillows#/?_=1&filter.merchantcategory=Outdoor%20Cushions%20%26%20Pillows&page=1\">outdoor pillows</a>, and <a href=\"https://www.2modern.com/collections/outdoor-lighting\">outdoor lighting</a> to complete the look. With the well-appointed variety of contemporary outdoor furniture available at 2Modern, you can ensure that your outdoor space is a true reflection of your impeccable personal style.</p>"
+          }
+        },
+        "85adc652-877e-4673-846d-2bebe53b6805": {
+          "type": "seo_content",
+          "settings": {
+            "seo_header": "Outdoor Entertaining",
+            "seo_content": "<p>Some enjoy any opportunity to entertain, while others would rather keep a relaxed vibe on their patio. If your idea of entertaining is the whole family and then some, we suggest perusing our outdoor dining tables. But if you prefer to craft an intimate and relaxing outdoor getaway, then take a look at our selection of chic lounge chairs and space-saving cocktail tables.</p>"
+          }
+        },
+        "5096a35e-fc8d-414c-b87f-fd0c0d8ce06f": {
+          "type": "seo_content",
+          "settings": {
+            "seo_header": "Light the Night",
+            "seo_content": "<p>Lighting is an outdoor must-have as it allows for more time spent in your outdoor oasis. From portable lights that hang in the trees to step lights and bollards, the fun doesn’t stop when the sun goes down. For those who love a good fireside chat, patio <a href=\"https://www.2modern.com/collections/outdoor-fireplaces-pits\">fire pits</a> are the perfect solution for spending nights outdoors while keeping warm all year round.</p>"
+          }
+        },
+        "52c1ea6f-3ca9-4401-ae88-8248ebf9c8d2": {
+          "type": "seo_content",
+          "settings": {
+            "seo_header": "Outdoor Dining Tables and Chairs",
+            "seo_content": "<p>Choose an outdoor <a href=\"https://www.2modern.com/collections/modern-outdoor-dining-tables\">dining table</a> for friends and family to gather around for fresh air, conversations, and memorable meals. Opt for a contemporary or Scandinavian design by Cane Line, an industrial or farmhouse style by Barlow Tyrie, a breathtaking modern table by Vondom, or a gorgeous piece from another one of the top brands available at 2Modern.</p><p><br/>Select modern <a href=\"https://www.2modern.com/collections/modern-outdoor-dining-chairs\">outdoor dining chairs</a> to complement your outdoor dining table. Choose the classic route and select seating that matches your table perfectly, or go for an eclectic look by mixing and matching styles, colors, and materials. Create a boho or coastal outdoor dining space with chairs by Sika Design. Design a colorful and unique dining area with seating by Fermob. Curate a contemporary or mid-century modern collection of outdoor chairs by Kartell. Consider the color, features, style, material, and scale of your seating to ensure that they’ll serve as a comfortable and beautiful place to wine and dine.</p>"
+          }
+        },
+        "7424aad1-40b3-4bde-b1d3-01d4564392c3": {
+          "type": "seo_content",
+          "settings": {
+            "seo_header": "Outdoor Seating and Lounging",
+            "seo_content": "<p><a href=\"https://www.2modern.com/collections/outdoor-benches\">Outdoor benches</a> are a versatile and stylish seating option for your modern outdoor living area. An outdoor bench can serve as a cozy and accommodating place to sit at your outdoor dining table, or work as additional seating for lounging poolside when entertaining guests. A bench is the perfect landing spot for your porch, garden, patio, front porch, and so much more.</p><p><br/>Curate a collection of contemporary <a href=\"https://www.2modern.com/collections/outdoor-lounge-chairs\">outdoor lounge chairs</a> to establish a cozy outside living area. Choose magnificent modern designs by Seasonal Living, eye-catching industrial or mid-century modern seating by Cane Line, colorful and unique chairs by Diabla, and so much more. Think about the material, shape, color, and style that makes the most sense for you, your family, and the climate you live in.</p><p><br/>Incorporate a <a href=\"https://www.2modern.com/collections/modern-outdoor-chaise-lounges\">chaise lounge</a> into your collection of modern patio furniture for premium comfort and relaxation. Take a look at the sleek, contemporary designs by Gandia Blasco, the unbeatable modern options by Blu Dot, the chic contemporary styles by Carl Hansen and Son, and the other incredible options available at 2Modern.</p><p><br/>Perfect for kicking back, enjoying nature, and accommodating company, outdoor <a href=\"https://www.2modern.com/collections/outdoor-sofas\">sofas</a> are a must-have on your porch, your covered patio, or in your favorite garden living space. Make an artistic choice with a modern design by Driade, choose a more traditional and simple design by Bernhardt, go for clean-lines with a sofa by Knoll.</p>"
+          }
+        },
+        "f5e14501-f95c-49b6-b5f4-dfa1a5cb5591": {
+          "type": "seo_content",
+          "settings": {
+            "seo_header": "Furnish your outdoor spaces with a thoughtful collection of modern outdoor furniture.",
+            "seo_content": "<p>Finding outdoor furniture online can be difficult, and finding stores that offer top brands, exceptional variety, and unbeatable customer service can be quite the undertaking. With 2Modern's unparalleled curation and selection of eye-catching designs ready to craft the perfect outdoor space, you’ll soon be enjoying a more beautiful, updated, and functional environment.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "902cc98f-24b2-4fd4-897c-c7c7abb309e4",
+        "85adc652-877e-4673-846d-2bebe53b6805",
+        "5096a35e-fc8d-414c-b87f-fd0c0d8ce06f",
+        "52c1ea6f-3ca9-4401-ae88-8248ebf9c8d2",
+        "7424aad1-40b3-4bde-b1d3-01d4564392c3",
+        "f5e14501-f95c-49b6-b5f4-dfa1a5cb5591"
+      ],
+      "settings": {}
+    }
+  },
+  "order": [
+    "lp-breadcrumbs",
+    "lp-hero",
+    "lp-sidebar",
+    "lp-shop-by-room",
+    "lp-shop-by-feature",
+    "1638548638a185c28f",
+    "homepage_value_prop_87C3wT",
+    "1654552729e95e076f",
+    "lp-logo-lockups",
+    "lp-half-page",
+    "lp-reveal-content"
+  ]
+}

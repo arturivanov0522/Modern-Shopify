@@ -1,0 +1,90 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "shogun-helper": {
+      "type": "shogun-helper",
+      "settings": {}
+    },
+    "main-page": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {}
+    },
+    "hc_hero_KfyrzC": {
+      "type": "hc-hero",
+      "blocks": {
+        "text_with_image_3DePAe": {
+          "type": "text-with-image",
+          "settings": {
+            "bg_color": "background-1",
+            "image": "shopify://shop_images/10-15_Moooi_Desktop.jpg",
+            "image_mobile": "shopify://shop_images/10-15_Moooi_Mobile.jpg",
+            "align_layout_text": "center",
+            "align_text": "center",
+            "max_width": "800px",
+            "margins_box_desktop": "10px auto",
+            "paddings_box_desktop": "10px auto",
+            "max_width_mobile": "90%",
+            "margins_box_mobile": "20px auto 40px auto",
+            "paddings_box_mobile": "10px 0",
+            "opacity": 100,
+            "title": "Thank You",
+            "subtitle": "2Modern Trade",
+            "text": "<p><strong>Your project details have been submitted.<br/></strong>Our Design Services team will review your project and get in touch within 2-3 business days. Further questions? Please contact us at <a href=\"tel:+1-888-222-4410\" title=\"Call us at 1-888-222-4410\">1-888-222-4410</a>.</p>",
+            "margins_header_desktop": "10px 0px",
+            "heading_font_size": "48",
+            "margins_sub_header_desktop": "20px 0px 10px 0px",
+            "sub_heading_font_size": "12",
+            "margins_content_desktop": "20px 0px",
+            "content_font_size": "14",
+            "margins_header_mobile": "",
+            "heading_font_size_mobile": "30",
+            "margins_sub_header_mobile": "0",
+            "sub_heading_font_size_mobile": "12",
+            "margins_content_mobile": "0",
+            "content_font_size_mobile": "",
+            "button_label": "Shop New Arrivals",
+            "button_link": "shopify://collections/new",
+            "button_style": "solid",
+            "button_paddings": "10px 20px",
+            "button_margins": "10px auto",
+            "button_font_size": "12",
+            "button_paddings_mobile": "10px 20px",
+            "button_margins_mobile": "20px auto 0 auto",
+            "button_font_size_mobile": "12"
+          }
+        }
+      },
+      "block_order": [
+        "text_with_image_3DePAe"
+      ],
+      "settings": {
+        "hero_type": "full",
+        "slide_min_height": 600,
+        "slide_max_height": 0,
+        "text_container_overlay": false,
+        "overhang": false,
+        "margin_top": 0,
+        "margin_bottom": 0
+      }
+    },
+    "shogun-optimizer": {
+      "type": "shogun-optimizer",
+      "settings": {}
+    }
+  },
+  "order": [
+    "shogun-helper",
+    "main-page",
+    "hc_hero_KfyrzC",
+    "shogun-optimizer"
+  ]
+}

@@ -1,0 +1,401 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "lp-breadcrumbs": {
+      "type": "lp-breadcrumbs",
+      "settings": {}
+    },
+    "lp-hero": {
+      "type": "lp-hero",
+      "settings": {
+        "intro_header": "Modern Kids & Baby",
+        "intro_content": "",
+        "hero-type": "full",
+        "hero-image": "shopify://shop_images/tier1_banner_kids___baby_desktop.jpg",
+        "hero-image-mobile": "shopify://shop_images/tier1_banner_21648_mobile.jpg",
+        "hero-text-vertical-align": "top",
+        "hero-text-title": "",
+        "hero-text-content": "",
+        "hero-button-label": "",
+        "hero-button-url": "",
+        "hero-text-color": "dark"
+      }
+    },
+    "lp-sidebar": {
+      "type": "lp-sidebar",
+      "blocks": {
+        "7c1c626e-9860-45ce-897a-66fa0ac48ec2": {
+          "type": "sidebar-menu",
+          "settings": {
+            "menu_title": "Shop By Room",
+            "menu_title_url": "",
+            "menu": "tier1-kidsbaby-menu-1"
+          }
+        },
+        "c55e47e7-ac9d-4f5c-a74e-02e8b84a78e0": {
+          "type": "sidebar-menu",
+          "settings": {
+            "menu_title": "Featured Category",
+            "menu_title_url": "",
+            "menu": "tier1-kidsbaby-menu-2"
+          }
+        }
+      },
+      "block_order": [
+        "7c1c626e-9860-45ce-897a-66fa0ac48ec2",
+        "c55e47e7-ac9d-4f5c-a74e-02e8b84a78e0"
+      ],
+      "settings": {}
+    },
+    "lp-shop-by-room": {
+      "type": "lp-shop-by-room",
+      "blocks": {
+        "5be86708-e9d1-43bf-a4a9-496643831221": {
+          "type": "column-item",
+          "settings": {
+            "image_url": "shopify://shop_images/tier1_tile_nursery_furniture_desktop.jpg",
+            "image_small_url": "shopify://shop_images/tier1_button_baby_furniture.png",
+            "slide_title": "Nursery Furniture",
+            "slide_url": "shopify://collections/nursery-furniture"
+          }
+        },
+        "49286624-6982-4088-8d11-aa993c922126": {
+          "type": "column-item",
+          "settings": {
+            "image_url": "shopify://shop_images/tier1_tile_kids_furniture_desktop.jpg",
+            "image_small_url": "shopify://shop_images/tier1_button_kids_furniture.png",
+            "slide_title": "Kids Furniture",
+            "slide_url": "shopify://collections/kids-furniture"
+          }
+        },
+        "77de6c22-8002-4faa-9e27-2cadbf8b251f": {
+          "type": "column-item",
+          "settings": {
+            "image_url": "shopify://shop_images/tier1_tile_kids___baby_playroom_desktop.jpg",
+            "image_small_url": "shopify://shop_images/tier1_button_kids_and_baby_playroom.png",
+            "slide_title": "Kids & Baby Playroom",
+            "slide_url": "shopify://collections/playroom"
+          }
+        }
+      },
+      "block_order": [
+        "5be86708-e9d1-43bf-a4a9-496643831221",
+        "49286624-6982-4088-8d11-aa993c922126",
+        "77de6c22-8002-4faa-9e27-2cadbf8b251f"
+      ],
+      "settings": {
+        "header": "Shop By Room"
+      }
+    },
+    "lp-shop-by-feature": {
+      "type": "lp-shop-by-feature",
+      "blocks": {
+        "fefef2f7-03a9-47ad-9de7-b803d27d1e27": {
+          "type": "feature-item",
+          "settings": {
+            "image_url": "shopify://shop_images/tier1_tile_cribs_desktop.jpg",
+            "image_small_url": "shopify://shop_images/tier1_button_cribs.png",
+            "slide_title": "Cribs",
+            "slide_url": "shopify://collections/kids-baby-cribs"
+          }
+        },
+        "b4b664af-4f8d-44a6-bdd9-615fde52d22b": {
+          "type": "feature-item",
+          "settings": {
+            "image_url": "shopify://shop_images/tier1_tile_rockers___gliders_desktop.jpg",
+            "image_small_url": "shopify://shop_images/tier1_button_rockers_and_gliders.png",
+            "slide_title": "Rockers & Gliders",
+            "slide_url": "shopify://collections/kids-baby-rockers-gliders"
+          }
+        },
+        "109b0efe-6bc5-4285-b9c1-4ea5389681da": {
+          "type": "feature-item",
+          "settings": {
+            "image_url": "shopify://shop_images/tier1_tile_changing_tables_desktop.jpg",
+            "image_small_url": "shopify://shop_images/tier1_button_changing_tables.png",
+            "slide_title": "Changing Tables",
+            "slide_url": "shopify://collections/kids-baby-changing-tables"
+          }
+        },
+        "bdcfe061-ea7c-45e6-bff1-3036f844553f": {
+          "type": "feature-item",
+          "settings": {
+            "image_url": "shopify://shop_images/tier1_tile_dressers___nightstands_desktop_7d8baee0-b19d-4987-9220-940703cafa0a.jpg",
+            "image_small_url": "shopify://shop_images/tier1_button_dressers_and_nightstands.png",
+            "slide_title": "Dressers & Nightstands",
+            "slide_url": "shopify://collections/kids-baby-dressers-nightstands"
+          }
+        },
+        "a72cab84-bfc5-46c5-8f78-c7b61178b6aa": {
+          "type": "feature-item",
+          "settings": {
+            "image_url": "shopify://shop_images/tier1_tile_kids_beds_desktop.jpg",
+            "image_small_url": "shopify://shop_images/tier1_button_kids_beds.png",
+            "slide_title": "Kids Beds",
+            "slide_url": "shopify://collections/modern-kids-beds"
+          }
+        },
+        "c9c96b35-671a-4759-880e-158c353fe51b": {
+          "type": "feature-item",
+          "settings": {
+            "image_url": "shopify://shop_images/tier1_tile_kids_dressers_desktop.jpg",
+            "image_small_url": "shopify://shop_images/tier1_button_kids_dressers_e068d7ab-bdf3-4671-850f-5e7e3956553d.png",
+            "slide_title": "Kids Dressers",
+            "slide_url": "shopify://collections/modern-kids-dressers"
+          }
+        },
+        "929a2630-2ad9-4c82-ac61-b4a39912672a": {
+          "type": "feature-item",
+          "settings": {
+            "image_url": "shopify://shop_images/tier1_tile_kids_nightstands_desktop.jpg",
+            "image_small_url": "shopify://shop_images/tier1_button_kids_nightstands.png",
+            "slide_title": "Kids Nightstands",
+            "slide_url": "shopify://collections/modern-kids-nightstands"
+          }
+        },
+        "b5f339b0-b5ec-4b02-984d-46723d6252d5": {
+          "type": "feature-item",
+          "settings": {
+            "image_url": "shopify://shop_images/tier1_tile_kids_tables___desks_desktop.jpg",
+            "image_small_url": "shopify://shop_images/tier1_button_kids_tables_and_desks.png",
+            "slide_title": "Kids Tables & Desks",
+            "slide_url": "shopify://collections/modern-kids-tables-desks"
+          }
+        },
+        "d06849df-72de-4036-8b6f-8af2a97a79e9": {
+          "type": "feature-item",
+          "settings": {
+            "image_url": "shopify://shop_images/tier1_tile_bookcases___shelving_desktop.jpg",
+            "image_small_url": "shopify://shop_images/tier1_button_bookcases_and_shelving.png",
+            "slide_title": "Bookcases & Shelving",
+            "slide_url": "shopify://collections/kids-baby-bookcases-shelving"
+          }
+        },
+        "8ea8a5fd-04b1-46b6-a37f-6748445ab298": {
+          "type": "feature-item",
+          "settings": {
+            "image_url": "shopify://shop_images/tier1_tile_high_chairs_desktop.jpg",
+            "image_small_url": "shopify://shop_images/tier1_button_high_chairs.png",
+            "slide_title": "High Chairs",
+            "slide_url": "shopify://collections/kids-baby-high-chairs"
+          }
+        },
+        "fcd6aa06-7e92-4ee8-8ebf-5bd3bcbb41be": {
+          "type": "feature-item",
+          "settings": {
+            "image_url": "shopify://shop_images/tier1_tile_kids_rugs_desktop.jpg",
+            "image_small_url": "shopify://shop_images/tier1_button_kids_rugs.png",
+            "slide_title": "Kids Rugs",
+            "slide_url": "shopify://collections/kids-baby-rugs"
+          }
+        },
+        "3bdd1c75-822b-4a85-b749-cb6d544008da": {
+          "type": "feature-item",
+          "settings": {
+            "image_url": "shopify://shop_images/tier1_tile_kids_wallpaper_desktop.jpg",
+            "image_small_url": "shopify://shop_images/tier1_button_kids_wallpaper.png",
+            "slide_title": "Kids Wallpaper",
+            "slide_url": "shopify://collections/kids-baby-wallpaper"
+          }
+        },
+        "aa91c287-e60c-4890-9fc4-0d4c269a3b08": {
+          "type": "feature-item",
+          "settings": {
+            "image_url": "shopify://shop_images/tier1_tile_kids_lighting_desktop.jpg",
+            "image_small_url": "shopify://shop_images/tier1_button_kids_lighting.png",
+            "slide_title": "Kids Lighting",
+            "slide_url": "shopify://collections/kids-lighting"
+          }
+        }
+      },
+      "block_order": [
+        "fefef2f7-03a9-47ad-9de7-b803d27d1e27",
+        "b4b664af-4f8d-44a6-bdd9-615fde52d22b",
+        "109b0efe-6bc5-4285-b9c1-4ea5389681da",
+        "bdcfe061-ea7c-45e6-bff1-3036f844553f",
+        "a72cab84-bfc5-46c5-8f78-c7b61178b6aa",
+        "c9c96b35-671a-4759-880e-158c353fe51b",
+        "929a2630-2ad9-4c82-ac61-b4a39912672a",
+        "b5f339b0-b5ec-4b02-984d-46723d6252d5",
+        "d06849df-72de-4036-8b6f-8af2a97a79e9",
+        "8ea8a5fd-04b1-46b6-a37f-6748445ab298",
+        "fcd6aa06-7e92-4ee8-8ebf-5bd3bcbb41be",
+        "3bdd1c75-822b-4a85-b749-cb6d544008da",
+        "aa91c287-e60c-4890-9fc4-0d4c269a3b08"
+      ],
+      "settings": {
+        "header": "Featured Category",
+        "format_select": "four"
+      }
+    },
+    "homepage_value_prop_gxwgdh": {
+      "type": "homepage-value-prop",
+      "blocks": {
+        "content_zwfqfT": {
+          "type": "content",
+          "settings": {
+            "text": "30 DAY RETURNS*"
+          }
+        },
+        "content_kttPL6": {
+          "type": "content",
+          "settings": {
+            "text": "100% PRICE MATCH"
+          }
+        },
+        "content_xRhXJf": {
+          "type": "content",
+          "settings": {
+            "text": "FREE SHIPPING OVER $50*"
+          }
+        },
+        "content_yifaHW": {
+          "type": "content",
+          "settings": {
+            "text": "WORLD CLASS SERVICE"
+          }
+        }
+      },
+      "block_order": [
+        "content_zwfqfT",
+        "content_kttPL6",
+        "content_xRhXJf",
+        "content_yifaHW"
+      ],
+      "settings": {
+        "title": "Beautiful Design Curated Daily Since 2003",
+        "bg_color": "background-1"
+      }
+    },
+    "16545522267ede2f5c": {
+      "type": "ss-recommendations",
+      "settings": {
+        "ss_profile_id": "24-tier1-kids",
+        "ss_collection_id": "",
+        "ss_alternate_title": "Best Selling Kids and Baby Products"
+      }
+    },
+    "lp-logo-lockups": {
+      "type": "lp-logo-lockups",
+      "blocks": {
+        "45c544df-13c2-4441-8fd2-c3a5de7df829": {
+          "type": "logo_lockup",
+          "settings": {
+            "logo_image": "shopify://shop_images/ferm-living_logo_kids-baby.jpg",
+            "logo_title": "Ferm Living",
+            "logo_url": "shopify://collections/ferm-living"
+          }
+        },
+        "b9b11776-9d71-4a2e-927a-c036a0d4f108": {
+          "type": "logo_lockup",
+          "settings": {
+            "logo_image": "shopify://shop_images/babyletto_logo_kids-baby.jpg",
+            "logo_title": "Babyletto Kids & Baby Furniture",
+            "logo_url": "shopify://collections/babyletto"
+          }
+        },
+        "c89dfc7b-dd76-43d1-94a6-83c961bd79a1": {
+          "type": "logo_lockup",
+          "settings": {
+            "logo_image": "shopify://shop_images/nursery-works_logo_kids-baby.jpg",
+            "logo_title": "Nursery Works Kids & Baby Furniture",
+            "logo_url": "shopify://collections/nursery-works"
+          }
+        },
+        "9d3a0277-a311-4d31-be33-76b787098f54": {
+          "type": "logo_lockup",
+          "settings": {
+            "logo_image": "shopify://shop_images/oeuf_logo_kids-baby.jpg",
+            "logo_title": "Oeuf Kids & Baby Furniture",
+            "logo_url": "shopify://collections/oeuf"
+          }
+        }
+      },
+      "block_order": [
+        "45c544df-13c2-4441-8fd2-c3a5de7df829",
+        "b9b11776-9d71-4a2e-927a-c036a0d4f108",
+        "c89dfc7b-dd76-43d1-94a6-83c961bd79a1",
+        "9d3a0277-a311-4d31-be33-76b787098f54"
+      ],
+      "settings": {
+        "background_color": ""
+      }
+    },
+    "lp-half-page": {
+      "type": "lp-half-page",
+      "blocks": {
+        "d1d07db8-2859-41a2-a82a-bedd95476e78": {
+          "type": "half-page",
+          "settings": {
+            "item_image": "shopify://shop_images/bedroom_f6b33c1a-658e-408e-a4ac-0c86e9b8757e.jpg",
+            "item_title": "Room to Grow: Toddler Room Ideas",
+            "item_body": "<p>Smart buys and a little imagination can transform your modern nursery into an engaging toddler room—and keep little ones growing happily.</p>",
+            "btn_text": "Read More",
+            "btn_url": "shopify://blogs/modern-how-to/toddler-room-ideas"
+          }
+        },
+        "0f7c56b7-7385-49d0-8a23-92d6889fa06f": {
+          "type": "half-page",
+          "settings": {
+            "item_image": "shopify://shop_images/playroom.jpg",
+            "item_title": "5 Playroom Ideas Guaranteed to Delight Little Ones",
+            "item_body": "<p>Create a magical space for toddlers and kids with modern playroom ideas built to enchant and engage.</p>",
+            "btn_text": "Read More",
+            "btn_url": "shopify://blogs/modern-how-to/playroom-ideas"
+          }
+        }
+      },
+      "block_order": [
+        "d1d07db8-2859-41a2-a82a-bedd95476e78",
+        "0f7c56b7-7385-49d0-8a23-92d6889fa06f"
+      ],
+      "settings": {
+        "header": ""
+      }
+    },
+    "lp-reveal-content": {
+      "type": "lp-reveal-content",
+      "blocks": {
+        "2806f0e1-bea3-491d-b4d3-718893fc835d": {
+          "type": "seo_content",
+          "settings": {
+            "seo_header": "Designing the perfect room for your little one.",
+            "seo_content": "<p>Designing the perfect room for your little one requires a few different pieces that when paired together create a magical and safe space for your child to sleep, play, and grow. The focal point of all kids rooms is, without a doubt, the crib or toddler bed, so this should be the most important feature. Safety and quality are the most important factors in selecting the right baby crib, but there's no shortage of modern cribs that are both beautiful and offer the high level of safety your little one deserves. Available in a variety of materials such as solid pine and acrylic, and color options from rich walnut, to white, and gray, you’re sure to find the sleep solution of your child’s dreams here at 2Modern. Selecting an option that can grow with your child makes the transition from baby to toddler that much easier and stress-free as you select multiple pieces to design your little one’s perfect<a href=\"http://www.2modern.com/blogs/editors-picks/baby-room-ideas\"> room</a>. </p><p><br/>Multifunctional pieces of furniture not only save space in your little one’s room, but ensure you are fully covered for any situation. Changing tables provide a space to clean and dress your child while doubling as a storage solution for clothing, shoes, and accessories. Opt for a design with a removable changer top that way the dresser can continue to be used for years to come. With a selection of sizes outfitted with various types of storage designs including multiple drawers, doors, and storage spaces, 2Modern has a wide variety of dresser and changing table designs ranging from mid-century modern, farmhouse modern, Scandinavian modern and more. </p><p><br/>When creating a room for your little one, it’s just as much for the parent as it is for your child. Creating a space that is safe, comfortable and productive ensures your peace of mind and allows you to provide the best care possible. Nightstands provide a sturdy perch next to your plush rocker or glider for resting a bottle, the warm glow of a table lamp, or a sound or music device to help lull your child to sleep. Designed for the 21st century, some designs are even outfitted with USB charging ports to ensure your monitor and other electronic devices are always primed and ready to perform. For a high-end and over-the-top space, our selection of <a href=\"https://www.2modern.com/blogs/editors-picks/top-luxury-items-for-the-modern-nursery\">luxury items</a> for the modern nursery offers top-notch quality and fashion-forward style that you’ll have to see to believe.</p>"
+          }
+        },
+        "e80aa592-a021-4610-bacb-dfe31afdfda4": {
+          "type": "seo_content",
+          "settings": {
+            "seo_header": "How to create a creative, safe, and fun bedroom for your growing child.",
+            "seo_content": "<p>A <a href=\"https://www.2modern.com/blogs/modern-how-to/toddler-room-ideas\">child’s bedroom</a> should be a space in which they can sleep, play, learn, and grow. Creating a cohesive and beneficial space for them can be challenging, but also fun with the beautiful and quality selection of pieces here at 2Modern. No matter what aesthetic you are going for, whether the simplistic beauty of Scandinavian Modern or the rustic charm of Farmhouse Modern, keeping things simple, strategic, and as functional as possible will ensure you have a space your child will enjoy for years to come. As children’s bedrooms are often smaller than a master or guest bedroom, making the most of the space is an absolute necessity. Opt for a lofted bed to double the usable floor space and create a play area or reading nook underneath where they are sure to spend hours of enjoyment. </p><p><br/>Corralling clutter is equally as important for both bedrooms and playrooms and can effortlessly be achieved with a varied selection of dressers, nightstands, and a smattering of decorative bins and baskets to keep clothing, toys, books, accessories, and more stored away until needed again. Short on square footage? Floating wall shelves or even several wall hooks provide additional storage space that makes great use of empty wall space. </p><p><br/>For a child’s <a href=\"https://www.2modern.com/blogs/modern-how-to/playroom-ideas\">playroom</a>, the focus should be put on what they love to do most: play! A whimsical room design featuring the necessities ensures your child spends quality time in the space without sacrificing on style. Select standard items such as a child’s play table or desk for coloring, building, or completing schoolwork. A solid storage solution such as a funky bookshelf or organized buckets and bins help keep the space clean and clutter free so each day can be a fresh start. Plenty of plush pillows, bean bags, and throw blankets make for cozy surroundings and the perfect partner for curling up with a good book. For an unexpected touch, a hanging indoor swing provides a fun place to play and can be incredibly aesthetically pleasing. </p><p><br/>Remember to have fun with it all! Don’t shy away from color and texture to create a unique space your little one will love. Our fabulous selection of both temporary and permanent wallpaper along with a wide selection of finishes for many of our products allows you to create a whimsical and wonderful design scheme that is all your own all while providing the perfect environment for quality living. </p>"
+          }
+        }
+      },
+      "block_order": [
+        "2806f0e1-bea3-491d-b4d3-718893fc835d",
+        "e80aa592-a021-4610-bacb-dfe31afdfda4"
+      ],
+      "settings": {}
+    }
+  },
+  "order": [
+    "lp-breadcrumbs",
+    "lp-hero",
+    "lp-sidebar",
+    "lp-shop-by-room",
+    "lp-shop-by-feature",
+    "homepage_value_prop_gxwgdh",
+    "16545522267ede2f5c",
+    "lp-logo-lockups",
+    "lp-half-page",
+    "lp-reveal-content"
+  ]
+}

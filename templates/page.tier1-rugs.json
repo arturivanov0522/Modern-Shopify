@@ -1,0 +1,391 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "lp-breadcrumbs": {
+      "type": "lp-breadcrumbs",
+      "settings": {}
+    },
+    "lp-hero": {
+      "type": "lp-hero",
+      "settings": {
+        "intro_header": "Modern Rugs",
+        "intro_content": "",
+        "hero-type": "full",
+        "hero-image": "shopify://shop_images/tier1_banner_rugs_desktop.jpg",
+        "hero-image-mobile": "shopify://shop_images/tier1_banner_23170_mobile.jpg",
+        "hero-text-vertical-align": "top",
+        "hero-text-title": "",
+        "hero-text-content": "",
+        "hero-button-label": "",
+        "hero-button-url": "",
+        "hero-text-color": "dark"
+      }
+    },
+    "lp-sidebar": {
+      "type": "lp-sidebar",
+      "blocks": {
+        "48a2c51a-b000-4965-b261-fdfcb544b343": {
+          "type": "sidebar-menu",
+          "settings": {
+            "menu_title": "Shop By Category",
+            "menu_title_url": "",
+            "menu": "tier1-rugs-menu-1"
+          }
+        },
+        "0c1e251f-eec3-41a3-acb0-adef39f7e04e": {
+          "type": "sidebar-menu",
+          "settings": {
+            "menu_title": "Shop By Shape",
+            "menu_title_url": "",
+            "menu": "tier1-rugs-menu-2"
+          }
+        },
+        "3eba4bd1-7934-4632-a2ed-8640141966c0": {
+          "type": "sidebar-menu",
+          "settings": {
+            "menu_title": "Shop by Size",
+            "menu_title_url": "",
+            "menu": "tier-1-rugs-sidebar-menu-3-ehouse"
+          }
+        }
+      },
+      "block_order": [
+        "48a2c51a-b000-4965-b261-fdfcb544b343",
+        "0c1e251f-eec3-41a3-acb0-adef39f7e04e",
+        "3eba4bd1-7934-4632-a2ed-8640141966c0"
+      ],
+      "settings": {}
+    },
+    "lp-shop-by-room": {
+      "type": "lp-shop-by-room",
+      "blocks": {
+        "fa00b34b-cfd7-40c1-be54-5e8abf3091b0": {
+          "type": "column-item",
+          "settings": {
+            "image_url": "shopify://shop_images/tier1_tile_area_rugs_desktop.jpg",
+            "image_small_url": "shopify://shop_images/tier1_button_area_rugs.png",
+            "slide_title": "Area Rugs",
+            "slide_url": "shopify://collections/area-rugs"
+          }
+        },
+        "ab8e22f8-617f-4cbf-ac83-aa6c191c9cab": {
+          "type": "column-item",
+          "settings": {
+            "image_url": "shopify://shop_images/tier1_tile_runners_desktop.jpg",
+            "image_small_url": "shopify://shop_images/tier1_button_runners.png",
+            "slide_title": "Runners",
+            "slide_url": "shopify://collections/runners"
+          }
+        },
+        "32993b6a-fda7-4d18-8e5b-5adb3c610b40": {
+          "type": "column-item",
+          "settings": {
+            "image_url": "shopify://shop_images/tier1_tile_outdoor_rugs_desktop_fb57f353-194c-4032-93ef-3493d8362c49.jpg",
+            "image_small_url": "shopify://shop_images/tier1_button_outdoor_rugs_a7b33aca-53e2-435e-b38f-fd9326af9576.png",
+            "slide_title": "Outdoor Rugs",
+            "slide_url": "shopify://collections/modern-outdoor-rugs-mats"
+          }
+        },
+        "0f6a1b94-7eda-4d77-97cf-f5a8012c5bd6": {
+          "type": "column-item",
+          "settings": {
+            "image_url": "shopify://shop_images/tier1_tile_floor_mats_desktop.jpg",
+            "image_small_url": "shopify://shop_images/tier1_button_floor_mats.png",
+            "slide_title": "Floor Mats",
+            "slide_url": "shopify://collections/accents-floor-mats"
+          }
+        }
+      },
+      "block_order": [
+        "fa00b34b-cfd7-40c1-be54-5e8abf3091b0",
+        "ab8e22f8-617f-4cbf-ac83-aa6c191c9cab",
+        "32993b6a-fda7-4d18-8e5b-5adb3c610b40",
+        "0f6a1b94-7eda-4d77-97cf-f5a8012c5bd6"
+      ],
+      "settings": {
+        "header": "Shop By Category"
+      }
+    },
+    "lp-shop-by-feature": {
+      "type": "lp-shop-by-feature",
+      "blocks": {
+        "a87a69f0-a2a0-410e-b71e-e78923ed3d6a": {
+          "type": "feature-item",
+          "settings": {
+            "image_url": "shopify://shop_images/tier1_tile_rectangle_rugs_desktop.jpg",
+            "image_small_url": "shopify://shop_images/tier1_button_rectangle_rugs.png",
+            "slide_title": "Rectangular Rugs",
+            "slide_url": "shopify://collections/rectangular-rugs"
+          }
+        },
+        "bf6d2f27-ba5a-46a7-9153-d2dadfa455bf": {
+          "type": "feature-item",
+          "settings": {
+            "image_url": "shopify://shop_images/tier1_tile_round_rugs_desktop.jpg",
+            "image_small_url": "shopify://shop_images/tier1_button_round_rugs.png",
+            "slide_title": "Round Rugs",
+            "slide_url": "shopify://collections/round-rugs"
+          }
+        },
+        "4226f607-5d17-4623-8f72-554a96808eeb": {
+          "type": "feature-item",
+          "settings": {
+            "image_url": "shopify://shop_images/tier1_tile_oval_rugs_desktop.jpg",
+            "image_small_url": "shopify://shop_images/tier1_button_oval_rugs.png",
+            "slide_title": "Oval Rugs",
+            "slide_url": "shopify://collections/oval-rugs"
+          }
+        },
+        "eb103ead-f1ed-4eba-ab8c-0ec9020680fb": {
+          "type": "feature-item",
+          "settings": {
+            "image_url": "shopify://shop_images/tier1_tile_square_rugs_desktop.jpg",
+            "image_small_url": "shopify://shop_images/tier1_button_square_rugs.png",
+            "slide_title": "Square Rugs",
+            "slide_url": "shopify://collections/square-rugs"
+          }
+        }
+      },
+      "block_order": [
+        "a87a69f0-a2a0-410e-b71e-e78923ed3d6a",
+        "bf6d2f27-ba5a-46a7-9153-d2dadfa455bf",
+        "4226f607-5d17-4623-8f72-554a96808eeb",
+        "eb103ead-f1ed-4eba-ab8c-0ec9020680fb"
+      ],
+      "settings": {
+        "header": "Shop By Shape",
+        "format_select": "four"
+      }
+    },
+    "1638490524491387f7": {
+      "type": "lp-shop-by-feature",
+      "blocks": {
+        "f285261f-57fb-44dd-9093-7387c38eb698": {
+          "type": "feature-item",
+          "settings": {
+            "slide_title": "4 x 6",
+            "slide_url": "shopify://collections/4x6-rugs"
+          }
+        },
+        "7fbafc3b-60ad-4f84-bf80-03b9134d49d3": {
+          "type": "feature-item",
+          "settings": {
+            "slide_title": "5 x 8",
+            "slide_url": "shopify://collections/5x8-rugs"
+          }
+        },
+        "cf3b1986-5a4a-4388-9d78-fd463d7199a9": {
+          "type": "feature-item",
+          "settings": {
+            "slide_title": "6 x 9",
+            "slide_url": "shopify://collections/6x9-rugs"
+          }
+        },
+        "99be3d54-e3f8-4116-818d-066d78da4e9a": {
+          "type": "feature-item",
+          "settings": {
+            "slide_title": "8 x 10",
+            "slide_url": "shopify://collections/8x10-rugs"
+          }
+        },
+        "3be9b6ad-659d-44f4-9ab2-1729cffa458f": {
+          "type": "feature-item",
+          "settings": {
+            "slide_title": "9 x 12",
+            "slide_url": "shopify://collections/9x12-rugs"
+          }
+        },
+        "9b1ba2dd-4269-4ac1-bf3b-68c9787a825f": {
+          "type": "feature-item",
+          "settings": {
+            "slide_title": "10 x 14",
+            "slide_url": "shopify://collections/10x14-rugs"
+          }
+        },
+        "ff63eaf9-4332-4bc9-9d52-c761382b1aa1": {
+          "type": "feature-item",
+          "settings": {
+            "slide_title": "12 x 15",
+            "slide_url": "shopify://collections/12x15-rugs"
+          }
+        },
+        "c1dcc571-856c-43ed-8d6f-f531a4f87e57": {
+          "type": "feature-item",
+          "settings": {
+            "image_url": "shopify://shop_images/tier1_tile_lighting_on_sale_desktop.jpg",
+            "image_small_url": "shopify://shop_images/tier1_button_lighting_on_sale_mobile.png",
+            "slide_title": "Rugs on SALE",
+            "slide_url": "shopify://collections/modern-rugs-on-sale"
+          }
+        }
+      },
+      "block_order": [
+        "f285261f-57fb-44dd-9093-7387c38eb698",
+        "7fbafc3b-60ad-4f84-bf80-03b9134d49d3",
+        "cf3b1986-5a4a-4388-9d78-fd463d7199a9",
+        "99be3d54-e3f8-4116-818d-066d78da4e9a",
+        "3be9b6ad-659d-44f4-9ab2-1729cffa458f",
+        "9b1ba2dd-4269-4ac1-bf3b-68c9787a825f",
+        "ff63eaf9-4332-4bc9-9d52-c761382b1aa1",
+        "c1dcc571-856c-43ed-8d6f-f531a4f87e57"
+      ],
+      "settings": {
+        "header": "Shop by Size",
+        "format_select": "four"
+      }
+    },
+    "lp-nosto-module": {
+      "type": "lp-nosto-module",
+      "settings": {
+        "nosto-id": "tier1-rugs-nosto-1"
+      }
+    },
+    "lp-logo-lockups": {
+      "type": "lp-logo-lockups",
+      "blocks": {
+        "573e9273-cb15-4633-a73c-6c6e607b3434": {
+          "type": "logo_lockup",
+          "settings": {
+            "logo_image": "shopify://shop_images/nanimarquina_logo_rugs_16e427a8-efa8-49c5-984c-0ffdecf22175.jpg",
+            "logo_title": "Nanimarquina Rugs",
+            "logo_url": "shopify://collections/nanimarquina"
+          }
+        },
+        "a7c5390f-108a-4b1c-9942-23b5c9946e14": {
+          "type": "logo_lockup",
+          "settings": {
+            "logo_image": "shopify://shop_images/gan-rugs_logo_rugs.jpg",
+            "logo_title": "Gan Rugs",
+            "logo_url": "shopify://collections/gan-rugs"
+          }
+        },
+        "a87f3e2d-2c4f-4be9-a8fd-422b816cbd2a": {
+          "type": "logo_lockup",
+          "settings": {
+            "logo_image": "shopify://shop_images/linie-design_logo_rugs_e5db1cb2-1370-4c93-9d66-d062d83bf405.jpg",
+            "logo_title": "Linie Design Rugs",
+            "logo_url": "shopify://collections/linie-design"
+          }
+        },
+        "9fa91f9c-33a6-4086-9aa9-16de576254a7": {
+          "type": "logo_lockup",
+          "settings": {
+            "logo_image": "shopify://shop_images/chilewich_logo_rugs.jpg",
+            "logo_title": "Chilewich",
+            "logo_url": "shopify://collections/chilewich"
+          }
+        },
+        "920a78ca-272a-43f9-8a71-f266ebb0fdf2": {
+          "type": "logo_lockup",
+          "settings": {
+            "logo_image": "shopify://shop_images/missoni-home_logo_rugs_22245fea-dfd5-4986-9257-977bfec75668.jpg",
+            "logo_title": "Missoni Home",
+            "logo_url": "shopify://collections/missoni-home"
+          }
+        }
+      },
+      "block_order": [
+        "573e9273-cb15-4633-a73c-6c6e607b3434",
+        "a7c5390f-108a-4b1c-9942-23b5c9946e14",
+        "a87f3e2d-2c4f-4be9-a8fd-422b816cbd2a",
+        "9fa91f9c-33a6-4086-9aa9-16de576254a7",
+        "920a78ca-272a-43f9-8a71-f266ebb0fdf2"
+      ],
+      "settings": {
+        "background_color": ""
+      }
+    },
+    "lp-half-page": {
+      "type": "lp-half-page",
+      "blocks": {
+        "a9ad9775-ce1a-4f97-8388-3029a6300fe1": {
+          "type": "half-page",
+          "settings": {
+            "item_image": "shopify://shop_images/dining_rug.jpg",
+            "item_title": "How to Choose the Perfect Dining Room Rug",
+            "item_body": "<p>Whether frequented daily or used once a year on the holidays, the rug you choose for your dining room space should be both practical and stylish. Here are 8 tips for choosing the perfect dining room rug. </p>",
+            "btn_text": "Read More",
+            "btn_url": "shopify://blogs/modern-how-to/dining-room-rug-ideas"
+          }
+        },
+        "e731d8f3-c89b-467f-a861-5a46bec13efb": {
+          "type": "half-page",
+          "settings": {
+            "item_image": "shopify://shop_images/rugs.jpg",
+            "item_title": "Top 20 Modern Rugs That Make a Statement",
+            "item_body": "<p>Go ahead and be floored! Our favorite modern rugs put on quite a floor show. Peruse our list of beautiful and practical contemporary carpets for home or office—a stylish collection you'll want to sink your feet into!</p>",
+            "btn_text": "Read More",
+            "btn_url": "shopify://blogs/editors-picks/top-10-modern-rugs-that-make-a-statement"
+          }
+        }
+      },
+      "block_order": [
+        "a9ad9775-ce1a-4f97-8388-3029a6300fe1",
+        "e731d8f3-c89b-467f-a861-5a46bec13efb"
+      ],
+      "settings": {
+        "header": ""
+      }
+    },
+    "lp-reveal-content": {
+      "type": "lp-reveal-content",
+      "blocks": {
+        "dc9f7d97-395e-46a5-9ca6-64c1a52f2033": {
+          "type": "seo_content",
+          "settings": {
+            "seo_header": "Use area rugs to set the tone throughout your entire home.",
+            "seo_content": "<p>Because of the sheer size of floor space that a carpet typically occupies, modern rugs present a major opportunity to add both visual and practical value to a room. Practically speaking, contemporary rugs offer bare feet refuge from a hard or cold floor, act as natural sound absorbers, and even make for casual seating, if the need arises. For these reasons, and more, selecting contemporary rugs for your home can be both challenging and fun, and while the choices may be overwhelming, keeping your eye on some key elements will help you purchase modern rugs that are practical, enduring and beautiful.</p>"
+          }
+        },
+        "f9aea6e1-3758-4372-b0f7-1f0d629528a8": {
+          "type": "seo_content",
+          "settings": {
+            "seo_header": "How big should my modern area rugs be?",
+            "seo_content": "<p>There are no hard and fast rules for settling on one rug size over another, but there are some blunders, both esthetic and practical, to avoid—a rug that’s too small to offer any practical use, or one so overwhelming as to dwarf everything else in a room, for instance. To be safe, always begin with asking yourself practical questions about what you expect from your rugs. In which room will your modern rugs reside, and how much traffic does each room get? Are you looking for statement designer rugs, or prefer striking, understated elegance? Do you want contemporary rugs that take up the majority of the floor space in a room, or act as accent pieces only? Because rugs, like furniture, are not a one-size-fits-all proposition, these key questions will help drive both the size, material, and looks of the modern area rugs on which you ultimately settle.</p>"
+          }
+        },
+        "299e9339-bb83-4663-889a-d6b20805f0d1": {
+          "type": "seo_content",
+          "settings": {
+            "seo_header": "What’s the best material for a modern rug?",
+            "seo_content": "<p>Contemporary area rugs are available in a slew of materials, ranging from natural fibers to state-of-the-art synthetic materials, but the carpet material best suited to your needs will depend on how and where you intend to use your designer rugs—and, of course, what your budget is. Contemporary rugs made from natural fibers—like wool, jute and seagrass, for instance—add texture and variety to a space, but may not be entirely practical for high-trafficked areas where dirt and grime may quickly accumulate. A one-of-a-kind, hand made rug may be expensive, but work beautifully in a master bedroom where general traffic is minimal, and professional cleaning is rarely required. Synthetic materials may not have the cache of natural fibers, but today’s range of contemporary area rugs include man-made materials that feel plush and luxurious under foot, in addition to offering beautiful motifs and easy maintenance—making them ideal for a child’s room or casual living areas.</p>"
+          }
+        },
+        "b93dcb7e-a3ac-4d5f-a01b-b55573ab84b5": {
+          "type": "seo_content",
+          "settings": {
+            "seo_header": "How important are modern rugs to the decor of a room?",
+            "seo_content": "<p>Depending on how you choose to use them, modern rugs have the potential to change the entire look and ambience of a room. Today’s contemporary rug designs are more inventive and artful than ever, and can turn an otherwise ordinary space into an exceptionally stylish one. A modern rug may also delineate and define internal space, anchoring the overall design scheme of a room, and offering visual boundaries in an open plan living arrangement. Ultimately, though, whether understated or emphatic, modern rugs make undeniably arresting design statements, drawing the eye and unifying a room in a singular way. Don’t think of your modern rug selections as last-minute entries into a room’s design, but as essential to your space as modern furniture, lighting, and accent pieces</p>"
+          }
+        }
+      },
+      "block_order": [
+        "dc9f7d97-395e-46a5-9ca6-64c1a52f2033",
+        "f9aea6e1-3758-4372-b0f7-1f0d629528a8",
+        "299e9339-bb83-4663-889a-d6b20805f0d1",
+        "b93dcb7e-a3ac-4d5f-a01b-b55573ab84b5"
+      ],
+      "settings": {}
+    }
+  },
+  "order": [
+    "lp-breadcrumbs",
+    "lp-hero",
+    "lp-sidebar",
+    "lp-shop-by-room",
+    "lp-shop-by-feature",
+    "1638490524491387f7",
+    "lp-nosto-module",
+    "lp-logo-lockups",
+    "lp-half-page",
+    "lp-reveal-content"
+  ]
+}

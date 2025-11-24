@@ -1,0 +1,163 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main-page-about": {
+      "type": "main-page-about",
+      "settings": {
+        "intro_header": "2Modern curates beautiful design.",
+        "color_scheme_intro": "scheme-b89b3e81-84dc-4bbc-8d30-dc542e167bb4",
+        "intro_copy_1": "<p>Founded by Greg Finney in 2003, 2Modern features eye-catching modern furniture, contemporary lighting & elevated home decor. From rattan chandeliers to Scandinavian stools, 2Modern showcases the best-of authentic modern design.</p>",
+        "intro_copy_2": "<p>From an A-list of iconic and emerging brands–celebrated names like Fritz Hansen, Vitra, Louis Poulsen, and Carl Hansen, to rising stars, like Ethnicraft, Cappellini, Dedon, Four Hands, and Blu Dot–2Modern delivers luxury design nationwide.</p>"
+      }
+    },
+    "ab04e3ec-dd69-4ac6-98e0-6a60753beca0": {
+      "type": "section-block-img",
+      "settings": {
+        "color_scheme_block_image": "",
+        "image_block_image": "shopify://shop_images/Greg_Finney.png",
+        "image_block_header": "Inspired by his global travels and first-hand observations of striking designs from around the world, Greg founded 2Modern in 2003 and pioneered the concept of furniture e-commerce.",
+        "image_block_copy": ""
+      }
+    },
+    "c9aeb418-3622-4d21-afee-6bf3040b677c": {
+      "type": "section-img-with-text",
+      "settings": {
+        "img_color_scheme": "scheme-b89b3e81-84dc-4bbc-8d30-dc542e167bb4",
+        "paddings_box": "",
+        "image": "shopify://shop_images/08-07-New-Scandi-Sale_Mobile.jpg",
+        "video": "",
+        "image_width": "larger",
+        "layout": "left",
+        "text_align": "left",
+        "subtitle": "Discover New Inspiration",
+        "title": "Curated Design",
+        "text": "<p>The desire to bring curated design to a wide range of discerning consumers—and a focus on the innovators and makers behind those objects—was the concept from which 2Modern emerged. Today, as company CEO, Greg's original vision remains intrinsic to the 2Modern brand and continues to inform the company’s growth and influence.</p>",
+        "button_label": "",
+        "button_link": ""
+      }
+    },
+    "245a008f-3ea8-49ea-a3d0-3c6222e4fa7e": {
+      "type": "section-logo-list",
+      "blocks": {
+        "a0694b1d-92b9-4a9d-b4d4-f18cb23b8ae7": {
+          "type": "icon",
+          "settings": {
+            "image": "shopify://shop_images/as-seen-in-better-homes-gardens.png",
+            "svg_image": "",
+            "text": "Better Homes & Gardens",
+            "url": ""
+          }
+        },
+        "b8ee7555-2179-4f6e-a1f7-6383e33eaec3": {
+          "type": "icon",
+          "settings": {
+            "image": "shopify://shop_images/as-seen-in-los-angeles-times.png",
+            "svg_image": "",
+            "text": "Los Angeles Times",
+            "url": ""
+          }
+        },
+        "4b114b1d-27ba-4b0f-869e-f4f5b4c18199": {
+          "type": "icon",
+          "settings": {
+            "image": "shopify://shop_images/as-seen-in-new-york-times.png",
+            "svg_image": "",
+            "text": "The New York Times",
+            "url": ""
+          }
+        },
+        "5c3915eb-283d-4fc0-83b1-e098dde87101": {
+          "type": "icon",
+          "settings": {
+            "image": "shopify://shop_images/as-seen-in-architectural-digest.png",
+            "svg_image": "",
+            "text": "Architectural Digest",
+            "url": ""
+          }
+        },
+        "59b827fb-bc02-4a61-855a-2adbbbea7946": {
+          "type": "icon",
+          "settings": {
+            "image": "shopify://shop_images/as-seen-in-dwell.png",
+            "svg_image": "",
+            "text": "Dwell",
+            "url": ""
+          }
+        },
+        "2121ed28-7dfc-41c2-be1c-530b3b3a0377": {
+          "type": "icon",
+          "settings": {
+            "image": "shopify://shop_images/as-seen-in-elle-decor.png",
+            "svg_image": "",
+            "text": "Elle Decor",
+            "url": ""
+          }
+        }
+      },
+      "block_order": [
+        "a0694b1d-92b9-4a9d-b4d4-f18cb23b8ae7",
+        "b8ee7555-2179-4f6e-a1f7-6383e33eaec3",
+        "4b114b1d-27ba-4b0f-869e-f4f5b4c18199",
+        "5c3915eb-283d-4fc0-83b1-e098dde87101",
+        "59b827fb-bc02-4a61-855a-2adbbbea7946",
+        "2121ed28-7dfc-41c2-be1c-530b3b3a0377"
+      ],
+      "settings": {
+        "title": "As Seen In",
+        "enable_border_top": false,
+        "color_scheme": "",
+        "logo_link_all": "shopify://pages/in-the-media",
+        "logo_btn_label": "Read More"
+      }
+    },
+    "3894564a-3cf3-4d49-bc0b-b2591dd375cf": {
+      "type": "section-featured-article",
+      "settings": {
+        "col_header_1": "",
+        "col_copy_1": "",
+        "col_link_1": "",
+        "col_button_1": "",
+        "col_header_2": "",
+        "col_copy_2": "",
+        "col_link_2": "",
+        "col_button_2": ""
+      }
+    },
+    "92591e79-985f-4043-a4ce-498dd978311f": {
+      "type": "section-subscribe-form",
+      "settings": {
+        "color_scheme": "scheme-674091e8-3327-4af0-aecd-88cab5d80ed7",
+        "show_subscribe_form": true,
+        "success_message": "Success! Thank you for subscribing.",
+        "form_title": "Get on the List for the Latest",
+        "form_btn_label": "Sign up now"
+      }
+    },
+    "shogun-helper": {
+      "type": "shogun-helper",
+      "settings": {}
+    },
+    "shogun-optimizer": {
+      "type": "shogun-optimizer",
+      "settings": {}
+    }
+  },
+  "order": [
+    "shogun-helper",
+    "main-page-about",
+    "ab04e3ec-dd69-4ac6-98e0-6a60753beca0",
+    "c9aeb418-3622-4d21-afee-6bf3040b677c",
+    "245a008f-3ea8-49ea-a3d0-3c6222e4fa7e",
+    "3894564a-3cf3-4d49-bc0b-b2591dd375cf",
+    "92591e79-985f-4043-a4ce-498dd978311f",
+    "shogun-optimizer"
+  ]
+}

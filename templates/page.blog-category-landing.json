@@ -1,0 +1,187 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "page-blog-landing": {
+      "type": "page-blog-landing",
+      "blocks": {
+        "0152c15a-a761-4a5b-bcef-02444f53b1a7": {
+          "type": "category",
+          "settings": {
+            "blog": "editors-picks",
+            "title": "Editor's Picks",
+            "title-mobile": "Editor's Picks",
+            "image": "shopify://shop_images/Modern-Editor_s-Picks.jpg",
+            "sub-title": "The Best of the Best",
+            "description": "<p>We’ve rounded up our favorite designs, suitable for spaces large & small, guaranteed to elevate any interior.</p>"
+          }
+        },
+        "d4443ce9-70e3-43d9-a33c-69d98d3d9022": {
+          "type": "category",
+          "settings": {
+            "blog": "modern-how-to",
+            "title": "How To Tutorials",
+            "title-mobile": "How To Tutorials",
+            "image": "shopify://shop_images/How-To-Tutorials.jpg",
+            "sub-title": "Helpful Design Tips",
+            "description": "<p>Read our helpful tips and bright ideas for selecting the best modern designs, ideal for creating an inspired living space.</p>"
+          }
+        },
+        "a97e0aac-c83a-4dfc-b620-f205ca4d40d9": {
+          "type": "category",
+          "settings": {
+            "blog": "trend-report",
+            "title": "Trend Reports",
+            "title-mobile": "Trend Reports",
+            "image": "shopify://shop_images/Trend-Report2.jpg",
+            "sub-title": "Striking Modern Motifs",
+            "description": "<p>From faceted furniture to sustainable lamps, we look at the modern design motifs that are currently front and center.</p>"
+          }
+        },
+        "aecbbc7c-a720-41c2-89d9-94cfa3b8126d": {
+          "type": "category",
+          "settings": {
+            "blog": "design-news",
+            "title": "Design News",
+            "title-mobile": "Design News",
+            "image": "shopify://shop_images/Design-News.jpg",
+            "sub-title": "The Latest in Design",
+            "description": "<p>Designer interviews and inspired product releases are featured in our roundup of contemporary design news.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "0152c15a-a761-4a5b-bcef-02444f53b1a7",
+        "d4443ce9-70e3-43d9-a33c-69d98d3d9022",
+        "a97e0aac-c83a-4dfc-b620-f205ca4d40d9",
+        "aecbbc7c-a720-41c2-89d9-94cfa3b8126d"
+      ],
+      "settings": {
+        "hero-image": "shopify://shop_images/Trends-_-Inspiration-desktop.jpg",
+        "hero-image-mobile": "shopify://shop_images/Trends-_-Inspiration-mobile.jpg",
+        "image": "shopify://shop_images/2025_Trend_Report.jpg",
+        "sub-title": "Trend Reports",
+        "title": "2025 Interior Design Trends",
+        "text": "<p>From spa-worthy bathrooms to deep sea living, we've composed a list of the most coveted design trends poised to take over in 2025. </p>",
+        "button_label1": "Read More",
+        "button_link1": "shopify://blogs/trend-report/interior-design-trends-2025",
+        "button_label2": "More Trends",
+        "button_link2": "https://www.2modern.com/blogs/trend-report"
+      }
+    },
+    "pbl-two-half-article": {
+      "type": "pbl-two-half-article",
+      "blocks": {
+        "1b055d68-629a-4e9e-a2b4-51c60926cb59": {
+          "type": "article",
+          "settings": {
+            "blog": "editors-picks",
+            "sub-title": "Editor's Picks",
+            "title": "Top 20 Expandable Dining Table Ideas",
+            "image": "shopify://shop_images/Double_Extendable_Dining_Table.jpg",
+            "description": "<p>Designed for a few, or for a crowd, our top expandable dining table designs run the gamut from rustic to chic and everything in between.</p>",
+            "button_label": "Read More",
+            "button_link": "shopify://blogs/editors-picks/top-10-modern-expandable-dining-tables"
+          }
+        },
+        "04be46fc-96a2-40a4-8447-157ed7953c2a": {
+          "type": "article",
+          "settings": {
+            "blog": "editors-picks",
+            "sub-title": "Editor's Picks",
+            "title": "Top 14 Modern Portable Lamps",
+            "image": "shopify://shop_images/Top_Portable_Lamp.jpg",
+            "description": "<p>Perfectly portable and ready to hold a charge for hours, these modern cordless lamps are best bets for lighting up any space, no strings attached.  </p>",
+            "button_label": "Read More",
+            "button_link": "shopify://blogs/editors-picks/battery-operated-lamps"
+          }
+        }
+      },
+      "block_order": [
+        "1b055d68-629a-4e9e-a2b4-51c60926cb59",
+        "04be46fc-96a2-40a4-8447-157ed7953c2a"
+      ],
+      "settings": {
+        "blog": "editors-picks",
+        "title": "Editor's Picks",
+        "text": "<p>Discover a curated selection of our favorite contemporary designs ready to effortlessly accentuate any space you call home.</p>",
+        "button_label": "More Editor's Picks",
+        "button_link": "shopify://blogs/editors-picks"
+      }
+    },
+    "16545528450c213aa0": {
+      "type": "ss-recommendations",
+      "settings": {
+        "ss_profile_id": "24-trends-inspo",
+        "ss_collection_id": "",
+        "ss_alternate_title": "Trending Best Sellers"
+      }
+    },
+    "pbl-thirds-article": {
+      "type": "pbl-thirds-article",
+      "blocks": {
+        "3b125605-36fe-477d-b688-f3cf052d76ae": {
+          "type": "article",
+          "settings": {
+            "blog": "modern-how-to",
+            "sub-title": "How To Tutorials",
+            "title": "Choosing Dining Room Tables",
+            "image": "shopify://shop_images/CH338_Dining_Table.jpg",
+            "description": "<p>From spacious soirees to intimate meals, we discuss the key factors you should consider when looking for a new dining room design.</p>",
+            "button_label": "Read More",
+            "button_link": "shopify://blogs/modern-how-to/choose-a-dining-table"
+          }
+        },
+        "72c49689-5d79-4980-8ed3-1dc36893f5f8": {
+          "type": "article",
+          "settings": {
+            "blog": "modern-how-to",
+            "sub-title": "How To Tutorials",
+            "title": "Chandelier Height Over A Bed",
+            "image": "shopify://shop_images/Parallel_Ring_CHandelier.jpg",
+            "description": "<p>With smart planning and a few easy steps, you can select the perfect size chandelier to add just the right touch of sparkle to any bedroom.</p>",
+            "button_label": "Read More",
+            "button_link": "shopify://blogs/modern-how-to/how-high-chandelier-over-bed"
+          }
+        },
+        "c716ec63-e0ae-470c-84e2-b19deb548f67": {
+          "type": "article",
+          "settings": {
+            "blog": "modern-how-to",
+            "sub-title": "How To Tutorials",
+            "title": "Centering a Coffee Table",
+            "image": "shopify://shop_images/Hudson_Coffee_Table.jpg",
+            "description": "<p>Do you prefer a charming centerpiece, or slightly askew accent? Helpful tips on deciding what coffee table position is right for you. </p>",
+            "button_label": "Read More",
+            "button_link": "shopify://blogs/modern-how-to/does-a-coffee-table-need-to-be-centered"
+          }
+        }
+      },
+      "block_order": [
+        "3b125605-36fe-477d-b688-f3cf052d76ae",
+        "72c49689-5d79-4980-8ed3-1dc36893f5f8",
+        "c716ec63-e0ae-470c-84e2-b19deb548f67"
+      ],
+      "settings": {
+        "blog": "modern-how-to",
+        "title": "How To Tutorials",
+        "text": "<p>Get inspired to create the space of your dreams with our curated how-to lists for undeniably luxe living.</p>",
+        "button_label": "More How To Tutorials",
+        "button_link": ""
+      }
+    }
+  },
+  "order": [
+    "page-blog-landing",
+    "pbl-two-half-article",
+    "16545528450c213aa0",
+    "pbl-thirds-article"
+  ]
+}

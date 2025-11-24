@@ -1,0 +1,391 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "lp-breadcrumbs": {
+      "type": "lp-breadcrumbs",
+      "settings": {}
+    },
+    "lp-hero": {
+      "type": "lp-hero",
+      "settings": {
+        "intro_header": "Modern Kitchen & Tabletop",
+        "intro_content": "",
+        "hero-type": "full",
+        "hero-image": "shopify://shop_images/tier1_banner_kitchen___tabletop_desktop.jpg",
+        "hero-image-mobile": "shopify://shop_images/tier1_banner_31062_mobile.jpg",
+        "hero-text-vertical-align": "top",
+        "hero-text-title": "",
+        "hero-text-content": "",
+        "hero-button-label": "",
+        "hero-button-url": "",
+        "hero-text-color": "dark"
+      }
+    },
+    "lp-sidebar": {
+      "type": "lp-sidebar",
+      "blocks": {
+        "8d50db50-febc-4266-a5f8-2457f56bcd76": {
+          "type": "sidebar-menu",
+          "disabled": true,
+          "settings": {
+            "menu_title": "Shop By Feature",
+            "menu_title_url": "",
+            "menu": "tier1-kitchentabletop-menu-1"
+          }
+        },
+        "bd0205aa-3434-41ea-8edf-e851a02aceee": {
+          "type": "sidebar-menu",
+          "settings": {
+            "menu_title": "Featured Category",
+            "menu_title_url": "",
+            "menu": "tier1-kitchentabletop-menu-2"
+          }
+        }
+      },
+      "block_order": [
+        "8d50db50-febc-4266-a5f8-2457f56bcd76",
+        "bd0205aa-3434-41ea-8edf-e851a02aceee"
+      ],
+      "settings": {}
+    },
+    "lp-shop-by-room": {
+      "type": "lp-shop-by-room",
+      "blocks": {
+        "4bd567b5-8f51-484e-acb4-231adf31683d": {
+          "type": "column-item",
+          "settings": {
+            "image_url": "shopify://shop_images/Dining.jpg",
+            "slide_title": "Barware & Tumblers",
+            "slide_url": ""
+          }
+        },
+        "73ccf999-bd09-4b48-abcd-9db970df6f54": {
+          "type": "column-item",
+          "settings": {
+            "image_url": "shopify://shop_images/editors_picks.jpg",
+            "slide_title": "Spice & Condiment Holders",
+            "slide_url": ""
+          }
+        },
+        "a0c7efad-98b1-4398-9d26-4aa3c54b75fd": {
+          "type": "column-item",
+          "settings": {
+            "image_url": "shopify://shop_images/cricket-solid-back-dining-chair_details-img-1.jpg",
+            "slide_title": "Table Linens & Textiles",
+            "slide_url": ""
+          }
+        }
+      },
+      "block_order": [
+        "4bd567b5-8f51-484e-acb4-231adf31683d",
+        "73ccf999-bd09-4b48-abcd-9db970df6f54",
+        "a0c7efad-98b1-4398-9d26-4aa3c54b75fd"
+      ],
+      "disabled": true,
+      "settings": {
+        "header": "Shop By Feature"
+      }
+    },
+    "lp-shop-by-feature": {
+      "type": "lp-shop-by-feature",
+      "blocks": {
+        "01c208a4-a66d-4ba3-a237-c18955ec9670": {
+          "type": "feature-item",
+          "settings": {
+            "image_url": "shopify://shop_images/tier1_tile_drinkware_desktop.jpg",
+            "image_small_url": "shopify://shop_images/tier1_button_drinkware.png",
+            "slide_title": "Drinkware",
+            "slide_url": "shopify://collections/drinkware"
+          }
+        },
+        "8491c99b-91f5-48eb-bcd6-6c913693ac5c": {
+          "type": "feature-item",
+          "settings": {
+            "image_url": "shopify://shop_images/tier1_tile_barware_desktop.jpg",
+            "image_small_url": "shopify://shop_images/tier1_button_barware.png",
+            "slide_title": "Barware",
+            "slide_url": "shopify://collections/accents-barware"
+          }
+        },
+        "8dd994cf-745e-40c4-a027-50be46a13964": {
+          "type": "feature-item",
+          "settings": {
+            "image_url": "shopify://shop_images/tier1_tile_dinnerware_desktop.jpg",
+            "image_small_url": "shopify://shop_images/tier1_button_dinnerware.png",
+            "slide_title": "Dinnerware",
+            "slide_url": "shopify://collections/modern-dinnerware"
+          }
+        },
+        "1ebceea3-e946-4a39-a62b-278137b860cf": {
+          "type": "feature-item",
+          "settings": {
+            "image_url": "shopify://shop_images/tier1_tile_flatware_desktop.jpg",
+            "image_small_url": "shopify://shop_images/tier1_button_flatware.png",
+            "slide_title": "Flatware",
+            "slide_url": "shopify://collections/accents-cutlery-flatware"
+          }
+        },
+        "c10bbf0d-5249-432f-9cea-d70cc15bbeb0": {
+          "type": "feature-item",
+          "settings": {
+            "image_url": "shopify://shop_images/tier1_tile_serveware_desktop.jpg",
+            "image_small_url": "shopify://shop_images/tier1_button_serveware.png",
+            "slide_title": "Serveware",
+            "slide_url": "shopify://collections/accents-trays-platters"
+          }
+        },
+        "21a0ee22-0226-437c-9a6b-5b7de5cf6d1e": {
+          "type": "feature-item",
+          "settings": {
+            "image_url": "shopify://shop_images/tier1_tile_table_linens_desktop.jpg",
+            "image_small_url": "shopify://shop_images/tier1_button_table_linens.png",
+            "slide_title": "Table Linens",
+            "slide_url": "shopify://collections/modern-table-linens-textiles"
+          }
+        },
+        "ee3655a7-527c-4f32-87f2-de371e465264": {
+          "type": "feature-item",
+          "settings": {
+            "image_url": "shopify://shop_images/tier1_tile_kitchen_tools___gadgets_desktop.jpg",
+            "image_small_url": "shopify://shop_images/tier1_button_kitchen_tools_and_gadgets.png",
+            "slide_title": "Kitchen Tools & Utensils",
+            "slide_url": "shopify://collections/accents-tools-utensils"
+          }
+        },
+        "f4bb1b09-85b1-4f9c-a9e3-d053c3ad0a0c": {
+          "type": "feature-item",
+          "settings": {
+            "image_url": "shopify://shop_images/tier1_tile_lighting_on_sale_desktop.jpg",
+            "image_small_url": "shopify://shop_images/tier1_button_lighting_on_sale_mobile.png",
+            "slide_title": "Kitchen & Tabletop on SALE",
+            "slide_url": "shopify://collections/modern-tabletop-on-sale"
+          }
+        }
+      },
+      "block_order": [
+        "01c208a4-a66d-4ba3-a237-c18955ec9670",
+        "8491c99b-91f5-48eb-bcd6-6c913693ac5c",
+        "8dd994cf-745e-40c4-a027-50be46a13964",
+        "1ebceea3-e946-4a39-a62b-278137b860cf",
+        "c10bbf0d-5249-432f-9cea-d70cc15bbeb0",
+        "21a0ee22-0226-437c-9a6b-5b7de5cf6d1e",
+        "ee3655a7-527c-4f32-87f2-de371e465264",
+        "f4bb1b09-85b1-4f9c-a9e3-d053c3ad0a0c"
+      ],
+      "settings": {
+        "header": "Featured Category",
+        "format_select": "four"
+      }
+    },
+    "homepage_value_prop_NzVH9H": {
+      "type": "homepage-value-prop",
+      "blocks": {
+        "content_kc9qT4": {
+          "type": "content",
+          "settings": {
+            "text": "30 DAY RETURNS*"
+          }
+        },
+        "content_9GUWbL": {
+          "type": "content",
+          "settings": {
+            "text": "100% PRICE MATCH"
+          }
+        },
+        "content_LC9LaP": {
+          "type": "content",
+          "settings": {
+            "text": "FREE SHIPPING OVER $50*"
+          }
+        },
+        "content_4QkJ37": {
+          "type": "content",
+          "settings": {
+            "text": "WORLD CLASS SERVICE"
+          }
+        }
+      },
+      "block_order": [
+        "content_kc9qT4",
+        "content_9GUWbL",
+        "content_LC9LaP",
+        "content_4QkJ37"
+      ],
+      "settings": {
+        "title": "Beautiful Design Curated Daily Since 2003",
+        "bg_color": "background-1"
+      }
+    },
+    "165455243825b6a0a3": {
+      "type": "ss-recommendations",
+      "settings": {
+        "ss_profile_id": "24-tier1-tabletop",
+        "ss_collection_id": "",
+        "ss_alternate_title": "Best Selling Kitchen and Tabletop"
+      }
+    },
+    "lp-logo-lockups": {
+      "type": "lp-logo-lockups",
+      "blocks": {
+        "70823660-8efa-4e06-8540-0b1a6497c198": {
+          "type": "logo_lockup",
+          "settings": {
+            "logo_image": "shopify://shop_images/iittala_logo_kitchen-tabletop.jpg",
+            "logo_title": "iittala",
+            "logo_url": "shopify://collections/iittala"
+          }
+        },
+        "c263bf6b-52e0-4625-a444-9265baab6be4": {
+          "type": "logo_lockup",
+          "settings": {
+            "logo_image": "shopify://shop_images/georg-jensen_logo_kitchen-tabletop.jpg",
+            "logo_title": "Georg Jensen",
+            "logo_url": "shopify://collections/georg-jensen"
+          }
+        },
+        "04d2fc70-f665-4d0e-8d09-8af20e573fc7": {
+          "type": "logo_lockup",
+          "settings": {
+            "logo_image": "shopify://shop_images/fferrone_logo_kitchen-tabletop.jpg",
+            "logo_title": "FFerrone",
+            "logo_url": "shopify://collections/fferrone"
+          }
+        },
+        "0fd98fb9-cdc1-4742-9613-c9e5ed88f434": {
+          "type": "logo_lockup",
+          "settings": {
+            "logo_image": "shopify://shop_images/zafferano_logo_kitchen-tabletop.jpg",
+            "logo_title": "Zafferano",
+            "logo_url": "shopify://collections/zafferano"
+          }
+        },
+        "67cb1e28-56ae-49df-a304-7373d0413087": {
+          "type": "logo_lockup",
+          "settings": {
+            "logo_image": "shopify://shop_images/waterford_logo_kitchen-tabletop.jpg",
+            "logo_title": "Waterford Crystal",
+            "logo_url": "shopify://collections/waterford"
+          }
+        }
+      },
+      "block_order": [
+        "70823660-8efa-4e06-8540-0b1a6497c198",
+        "c263bf6b-52e0-4625-a444-9265baab6be4",
+        "04d2fc70-f665-4d0e-8d09-8af20e573fc7",
+        "0fd98fb9-cdc1-4742-9613-c9e5ed88f434",
+        "67cb1e28-56ae-49df-a304-7373d0413087"
+      ],
+      "settings": {
+        "background_color": ""
+      }
+    },
+    "lp-half-page": {
+      "type": "lp-half-page",
+      "blocks": {
+        "34871b27-dd76-4ee4-a906-293191a8db9b": {
+          "type": "half-page",
+          "settings": {
+            "item_image": "shopify://shop_images/dining_editorial.jpg",
+            "item_title": "20 Dining Room Ideas",
+            "item_body": "<p>Often the social center for the home , the dining room is a great space to express your style, skillfully reflecting the many ways in which you can use it. Peruse our picks for creating the modern dining room of your dreams.</p>",
+            "btn_text": "Read More",
+            "btn_url": "shopify://blogs/modern-how-to/dining-room-ideas"
+          }
+        },
+        "4a02b098-83c3-45fb-9acf-3de7e5f638a5": {
+          "type": "half-page",
+          "settings": {
+            "item_image": "shopify://shop_images/tabletop.jpg",
+            "item_title": "7 Dining Table Decor Ideas to Set the Scene",
+            "item_body": "<p>Whether you are setting the table for an evening at home, an upscale dinner soiree or simply looking to add decor to accent your dining table when not in use, our expert tips will set the scene.</p>",
+            "btn_text": "Read More",
+            "btn_url": "shopify://blogs/modern-how-to/dining-table-decor-ideas"
+          }
+        }
+      },
+      "block_order": [
+        "34871b27-dd76-4ee4-a906-293191a8db9b",
+        "4a02b098-83c3-45fb-9acf-3de7e5f638a5"
+      ],
+      "settings": {
+        "header": ""
+      }
+    },
+    "lp-reveal-content": {
+      "type": "lp-reveal-content",
+      "blocks": {
+        "2b64312e-3e0a-4f81-a968-6476e62a1085": {
+          "type": "seo_content",
+          "settings": {
+            "seo_header": "Personalize your dining room and kitchen with a unique combination of accessories.",
+            "seo_content": "<p>From everyday meals to weekend dinner parties, the most memorable dining experience begins and ends with the right accessories. Some decisions are big and bold, like which tablecloth would tie your space together or which dinnerware you’ll be using for years to come. Other choices are more fine-tuned and detailed, like your flatware or your salt and pepper shakers. At 2Modern, you’ll find a breathtaking array of accessories and decor to give your kitchen and dining room the finishing touches you’ve been craving.</p>"
+          }
+        },
+        "879abb8a-d606-4b81-ac7b-dedaab5ee2a2": {
+          "type": "seo_content",
+          "settings": {
+            "seo_header": "Dinnerware",
+            "seo_content": "<p>Perhaps the most frequently-used objects in your kitchen, your <a href=\"https://www.2modern.com/collections/modern-dinnerware\" title=\"Dinnerware\">dinnerware</a> is an important part of your everyday life. Enjoy a coordinated, cohesive look with matching plates, bowls, and cups, or create an eclectic, mix-and-match collection of dinnerware to reflect your extraordinary personality.</p>"
+          }
+        },
+        "51e6f8ea-1900-40e2-91ec-e6a76b32ee61": {
+          "type": "seo_content",
+          "settings": {
+            "seo_header": "Barware",
+            "seo_content": "<p>Use our wide selection of modern <a href=\"https://www.2modern.com/collections/accents-barware\" title=\"Barware\">barware</a> to give your cocktails, wine, and even your water a stylish and unique vessel. From glasses to decanters, coasters to barware tools, your drinkware should complement your well-appointed dining room furniture and design aesthetic.</p>"
+          }
+        },
+        "e4a103bc-19e7-47f1-a8df-021e73ca1f2c": {
+          "type": "seo_content",
+          "settings": {
+            "seo_header": "Flatware",
+            "seo_content": "<p><a href=\"https://www.2modern.com/collections/accents-cutlery-flatware\" title=\"Flatware\">Flatware</a> is another decision you’ll want to make carefully, as you’ll be using the pieces for every meal you enjoy in your well-appointed space. From matching sets to single pieces, stainless steel to fine porcelain, and beyond, our flatware selection is truly unmatched.</p>"
+          }
+        },
+        "cb48afef-5232-4aea-bda3-dd78b518f1dd": {
+          "type": "seo_content",
+          "settings": {
+            "seo_header": "Tabletop Decor",
+            "seo_content": "<p>Use <a href=\"https://www.2modern.com/collections/modern-tabletop-decor\" title=\"https://www.2modern.com/collections/modern-tabletop-decor\">tabletop decor</a> to tie your entire dining room together in an unbelievable way. Adorn your dining room table with candle holders, decorative bowls, figurines, a chic planter, and other modern accessories for a completely unique, one-of-a-kind look on your dining table.</p>"
+          }
+        },
+        "e374fc83-2d3d-4501-88f8-e99ba28340fa": {
+          "type": "seo_content",
+          "settings": {
+            "seo_header": "Frequently asked questions about modern dining accessories",
+            "seo_content": "<p><strong>Q: What should I keep on my dining table?</strong></p><p><strong><br/>A:</strong> The accessories you choose to keep on your <a href=\"https://www.2modern.com/collections/dining-tables\" title=\"Dining Room Table\">dining room table</a> are completely up to personal discretion. Some people enjoy a clean, minimalist approach, leaving only salt and pepper shakers on their table. Others decorate to the nines with placemats, a faux floral arrangement, and candle holders. Perhaps your personal style falls somewhere in between the two. Just make sure your tabletop décor and accessories reflect your individual style and you’re sure to be pleased with the aesthetic appeal of your space.</p><p><strong><br/>Q: What are tabletop accessories?</strong></p><p><strong><br/>A:</strong> Modern dining room accessories encompass a broad range of functional, yet decorative pieces. These accessories include everything from salt and pepper shakers to placemats, and they work together to give your dining area a one-of-a-kind, completely personalized look.</p><p><strong><br/>Q: How do I decorate my dining table?</strong></p><p><strong><br/>A:</strong> You may choose to take an all-inclusive approach to dining table décor, opting for a table runner, placemats, complete place settings, plenty of accessories, and a contemporary collection of décor. Alternatively, you might decide to keep it simple with a single decorative accent as a sleek, minimalist centerpiece. Arrange and rearrange your tabletop décor until it reflects your own personal taste.</p><p><strong><br/>Q: How can I make my dining room look expensive?</strong></p><p><strong><br/>A:</strong> Creating a lavish dining room is all in the details. There are many ways to contribute to a refined and upscale look. A few options include upgrading your lighting with an eye-catching <a href=\"https://www.2modern.com/collections/chandeliers\" title=\"Modern Chandelier\">chandelier</a>, tying the space together with a bold, <a href=\"https://www.2modern.com/collections/accents-rugs\" title=\"Rug\">beautifully-patterned rug</a>, and selecting luxury dining table accessories for an abundance of opulence.</p><p><strong><br/>Q: Do you leave placemats on the table?</strong></p><p><strong><br/>A:</strong> Whether or not to leave your placemats on the dining room table is a personal choice. You may love the look of a “set” table, complete with chargers and flatware, or you might prefer a simple and clean look. Luckily, it’s easy to decide between leaving your placemats on the table or storing them for your next meal - simply try both options and decide which option appeals to you most.</p><p><strong><br/>Q: What should I put on my dining room table when it’s not in use?</strong></p><p><strong><br/>A:</strong> Much like some people like to leave many of their modern kitchen accessories on the counter when they aren’t using them, and others prefer to stash them in a drawer for a clean, clutter-free look, the same holds true for whether or not to leave accessories and linens on the dining table. Your decision might come down to convenience, or it might be centered around your very specific design aesthetic. Make the choice that makes the most sense for you, your lifestyle, and your design preferences.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "2b64312e-3e0a-4f81-a968-6476e62a1085",
+        "879abb8a-d606-4b81-ac7b-dedaab5ee2a2",
+        "51e6f8ea-1900-40e2-91ec-e6a76b32ee61",
+        "e4a103bc-19e7-47f1-a8df-021e73ca1f2c",
+        "cb48afef-5232-4aea-bda3-dd78b518f1dd",
+        "e374fc83-2d3d-4501-88f8-e99ba28340fa"
+      ],
+      "settings": {}
+    }
+  },
+  "order": [
+    "lp-breadcrumbs",
+    "lp-hero",
+    "lp-sidebar",
+    "lp-shop-by-room",
+    "lp-shop-by-feature",
+    "homepage_value_prop_NzVH9H",
+    "165455243825b6a0a3",
+    "lp-logo-lockups",
+    "lp-half-page",
+    "lp-reveal-content"
+  ]
+}

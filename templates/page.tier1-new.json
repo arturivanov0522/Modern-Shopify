@@ -1,0 +1,86 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "category-listing": {
+      "type": "lp-category-listing",
+      "settings": {}
+    },
+    "lp-breadcrumbs": {
+      "type": "lp-breadcrumbs",
+      "settings": {}
+    },
+    "lp-hero": {
+      "type": "lp-hero",
+      "settings": {
+        "intro_header": "",
+        "intro_content": "",
+        "hero-type": "container",
+        "hero-text-vertical-align": "top",
+        "hero-text-title": "",
+        "hero-text-content": "<p>Vaine's test</p>",
+        "hero-button-label": "",
+        "hero-button-url": "",
+        "hero-text-color": "dark"
+      }
+    },
+    "lp-sidebar": {
+      "type": "lp-sidebar",
+      "settings": {}
+    },
+    "lp-shop-by-room": {
+      "type": "lp-shop-by-room",
+      "settings": {
+        "header": ""
+      }
+    },
+    "lp-shop-by-feature": {
+      "type": "lp-shop-by-feature",
+      "settings": {
+        "header": "",
+        "format_select": "three"
+      }
+    },
+    "lp-logo-lockups": {
+      "type": "lp-logo-lockups",
+      "settings": {
+        "background_color": ""
+      }
+    },
+    "lp-nosto-module": {
+      "type": "lp-nosto-module",
+      "settings": {
+        "nosto-id": "tier1page-nosto-1"
+      }
+    },
+    "lp-half-page": {
+      "type": "lp-half-page",
+      "settings": {
+        "header": ""
+      }
+    },
+    "lp-reveal-content": {
+      "type": "lp-reveal-content",
+      "settings": {}
+    }
+  },
+  "order": [
+    "category-listing",
+    "lp-breadcrumbs",
+    "lp-hero",
+    "lp-sidebar",
+    "lp-shop-by-room",
+    "lp-shop-by-feature",
+    "lp-logo-lockups",
+    "lp-nosto-module",
+    "lp-half-page",
+    "lp-reveal-content"
+  ]
+}

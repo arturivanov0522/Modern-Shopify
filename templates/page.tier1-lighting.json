@@ -1,0 +1,467 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "lp-breadcrumbs": {
+      "type": "lp-breadcrumbs",
+      "settings": {}
+    },
+    "16372704533624e830": {
+      "type": "lp-hero",
+      "settings": {
+        "intro_header": "Modern Lighting",
+        "intro_content": "",
+        "hero-type": "full",
+        "hero-image": "shopify://shop_images/tier1_banner_lighting_desktop.jpg",
+        "hero-image-mobile": "shopify://shop_images/tier1_banner_122598_mobile.jpg",
+        "hero-text-vertical-align": "top",
+        "hero-text-title": "",
+        "hero-text-content": "",
+        "hero-button-label": "",
+        "hero-button-url": "",
+        "hero-text-color": "dark"
+      }
+    },
+    "lp-sidebar": {
+      "type": "lp-sidebar",
+      "blocks": {
+        "c812d6cb-53ac-4112-98d3-648bbd189e08": {
+          "type": "sidebar-menu",
+          "disabled": true,
+          "settings": {
+            "menu_title": "Shop By Room",
+            "menu_title_url": "",
+            "menu": "tier1-lighting-menu-1"
+          }
+        },
+        "03a90ce6-4e41-4634-bc8c-c061e0695973": {
+          "type": "sidebar-menu",
+          "settings": {
+            "menu_title": "Featured Category",
+            "menu_title_url": "",
+            "menu": "tier1-lighting-menu-2"
+          }
+        }
+      },
+      "block_order": [
+        "c812d6cb-53ac-4112-98d3-648bbd189e08",
+        "03a90ce6-4e41-4634-bc8c-c061e0695973"
+      ],
+      "settings": {}
+    },
+    "163727025514073312": {
+      "type": "lp-shop-by-room",
+      "blocks": {
+        "86e5f09d-b35b-4d0f-98c5-a28edbf10ec1": {
+          "type": "column-item",
+          "settings": {
+            "image_url": "shopify://shop_images/Lighting.jpg",
+            "slide_title": "Pendant Lights",
+            "slide_url": "shopify://collections/pendants"
+          }
+        },
+        "c84cb55c-ac38-4750-a535-c6f2452ca60e": {
+          "type": "column-item",
+          "settings": {
+            "image_url": "shopify://shop_images/design_news.jpg",
+            "slide_title": "Chandeliers",
+            "slide_url": "shopify://collections/chandeliers"
+          }
+        },
+        "48b18b9d-7892-4e8f-9fc1-3444569dd430": {
+          "type": "column-item",
+          "settings": {
+            "image_url": "shopify://shop_images/trend_reports.jpg",
+            "slide_title": "Flush Mounts",
+            "slide_url": "shopify://collections/flush-mounts"
+          }
+        }
+      },
+      "block_order": [
+        "86e5f09d-b35b-4d0f-98c5-a28edbf10ec1",
+        "c84cb55c-ac38-4750-a535-c6f2452ca60e",
+        "48b18b9d-7892-4e8f-9fc1-3444569dd430"
+      ],
+      "disabled": true,
+      "settings": {
+        "header": "Shop By Room"
+      }
+    },
+    "1637270304272e53ef": {
+      "type": "lp-shop-by-feature",
+      "blocks": {
+        "187f8744-1d5a-4f56-9af0-67c424145358": {
+          "type": "feature-item",
+          "settings": {
+            "image_url": "shopify://shop_images/tier1_tile_pendant_lights_desktop.jpg",
+            "image_small_url": "shopify://shop_images/plp_pendants_519b22dc-f5a5-45ca-8814-7e5f95b9ef97.png",
+            "slide_title": "Pendant Lights",
+            "slide_url": "shopify://collections/pendants"
+          }
+        },
+        "61e8e466-024b-4dbb-ab27-c3d7c2ddbc37": {
+          "type": "feature-item",
+          "settings": {
+            "image_url": "shopify://shop_images/tier1_tile_chandeliers_desktop_0c6f9e0d-ecda-4772-aa6f-95cfa65903be.jpg",
+            "image_small_url": "shopify://shop_images/plp_chandeliers_21c864aa-0f4d-453a-99c3-d863780f5409.png",
+            "slide_title": "Chandeliers",
+            "slide_url": "shopify://collections/chandeliers"
+          }
+        },
+        "3ea8dcae-87d1-40a2-809a-0b456816e545": {
+          "type": "feature-item",
+          "settings": {
+            "image_url": "shopify://shop_images/tier1_tile_flush_mounts_desktop.jpg",
+            "image_small_url": "shopify://shop_images/plp_flush_mounts_42d849e1-06e3-4f7a-9da6-ca4ce48765f1.png",
+            "slide_title": "Flush Mounts",
+            "slide_url": "shopify://collections/flush-mounts"
+          }
+        },
+        "406ff54c-53ff-4857-a957-77b720745eee": {
+          "type": "feature-item",
+          "settings": {
+            "image_url": "shopify://shop_images/tier1_tile_semi_flush_mount_b3d4e068-8b60-4f1d-a4e3-5daadb64440b.jpg",
+            "image_small_url": "shopify://shop_images/plp_semi_flush_mounts_4d3e8374-6278-4c64-a197-b5139e08d1a1.png",
+            "slide_title": "Semi Flush Mounts",
+            "slide_url": "shopify://collections/semi-flush-mounts"
+          }
+        },
+        "75321dbd-c16f-41fa-b8c4-85a80c8a6e96": {
+          "type": "feature-item",
+          "settings": {
+            "image_url": "shopify://shop_images/Lighting_tile.jpg",
+            "image_small_url": "shopify://shop_images/tier1_button_wall_lights.png",
+            "slide_title": "Wall Lights",
+            "slide_url": "shopify://collections/wall-lights"
+          }
+        },
+        "8139ee9d-9736-460c-b115-b0839e1fa7f7": {
+          "type": "feature-item",
+          "settings": {
+            "image_url": "shopify://shop_images/tier1_tile_bath___vanity_lights_desktop.jpg",
+            "image_small_url": "shopify://shop_images/plp_bath_and_vanity_e0f3e7c3-c8c3-4630-9f85-dbbe39e48a69.png",
+            "slide_title": "Bath & Vanity Lights",
+            "slide_url": "shopify://collections/bath-vanity"
+          }
+        },
+        "599631f7-cb1c-40c9-a37d-d198469716a3": {
+          "type": "feature-item",
+          "settings": {
+            "image_url": "shopify://shop_images/tier1_tile_table_lamps_desktop.jpg",
+            "image_small_url": "shopify://shop_images/tier1_button_table_and_floor_lamps.png",
+            "slide_title": "Table Lamps",
+            "slide_url": "shopify://collections/lighting-table-lamps"
+          }
+        },
+        "6ad4334c-dd53-4cae-83e9-71f636fff813": {
+          "type": "feature-item",
+          "settings": {
+            "image_url": "shopify://shop_images/tier1_tile_floor_lamps.jpg",
+            "image_small_url": "shopify://shop_images/tier1_button_floor_lamps.png",
+            "slide_title": "Floor Lamps",
+            "slide_url": "shopify://collections/lighting-floor-lamps"
+          }
+        },
+        "eb567d22-159f-4179-a710-123fbdb6e0c3": {
+          "type": "feature-item",
+          "settings": {
+            "image_url": "shopify://shop_images/tier1_tile_ceiling_fans_desktop.jpg",
+            "image_small_url": "shopify://shop_images/tier1_button_fans.png",
+            "slide_title": "Fans",
+            "slide_url": "shopify://collections/fans"
+          }
+        },
+        "1bf883e1-4adb-4245-a1bb-a5859d2345e2": {
+          "type": "feature-item",
+          "settings": {
+            "image_url": "shopify://shop_images/tier1_tile_outdoor_lighting.jpg",
+            "image_small_url": "shopify://shop_images/tier1_button_outdoor_lighting_0db473e2-a86a-4349-8dbd-e3f1e9af7b00.png",
+            "slide_title": "Outdoor Lighting",
+            "slide_url": "shopify://collections/outdoor-lighting"
+          }
+        },
+        "4d868625-6893-49dd-8c55-3880a4fde5ea": {
+          "type": "feature-item",
+          "settings": {
+            "image_url": "shopify://shop_images/tier1_tile_lighting_on_sale_desktop.jpg",
+            "image_small_url": "shopify://shop_images/tier1_button_lighting_on_sale_mobile.png",
+            "slide_title": "Lighting on SALE",
+            "slide_url": "shopify://collections/modern-lighting-on-sale"
+          }
+        }
+      },
+      "block_order": [
+        "187f8744-1d5a-4f56-9af0-67c424145358",
+        "61e8e466-024b-4dbb-ab27-c3d7c2ddbc37",
+        "3ea8dcae-87d1-40a2-809a-0b456816e545",
+        "406ff54c-53ff-4857-a957-77b720745eee",
+        "75321dbd-c16f-41fa-b8c4-85a80c8a6e96",
+        "8139ee9d-9736-460c-b115-b0839e1fa7f7",
+        "599631f7-cb1c-40c9-a37d-d198469716a3",
+        "6ad4334c-dd53-4cae-83e9-71f636fff813",
+        "eb567d22-159f-4179-a710-123fbdb6e0c3",
+        "1bf883e1-4adb-4245-a1bb-a5859d2345e2",
+        "4d868625-6893-49dd-8c55-3880a4fde5ea"
+      ],
+      "settings": {
+        "header": "Featured Category",
+        "format_select": "four"
+      }
+    },
+    "16377001513e6f2261": {
+      "type": "lp-shop-by-feature",
+      "blocks": {
+        "b5586e6e-206b-4e85-970d-27e8ab4c866f": {
+          "type": "feature-item",
+          "settings": {
+            "slide_title": "",
+            "slide_url": ""
+          }
+        },
+        "dcd4bda6-9018-4e38-9d87-eab3abb8f4fd": {
+          "type": "feature-item",
+          "settings": {
+            "slide_title": "",
+            "slide_url": ""
+          }
+        }
+      },
+      "block_order": [
+        "b5586e6e-206b-4e85-970d-27e8ab4c866f",
+        "dcd4bda6-9018-4e38-9d87-eab3abb8f4fd"
+      ],
+      "disabled": true,
+      "settings": {
+        "header": "",
+        "format_select": "four"
+      }
+    },
+    "homepage_value_prop_PUUQf8": {
+      "type": "homepage-value-prop",
+      "blocks": {
+        "content_LAiEmg": {
+          "type": "content",
+          "settings": {
+            "text": "30 DAY RETURNS*"
+          }
+        },
+        "content_Btjq9M": {
+          "type": "content",
+          "settings": {
+            "text": "100% PRICE MATCH"
+          }
+        },
+        "content_qRjVaF": {
+          "type": "content",
+          "settings": {
+            "text": "FREE SHIPPING OVER $50*"
+          }
+        },
+        "content_JMJBmX": {
+          "type": "content",
+          "settings": {
+            "text": "WORLD CLASS SERVICE"
+          }
+        }
+      },
+      "block_order": [
+        "content_LAiEmg",
+        "content_Btjq9M",
+        "content_qRjVaF",
+        "content_JMJBmX"
+      ],
+      "settings": {
+        "title": "Beautiful Design Curated Daily Since 2003",
+        "bg_color": "background-1"
+      }
+    },
+    "1654552535dd80ab27": {
+      "type": "ss-recommendations",
+      "settings": {
+        "ss_profile_id": "24-tier1-lighting",
+        "ss_collection_id": "",
+        "ss_alternate_title": "Best Selling Lighting"
+      }
+    },
+    "163727049675ce18de": {
+      "type": "lp-logo-lockups",
+      "blocks": {
+        "da9f414c-1ec3-4dfb-88b8-908beae98d0e": {
+          "type": "logo_lockup",
+          "settings": {
+            "logo_image": "shopify://shop_images/artemide_logo_lighting_3fbbea8c-9ad2-4aec-b291-dda89817a702.jpg",
+            "logo_title": "Artemide Lighting",
+            "logo_url": "shopify://collections/artemide"
+          }
+        },
+        "da1b5e52-4f41-4a17-b03f-8f2d56cb8a08": {
+          "type": "logo_lockup",
+          "settings": {
+            "logo_image": "shopify://shop_images/flos_logo_lighting_4eac26ae-f550-4bbd-af1b-c1c0ea53a183.jpg",
+            "logo_title": "Flos Lighting",
+            "logo_url": "shopify://collections/flos"
+          }
+        },
+        "2cbf6853-3178-4cc0-97f9-b9b18f4add9b": {
+          "type": "logo_lockup",
+          "settings": {
+            "logo_image": "shopify://shop_images/gubi_logo_lighting_acee85dd-994e-49d9-9de7-35d8b2428ea5.jpg",
+            "logo_title": "Gubi Lighting & Furniture",
+            "logo_url": "shopify://collections/gubi"
+          }
+        },
+        "8f63b6dc-6cf3-4e5a-85e9-d7f829178644": {
+          "type": "logo_lockup",
+          "settings": {
+            "logo_image": "shopify://shop_images/foscarini_logo_lighting_4f913c10-fbcd-4c93-8384-340e4c667ced.jpg",
+            "logo_title": "Foscarini Lighting",
+            "logo_url": "shopify://collections/foscarini"
+          }
+        },
+        "f65bbe57-e332-4610-b01a-f13227c710ec": {
+          "type": "logo_lockup",
+          "settings": {
+            "logo_image": "shopify://shop_images/moooi_logo_lighting_5e13b76f-4893-409c-90ed-1aa214bf5908.jpg",
+            "logo_title": "Moooi Lighting & Furniture",
+            "logo_url": "shopify://collections/moooi"
+          }
+        },
+        "799f1933-8f2d-4d39-a06b-621aa0ef1cdc": {
+          "type": "logo_lockup",
+          "settings": {
+            "logo_image": "shopify://shop_images/louis-poulsen_logo_lighting_67e4f50b-092f-4233-aa40-b110f7db16e3.jpg",
+            "logo_title": "Louis Poulsen Lighting",
+            "logo_url": "shopify://collections/louis-poulsen"
+          }
+        }
+      },
+      "block_order": [
+        "da9f414c-1ec3-4dfb-88b8-908beae98d0e",
+        "da1b5e52-4f41-4a17-b03f-8f2d56cb8a08",
+        "2cbf6853-3178-4cc0-97f9-b9b18f4add9b",
+        "8f63b6dc-6cf3-4e5a-85e9-d7f829178644",
+        "f65bbe57-e332-4610-b01a-f13227c710ec",
+        "799f1933-8f2d-4d39-a06b-621aa0ef1cdc"
+      ],
+      "settings": {
+        "background_color": "rgba(0,0,0,0)"
+      }
+    },
+    "1637270521401022c6": {
+      "type": "lp-half-page",
+      "blocks": {
+        "bbce24fe-23d2-49e3-9ab7-46d98311a1f7": {
+          "type": "half-page",
+          "settings": {
+            "item_image": "shopify://shop_images/table_lamp_editorial.jpg",
+            "item_title": "20 Contemporary Table Lamps",
+            "item_body": "<p>Whether used as bedside lamp, task lamp, or entryway light, these designs make illuminating additions to almost any room and interior scheme.</p>",
+            "btn_text": "Read More",
+            "btn_url": "shopify://blogs/editors-picks/contemporary-table-lamps"
+          }
+        },
+        "7ef25d2b-98d6-46ec-bbe9-d6eca5d1f69b": {
+          "type": "half-page",
+          "settings": {
+            "item_image": "shopify://shop_images/layered_editorial.jpg",
+            "item_title": "How To Layer Light",
+            "item_body": "<p>A beautifully lit room demands more than one light source. Learn to layer lighting in tandem with a room's various functions.</p>",
+            "btn_text": "Read More",
+            "btn_url": "shopify://blogs/modern-how-to/layering-light"
+          }
+        }
+      },
+      "block_order": [
+        "bbce24fe-23d2-49e3-9ab7-46d98311a1f7",
+        "7ef25d2b-98d6-46ec-bbe9-d6eca5d1f69b"
+      ],
+      "settings": {
+        "header": ""
+      }
+    },
+    "1637270527a7e31dbf": {
+      "type": "lp-reveal-content",
+      "blocks": {
+        "00fa560b-f86f-4873-abc0-e7ddd275c032": {
+          "type": "seo_content",
+          "settings": {
+            "seo_header": "Use modern lighting to set the tone throughout your entire home.",
+            "seo_content": "<p>If there’s one thing every house has in common, it’s lighting. Lighting is an essential part of any home, but that doesn’t mean it can’t be stunning! Modern lighting is a breathtaking way to upgrade each room in your home. Whether you’re ready to update all the lighting in your home or you’re taking a room-by-room approach, 2Modern has the styles, types, and brands to make each space uniquely upscale. Your modern light fixtures should be equal parts functional and fashionable. From ceiling and wall lights to floor and table lamps, you’ll find designs and pieces that speak to you.</p>"
+          }
+        },
+        "73ca2d8c-4442-4185-8fdc-e126efc1349f": {
+          "type": "seo_content",
+          "settings": {
+            "seo_header": "Ambient Lighting",
+            "seo_content": "<p>Ambient lighting is the foundation of every space, providing the visibility and functionality that each room depends upon. Choosing the right modern light fixtures for your home is important. You may opt to install a ceiling fan to combine lighting with a cool, much-needed breeze. A modern chandelier can make an unbeatable, grand statement in your entryway, dining room, or even a bedroom or living room. Contemporary pendants can shed the perfect amount of light over your kitchen island, reading nook, or other area. Modern flush-mount and semi-flush mount lights are practical options because they can be installed anywhere. Wall lighting and sconces can add a finishing touch in the form of useful and unique design. Recessed ceiling lighting ensures that each room is well-lit and well-appointed. From <a href=\"https://www.2modern.com/collections/mid-century-modern-lighting\" title=\"Mid-Century Modern Lighting\">mid-century modern</a> to <a href=\"https://www.2modern.com/collections/scandinavian-lighting\" title=\"Scandinavian Lighting\">Scandinavian</a> and every style in between, 2Modern has the best selection of modern ambient lighting you’ll find anywhere.</p>"
+          }
+        },
+        "55ef8054-cdb2-41f6-a30b-2f7f499ef3dd": {
+          "type": "seo_content",
+          "settings": {
+            "seo_header": "Task Lighting",
+            "seo_content": "<p>Lamps add a decorative and sensible design element to any room in your home. Select a modern or <a href=\"https://www.2modern.com/collections/modern-farmhouse\" title=\"Modern Farmhouse\">farmhouse-style</a> floor lamp to illuminate a corner or compensate for inadequate lighting in your space. Choose an <a href=\"https://www.2modern.com/collections/industrial-chic\" title=\"Industrial Chic\">industrial</a> or contemporary table lamp to help you focus on the task at hand. Modern table lamps are the ideal addition to a nightstand, desk, or accent table. Whatever the place or the purpose, 2Modern has a lamp to light the way.</p>"
+          }
+        },
+        "217edf11-e6ea-4bc3-8a3e-d04b9519647e": {
+          "type": "seo_content",
+          "settings": {
+            "seo_header": "Accent Lighting",
+            "seo_content": "<p>Accent lighting can provide additional lighting in dim areas or increase visibility in any room. Whether you’re searching for a modern picture light, an industrial spotlight, track lighting, monorail lighting, or a farmhouse step light, 2Modern has an accent light to meet your specific needs. Accent lighting elevates the function and reimagines the design in every space.</p>"
+          }
+        },
+        "be194daf-b1a8-4149-afa7-a8e5445e3e09": {
+          "type": "seo_content",
+          "settings": {
+            "seo_header": "Outdoor Lighting",
+            "seo_content": "<p>Your outdoor living space should be a welcoming and comfortable place, and it should be well-lit at all hours of the day. Modern outdoor lighting helps you capitalize on every inch of your patio, pergola, or yard. Use mid-century modern outdoor wall lights to illuminate the perimeter of your home. Install an outdoor chandelier or pendant to bring farmhouse-style to your covered porch or patio. Use contemporary landscape lighting to carve a well-lit path through your property. Light the way on your porch with a Scandinavian flush-mount light. Incorporate contemporary outdoor table lamps to highlight your meal, your book, or your guests. With our selection of outdoor lighting, you’re sure to find yourself spending more time enjoying your open air living space.</p>"
+          }
+        },
+        "00d1e124-5813-4eb8-ab9b-15954e5bb2a5": {
+          "type": "seo_content",
+          "settings": {
+            "seo_header": "Chic Modern Lighting on a Budget",
+            "seo_content": "<p>No matter your budget, 2Modern is ready with a wide selection of lighting designs to suit your needs. Our collection of <a href=\"https://www.2modern.com/collections/pendants-under-499\"><span style=\"text-decoration:underline\">pendants under $499</span></a> features a variety of designs from mid-century modern and Scandinavian, to coastal and farmhouse – all eye-catching and well-priced, perfect for a full-blown building project or quick renovation update. For a welcomed tabletop accent or bedside brightener, our collection of <a href=\"https://www.2modern.com/collections/table-lamps-under-499\"><span style=\"text-decoration:underline\">table lamps under $499</span></a> features sleek, chic, colorful, and unique designs to bring timeless style to your home without breaking the bank. With a comprehensive, yet curated selection to choose from, you’re sure to find the ideal lighting design to suit your style preference while ensuring you stay on budget. </p>"
+          }
+        },
+        "69c2a392-8079-4d4d-aacc-3b1d50f82859": {
+          "type": "seo_content",
+          "settings": {
+            "seo_header": "Illuminate your home with a collection of modern lighting.",
+            "seo_content": "<p>When you use modern lights to enhance the functionality and feng shui of your home, you’ll be stunned at the difference new fixtures can make. No matter your style and preferences, bringing your ideas to 2Modern is the first step toward designing a well-lit and well-edited home. If you’re searching for more help in creating a perfectly-lit space, be sure to <a href=\"https://www.2modern.com/blogs/modern-how-to/layering-light\" title=\"How To Layer Lighting\">view our how-to guide.</a></p><p><br/>Curate a cohesive environment by coordinating your fixtures, or go for an eclectic, layered look to put your one-of-a-kind tastes on display. Come to 2Modern for striking, modern designs by trusted top brands.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "00fa560b-f86f-4873-abc0-e7ddd275c032",
+        "73ca2d8c-4442-4185-8fdc-e126efc1349f",
+        "55ef8054-cdb2-41f6-a30b-2f7f499ef3dd",
+        "217edf11-e6ea-4bc3-8a3e-d04b9519647e",
+        "be194daf-b1a8-4149-afa7-a8e5445e3e09",
+        "00d1e124-5813-4eb8-ab9b-15954e5bb2a5",
+        "69c2a392-8079-4d4d-aacc-3b1d50f82859"
+      ],
+      "settings": {}
+    }
+  },
+  "order": [
+    "lp-breadcrumbs",
+    "16372704533624e830",
+    "lp-sidebar",
+    "163727025514073312",
+    "1637270304272e53ef",
+    "16377001513e6f2261",
+    "homepage_value_prop_PUUQf8",
+    "1654552535dd80ab27",
+    "163727049675ce18de",
+    "1637270521401022c6",
+    "1637270527a7e31dbf"
+  ]
+}
