@@ -1,0 +1,61 @@
+<!-- style="background-color: {{ section.settings.background_color }};" -->
+{% unless section.blocks.size == 0 %}
+<section class="section-wrapper section-logo-lockup" {% if section.settings.background_color != blank %}style="background:{{ section.settings.background_color }};"{% endif %}>
+    <div class="inner-section-wrapper inner-section-wrapper--border-top vert-pad-lg">
+        <div class="logo-lockup-container">
+            {% for block in section.blocks %}
+                <a href="{{ block.settings.logo_url }}" class="logo-lockup-item">
+                  <picture>
+                    <source srcset="{{ block.settings.logo_image | image_url: width: 320, format: 'webp' }}" type="image/webp">
+                    <img class="logo-lockup-image lazyload" src="{{ block.settings.logo_image | img_url: '20x', format: 'pjpg' }}" data-src="{{ block.settings.logo_image | img_url: '300x' }}" data-sizes="auto" alt="{{ block.settings.logo_title }}" />
+                  </picture>
+                </a>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endunless%}
+
+{% schema %}
+{
+    "name": "LP Logo Lockup",
+    "settings": [
+        {
+            "type": "color",
+            "id": "background_color",
+            "label": "Background Color"
+        }
+    ],
+    "blocks": [
+	  {
+	    "type": "logo_lockup",
+	    "name": "Logo Tile",
+	    "settings": [
+		    {
+		      "type": "image_picker",
+		      "id": "logo_image",
+		      "label": "Image",
+              "info": "Upload at 280px 160px"
+		    },
+            {
+                "type": "text",
+                "id": "logo_title",
+                "label": "Title"
+            },
+            {
+                "type": "url",
+                "id": "logo_url",
+                "label": "Link"
+            }
+	    ]
+	  }
+    ],
+    "presets": [
+        {
+            "name": "LP Logo Lockup",
+            "category": "Landing Page"
+        }
+    ],
+    "templates": ["page"]
+}
+{% endschema %}

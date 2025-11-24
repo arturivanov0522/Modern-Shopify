@@ -1,0 +1,11 @@
+{% if background_image %}
+<div class="page-hero" style="background-image: url( {{ background_image }} )">
+	{% comment %}
+  <h1 class="page-hero__title">{{ page.title }}</h1>
+  {% endcomment %}
+  {% if mobile_image %}
+  	<div class="page-hero__background lazyload mobile" data-bgset="{{ mobile_image }}"></div>
+  {% endif %}
+  <div class="page-hero__background lazyload{% if mobile_image %} desktop{% endif %}" data-bgset="{{ background_image }}"></div>
+</div>
+{% endif %}

@@ -1,0 +1,64 @@
+.product-info .product-card__brand {
+  color: #252525;
+  font-family: "Brandon Grotesque";
+  font-size: 11px;
+  font-weight: 450;
+  line-height: 24px; /* 218.182% */
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.product-card__title {
+  color: #545454;
+  font-family: "Open Sans";
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 24px; /* 150% */
+  text-transform: capitalize;
+  margin-bottom: 14px;
+}
+
+.product-card__price {
+  color: #252525;
+  font-family: "Brandon Grotesque";
+  font-size: 13px;
+  font-weight: 450;
+  line-height: 28px; /* 215.385% */
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.plp-products .product-card__image {
+  border-bottom: 1px solid #eaeaea;
+}
+
+.template-collection .product-card__wishlist {
+  right: 8px;
+  left: auto;
+  top: 8px;
+  margin: 8px 8px 0 0;
+}
+
+.plp-products .product-card__label {
+  margin: 8px 0 0 8px;
+  right: 8px;
+  left: auto;
+  top: 50%;
+  bottom: 8px;
+}
+
+@media (min-width: 768px) {
+  .plp-products .product-card__label {
+    right: 8px;
+    left: auto;
+    top: 8px;
+    margin-top: 8px;
+  }
+
+  .template-collection .product-card__wishlist {
+    margin-right: 8px;
+    right: 8px;
+    top: 50%;
+    bottom: 8px;
+  }
+}

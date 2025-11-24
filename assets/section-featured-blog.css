@@ -1,0 +1,78 @@
+.blog-placeholder-svg {
+  height: 100%;
+}
+
+@media screen and (min-width: 990px) {
+  .grid--1-col-desktop .article-card .card__content {
+    text-align: center;
+  }
+}
+
+.blog__title {
+  margin: 0;
+  color: inherit;
+}
+
+.blog__posts.articles-wrapper {
+  margin-bottom: 20px;
+}
+
+@media screen and (min-width: 990px) {
+  .blog__posts.articles-wrapper {
+    margin-bottom: 0;
+  }
+}
+
+.blog__posts.articles-wrapper .article {
+  scroll-snap-align: start;
+}
+
+@media screen and (max-width: 767px) {
+  .blog__post.article {
+    width: calc(100% - 3rem - var(--grid-mobile-horizontal-spacing));
+  }
+
+  .blog .title-wrapper-with-link{
+    margin-bottom: 32px;
+  }
+
+  .grid--peek.slider .blog__post:first-of-type{
+    margin-left: 0;
+  }
+}
+
+.background-secondary .blog-placeholder__content {
+  background-color: var(--color-background);
+}
+
+.blog__posts .card-wrapper {
+  width: 100%;
+  padding: 0 10px;
+}
+
+.blog__posts:first-of-type .card-wrapper{
+  padding-left: 0;
+}
+
+.blog__button {
+  margin-top: 3rem;
+}
+
+@media screen and (min-width: 768px) {
+  .blog__button {
+    margin-top: 5rem;
+  }
+  
+  .blog__posts .card-wrapper {
+    padding: 0;
+  }
+}
+
+/* check for flexbox gap in older Safari versions */
+@supports not (inset: 10px) {
+  @media screen and (min-width: 768px) {
+    .blog__posts .article + .article {
+      margin-left: var(--grid-desktop-horizontal-spacing);
+    }
+  }
+}

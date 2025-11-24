@@ -1,0 +1,29 @@
+<div class="ruk_rating_snippet" data-sku="{{ product.handle }};{{ product.variants | map: 'sku' | join: ';' }};{{ product.variants | map: 'id' | join: ';' }};{{ product | map: 'id' }}"></div>
+<style>
+.ruk_rating_snippet {
+  cursor: pointer;
+}
+</style>
+<script src="https://widget.reviews.io/rating-snippet/dist.js"></script>
+<link rel="stylesheet" href="https://widget.reviews.io/rating-snippet/dist.css"/>
+<script>
+  ratingSnippet("ruk_rating_snippet", {
+    store: "2modern",
+    mode: "default",
+    color: "#0E1311",
+    linebreak: false,
+    text: "Reviews",
+    singularText: "Review",
+    lang: "en",
+    usePolaris: false,
+    showEmptyStars: false,
+  });
+
+document.addEventListener('DOMContentLoaded', function(){
+    var ruk_rating_snippet = document.querySelector('.ruk_rating_snippet');
+    var pdp_reviews = document.querySelector('#ReviewsWidget');
+    ruk_rating_snippet.addEventListener('click', function(){
+        pdp_reviews.scrollIntoView({behavior: 'smooth', block: 'start'});
+    });
+});
+</script>

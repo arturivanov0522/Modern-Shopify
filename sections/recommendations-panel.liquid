@@ -1,0 +1,157 @@
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tiny-slider/2.9.3/tiny-slider.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/tiny-slider/2.9.2/min/tiny-slider.js"></script>
+<section class="shop-by-slider section-wrapper">
+    <div class="inner-section-wrapper inner-section-wrapper--border-top inner-section-wrapper--recommendations">
+        <h1 class="page-header collection-slider-header">{{section.settings.header }}
+            <span class="collection-slider-nav">
+                <span class="col-nav-prev">{% include 'icon-prev' %}</span>
+                <span class="col-nav-next">{% include 'icon-next'%}</span>
+            </span>
+        </h1>
+        {% if section.settings.collection_link != blank %}
+            <div class="recommendations-slider collection-slider">
+                {% for product in collections[section.settings.collection_link].products limit:8 %}
+                    <div class="collection-slide">
+                        <div class="col-slide-inner">
+                            <div class="slide-image">
+                                {% comment %}
+                                {% assign label = '' %}
+                                {% for t in product.tags %}
+                                    {% if t contains 'Label:' %}
+                                        {% assign label =  t | split: ':' %}
+                                        {% assign label = label | last | strip %}
+                                    {% endif %}
+                                    {% if product.first_available_variant.compare_at_price > product.first_available_variant.price %}
+                                        {% assign product_on_sale = true %}
+                                    {% else %}
+                                        {% assign product_on_sale = false %}
+                                    {% endif %}
+                                {% endfor %}
+                                {% if product_on_sale %}
+                                    <div class="product-card__label">
+                                        <span class="label label--{{ label | handle }}">Sale</span>
+                                    </div>
+                                {% elsif difference < 2592000 %}
+                                    <div class="product-card__label">
+                                        <span class="label label--new">New Arrival</span>
+                                    </div>
+                                {% elsif label != '' %}
+                                    <div class="product-card__label">
+                                        <span class="label label--on-sale">{{ label }}</span>
+                                    </div>
+                                {% endif %}
+                                {% endcomment %}
+                                <div class="product-card__label">
+                                    <span class="label label--sale">Sale</span>
+                                </div>
+                                <span class="icon-wishlist">
+                                    {% render 'icon-wishlist' %}
+                                </span>
+                                <picture>
+                                      <source srcset="{{ product.featured_image | image_url: width: 280, format: 'webp' }}" type="image/webp">
+                                      <source srcset="{{ product.featured_image | image_url: width: 280, format: 'jpg' }}" type="image/jpeg">
+                                      <img 
+                                          class="slide-product-image"
+                                          src="{{ product.featured_image | image_url: width: 280, format: 'jpg' }}" 
+                                          loading="lazy"
+                                          alt="{{ product.title | escape }}">
+                                </picture>
+
+                                
+                            </div>
+                            <div class="slide-description">
+                                <a class="plus-options" href="#">+ More Options</a>
+                                <p class="slide-product-brand">{{ product.vendor }}</p>
+                                <p class="slide-product-title">{{ product.title | escape }}</p>
+                                <p class="slide-eco-notice">Eco-Friendly</p>
+                                <p class="slide-priced-from">
+                                    {%- if product.compare_at_price > product.price -%}
+                                        <span class="visually-hidden sale-notice">{{ 'products.product.on_sale' | t }}</span>
+                                        <span class="sale-price">
+                                            {%- if product.price_varies -%}
+                                                {%- assign sale_price = product.price | money_without_trailing_zeros -%}
+                                                {{ 'products.product.from_text_html' | t: price: sale_price }}
+                                            {%- else -%}
+                                                {{ product.price | money_without_trailing_zeros }}
+                                            {%- endif -%}
+                                            <span class="visually-hidden">{{ 'products.product.regular_price' | t }}</span>
+                                            <s>{{ product.compare_at_price | money_without_trailing_zeros }}</s>
+                                        </span>
+                                    {%- else -%}
+                                    {% if product.price_varies %}
+                                        {%- assign price = product.price | money_without_trailing_zeros -%}
+                                        {{ 'products.product.from_text_html' | t: price: price }}
+                                    {%- else -%}
+                                        {{ product.price | money_without_trailing_zeros }}
+                                    {%- endif -%}
+                                  {%- endif -%}
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+            
+        {% endif %}
+    </div>
+</section>
+
+
+{% schema %}
+{
+    "name": "Shop Best Sellers",
+    "settings": [
+        {
+            "type": "text",
+            "id": "header",
+            "label": "Header"
+        },
+        {
+            "type": "collection",
+            "id": "collection_link",
+            "label": "Collection"
+        },
+        {
+            "type": "radio",
+            "id": "collection_layout",
+            "label": "Collection Layout",
+            "options": [
+              { "value": "one", "label": "4 Up Row" },
+              { "value": "two", "label": "3 Up Left Align" },
+              { "value": "three", "label": "3 Up Right Align" }
+            ],
+            "default": "one"
+         }
+    ],
+    "presets": [
+        {
+            "name": "Shop Best Sellers",
+            "category": "Landing Page"
+        }
+    ],
+    "templates": ["page"]
+}
+{% endschema %}
+
+<!-- <script>
+    var slider = tns({
+        container: '.recommendations-slider',
+        items: 2,
+        gutter: 20,
+        slideBy: 'page',
+        center: false,
+        autoplay: false,
+        controls: true,
+        prevButton: '.col-nav-prev',
+        nextButton: '.col-nav-next',
+        nav: true,
+        navPosition: 'bottom',
+        mouseDrag: true,
+        preventScrollOnTouch: 'auto',
+        responsive: {
+            768: {
+                items: 4,
+            }
+        }
+    });
+</script> -->

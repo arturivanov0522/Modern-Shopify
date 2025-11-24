@@ -1,0 +1,152 @@
+{{'section-categories.css' | asset_url | stylesheet_tag }}
+
+{% assign should_lazy = false %}
+{% if section.index > 2 %}
+  {% assign should_lazy = true %}
+{% endif %}
+
+{% if section.settings.enable_border_top %}
+ <hr class="section-divider" /> 
+{% endif %}
+
+<section data-section-id="{{ section.id }}" data-section-type="hp-shop-by-slider">
+  <div class="container">
+    <div class="hp-dept-wrapper">
+      {% if section.settings.title != blank %}
+        <div class="section__title h4">
+          {{ section.settings.title }}
+        </div>
+      {% endif %}
+
+
+      <div class="grid grid-flex hp-dept-listing{% unless section.settings.enable_slider %} hp-dept-listing__grid{% endunless %}" {% if section.settings.enable_slider %}tiny-slider{% else %}{% endif %} data-count="{{section.settings.cta_count}}">
+        {% for block in section.blocks %}
+          <div class="grid__item {% if section.settings.cta_count == '6' %}grid-2{% else %}grid-3{% endif %} grid-sm-6">
+
+            {% if block.settings.url != blank %}
+              <a href="{{ block.settings.url }}" class="hp-dept gradient color-{{ section.settings.color_scheme }}">
+            {% else %}
+              <div class="hp-dept gradient color-{{ section.settings.color_scheme }}">
+            {% endif %}
+
+
+              {% if block.settings.image != blank %}
+                {%- assign img_url_webp = block.settings.image | image_url: '1x1' | replace: '_1x1.', '_{width}x.webp' -%}
+                {%- assign img_url_jpg = block.settings.image | image_url: '1x1' | replace: '_1x1.', '_{width}x.jpg' -%}
+
+                <div class="hp-dept__image">
+                    <div class="responsive-image__wrapper">
+                        <picture>
+                            <source srcset="{{ block.settings.image | image_url: width: 480, format: 'webp' }}" type="image/webp">
+                            <source srcset="{{ block.settings.image | image_url: width: 480, format: 'jpg' }}" type="image/jpeg">
+                            <img 
+                                class="responsive-image__image {% if should_lazy %}lazyload{% endif %}"
+                                {% if should_lazy %}
+                                  src="{{ img_url_webp }}"
+                                  data-src="{{ block.settings.image | image_url: '480x' }}"
+                                {% else %}
+                                  src="{{ block.settings.image | image_url: '480x' }}"
+                                {% endif %}                              
+                                width="480"
+                                height="530"
+                                data-widths="[180, 360, 480, 600]"
+                                data-aspectratio="{{ block.settings.image.aspect_ratio }}"
+                                data-sizes="auto"
+                                loading="lazy"
+                                alt="{% if block.settings.image.alt != blank %}{{ block.settings.image.alt }}{% elsif block.settings.text != blank %}{{ block.settings.text | escape }}{% endif %}">
+                        </picture>
+                    </div>
+                </div>
+              {% endif %}
+
+              {% if block.settings.text != blank %}
+                <div class="hp-dept__name"><span>{{ block.settings.text }}</span></div>
+              {% endif %}
+
+            {% if block.settings.url != blank %}</a>{% else %}</div>{% endif %}
+
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Categories",
+  "class": "hp-section hp-section--sbd section-categories",
+  "max_blocks": 12,
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Background",
+      "default": "background-1"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_border_top",
+      "label": "Enable border at top",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_slider",
+      "label": "Enable slider",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "cta_count",
+      "label": "Number of Tiles per row",
+      "options": [
+        {
+          "value": "6",
+          "label": "6 Tiles"
+        },
+        {
+          "value": "4",
+          "label": "4 Tiles"
+        }
+      ],
+      "default": "6"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Category Item",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image",
+          "info": "Upload at 600 x 600"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Item name"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "Item url"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+        "name": "Categories",
+        "category": "Section"
+    }
+  ]
+}
+{% endschema %}

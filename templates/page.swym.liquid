@@ -1,0 +1,58 @@
+{% comment %} Begin My Account Content Area {% endcomment %}
+{{ 'customer.css' | asset_url | stylesheet_tag }}
+
+<section data-section-type="account-subpage">
+  <div class="container clearfix">
+    <h1 class="section__title h4 hide">My Wishlist</h1>
+    <div class="grid-flex">
+      {%- if customer -%}
+        <div class="account-sidebar">
+          {%- section 'account-nav' -%}
+        </div>
+        <div class="account-section wishlist-has-account">
+          <div class="wishlist-main wishlist-content">
+            {{ page.content }}
+          </div>
+          {%- section 'account-nav' -%}
+        </div>
+      {%- else -%}
+        <div class="grid__item grid-12">
+          <div class="wishlist-main wishlist-content wishlist-without-account">
+            {{ page.content }}
+          </div>
+        </div>
+      {%- endif -%}
+    </div>
+    
+    {% if settings.ss_enable %}
+      <script type="searchspring/personalized-recommendations" profile="24-wishlist-personal">
+        options = { title: "Recommended For You" };
+      </script>
+      <script type="searchspring/personalized-recommendations" profile="24-wishlist-trending">
+          options = { title: "Trending Now" };
+      </script>
+    {% endif %}
+  </div>
+</section>
+
+<script>
+  	window.SwymCallbacks = window.SwymCallbacks || [];
+    window.SwymCallbacks.push(function(swat) {
+      let event = 'sw:addedtocart';
+      let cart = document.querySelector('cart-drawer');
+      
+      let listener = function(e) { 
+        let data = e.detail.d.productData;
+        let sectionIds = cart.getSectionsToRender().map((section) => section.id);
+        fetch(window.Shopify.routes.root + "?sections=" + sectionIds + "")
+        .then(res => res.json())
+        .then(sections => {
+          data.sections = sections;
+          cart.renderCart(data);
+        })
+      };
+
+      swat.evtLayer.addEventListener(event, listener);
+    });
+
+</script>

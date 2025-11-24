@@ -1,0 +1,24 @@
+{%- assign background_image = page.metafields["global"]["hero-image"] -%}
+{%- assign mobile_image = page.metafields["global"]["hero-image-mobile"] -%}
+
+{% render 'page-hero', background_image: background_image, mobile_image: mobile_image %}
+<div class="container">
+	<div class="page-container">
+		<div class="content"> 
+			<h1 class="page-title">{{ page.title }}</h1>
+			<div class="rte">
+			  <!-- Include html in the body -->
+				<div id="swym-wishlist-render-container"></div>
+				<script type="text/javascript">// <![CDATA[
+				window.SwymCallbacks = window.SwymCallbacks || [];
+				window.SwymCallbacks.push(function(swat) {
+				  var wishlistContainerElement = document.querySelector("#swym-wishlist-render-container");
+				  var queryParams = swat.utils.getEncodedAsObject(window.location.search);
+				  // Contains queryParams["lid"];
+				  swat.ui.renderWishlistInContainer(wishlistContainerElement, queryParams);
+				});
+				// ]]></script>
+			</div>
+		</div>
+	</div>
+</div>

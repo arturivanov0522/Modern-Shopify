@@ -1,0 +1,79 @@
+{{ 'section-heading.css' | asset_url | stylesheet_tag }}
+
+{% if section.settings.head_cop_text != blank %}
+    <section id="" class="block__heading gradient color-{{ section.settings.color_scheme_header_text }}">
+        <div class="block__heading--wrapper">
+            <div class="block__heading--copy h1">{{ section.settings.head_cop_text }}</div>
+            {% if section.settings.head_cop_link != blank %}
+                <a href="{{ section.settings.head_cop_link  }}" class="btn btn--primary block__heading--block-heading">{{ section.settings.head_cop_button }}</a>
+            {% endif %}
+        </div>
+    </section>
+{% endif %}
+
+{% schema %}
+{
+    "name": "Section Heading",
+    "settings": [
+        {
+            "type": "header",
+            "content": "Heading text"
+        },
+        {
+            "type": "richtext",
+            "id": "head_cop_text",
+            "label": "Heading text"
+        },
+        {
+            "type": "url",
+            "id": "head_cop_link",
+            "label": "Link Url",
+            "info":"Heading text"
+        },
+        {
+            "type": "text",
+            "id": "head_cop_button",
+            "label": "Button Text",
+            "info":"Heading text"
+        },
+        {
+            "type": "color_scheme",
+            "id": "color_scheme_header_text",
+            "label": "Background",
+            "default": "background-1"
+        },
+        {
+            "type": "header",
+            "content": "Block Image"
+        },
+        {
+            "type": "color_scheme",
+            "id": "color_scheme_block_image",
+            "label": "Background",
+            "default": "background-1"
+        },
+        {
+            "type": "image_picker",
+            "id": "image_block_image",
+            "label": "Image Block Image",
+            "info":"Upload image at 710x"
+        },
+        {
+            "type": "text",
+            "id": "image_block_header",
+            "label": "Image Block Header",
+            "info":"Image + Text"
+        },
+        {
+            "type": "richtext",
+            "id": "image_block_copy",
+            "label": "Image Block Copy",
+            "info":"Image + Text"
+        }
+    ],
+    "presets": [{
+        "name": "Heading",
+        "category": "Section"
+    }]
+}
+{% endschema %}

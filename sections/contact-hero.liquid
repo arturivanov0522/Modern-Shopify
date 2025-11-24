@@ -1,0 +1,35 @@
+{% liquid 
+  if section.settings["hero-image"]
+    assign background_image = section.settings["hero-image"] | img_url: 'x320'
+  endif
+  if section.settings["hero-image-mobile"]
+    assign mobile_image = section.settings["hero-image-mobile"] | img_url: 'x200'
+  endif
+  
+  render 'page-hero', background_image: background_image, mobile_image: mobile_image
+%}
+
+{% schema %}
+  {
+    "name": "Contact Us Hero",
+    "class": "p-contact-hero",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Header"
+      },
+      {
+        "type": "image_picker",
+        "id": "hero-image",
+        "label": "Background Image",
+        "info": "Upload at 1440x320"
+      },
+      {
+        "type": "image_picker",
+        "id": "hero-image-mobile",
+        "label": "Background Image Mobile",
+        "info": "Upload at 375x200"
+      }
+    ]
+  }
+{% endschema %}

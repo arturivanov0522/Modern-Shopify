@@ -1,0 +1,219 @@
+.hp-section--feature-slider .hp-feature-row__image-wrapper, 
+.hp-section--feature-slider .hp-feature-row__video {
+  max-width: 595px;
+}
+
+.hp-section--feature-slider .hp-feature-row__subtext p {
+  font-size: 26px;
+  font-family: miller-banner;
+  line-height: 38px;
+}
+
+.hp-section--feature-slider .hp-feature-row__subtext p a {
+  font-style: italic;
+}
+
+.hp-section--feature-slider .hp-feature-row .btn--primary {
+  margin-top: 40px;
+  font-size: 13px;
+  min-width: 186px;
+}
+
+.hp-section--feature-slider .tns-nav {
+  display: none;
+}
+
+.hp-section--feature-slider .hp-feature-row__subtext p {
+  font-size: 26px;
+  font-family: miller-banner;
+  line-height: 38px;
+}
+
+.hp-section--feature-slider .hp-feature-row__subtext p a {
+  font-style: italic;
+}
+
+.hp-section--feature-slider .tns-controls,
+.hp-section--feature-slider .hp-feature-row .tns-controls {
+  margin-top: 0;
+}
+
+.hp-section--feature-slider .hp-feature-row__subtext *,
+.hp-section--feature-slider .hp-feature-row__subtext-subtitle {
+  color: rgb(var(--color-foreground));
+}
+
+.hp-section--feature-slider .hp-feature-row__subtext-subtitle {
+  font-size: 11px;
+}
+
+.hp-section--feature-slider .hp-feature-row__text {
+  padding-block: 0;
+}
+
+.pdp__image-text {
+  padding-top: 40px;
+}
+
+@media only screen and (min-width: 1221px) {
+  [data-section-type="feature-slider"] {
+    padding-top: 72px;
+  }
+
+  .hp-section--feature-slider .hp-feature-row.media-align-right .hp-feature-row__text-inner {
+    min-width: 625px;
+  }
+
+  .hp-section--feature-slider .hp-feature-row__text-inner {
+    padding-right: 0;
+  }
+}
+
+@media only screen and (min-width: 768px) {
+  [data-section-type="feature-slider"] {
+    padding-bottom: 65px;
+  }
+
+  .hp-section--feature-slider .hp-feature-row__text-inner {
+    padding-right: 20px;
+  }
+
+  .hp-section--feature-slider.hp-section {
+    margin-bottom: 0;
+  }
+
+  .pdp__image-text {
+    padding: 72px 0 24px;
+  }
+
+  .hp-section--feature-slider .hp-feature-row__media img{
+    max-width: 595px;
+  }
+}
+
+@media only screen and (max-width: 1024px) {
+  .hp-section--feature-slider .hp-feature-row__text {
+    padding: 30px 0 6px;
+  }
+}
+
+@media only screen and (max-width: 767px) {
+  .hp-feature-slider {
+    padding-top: 24px;
+  }
+
+  .hp-section--feature-slider.hp-section {
+    margin-bottom: 20px;
+  }
+
+  .hp-section--feature-slider .hp-feature-row__subtext p {
+    font-size: 20px;
+    line-height: 32px;
+  }
+
+  .hp-section--feature-slider .hp-feature-row .btn--primary {
+    width: 100%;
+    margin-top: 24px;
+  }
+  
+  .hp-section--feature-slider .hp-feature-row__subtext-subtitle {
+    margin-top: 24px;
+  }
+
+  .hp-section--feature-slider .hp-feature-row__media {
+    padding: 0 20px;
+  } 
+
+  .hp-section--feature-slider .hp-feature-row__subtext,
+  .hp-section--feature-slider .hp-feature-row__subtext p {
+    font-size: 20px;
+   line-height: 28px;
+  }
+
+  .hp-section--feature-slider .tns-nav {
+    display: block;
+    position: unset;
+    transform: none;
+    margin-bottom: 40px;
+    border-bottom: 1px solid #EAEAEA;
+    padding-bottom: 40px;
+  }
+  
+  .hp-section--feature-slider .tns-controls button {
+    display: none;
+  }
+
+  .hp-section--feature-slider .hp-feature-row .tns-nav--customize {
+    margin-bottom: 50px;
+  }
+}
+
+.hp-section--feature-slider {
+  background-color: unset;
+}
+
+.pdp__image-text .image__text-wrap {
+  padding-top: 0;
+}
+
+.image__text-col {
+  padding-left: 0;
+}
+
+.well-header {
+  font-weight: 550;
+  margin-bottom: 30px;
+}
+
+@media only screen and (max-width: 767px) {
+  .well-header {
+    margin-bottom: 20px;
+  }
+}
+@media only screen and (max-width: 1220px) {
+  .hp-section--feature-slider .hp-feature-row__text {
+    padding-inline: 0;
+  }
+}
+
+.hp-feature-row-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.hp-section--feature-slider .hp-feature-row__media {
+  position: unset;
+  transform: unset;
+  margin-left: 0;
+  margin-right: 0;
+}
+
+.hp-section--feature-slider .hp-feature-row__text {
+  padding-inline: 20px;
+}
+
+@media only screen and (min-width: 768px) and (max-width: 1200px) {
+  .hp-section--feature-slider .hp-feature-row__text {
+    max-width: 50%;
+  }
+}
+
+@media only screen and (min-width: 1221px) {
+  .hp-section--feature-slider .hp-feature-row__text {
+    max-width: 615px;
+  }
+
+  .hp-section--feature-slider .hp-feature-row__text {
+    margin-left: calc((100% - 1200px)/2);
+  } 
+  .hp-section--feature-slider .hp-feature-row__media,
+  .hp-section--feature-slider .hp-feature-row__media picture {
+    margin-left: 82px;
+  }
+}
+
+.hp-section--feature-slider .hp-feature-row__media img {
+  width: 100%;
+  object-fit: contain; 
+}

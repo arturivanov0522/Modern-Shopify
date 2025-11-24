@@ -1,0 +1,46 @@
+<div class="article-card{% if featured %} article-card--featured{% endif %}{% if full_article %} article-card--full{% endif %}">
+	<a href="{{ article.url }}">
+	{% if full_article %}
+	<div class="article-card-inner">
+	{% endif %}
+		<div class="article-card__image">
+			<div class="responsive-image__wrapper ">
+        <picture>
+          <source srcset="{{ article.image | image_url: width: 1024, format: 'webp' }}" type="image/webp">
+          <img class="responsive-image__image lazyload"
+            src="{{ article.image | img_url: '1000x1000', crop: 'center', format: 'pjpg' }}"
+            data-src="{{ article.image | img_url: '1000x1000' }}"
+            data-aspectratio="1"
+            data-sizes="auto"
+            tabindex="-1"
+            alt="{{ article.title | escape }}"
+          >
+        </picture>
+	    </div>
+		</div>
+		<div class="article-card-text-wrapper">
+			<div class="article-card-text-inner">
+        {% if show_blog_title %}
+          <div class="article-card__blog">{{ blog.title }}</div>
+        {% endif %}
+        
+				<div class="article-card__title">{{ article.title }}</div>
+				<div class="article-card__text">
+					{% if article.excerpt.size > 0 %}
+			      {{ article.excerpt | strip_html | truncatewords: 25 }}
+			    {% else %}
+			      <p>
+			        {{ article.content | strip_html | truncatewords: 25 }}
+			      </p>
+			    {% endif %}
+				</div>
+				<div class="article-card__actions">
+					<span class="btn btn--readmore">Read more</span>
+				</div>
+			</div>
+		</div>
+	{% if full_article %}
+	</div>
+	{% endif %}
+	</a>
+</div>

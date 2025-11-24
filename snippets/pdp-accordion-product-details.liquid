@@ -1,0 +1,202 @@
+{% assign break_at = 5 %}
+{%- capture variant_skus -%}
+    {% if product.variants.size > break_at %}
+        <span>
+        {%- for variant in product.variants limit: break_at -%}
+            {{ variant.sku }}{% if forloop.last == false %}, {% endif %}
+        {%- endfor -%}
+        </span>
+        <span class="read-more-skus">, 
+        {% for variant in product.variants offset: break_at %}
+            {{ variant.sku }}{% if forloop.last == false %}, {% endif %}
+        {% endfor %}
+        </span>
+        <span class="read-more-btn">show more</span>
+    {% else %}
+        <span>
+            {% for variant in product.variants %}
+                {{ variant.sku }}{% if forloop.last == false %}, {% endif %}
+            {% endfor %}
+        </span>
+    {% endif %}
+{%- endcapture -%}
+
+{% comment %} Detect whether product is a wallpaper sample {% endcomment %}
+{% if product.url contains 'sample-swatch' %}
+    {% assign is_wallpaper_swatch = true %}
+    {% comment %}
+     We capture the wallpaper url now, because once a variant is selected the resulting URL will be junk
+     NOTE: This won't work as expected if the user enters the swatch PDP with the variant pre-populated
+    {% endcomment %}
+    {% capture wallpaper_product_url %} {{ product.url | remove: '-sample-swatch' }} {% endcapture %}
+{% endif %}
+
+{% comment %} Check if this is a wallpaper product {% endcomment %}
+{% for tag in product.tags %}{% if tag == "Wallpaper" %}{% assign is_wallpaper = true %}{% endif %}{% endfor %}
+
+<div class="reveal-content-seo">
+  {% comment %} <!-- Check if Open Box Messaging needs to show --> {% endcomment %}
+  {% for tag in product.tags %}
+    {% comment %} Check if product is Open Box or Scratch / Dent {% endcomment %}
+    {% if tag == "Open Box: Like New" %}{% assign openbox_like_new = true %}{% endif %}
+    {% if tag == "Open Box: Scratch / Dent" %}{% assign openbox_scratch_dent = true %}{% endif %}
+  {% endfor %}
+
+
+    {% comment %}
+        Show existing product description or wallpaper swatch-specific copy
+    {% endcomment %}
+    {% if product.description != blank or is_wallpaper_swatch or openbox_like_new or openbox_scratch_dent %}
+      <div class="details-content">
+
+            <p><strong>Description</strong></p>
+
+            {% if is_wallpaper_swatch %}
+              <div>
+                  This is a wallpaper sample swatch. To view and purchase the full version of this wallpaper, please <a href="{{ wallpaper_product_url }}">click here</a>.
+              </div>
+            {% endif %}
+
+            {% if is_wallpaper %}
+              {% unless product.description contains "Swatches are available for this wallpaper" %}
+                <div>
+                  <p>Swatches are available for this wallpaper <a href="https://www.2modern.com/products/{{ product.handle }}-sample-swatch">here</a>.</p>
+                </div>
+              {% endunless %}
+            {% endif %}
+
+            {% comment %} <!-- Displays Open Box Messaging --> {% endcomment %}
+            {% if openbox_like_new or openbox_scratch_dent %}
+              <div class="details-content details-openbox"> 
+                {% if openbox_like_new %}<p><strong>Note: This is an “open box” returned item. Product is in new condition. All open box sales are final and limited to stock on hand.</strong></p>{% endif %}
+              {% if openbox_scratch_dent %}<p><strong>Note: This is an “open box” returned item. Product has minor imperfections. All open box sales are final and limited to stock on hand.</strong></p>{% endif %}     	
+              </div>
+            {% endif %}
+
+          {% if product.description != blank %}
+            <div class="product-mb product-description">
+              {{ product.description }}
+            </div>
+          {% endif %}
+          
+          {% comment %} <!-- Designer -->{% endcomment %}
+          {% for tag in product.tags %}{% if tag contains 'Designer:' %}{% assign has_designer = true %}{% endif %}{% endfor %}
+
+          {% if has_designer %}
+              <div class="designed_by product-mb">
+                  <strong>Designed by</strong>
+                  <ul>
+                      {% for tag in product.tags %}
+                          {% assign designer_link = '' %}
+                          {% if tag contains 'Designer:' %}
+                              {% assign designer_tag = tag | remove: ':' | replace: ' ', '-' | downcase %}
+
+                              {% comment %} Check collections to see if a matching Designer collection exists {% endcomment %}
+                              {% for collection in collections %}
+                                  {% if collection.handle == designer_tag %}
+                                      {% assign designer_link = 'link' %}
+                                  {% endif %}
+                              {% endfor %}
+
+                              <li>
+                                  {% if designer_link != '' %}
+                                      <a href="http://www.2modern.com/collections/{{ tag | remove: ':' | replace: ' ', '-' | downcase }}">{{ tag | remove: 'Designer:' }}</a>
+                                  {% else %}
+                                      {{ tag | remove: 'Designer:' }}
+                                  {% endif %}
+                              </li>
+                          {% endif %}
+                      {% endfor %}
+                  </ul>
+              </div>
+          {% endif %}
+      </div>
+    {% endif %}
+
+  {% if product.metafields.duoplane.assembly_instructions_url != blank %}
+    {% assign show_assembly = true %}
+  {% endif %}
+  {% if product.metafields.global.product_assembly_effort != blank %}
+    {% assign show_assembly = true %}
+  {% endif %}
+  {% if product.metafields.global.product_assembly_required == "Yes" or product.metafields.global.product_assembly_required == "Partial" %}
+    {% assign show_assembly = true %}
+  {% endif %}
+  
+  {% if show_assembly %}
+    <div class="product-mb">
+      <strong>Assembly</strong>
+      {% if product.metafields.global.product_assembly_required == "Yes" or product.metafields.global.product_assembly_required == "Partial" %}
+        <p>
+          {% if product.metafields.global.product_assembly_required == "Yes" %}
+            Assembly Required
+          {% elsif product.metafields.global.product_assembly_required == "Partial" %}
+            Partial Assembly Required
+          {% endif %}
+         </p>
+      {% endif %}
+    
+      {% if product.metafields.duoplane.assembly_instructions_url != blank %}
+        <p><a href="{{ product.metafields.duoplane.assembly_instructions_url }}">Installation & Assembly (PDF)</a></p>
+      {% endif %}
+
+      {% if product.metafields.global.product_assembly_effort != blank %}
+        <p>Assembly Effort: {{ product.metafields.global.product_assembly_effort }}</p>
+      {% endif %}
+    </div>
+  {% endif %}
+    
+    {% if product.metafields.global.care_instructions != blank %}
+        <div class="product-mb">
+            {% comment %} Open up new metafield for care instructions{% endcomment %}
+            <strong>Care instructions</strong>
+            <p>{{ product.metafields.global.care_instructions }}</p>
+        </div>
+    {% endif %}
+    <div class="details-sku product-mb">
+        <strong>Sku</strong>
+        {% if product.variants.size > 1 %}
+            <p><strong>Current selected SKU: </strong><span class="renderSku-js">{% if selected_variant %}{{ selected_variant.sku }}{% endif %}</span></p>
+            <p><strong>Other available SKUs: </strong> {{ variant_skus }}</p>
+        {% else %}
+            <p><strong>Current selected SKU: </strong><span>{{ product.variants.first.sku }}</span></p>
+        {% endif %}
+    </div>
+    {% if product.metafields.duoplane.duoplane_product_id != blank%}
+        <div class="product-mb">
+            <strong>Catalog ID</strong>
+            <p>{{ product.metafields.duoplane.duoplane_product_id }}</p>
+        </div>
+    {% endif %}
+
+    {% capture brand %}{{ product.metafields.duoplane.brand | strip }}{% endcapture %}
+    {% if product.title != '' and product.id != '' %}
+       <div class="product-mb">
+          <strong>Reference ID</strong>
+          <p class="last-row">"{{ brand }} {{ product.title }}" (Stock ID {{ product.id }})</p>
+        </div>
+    {% endif %}
+
+    {% assign warranty = false %}
+    {% if product.metafields.duoplane.warranty_rich_text %}
+      {% assign warranty = true %}
+      {% assign warranty_text = product.metafields.duoplane.warranty_rich_text %}
+    {% endif %}
+
+    {% if warranty %}
+      <div class="product-mb warranty_details">
+        <strong>Product Warranty</strong>
+          <p class="last-row">As provided by {{ brand }}: <br>
+          {{ warranty_text }}</p>
+        </div>
+    {% endif %}
+    
+    <div class="product_question_form">
+      <strong>Contact customer service</strong>
+      <p class="last-row">Have a question about this product? Need help finding something? Our expert Customer Service team is here to help. Give us a call at (888) 222-4410 or <a href="/pages/email-customer-service">email us</a>.</p>
+    </div>
+   {%  comment  %}  
+    <div class="pdp-grad-border grad-border-seo"></div>
+    <a href="javascript:void(0);" class="pdp-read-more-btn read-more-btn reveal-show-title">READ MORE</a>
+    {% endcomment %} 
+</div>

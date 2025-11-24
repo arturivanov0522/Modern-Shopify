@@ -1,0 +1,258 @@
+{{ 'image-width-text-slider.css' | asset_url | stylesheet_tag }}
+
+{% assign should_lazy = false %}
+{% if section.index > 2 %}
+  {% assign should_lazy = true %}
+{% endif %}
+
+{% if section.blocks.size > 0 %}
+  {% if section.settings.enable_border_top %}
+    <hr class="section-divider" /> 
+  {% endif %}
+  <section data-section-id="{{ section.id }}" data-section-type="feature-slider" class="gradient color-{{ section.settings.color_scheme }}">
+    <div class="hp-feature-slider" tiny-slider>
+      {% for block in section.blocks %}
+        {% capture image_layout %}
+          <div class="hp-feature-row__media">
+            {% if block.settings.image != blank %}
+              {% if block.type == 'text-with-image' %}
+                {% capture img_id %}FeatureRowImage-{{ block.id }}{% endcapture %}
+                {% capture wrapper_id %}FeatureRowImageWrapper-{{ block.id }}{% endcapture %}
+                    {%- assign img_url_webp = block.settings.image | img_url: '595x457' | replace: '_1x1.', '_{width}x.webp' -%}
+                    {%- assign img_url_jpg = block.settings.image | img_url: '595x457' | replace: '_1x1.', '_{width}x.jpg' -%}
+
+                    <picture class="{% if block.settings.image_mobile != blank %} hidden-mobile{% endif %}" style="width:100%; display:block;">
+                        <source srcset="{{ block.settings.image  | image_url: width: 595, format: 'webp' }}" type="image/webp">
+                        <img 
+                            id="{{ img_id }}"
+                            {% if should_lazy %}
+                              class="lazyload"
+                              src="{{ img_url_webp }}"
+                              data-src="{{ block.settings.image | img_url: '595x457', crop: 'center', format: 'pjpg' }}"
+                            {% else %}
+                              src="{{ block.settings.image | img_url: '595x457', crop: 'center', format: 'pjpg' }}"
+                            {% endif %}                            
+                            width="595"
+                            height="{{ 595 | divided_by: block.settings.image.aspect_ratio }}"
+                            data-widths="[180, 360, 540, 720, 900, 1080, 1296]"
+                            data-aspectratio="{{ block.settings.image.aspect_ratio }}"
+                            data-sizes="auto"
+                            loading="lazy"
+                            alt="{{ block.settings.title | escape }}">
+                    </picture>
+                    {% if block.settings.image_mobile != blank %}
+                      {%- assign img_url_webp = block.settings.image_mobile | img_url: '1x1' | replace: '_1x1.', '_{width}x.webp' -%}
+                      {%- assign img_url_jpg = block.settings.image_mobile | img_url: '1x1' | replace: '_1x1.', '_{width}x.jpg' -%}
+                      <picture class="hidden-desktop" style="width:100%; display:block;">
+                          <source srcset="{{ block.settings.image_mobile  | image_url: width: 375, format: 'webp' }}" type="image/webp">
+                          <img 
+                              {% if should_lazy %}
+                                class="lazyload"
+                                src="{{ img_url_webp }}"
+                                data-src="{{ block.settings.image_mobile | img_url: '375x', crop: 'center', format: 'pjpg' }}"
+                              {% else %}
+                                src="{{ block.settings.image_mobile | img_url: '375x', crop: 'center', format: 'pjpg' }}"
+                              {% endif %} 
+                              data-widths="[180, 360, 540, 720, 900]"
+                              data-aspectratio="{{ block.settings.image_mobile.aspect_ratio }}"
+                              data-sizes="auto"
+                              alt="{% if block.settings.title != blank %}{{ block.settings.title | escape }}{% endif %}">
+                      </picture>
+                    {% endif %}
+                <noscript>
+                  {{ block.settings.image | img_url: '595x457' | img_tag: block.settings.image.alt, 'feature-row__image' }}
+                </noscript>
+              {% else %}
+              <div class="container">
+                <div class="hp-feature-row__video">
+                  <div class="rte__video-wrapper">
+                    <iframe class="video" src="{{ block.settings.image }}" frameborder="0"
+                        allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                  </div>
+                </div>
+              </div>
+              {% endif %}
+            {% else %}
+              {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
+            {% endif %}
+          </div>
+        {% endcapture %}
+        <div class="hp-feature-row media-align-{{ block.settings.align_image }}">
+          <div class="hp-feature-row-wrap">
+            {% if block.settings.align_image == 'left' %}
+              {{ image_layout }}
+            {% endif %}
+            <div class="hp-feature-row__text js-auto-height">
+                <div class="grid__item">
+                  <div class="hp-feature-row__text-inner">
+                    {% if block.settings.title != blank %}
+                    <div class="section__title--small">
+                        {{ block.settings.title }}
+                    </div>
+                    {% endif %}
+                    {% if block.settings.text != blank %}
+                      <div class="hp-feature-row__subtext h4">{{ block.settings.text }}</div>
+                    {% endif %}
+                    {% if block.settings.subtitle != blank %}
+                      <div class="hp-feature-row__subtext-subtitle">{{ block.settings.subtitle | escape }}</div>
+                    {% endif %}
+                    {% if block.settings.button_label != blank and block.settings.button_link != blank %}
+                      <a href="{{ block.settings.button_link }}" class="btn btn--primary">
+                        {{ block.settings.button_label | escape }}
+                      </a>
+                    {% endif %}
+
+                  </div>
+                </div>
+            </div>
+            {% if block.settings.align_image == 'right' %}
+              {{ image_layout }}
+            {% endif %}
+          </div>
+          <div class="tns-controls tns-controls--customize">
+            <button type="button" data-controls="prev" tabindex="-1"><span class="icon-fallback-text">prev</span></button>
+            <button type="button" data-controls="next" tabindex="-1"><span class="icon-fallback-text">next</span></button>
+          </div>
+          <div class="tns-nav--customize"  style="">
+            {% assign block_size = section.blocks.size %}
+            {% for i in (1..block_size) %}
+              <button type="button" data-nav="{{ i | minus: 1 }}" aria-label="Carousel Page {{ i }}" tabindex="-1" {% if forloop.first %} class="tns-nav-active"{% endif %}></button>
+            {% endfor %}
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </section>
+{% endif %}
+{% schema %}
+  {
+    "name": "Image with text slider",
+    "class": "hp-section hp-section--feature-slider",
+    "settings": [
+    	{
+	      "type": "checkbox",
+	      "id": "enable_border_top",
+	      "label": "Enable border at top",
+	      "default": false
+	    },
+      {
+        "type": "color_scheme",
+        "id": "color_scheme",
+        "label": "Background",
+        "default": "background-2"
+      }
+    ],
+    "blocks": [
+      {
+        "type": "text-with-image",
+        "name": "Text with image",
+        "settings": [
+        	{
+            "type": "image_picker",
+            "id": "image",
+            "label": "Image",
+            "info": "Upload at 1220 x 1040"
+          },
+          {
+		        "type": "image_picker",
+		        "id": "image_mobile",
+		        "label": "Image mobile",
+		        "info": "Upload at 750 x 640"
+		      },
+          {
+            "type": "select",
+            "id": "align_image",
+            "label": "Image Horizontal alignment",
+            "default": "right",
+            "options": [
+              {"value": "left", "label": "Left"},
+              {"value": "right", "label": "Right"}
+            ]
+          },
+          {
+            "type": "text",
+            "id": "title",
+            "label": "Heading",
+            "default": "Talk about your brand"
+          },
+          {
+			      "type": "text",
+			      "id": "subtitle",
+			      "label": "Subtitle"
+			    },
+          {
+            "type": "richtext",
+            "id": "text",
+            "label": "Text",
+            "default": "<p>Use this text to share information about your brand with your customers. Describe a product, share announcements, or welcome customers to your store.</p>"
+          },
+          {
+		        "type": "text",
+		        "id": "button_label",
+		        "label": "Button label"
+		      },
+		      {
+		        "type": "url",
+		        "id": "button_link",
+		        "label": "Button link"
+		      }
+		    ]
+      },
+      {
+        "type": "text-with-video",
+        "name": "Text with video",
+        "settings": [
+        	{
+            "type": "text",
+            "id": "image",
+            "label": "YouTube or Vimeo link"
+          },
+          {
+            "type": "select",
+            "id": "align_image",
+            "label": "video Horizontal alignment",
+            "default": "right",
+            "options": [
+              {"value": "left", "label": "Left"},
+              {"value": "right", "label": "Right"}
+            ]
+          },
+          {
+            "type": "text",
+            "id": "title",
+            "label": "Heading",
+            "default": "Talk about your brand"
+          },
+          {
+			      "type": "text",
+			      "id": "subtitle",
+			      "label": "Subtitle"
+			    },
+          {
+            "type": "richtext",
+            "id": "text",
+            "label": "Text",
+            "default": "<p>Use this text to share information about your brand with your customers. Describe a product, share announcements, or welcome customers to your store.</p>"
+          },
+          {
+		        "type": "text",
+		        "id": "button_label",
+		        "label": "Button label"
+		      },
+		      {
+		        "type": "url",
+		        "id": "button_link",
+		        "label": "Button link"
+		      }
+		    ]
+      }
+    ],
+	  "presets": [
+	    {
+	        "name": "Image with text slider",
+	        "category": "Home Page"
+	    }
+	  ],
+  	"templates": ["index"]
+  }
+{% endschema %}

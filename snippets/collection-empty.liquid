@@ -1,0 +1,114 @@
+<div class="container">
+<div class="empty-intro">
+  <h1 class="collection-title empty-col-h1">
+    {% if collection.metafields.category.h1_tag %}
+      {{ collection.metafields.category.h1_tag }}
+    {% else %}
+      {{ collection.title }}
+    {% endif %}
+  </h1>
+  <div class="empty-col-img-wrap"> {{ collection.featured_image | img_tag: '', 'empty-col-img', 'large'  | alt: page.title }} </div>
+  {% capture seo_text %}
+    {% if collection.metafields.category.snippet %}
+      {{ collection.metafields.category.snippet }}
+    {% else %}
+      The {{ collection.title }} selection is currently not available. 
+      Browse our variety of <a href="https://www.2modern.com/pages/furniture">furniture</a>, <a href="https://www.2modern.com/pages/lighting">lighting</a>, <a href="https://www.2modern.com/pages/accents">decor</a>, and <a href="https://www.2modern.com/pages/walls">wallpaper</a>. Have questions? Please feel free to <a href="https://www.2modern.com/pages/contact-us">Contact Us</a>.
+    {% endif %}
+  {% endcapture %}
+  <div class="empty-col-text">
+    <p>{{ seo_text }}</p>
+  </div>
+</div>
+
+<div class="empty-col-heading">
+  {% capture categoryTitle %}{{ collection.title | downcase }}{% endcapture %}
+  {% if categoryTitle contains 'on sale' %}
+  	Recent <span class="empty-col-title">{{ categoryTitle | remove: 'on sale' }}</span> sale is over.
+  {% else %}
+  	{{ collection.title }} is no longer available.
+  {% endif %}
+</div>
+
+<div class="empty-col-email-signup">
+  {% include 'klaviyo-retail-form' %}
+</div>
+  
+{% if settings.ss_enable %}
+	<script type="searchspring/personalized-recommendations" profile="24-empty-collection-custom">
+      options = { title: "You May Also Like" };
+    </script>
+	<script type="searchspring/personalized-recommendations" profile="24-empty-collection-session">
+      options = { title: "Recommended For You" };
+    </script>
+{% endif %}  
+
+</div>
+
+<style>
+
+.empty-col-heading {
+  font-family: miller-banner;
+  background: transparent;
+  text-align: center;
+  font-size: 26px;
+  letter-spacing: normal;
+  line-height: 28px;
+  border-top: solid 1px #EFEFEF;
+  border-bottom: solid 1px #EFEFEF;
+  padding: 15px 15px 15px 15px;
+  margin-top: 20px;
+}
+.empty-intro { 
+  font-size: 14px;
+  letter-spacing: 0;
+  line-height: 1.5;
+  overflow: hidden;
+  clear: both;
+  margin: 20px auto 10px auto;
+}
+.empty-col-h1 { 
+  clear: none; 
+  overflow: hidden; 
+  margin: 0px 0px 16px 0px;
+  width: calc(70% - 20px);
+  float: right;
+}
+.empty-col-text {
+  font-size: 14px;
+  width: calc(70% - 20px);
+  float: right;
+}
+.empty-col-img-wrap {   
+  width: 30%;
+  float: left;
+}
+.empty-col-img {
+  width: 100%;
+}
+
+@media(max-width:767px) {
+  .empty-col-heading {
+    font-size: 21px;
+  }
+  .sixteen.empty-intro { 
+    margin-top: 20px;
+  }
+  .empty-col-h1, .empty-col-text, .empty-col-img-wrap { 
+    width: 100%;
+    display: block;
+  }
+  .empty-col-img { 
+    margin: 0 0 10px 0;
+  }
+  .empty-col-heading {
+    margin: 40px auto 10px;
+  }
+}
+.empty-col-title {
+  text-transform: capitalize;
+}
+#tout1_emptysale_4Tell .product4TCaption, #tout2_emptysale_4Tell .product4TCaption {
+  display: none;
+}
+</style>

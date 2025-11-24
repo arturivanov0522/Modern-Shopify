@@ -1,0 +1,209 @@
+{% comment %}
+===================================================
+IMPORTANT NOTE
+===================================================
+This file depends on the snippet "page-type-check.liquid"
+Make sure page-type-check has been included or this snippet will not work!
+{% endcomment %}
+{% capture sslurl %}{{ shop.secure_url }}{% endcapture %}
+
+<script type="application/ld+json">
+{% comment %} Begin Breadcrumbs Schema.org Mark Up {% endcomment %}
+{
+	"@context": "http://schema.org",
+	"@type": "BreadcrumbList",
+	"itemListElement":
+	[
+
+		{% comment %} Wishlist {% endcomment %}
+		{% if site_wishlist %}
+			{
+				"@type": "ListItem",
+				"position": "1",
+				"name": "My Account",
+				"item": "{{ sslurl }}/account"
+			},
+			{
+				"@type": "ListItem",
+				"position": "2",
+				"name": "Wishlist",
+				"item": "{{ sslurl }}/pages/wishlist"
+			}
+
+		{% comment %} My Account {% endcomment %}
+		{% elsif site_account %}
+			{
+				"@type": "ListItem",
+				"position": "1",
+				"name": "My Account",
+				"item": "{{ sslurl }}/account"
+			}
+
+		{% comment %} Blogs and Articles {% endcomment %}
+		{% elsif site_blog or site_article %}
+			{
+				"@type": "ListItem",
+				"position": "1",
+				"name": "Trends and Inspirations",
+				"item": "{{ sslurl }}/pages/trends-and-inspiration"
+			},
+			{
+				"@type": "ListItem",
+				"position": "2",
+				"name": "{{ blog.title | escape | strip_html }}",
+				"item": "{{ sslurl }}{{ blog.url }}"
+			}{% if site_article %},
+            {
+				"@type": "ListItem",
+				"position": "3",
+				"name": "{{ article.title | escape | strip_html }}",
+				"item": "{{ sslurl }}{{ article.url }}"
+			}{% endif %}
+
+		{% comment %} Cart {% endcomment %}
+		{% elsif site_cart %}
+			{
+				"@type": "ListItem",
+				"position": "1",
+				"name": "Shopping Cart",
+				"item": "{{ sslurl }}/cart"
+			}
+
+		{% comment %} Products {% endcomment %}
+		{% elsif site_product %}
+        
+			{% assign pt_breadcrumb = product.type | split: '/' %}
+      		{% assign pt_count = 0 %}
+
+      		{% for pt_category in pt_breadcrumb %}
+              {% for page in pages %}      			
+              	{% if pt_category == page.title %}
+                	{% assign pt_count = pt_count | plus: 1 %}
+                      {
+                          "@type": "ListItem",
+                          "position": "{{ pt_count }}",
+                          "name": "{{ page.title | escape | strip_html }}",
+                          "item": "{{ sslurl }}/pages/{{ page.handle }}"
+                      },					
+				{% endif %}
+              {% endfor %}
+
+              {% for collection in product.collections %}			
+				{% if pt_category == collection.title %}
+                	{% assign pt_count = pt_count | plus: 1 %}
+                      {
+                          "@type": "ListItem",
+                          "position": "{{ pt_count }}",
+                          "name": "{{ collection.title | escape | strip_html }}",
+                          "item": "{{ sslurl }}/collections/{{ collection.handle }}"
+                      },				
+				{% endif %}
+              {% endfor %}
+      		{% endfor %}
+            
+           {
+              "@type": "ListItem",
+              "position": "{{ pt_count | plus: 1 }}",
+              "name": "{{ product.title | escape | strip_html }}",
+              "item": "{{ sslurl }}/products/{{ product.handle }}"
+          }       
+
+		{% comment %} Categories {% endcomment %}
+		{% elsif site_category %}
+			{% comment %} Tier 1 Categories {% endcomment %}
+			{% if template contains 'tier-1-category' %}
+			{
+				"@type": "ListItem",
+				"position": "1",
+				"name": "{{ page.title | escape | strip_html }}",
+				"item": "{{ sslurl }}{{ page.url }}"
+			}
+			{% else %}
+			{% comment %} Get Collection Data to reference tier, parent, type {% endcomment %}
+				{% assign category_tier = collection.metafields.category.breadcrumb_tier | plus: 0 %}
+				{% capture category_parent %}{{ collection.metafields.category.breadcrumb_parent | strip | lowercase }}{% endcapture %}
+				{% capture category_type %}{{ collection.metafields.category.breadcrumb_type | strip | lowercase }}{% endcapture %}
+				{% capture parentquery %}{% if category_type == 'on-sale' %}collections{% else %}pages{% endif %}{% endcapture %}
+
+				{% case category_type %}
+					{% when 'brand' %}
+					{% comment %} For Brand pages and their subcategories 
+						per marketing request - display of Brand directory in breadcrumbs markup removed to improve SERP display
+					{% endcomment %}
+					{% when 'brand-sub' %}
+						{% assign count = 1 %}
+						{
+							"@type": "ListItem",
+							"position": "2",
+							"name": "{{ collections[category_parent].title | escape | strip }}",
+							"item": "{{ sslurl }}{{ collections[category_parent].url }}"							
+						},
+					{% else %}
+					{% comment %} For all other Categories and Subcategories - relies on variables set in breadcrumbs.liquid! {% endcomment %}
+						{% assign count = 0 %}
+						{% if tier1info %}
+							{% assign count = count | plus: 1 %}
+							{
+								"@type": "ListItem",
+								"position": "{{ count }}",
+								"name": "{{ [parentquery][tier1info].title | escape | strip }}",
+								"item": "{{ sslurl }}{{ [parentquery][tier1info].url }}"
+							},
+						{% endif %}
+						{% if tier2info %}
+							{% assign count = count | plus: 1 %}
+							{
+								"@type": "ListItem",
+								"position": "{{ count }}",
+								"name": "{{ collections[tier2info].title | escape | strip }}",
+								"item": "{{ sslurl }}{{ collections[tier2info].url }}"
+							},
+						{% endif %}
+						{% if tier3info %}
+							{% assign count = count | plus: 1 %}
+							{
+								"@type": "ListItem",
+								"position": "{{ count }}",
+								"name": "{{ collections[tier3info].title | escape | strip }}",
+								"item": "{{ sslurl }}{{ collections[tier3info].url }}"
+							},
+						{% endif %}
+						{% if tier4info %}
+							{% assign count = count | plus: 1 %}
+							{
+								"@type": "ListItem",
+								"position": "{{ count }}",
+								"name": "{{ collections[tier4info].title | escape | strip }}",
+								"item": "{{ sslurl }}{{ collections[tier4info].url }}"
+							},
+						{% endif %}
+				{% endcase %}
+				{% comment %} Finally show the current category info {% endcomment %}
+				{% assign count = count | plus: 1 %}
+				{
+					"@type": "ListItem",
+					"position": "{{ count }}",
+					"name": "{{ collection.title | escape | strip }}",
+					"item": "{{ sslurl }}{{ collection.url }}"
+				}				
+			{% endif %}
+		{% elsif site_search %}
+		{% comment %} Search Results {% endcomment %}
+			{
+				"@type": "ListItem",
+				"position": "1",
+				"name": "Search Results",
+				"item": "{{ sslurl }}/search"
+			}
+		{% else %}
+		{% comment %} Pages and Other {% endcomment %}
+			{
+				"@type": "ListItem",
+				"position": "1",
+				"name": "{{ page.title | escape | strip_html }}",
+				"item": "{{ sslurl }}{{ page.url }}"
+			}
+		{% endif %}
+	]
+}
+</script>

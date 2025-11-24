@@ -1,0 +1,148 @@
+<META HTTP-EQUIV="Content-type" CONTENT="text/html; charset=UTF-8">
+<script src="https://www.google.com/recaptcha/api.js"></script>
+<script>
+ function timestamp() { var response = document.getElementById("g-recaptcha-response"); if (response == null || response.value.trim() == "") {var elems = JSON.parse(document.getElementsByName("captcha_settings")[0].value);elems["ts"] = JSON.stringify(new Date().getTime());document.getElementsByName("captcha_settings")[0].value = JSON.stringify(elems); } } setInterval(timestamp, 500); 
+</script>
+
+<div class="container">
+    <div id="trade-signup-form">
+        {% if section.settings.title != blank %}
+            <div class="ptp-section__title h4">
+                {{ section.settings.title }}
+            </div>
+        {% endif %}
+        <div class="apply-form-container">
+            <form method="POST" id="sf_trade_form" action="https://webto.salesforce.com/servlet/servlet.WebToLead?encoding=UTF-8" onsubmit="return validateRecaptcha();">
+                <input type=hidden name='captcha_settings' value='{"keyname":"Swatch2Modern","fallback":"true","orgId":"00Do0000000KndR","ts":""}'>
+                <input type=hidden name="oid" value="00Do0000000KndR">
+                <input id="recordType" name="recordType" value="012o0000000kTgj" type="hidden">
+                <input name="retURL" value="https://www.2modern.com/pages/thank-you-trade" type="hidden">
+
+                <div class="klaviyo_field_group">
+                    <div class="grid grid-flex">
+                        <div class="grid__item grid-6 grid-sm-12">
+                            <label for="first_name" class="visuallyhidden form-label">First Name *</label>
+                            <input id="first_name" maxlength="40" name="first_name" required placeholder="First Name" type="text" aria-label="First Name">
+                        </div>
+                        <div class="grid__item grid-6 grid-sm-12">
+                            <label for="last_name" class="visuallyhidden form-label">Last Name *</label>
+                            <input id="last_name" maxlength="80" name="last_name" required placeholder="Last Name" type="text" aria-label="Last Name">
+                        </div>
+                        <div class="grid__item grid-6 grid-sm-12">
+                            <label for="email" class="visuallyhidden form-label">Business Email *</label>
+                            <input id="email" maxlength="80" name="email" required placeholder="Business Email Address" type="email" aria-label="Business Email Address">
+                        </div>
+                        <div class="grid__item grid-6 grid-sm-12">
+                            <label for="phone" class="visuallyhidden form-label">Phone Number *</label>
+                            <input id="phone" maxlength="20" name="phone" required placeholder="Phone Number" type="text" aria-label="Phone Number">
+                        </div>
+                        <div class="grid__item grid-6 grid-sm-12">
+                            <label for="00No0000008X836" class="visuallyhidden form-label">Company Name *</label>
+                            <input id="00No0000008X836" maxlength="100" name="00No0000008X836" required placeholder="Company Name" type="text" aria-label="Company Name">
+                        </div>
+                        <div class="grid__item grid-6 grid-sm-12">
+                            <label for="00NPD000000VEOT" class="visuallyhidden form-label">Company Website URL *</label>
+                            <input id="00NPD000000VEOT" maxlength="100" name="00NPD000000VEOT" required placeholder="https://" type="text" aria-label="Company Website URL">
+                        </div>
+                        <div class="grid__item grid-6 grid-sm-12">
+                            <label for="00NPD000000VEQ5" class="visuallyhidden form-label">EIN</label>
+                            <input id="00NPD000000VEQ5" maxlength="10" name="00NPD000000VEQ5" placeholder="XX-XXXXXXX" type="text" aria-label="EIN">
+                        </div>
+                        <div class="grid__item grid-6 grid-sm-12">
+                            <label for="00NPD000000aCHB" class="visuallyhidden form-label">Design Association + Member ID</label>
+                            <input id="00NPD000000aCHB" maxlength="100" name="00NPD000000aCHB" placeholder="XXXXXXX" type="text" aria-label="Design Association and Member ID">
+                        </div>
+                        <div class="grid__item grid-6 grid-sm-12">
+                            <label for="00No0000008Wrtj" class="visuallyhidden form-label">Trade Profession *</label>
+                            <select id="00No0000008Wrtj" name="00No0000008Wrtj" required>
+                                <option value="" disabled selected>Please select</option>
+                                <option value="Architect">Architect</option>
+                                <option value="Contractor">Contractor</option>
+                                <option value="Distributor">Distributor</option>
+                                <option value="Electrical Distributor">Electrical Distributor</option>
+                                <option value="Electrician">Electrician</option>
+                                <option value="Interior Designer">Interior Designer</option>
+                                <option value="Landscape Designer">Landscape Designer</option>
+                                <option value="Hotel">Hotel</option>
+                                <option value="Office">Office</option>
+                                <option value="Property Management">Property Management</option>
+                                <option value="Purchasing Agent">Purchasing Agent</option>
+                                <option value="Restaurant">Restaurant</option>
+                                <option value="Real Estate">Real Estate</option>
+                                <option value="Non-Profit or School">Non-Profit or School</option>
+                                <option value="Short Term Rental">Short Term Rental</option>
+                            </select>
+                        </div>
+                        <div class="grid__item grid-6 grid-sm-12">
+                            <label for="00N5c00000FIzmn" class="visuallyhidden form-label">Preferred Account Executive</label>
+                            <select id="00N5c00000FIzmn" name="00N5c00000FIzmn">
+                                <option value="" disabled selected>Please Select</option>
+                                <option value="">No Preference</option>
+                                <option value="Angelica Montesano">Angelica Montesano</option>
+                                <option value="Jeff Jones">Jeff Jones</option>
+                                <option value="Mindi Dodge">Mindi Dodge</option>
+                                <option value="Pondi Sottile">Pondi Sottile</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="klaviyo_form_actions">
+                    <div class="g-recaptcha" data-sitekey="6Lf4TKEUAAAAAJQtrLkZroLG8TvkyTyj4DTpJg05" style="display: inline-block;"></div><br>
+                    <button id="btnSubmit"  aria-label="Apply Now" class="btn btn--primary klaviyo_submit_button" type="submit" style="margin-top: 10px;">
+                        Apply Now <i class="fa fa-angle-double-right" aria-hidden="true"></i>
+                    </button>
+                    <div class="trade-form-privacy"><a href="/pages/privacy">Privacy Policy</a></div>
+                </div>
+            </form>
+        </div>
+
+    </div>
+</div>
+
+<style>
+label.form-label {
+  letter-spacing: 1px;
+}
+</style>
+<script>
+function validateRecaptcha() {
+    var response = grecaptcha.getResponse();
+    if (response.length === 0) {
+        alert("Please validate reCaptcha");
+        return false;
+    } else {
+        return true;
+    }
+}
+</script>
+
+{% schema %}
+{
+"name": "Ptp Sign up form",
+"class": "ptp-section ptp-section--apply-form",
+"settings": [
+{
+"type": "text",
+"id": "title",
+"label": "Title",
+"default": "Apply form"
+},
+{
+"type": "header",
+"content": "Form success message"
+},
+{
+"type": "text",
+"id": "success_title",
+"label": "Heading",
+"default": "Thank you for contacting us!"
+},
+{
+"type": "text",
+"id": "success_text",
+"label": "Text",
+"default": "For urgent matters, please contact our Customer Care team by phone."
+}
+]
+}
+{% endschema %}

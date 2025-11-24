@@ -1,0 +1,74 @@
+<div class="container">
+  <div class="ptp-brands-wrapper">
+    {% if section.settings.title != blank %}
+      <div class="ptp-section__title h4">
+        {{ section.settings.title }}
+      </div>
+    {% endif %}
+    <div class="grid grid-flex ptp-brands-listing">
+    {% for block in section.blocks %}
+      <div class="grid__item grid-3">
+        {% if block.settings.url != blank %}
+        <a href="{{ blok.settings.url }}" class="ptp-brand">
+        {% else %}
+        <div class="ptp-brand">
+        {% endif %}
+          {% if block.settings.image != blank %}
+          <div class="ptp-brand__image">
+            <div class="responsive-image__wrapper">
+              <img src="{{ block.settings.image | img_url: '20x20' }}" data-src="{{ block.settings.image | img_url: '380x380' }}" data-sizes="auto" alt="{% if block.settings.text != blank %}{{ block.settings.text }}{% else %}{% endif %}" class="responsive-image__image lazyload" />
+            </div>
+          </div>
+          {% endif %}
+          {% if block.settings.text != blank %}
+            <div class="ptp-brand__name"><span>{{ block.settings.text }}</span></div>
+          {% endif %}
+        {% if block.settings.url != blank %}
+        </a>
+        {% else %}
+        </div>
+        {% endif %}
+      </div>
+    {% endfor %}
+    </div>
+  </div>
+</div>
+{% schema %}
+{
+  "name": "Ptp Featured brands",
+  "class": "ptp-section ptp-section--brands",
+  "max_blocks": 8,
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Featured Brands"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "brand",
+      "name": "Brand",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image",
+          "info": "Upload at 380x380"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Brand name"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "Brand url"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

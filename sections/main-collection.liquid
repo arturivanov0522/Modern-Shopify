@@ -1,0 +1,514 @@
+{{ 'section-collection.css' | asset_url | stylesheet_tag }}
+
+<style>
+  {% if collection.metafields["global"]["hero-image"] != blank %}
+    .collection-desc-inner{
+      text-align: left;
+      padding: 18px 0;
+    }
+  {% else %} 
+    .collection-desc-inner{
+      text-align: center;
+      padding: 18px 0;
+    }
+    .collection-desc-inner.tall-header {
+      padding: 54px 0 70px;
+    } 
+    .bb {
+      border-bottom: 1px solid #EAEAEA;
+    }
+  {% endif %}
+  @media (max-width: 767px) {
+    {% if collection.metafields["global"]["hero-image"] %}
+    .collection-desc-inner {
+      border-top: 1px solid #EAEAEA;
+      padding: 32px 40px 23px;
+    }
+    .collection-desc.brand-header .collection-desc-inner {
+      padding: 10px 0 14px;
+      border: none;
+    }
+    {% else %}
+    .collection-desc-inner {
+      border-top: 1px solid #EAEAEA;
+      padding: 30px 40px 0;
+    }
+    .collection-desc-inner.tall-header {
+      padding: 30px 40px;
+    }
+    {% endif %} 
+  }
+  @media (min-width: 768px) {
+    {% if collection.metafields["global"]["hero-image"] %}
+    {% else %}
+    {% endif %}     
+  }
+  {%- if customer.b2b? -%}
+    .product-card__wishlist { display: none; }
+  {%- endif -%}
+</style>
+
+<div class="breadcrumbs-wrapper container">
+	{% include 'breadcrumbs' %}
+</div>
+
+{% assign hero_type = collection.metafields["global"]["hero-type"] | default: 'container' %}
+{% assign button_text = collection.metafields["global"]["hero-button-label"] %}
+{% assign button_url = collection.metafields["global"]["hero-button-url"] %}
+{% assign empty_collection = false %}
+{% if collection.products.size == 0 %}
+  {% assign empty_collection = true %}
+{% endif %}
+
+{% liquid 
+  assign cta_grid_html = collection.metafields["global"]["4-up-buttons"] | strip
+  assign has_sbc = false
+  assign empty_sbc = true
+  assign header_border = true
+  assign tall_header = true
+  assign has_hero_img = false
+  for i in (1..12)
+    assign sbc_image = "shop-by-category-image" | append: i
+    assign sbc_image = collection.metafields["global"][sbc_image]
+    if sbc_image != blank
+      assign has_sbc = true
+      break
+    endif
+  endfor  
+  if collection.metafields["global"]["promotion-text"] != blank or cta_grid_html != blank or has_sbc
+    assign header_border = false
+    assign tall_header = false
+  endif
+  if collection.metafields["global"]["hero-image"]
+    assign has_hero_img = true
+  endif
+%}
+
+<section
+  class="template-{{ template.name }}"
+  data-section-id="{{ section.id }}"
+  data-section-type="collection">
+  {% if empty_collection %}
+    {% include 'collection-empty' %}
+  {% else %}
+    {%- assign background_image = collection.metafields["global"]["hero-image"] -%}
+    {% assign imagesize = '480x480' %}
+    {% assign product_per_row = 3 %}
+    {% assign pdp_grid_class = 'grid-4 grid-md-6 grid-sm-6' %}
+    {% if collection.metafields["global"]["product-per-row"] == 2 or collection.metafields["global"]["product-per-row"] == '2' %}
+      {% assign pdp_grid_class = 'grid-6 grid-sm-12' %}
+      {% assign product_per_row = 2 %}
+    {% endif %}
+
+    {% if collection.metafields["global"]["product-image-size"] != blank %}
+      {% assign imagesize = collection.metafields["global"]["product-image-size"] %}
+    {% endif %}
+
+    {% capture collection_title %}
+      <h1 class="collection-title">
+        {%- if collection.metafields["category"]["h1_tag"] != blank -%}
+          {{ collection.metafields["category"]["h1_tag"] }}
+        {%- else -%}
+          {{ collection.title }}
+        {%- endif -%}
+      </h1>
+    {% endcapture %}
+
+    {%- if collection.metafields["category"]["breadcrumb_type"] == 'brand' -%}
+      <div class="lg-container">
+        <div class="collection-header{% if hero_type != 'full' %} container{% endif %}{% if background_image %} has-hero{% endif %}">
+          <div class="brand-header-wrapper collection-header-inner{% if hero_type == 'grid' %} grid{% endif %}">
+            <div class="collection-desc{% if hero_type == 'full' %} container{% endif %} brand-header">
+              <div class="collection-desc-inner">
+                {{ collection_title }}
+                {% if collection.metafields["global"]["collection-faqs"] != blank %}
+                  <div class="collection-desc__text">
+                    <div class="read-more js-see-more" data-rm-words="69">
+                      {{ collection.metafields["global"]["collection-faqs"] }}
+                    </div>
+                  </div>
+                {% endif %}
+              </div>
+            </div>
+            {% render 'collection-hero', hero_type: hero_type, brand: true %}
+          </div>
+        </div>
+      </div>
+    {%- else -%}
+      <div class="collection-header container">
+        <div {% if header_border and has_sbc == false %}class="bb"{% endif %}>
+          <div class="collection-desc-inner center-text {% if tall_header %}tall-header{% endif %} {% if has_hero_img %}has-img{% endif %}">
+            {{ collection_title }}
+          </div>
+        </div>
+        {% render 'collection-hero', hero_type: hero_type, brand: false %}
+      </div>
+    {%- endif -%}
+
+    <div class="container">
+
+      {% if section.settings.show_promotion_bar %}
+        {% render 'plp-promotions', collection: collection %}
+      {% endif %}
+
+      {% assign ctas_html = '' %}
+      {% assign cta_position = collection.metafields["global"]["cta-position"] %}
+      {% if cta_position == blank %}
+        {% assign cta_position = 7 %}
+      {% endif %}
+      {% assign cta_position = cta_position | times: 1 %}
+      {% assign ctas_count = 0 %}
+      {% if collection.metafields["global"]["cta-image1"] != blank %}
+        {% assign ctas_count = 0 %}
+        {% capture ctas_html %}
+          {% assign cta_image = "cta-image1" %}
+          {% assign cta_html = "cta-html1" %}
+          {% assign cta_image = collection.metafields["global"][cta_image] %}
+          {% assign cta_html = collection.metafields["global"][cta_html] %}
+          {% if cta_image != blank %}
+            {% assign cta_class = 'grid-4 grid-md-6' %}
+            {% if product_per_row == 2 %}
+              {% assign cta_class = 'grid-6 grid-md-6' %}
+            {% endif %}
+            <div class="grid__item {{ cta_class }} grid-sm-12">
+              <div class="plp-cta" data-position="{{ cta_position }}">
+                <div class="plp-cta__image-wrapper">
+                  <picture>
+                    <source srcset="{{ cta_image | image_url: width: 100, format: 'webp' }}" type="image/webp">
+                    <img
+                      class="plp-cta__image lazyload"
+                      src="{{ cta_image }}"
+                      data-src="{{ cta_image }}"
+                      data-sizes="auto"
+                      tabindex="-1"
+                      alt="{{ collection.title | escape }}"
+                    >
+                  </picture>
+                </div>
+                <div class="plp-cta__text">
+                  {{ cta_html }}
+                </div>
+              </div>
+            </div>
+          {% endif %}
+        {% endcapture %}
+      {% endif %}
+
+      {% assign cat_per_row = 4 %}
+      {% if collection.metafields["global"]["category-per-row"] == 2 or collection.metafields["global"]["category-per-row"] == 3 %}
+        {% assign cat_per_row = collection.metafields["global"]["category-per-row"] %}
+      {% endif %}
+
+      {% assign column_class = 'grid-3' %}
+      {% assign column_first_class = 'grid-3 first' %}
+      {% assign column_first_class1 = column_first_class %}
+      {% assign column_large_class = 'grid-3 large-col-4' %}
+      {% if cat_per_row == 2 %}
+        {% assign column_large_class = 'grid-9 large-col-2' %}
+      {% elsif cat_per_row == 3 %}
+        {% assign column_large_class = 'grid-6 large-col-3' %}
+      {% endif %}
+      {% assign count_tiles = 0 %}
+
+      {% capture shop_by_category %}
+        {% for i in (1..12) %}
+          {% assign sbc_image = "shop-by-category-image" | append: i %}
+          {% assign sbc_title = "shop-by-category-title" | append: i %}
+          {% assign sbc_link = "shop-by-category-link" | append: i %}
+          {% assign sbc_image = collection.metafields["global"][sbc_image] %}
+          {% assign sbc_title = collection.metafields["global"][sbc_title] %}
+          {% assign sbc_link = collection.metafields["global"][sbc_link] %}
+          {% if sbc_image != blank and sbc_title != blank %}
+            {% assign count_tiles = count_tiles | plus: 1 %}
+            {% if count_tiles > cat_per_row and cat_per_row == 2 or cat_per_row == 3 %}
+              {% assign column_first_class = column_class %}
+              {% assign column_large_class = column_class %}
+            {% endif %}
+            {% capture class %}
+              {% if collection.metafields["global"]["large-category-alignment"] == 'right' %}
+                {% if cat_per_row == 2 %}
+                  {% cycle column_first_class, column_large_class, column_first_class1, column_class %}
+                {% elsif cat_per_row == 3 %}
+                  {% cycle column_first_class, column_class, column_large_class, column_first_class1 %}
+                {% else %}
+                  {% cycle column_first_class, column_class, column_class, column_large_class %}{% endif %}
+              {% else %}
+                {% if count_tiles == 1 %}
+                  {% assign column_large_class = column_large_class | append: ' first' %}
+                {% endif %}
+                {% if cat_per_row == 2 %}
+                  {% cycle column_large_class, column_class, column_first_class1, column_class %}
+                {% elsif cat_per_row == 3 %}
+                  {% cycle column_large_class, column_class, column_class, column_first_class1 %}
+                {% else %}
+                  {% cycle column_large_class, column_class, column_class, column_class %}{% endif %}
+              {% endif %}
+            {% endcapture %}
+            {% assign empty_sbc = false %}
+            <div class="grid__item {{ class }} plp-sbc__category">
+              {% if sbc_link != blank %}
+                <a href="{{ sbc_link }}">
+                {% else %}
+                  <div>
+                  {% endif %}
+                  <picture>
+                    <source srcset="{{ sbc_image | image_url: width: 100, format: 'webp' }}" type="image/webp">
+                    <img
+                      src="{{ sbc_image }}"
+                      alt="{{ sbc_title | escape }}"
+                      class="responsive-image__image lazyload"
+                    />
+                  </picture>
+                  <p class="plp-sbc__category-title">{{ sbc_title }}</p>
+                  {% if sbc_link != blank %}
+                  </a>
+              {% else %}
+                </div>
+              {% endif %}
+            </div>
+          {% endif %}
+        {% endfor %}
+      {% endcapture %}
+
+      {% unless empty_sbc %}
+        <div class="plp-sbc">
+          {% if collection.metafields["global"]["shop-by-category-heading"] != blank %}
+            <div class="plp-sbc__title h4">
+              {{ collection.metafields["global"]["shop-by-category-heading"] }}
+            </div>
+          {% endif %}
+          <div class="grid plp-sbc__listing" tiny-slider>
+            {{ shop_by_category }}
+          </div>
+        </div>
+      {% endunless %}
+
+      {% if cta_grid_html != blank and cta_grid_html != '' %}
+        <div class="plp-tiles-wrapper">
+          {{ cta_grid_html }}
+        </div>
+      {% endif %}
+
+      <div class="collection-wrapper" {% if settings.ss_enable %}style="min-height: 3000px;"{% endif %}>
+        <div class="grid">
+          <div class="grid__item grid-3 grid-sm-12">
+            <div class="collection-sidebar">
+              {% if settings.ss_enable %}
+                <div id="searchspring-sidebar">&nbsp;</div>
+              {% else %}
+                {% render 'colection-filters' %}
+              {% endif %}
+            </div>
+          </div>
+          <div class="grid__item grid-9 grid-sm-12">
+            <div class="collection-content">
+              {% if settings.ss_enable %}
+                {% render 'plp-noscript', product: product, imagesize: imagesize, pdp_grid_class: pdp_grid_class %}
+                <div id="searchspring-content">&nbsp;</div>
+              {% else %}
+                {% paginate collection.products by 9 %}
+                  {% render 'colection-toolbar', paginate: paginate %}
+                  <div class="plp-products">
+                    <div class="grid grid-flex">
+                      {% for product in collection.products %}
+                        {% if forloop.index == cta_position and ctas_html != '' %}
+                          {{ ctas_html }}
+                        {% endif %}
+                        <div class="grid__item {{ pdp_grid_class }}">
+                          {% render 'plp-product-card', product: product, imagesize: imagesize %}
+                        </div>
+                        {% if forloop.index < cta_position and forloop.last %}
+                          {{ ctas_html }}
+                        {% endif %}
+                      {% endfor %}
+
+                      <div class="grid__item grid-12">
+                        {% render 'pagination', paginate: paginate %}
+                      </div>
+                    </div>
+                  </div>
+                {% endpaginate %}
+              {% endif %}
+              <script>
+                function swymCallbackFn(swat) {
+                  swat.evtLayer.addEventListener(swat.JSEvents.removedFromWishlist, function(evt) {
+                    swat.initializeActionButtons(".product-card");
+                    let productid = evt.detail.d.empi;
+                    if (parseInt(productid) > 0) {
+                      let wishlistBtn = document.querySelector('.product-card__wishlist[productid="' + productid + '"]');
+                      if (wishlistBtn) {
+                        var t = window.setTimeout(function() {
+                          clearTimeout(t);
+                          wishlistBtn.classList.remove('swym-added');
+                        }, 200);
+                      }
+                    }
+                  });
+                }
+                if (!window.SwymCallbacks) {
+                  window.SwymCallbacks = [];
+                }
+                window.SwymCallbacks.push(swymCallbackFn);
+              </script>
+            </div>
+          </div>
+        </div>
+
+        {% if settings.ss_enable %}
+          {% if collection.all_products_count > 0 %}
+            <script type="searchspring/personalized-recommendations" profile="24-collection-trending">
+              options = {
+              categories : ["{{ collection.id }}"],
+              title: "You May Also Like"
+                                              };
+            </script>
+            <script type="searchspring/personalized-recommendations" profile="24-collection-session">
+              options = { title: "Recommended For You" };            
+            </script>
+          {% else %}
+            <script type="searchspring/personalized-recommendations" profile="24-collection-trending">
+              options = {
+              categories : ["205729349"],
+                                                  title: "You May Also Like"
+                                              };
+            </script>
+            <script type="searchspring/personalized-recommendations" profile="24-collection-session">
+              options = { title: "Recommended For You" };
+            </script>
+          {% endif %}
+        {% endif %}
+      </div>
+
+      {% assign plp_popular_styles_title = collection.metafields["global"]["popular-styles-title"] %}
+      {% if plp_popular_styles_title != blank %}
+        <div class="plp-shop-popular">
+          <div class="plp-shop-popular__title h4">
+            {{ plp_popular_styles_title }}
+          </div>
+          <div class="plp-shop-popular__listing" tiny-slider>
+            {% for i in (1..16) %}
+              {% assign popular_mf = "popular-style" | append: i %}
+              {% if collection.metafields["global"][popular_mf] != blank %}
+                {% assign popular_style = collection.metafields["global"][popular_mf] %}
+                <div class="plp-shop-popular__item">
+                  {{ popular_style }}
+                </div>
+              {% endif %}
+            {% endfor %}
+          </div>
+        </div>
+      {% endif %}
+
+      {% assign plp_populars_colors_title = collection.metafields["global"]["popular-colors-title"] %}
+      {% if plp_populars_colors_title != blank %}
+        <div class="plp-shop-popular">
+          <div class="plp-shop-popular__title h4">
+            {{ plp_populars_colors_title }}
+          </div>
+          <div class="plp-shop-popular__listing" tiny-slider>
+            {% for i in (1..16) %}
+              {% assign popular_mf = "popular-color" | append: i %}
+              {% if collection.metafields["global"][popular_mf] != blank %}
+                {% assign popular_color = collection.metafields["global"][popular_mf] %}
+                <div class="plp-shop-popular__item">
+                  {{ popular_color }}
+                </div>
+              {% endif %}
+            {% endfor %}
+          </div>
+        </div>
+      {% endif %}
+
+      {% if collection.metafields.category.featured_articles_html != blank %}
+        <div class="plp-seo-ideas-advice">
+          {{ collection.metafields.category.featured_articles_html }}
+        </div>
+      {% endif %}
+
+      {%- unless collection.metafields["category"]["breadcrumb_type"] == 'brand' -%}
+        {% assign collection_faqs = collection.metafields["global"]["collection-faqs"] %}
+        <div class="collection-faqs" id="plp-faqs">
+          <div class="collection-faqs__content">
+            {{ collection_faqs }}
+          </div>
+        </div>
+      {% endunless %}
+
+      {% if collection.metafields.category.related_searches_html != blank %}
+        <div class="plp-seo-related-searches">
+          {{ collection.metafields.category.related_searches_html }}
+        </div>
+      {% endif %}
+    </div>
+  {% endif %}
+</section>
+
+<script>
+  // check which template is being used
+  const onBvariant = {% if template.suffix == 'ab-test-red-sale-text' %}true{% else %}false{% endif %};
+
+  function processSaleBanners() {
+    // find all labels that havent been processed yet
+    const labels = document.querySelectorAll('.product-card__label .label:not(.processed)');
+
+    labels.forEach(label => {
+      const labelText = label.textContent.trim().toLowerCase();
+      // add class for text-swap
+      if (labelText === 'on sale') {
+        label.classList.add('change-sale-text');
+      }
+      // if variant template and sale label then add class for color swap
+      if (onBvariant && labelText.includes('sale')) {
+        label.classList.add('change-sale-red');
+      }
+      // mark label as processed
+      label.classList.add('processed');
+    });
+  }
+
+  // check for SearchSpring container
+  const plpContainer = document.querySelector('#searchspring-content');
+
+  // run logic
+  if (plpContainer) {
+    const observer = new MutationObserver(processSaleBanners);
+    observer.observe(plpContainer, { childList: true, subtree: true });
+    processSaleBanners();
+  }
+</script>
+
+{% style %}
+/* hides 'on sale' text from default label */
+#searchspring-content .change-sale-text {
+  font-size: 0 !important;
+}
+/* adds 'sale' text using pseudo class content */
+#searchspring-content .change-sale-text::before {
+  content: "SALE";
+  display: block;
+  font-family: 'Brandon Grotesque', sans-serif;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #252525;
+}
+/* swaps label color to red for any applicable (determined by js) */
+#searchspring-content .change-sale-red, #searchspring-content .change-sale-red::before {
+  color: #c3423f !important;
+}
+{% endstyle %}
+
+{% schema %}
+{
+  "name": "Main Collection",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_promotion_bar",
+      "label": "Display promotion bar?",
+      "default": false
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,152 @@
+<div class="container">
+  <div class="grid grid-flex">
+    <div class="grid__item grid-6 grid-sm-12">
+    	<div class="content">
+    		<h1 class="page-title h3">
+    			{% if section.settings.title != blank %}
+    				{{ section.settings.title }}
+    			{% else %}
+    				{{ page.title }}
+    			{% endif %}
+    		</h1>
+    		<div class="description">
+    			{% if section.settings.description != blank %}
+    				{{ section.settings.description }}
+    			{% else %}
+    		  	{{ page.content }}
+    		  {% endif %}
+    		</div>
+    	</div>
+    </div>
+    <div class="grid__item grid-6 grid-sm-12">
+      <div class="ptp-grid-buttons">
+        {%- if section.settings.apply_title != blank -%}
+          <div class="btn-apply-wrapper btn-wrapper"><a href="#trade-signup-form" class="btn btn--primary btn-apply">{{ section.settings.apply_title }}</a></div>
+        {%- endif -%}
+        {%- if section.settings.login_title != blank -%}
+          <div class="btn-login-wrapper btn-wrapper"><a href="{{ section.settings.login_url }}" class="btn btn--primary btn-login">{{ section.settings.login_title }}</a></div>
+        {%- endif -%}
+      </div>
+      <div class="ptp-phone">
+        <div class="ptp-phone-icon">
+          {% render 'icon-support' %}
+        </div>
+        <div class="ptp-phone-text">
+          {% if section.settings.phone_title != blank %}
+          <div class="ptp-phone__title">
+              {{ section.settings.phone_title }}
+          </div>
+          {% endif %}
+          {% if section.settings.phone_description != blank %}
+          <div class="ptp-phone__description">
+            {{ section.settings.phone_description }}
+          </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+.ptp-section--custom-title .btn--primary {
+  margin: 0;
+  min-width: auto;
+  width: 100%;
+  max-width: 208px;
+}
+.ptp-grid-buttons {
+  text-align: center;
+  clear: both;
+}
+.ptp-grid-buttons .btn-wrapper {
+    width: 225px;
+    max-width: 50%;
+    display: inline-block;
+    margin: 0;
+}
+@media screen and (min-width: 768px) {
+  .ptp-grid-buttons {
+    margin-bottom: 20px;
+  }
+}
+@media screen and (min-width: 900px) {
+  .ptp-grid-buttons {
+    text-align: right;
+  }
+}
+@media screen and (min-width: 768px) and (max-width: 950px) {
+  .ptp-section--custom-title .btn--primary {
+    max-width: 90%;
+  }
+}
+@media screen and (max-width: 767px) {
+  .ptp-grid-buttons {
+    margin-top: 40px;
+    text-align: center;
+  }
+  .ptp-section--custom-title .btn--primary {
+    max-width: 90%;
+  }
+}
+</style>
+
+{% schema %}
+{
+  "name": "Ptp Custom title",
+  "class": "ptp-section ptp-section--custom-title",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Custom Page title and description"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "The 2Modern Trade Difference"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Description",
+      "default": "<p>Our experienced and knowledgeable trade team is always available to offer value suggestions and insights to help ensure the success of your projects, be they small or large. Check out our video to see what it's like working with 2Modern.</p>"
+    },
+    {
+      "type": "header",
+      "content": "Buttons"
+    },
+    {
+      "type": "text",
+      "id": "apply_title",
+      "label": "Apply Title"
+    },
+    {
+      "type": "text",
+      "id": "login_title",
+      "label": "Login Title"
+    },
+    {
+      "type": "url",
+      "id": "login_url",
+      "label": "Login URL"
+    },
+    {
+      "type": "header",
+      "content": "Phone number"
+    },
+    {
+      "type": "richtext",
+      "id": "phone_title",
+      "label": "Title",
+      "default": "<p>Have a question?<br />Contact our Trade Professionals</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "phone_description",
+      "label": "Description",
+      "default": "<p><a href=\"tel:1-888-222-4410\" title=\"tel:1-888-222-4410\">1-888-222-4410</a> 6am-4pm PST M-F</p>"
+    }
+  ]
+}
+{% endschema %}

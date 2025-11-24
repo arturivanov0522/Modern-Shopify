@@ -1,0 +1,146 @@
+{% assign featured_media = product.selected_variant.featured_media | default: product.featured_media %}
+{% assign source_media = '' %}
+{% case featured_media.media_type  %}
+  {% when 'image' %}
+    {% assign source_media = featured_media | img_url:'master' %}
+  {% when 'video' %}
+     {% assign source_media = featured_media.sources[1].url %}
+  {% when 'external_video' %}
+    {% if featured_media.host == 'youtube' %}
+      {% assign source_media = 'https://www.youtube.com/watch?v=' | append:featured_media.external_id %}
+    {% elsif featured_media.host == 'vimeo' %}
+      {% assign source_media = 'https://vimeo.com/' | append:featured_media.external_id %}
+    {% endif %}
+{% endcase %}
+
+<div class="main-product-images">
+  <div class="hc-main-slider"> 
+    <div class="hc-main-wrap">
+      {% render 'hc-media-element', media: featured_media, priority: "high" %}
+    </div>
+    {% for media in product.media %}
+      {% if media.src contains 'view-add' %}
+          <div class="hc-main-mobile hc-main-wrap">
+            {% render 'hc-media-element', media: media, index: forloop.index %}
+          </div>
+      {% endif %}
+      {% if media.media_type == 'video' or media.media_type == 'external_video' %}
+        <div class="hc-main-mobile hc-main-wrap">
+          {% render 'hc-media-element', media: media %}
+        </div>
+      {% endif %}
+    {% endfor %}
+  </div>
+  <div class="mz-hint"><span class="mz-hint-message">Click to expand</span></div>
+</div>
+
+<div class="hc-thumbnail-slider">
+  <div 
+    class="hc-thumbnail-wrap" 
+    data-type="{{ featured_media.media_type }}"
+    data-fancy="{{ source_media }}"
+    data-image="{{ featured_media | img_url: '580x580' }}"
+  >
+    {% render 'hc-media-element-thumb', media:product.featured_media, product:product %}
+  </div>
+  {% assign i = 0 %}
+  {% for media in product.media %}
+    {% assign source_media_thumb = '' %}
+      {% case media.media_type  %}
+        {% when 'image' %}
+          {% assign source_media_thumb = media | img_url:'master' %}
+        {% when 'video' %}
+           {% assign source_media_thumb = media.sources[1].url %}
+        {% when 'external_video' %}
+          {% if media.host == 'youtube' %}
+            {% assign source_media_thumb = 'https://www.youtube.com/watch?v=' | append:media.external_id %}
+          {% elsif media.host == 'vimeo' %}
+            {% assign source_media_thumb = 'https://vimeo.com/' | append:media.external_id %}
+          {% endif %}
+      {% endcase %}
+      {% if media.src contains 'view-add' %}
+        {% assign i = i | plus: 1 %}
+        <div 
+          class="hc-thumbnail-wrap" 
+          data-type="{{ media.media_type }}"
+          data-fancy="{{ source_media_thumb }}"
+          data-image="{{ media | img_url: '580x580' }}"
+          >
+        {% render 'hc-media-element-thumb', media:media, product:product %}
+        </div>
+      {% endif %}
+      {% if media.media_type == 'video' or media.media_type == 'external_video' %}
+        <div 
+          class="hc-thumbnail-wrap" 
+          data-type="{{ media.media_type }}"
+          data-fancy="{{ source_media_thumb }}"
+          data-image="{{ media | img_url: '580x580' }}"
+          >
+        {% render 'hc-media-element-thumb', media:media, product:product %}
+        </div>
+      {% endif %}
+  {% endfor %}
+</div> 
+
+<div class="hc-thumbnail-slider-hidden">
+  <div 
+    class="hc-thumbnail-wrap" 
+    data-type="{{ featured_media.media_type }}"
+    data-fancy="{{ source_media }}"
+    data-image="{{ featured_media | img_url: '580x580' }}"
+    href="{{ source_media }}"
+    data-media="{{ featured_media.id }}"
+  >
+    {% render 'hc-media-element-thumb', media:product.featured_media, product:product %}
+  </div>
+  {% assign i = 0 %}
+  {% for media in product.media %}
+    {% assign source_media_thumb = '' %}
+      {% case media.media_type  %}
+        {% when 'image' %}
+          {% assign source_media_thumb = media | img_url:'master' %}
+        {% when 'video' %}
+           {% assign source_media_thumb = media.sources[0].url %}
+        {% when 'external_video' %}
+          {% if media.host == 'youtube' %}
+            {% assign source_media_thumb = 'https://www.youtube.com/watch?v=' | append:media.external_id %}
+          {% elsif media.host == 'vimeo' %}
+            {% assign source_media_thumb = 'https://vimeo.com/' | append:media.external_id %}
+          {% endif %}
+      {% endcase %}
+    {% if media.src contains 'view-add' %}
+      {% assign i = i | plus: 1 %}
+      <div 
+        class="hc-thumbnail-wrap" 
+        data-type="{{ media.media_type }}"
+        data-fancy="{{ source_media_thumb }}"
+        data-image="{{ media | img_url: '580x580' }}"
+       href="{{ source_media_thumb }}"
+        data-media="{{ media.id }}"
+        >
+      {% render 'hc-media-element-thumb', media:media, product:product %}
+      </div>
+    {% endif %}
+    {% if media.media_type == 'video' or media.media_type == 'external_video' %}
+      <div 
+        class="hc-thumbnail-wrap" 
+        data-type="{% if media.media_type == 'video' %}html5video{% else %}iframe{% endif %}"
+        data-fancy="{{ source_media_thumb }}"
+        data-image="{{ media | img_url: '580x580' }}"
+        href="{{ source_media_thumb }}"
+        data-media="{{ media.id }}"
+        >
+      {% render 'hc-media-element-thumb', media:media, product:product %}
+      </div>
+    {% endif %}
+  {% endfor %}
+</div>
+
+<script>
+  const $mainProductWrap = document.getElementById('pdp-product-wrap');
+  $(document).ready(function(){
+    setTimeout(function(){
+      $mainProductWrap.classList.add('loaded');
+    }, 300);
+  });
+</script>

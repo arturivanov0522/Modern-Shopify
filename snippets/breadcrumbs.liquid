@@ -1,0 +1,213 @@
+{% comment %}
+---------------------------
+BREADCRUMBS
+---------------------------
+Global breadcrumbs
+
+===================================================
+IMPORTANT NOTE
+===================================================
+This file depends on the snippet "page-type-check.liquid"
+Make sure page-type-check has been included or this snippet will not work!
+{% endcomment %}
+{% include 'page-type-check' %}
+
+<nav class="breadcrumbs" role="navigation" aria-label="breadcrumbs">
+	<ol>
+
+		{% comment %} Wishlist Breadcrumbs {% endcomment %}
+		{% if site_wishlist %}
+			<li class="bc-2"><a href="/account" title="View and Manage Your Account">My Account</a></li>
+			<li class="bc-3">{{ page_title }}</li>
+		{% endif %}
+
+		{% comment %} My Account Breadcrumbs {% endcomment %}
+		{% if site_account %}
+			{% comment %} Check which Account page we're on {% endcomment %}
+			{% capture acctpage %}{% if template == "customers/account" %}home{% elsif template == "customers/order" %}order{% else %}other{% endif %}{% endcapture %}
+
+			{% comment %} Level 2 - My Account home {% endcomment %}
+			<li class="bc-2">
+				{% if acctpage == "home" %}My Account
+				{% else %}<a href="/account" title="View and Manage Your Account">My Account</a>{% endif %}
+			</li>
+
+			{% comment %} Level 3 if Order Details Page {% endcomment %}
+			{% if acctpage == "order" %}
+				<li class="bc-3"><a href="/pages/my-account-order-history" title="View Your Order History">Order History</a></li>
+				<li class="bc-4">{{ page_title }}</li>
+			{% endif %}
+
+			{% comment %} Level 3 if Additional My Account Pages {% endcomment %}
+			{% if acctpage == "other" %}
+				<li class="bc-3">{{ page_title | remove: "My Account - "}}</li>
+			{% endif %}
+		{% endif %}
+
+		{% comment %} Blogs and Articles Breadcrumbs {% endcomment %}
+		{% if site_blog or site_article %}
+
+			{% comment %} Level 2 - Trends and Inspiration home {% endcomment %}
+			<li class="bc-2"><a href="/pages/trends-and-inspiration" title="Read Design Articles and Editorial Content">Trends &amp; Inspiration</a></li>
+
+			{% comment %} Level 3 - Blog {% endcomment %}
+			<li class="bc-3">
+				{% if site_blog %}{{ blog.title }}
+				{% else %}{{ blog.title | link_to: blog.url,'More articles like this' }}{% endif %}
+			</li>
+
+			{% comment %} Level 4 if Article {% endcomment %}
+			{% if site_article %}
+				<li class="bc-4">{{ article.title }}</li>
+			{% endif %}
+
+		{% endif %}
+
+		{% comment %} Cart {% endcomment %}
+		{% if site_cart %}
+			<li class="bc-2">Cart</li>
+		{% endif %}
+
+		{% comment %} Pages {% endcomment %}
+		{% if site_page %}
+			<li class="bc-2">{{ page.title }}</li>
+		{% endif %}
+
+		{% comment %} Gift Card {% endcomment %}
+		{% if site_giftcard %}
+			<li class="bc-2">{{ page.title }}</li>
+		{% endif %}
+
+		{% comment %} Products {% endcomment %}
+		{% if site_product %}
+
+      		{% assign pt_breadcrumb = product.type | split: '/' %}
+      		{% assign pt_count = 1 %}
+
+      		{% for pt_category in pt_breadcrumb %}
+              {% for page in pages %}      			
+              	{% if pt_category == page.title %}
+					<li class="bc-{% increment pt_count %}"><a href="/pages/{{ page.handle }}">{{ page.title }}</a></li>
+				{% endif %}
+              {% endfor %}
+
+              {% for collection in product.collections %}			
+				{% if pt_category == collection.title %}
+					<li class="bc-{% increment pt_count %}"><a href="/collections/{{ collection.handle }}">{{ collection.title }}</a></li>
+				{% endif %}
+              {% endfor %}
+      		{% endfor %}
+      
+		{% endif %}
+
+		{% comment %} 404 {% endcomment %}
+		{% if site_404 %}
+			<li class="bc-2">Page Not Found</li>
+		{% endif %}
+
+		{% comment %} Search Results {% endcomment %}
+		{% if site_search %}
+			<li class="bc-2">Search results for <span>&quot;{{ search.terms }}&quot;</span></li>
+		{% endif %}
+
+		{% comment %} Categories {% endcomment %}
+		{% if site_category %}
+
+			{% comment %} Level 2 if Tier 1 Category page {% endcomment %}
+			{% if template contains 'tier-1-category' or template contains 'page.tier1-' %}
+				<li class="bc-2">{{ page.title }}</li>
+
+			{% else %}
+				{% comment %} Get Category Data so we can reference tier, parent, and type {% endcomment %}
+				{% assign category_tier = collection.metafields.category.breadcrumb_tier | plus: 0 %}
+				{% capture category_parent %}{{ collection.metafields.category.breadcrumb_parent | strip | lowercase }}{% endcapture %}
+				{% capture category_type %}{{ collection.metafields.category.breadcrumb_type | strip | lowercase }}{% endcapture %}
+			{% comment %} new consideration for the promo/new menu item {% endcomment %}
+      		{% if category_type == 'on-sale' %}
+      			{% assign parentquery = 'collections' %}
+     		{% elsif category_type == 'promo' %}
+      			{% assign parentquery = 'collections' %}
+     		{% else %}
+      			{% assign parentquery = 'pages' %}
+      		{% endif %}
+
+				{% case category_type %}
+
+					{% comment %} Level 2 if Brand or Brand Subcategory {% endcomment %}
+					{% when 'brand' or 'brand-sub' %}
+						<li class="bc-2"><a href="/pages/brands" title="Browse the Brand Directory">Brands</a></li>
+
+					{% comment %} Level 3 if Brand Subcategory {% endcomment %}
+					{% when 'brand-sub' %}
+						{% capture link_to_title %}More products from {{ collections[category_parent].title }}{% endcapture %}
+						<li class="bc-3">{{ collections[category_parent].title | link_to: collections[category_parent].url,link_to_title }}</li>
+
+					{% comment %} For all other Categories and Subcategories {% endcomment %}
+					{% else %}
+
+						{% comment %} Checks current category's tier then sets up parent collection (or page) data for rest of breadcrumbs {% endcomment %}
+						{% case category_tier %}
+						{% when 2 %}
+							{% assign tier1info = [parentquery][category_parent].handle %}
+						{% when 3 %}
+							{% assign tier2info = collections[category_parent].handle %}
+							{% assign tier1info = [parentquery][collections[category_parent].metafields.category.breadcrumb_parent].handle %}
+						{% when 4 %}
+							{% assign tier3info = collections[category_parent].handle %}
+							{% assign tier2info = collections[collections[category_parent].metafields.category.breadcrumb_parent].handle %}
+							{% assign tier1info = [parentquery][collections[tier2info].metafields.category.breadcrumb_parent].handle %}
+						{% when 5 %}
+							{% assign tier4info = collections[category_parent].handle %}
+							{% assign tier3info = collections[collections[category_parent].metafields.category.breadcrumb_parent].handle %}
+							{% assign tier2info = collections[collections[tier3info].metafields.category.breadcrumb_parent].handle %}
+							{% assign tier1info = [parentquery][collections[tier2info].metafields.category.breadcrumb_parent].handle %}
+      					{% when 6 %}
+ 							{% assign tier5info = collections[category_parent].handle %}
+							{% assign tier4info = collections[collections[category_parent].metafields.category.breadcrumb_parent].handle %}
+							{% assign tier3info = collections[collections[tier4info].metafields.category.breadcrumb_parent].handle %}
+							{% assign tier2info = collections[collections[tier3info].metafields.category.breadcrumb_parent].handle %}
+							{% assign tier1info = [parentquery][collections[tier2info].metafields.category.breadcrumb_parent].handle %}     						
+                      {% endcase %}
+
+				{% endcase %}
+
+				{% comment %} All Categories need to display a link and title so we set info above then show below. Keeps it clean :) {% endcomment %}
+				{% assign count = 1 %}{% comment %} Create a count so we can show the proper class for bc-(position number) {% endcomment %}
+
+				{% if tier1info %}
+					{% assign count = count | plus: 1 %}
+					<li class="bc-{{ count }}"><a href="{{ [parentquery][tier1info].url }}" title="Browse {{ [parentquery][tier1info].title }}">{{ [parentquery][tier1info].title }}</a></li>
+				{% endif %}
+				{% if tier2info %}
+					{% assign count = count | plus: 1 %}
+					<li class="bc-{{ count }}"><a href="{{ collections[tier2info].url }}" title="Browse {{ collections[tier2info].title }}">{{ collections[tier2info].title }}</a></li>
+				{% endif %}
+				{% if tier3info %}
+					{% assign count = count | plus: 1 %}
+					<li class="bc-{{ count }}"><a href="{{ collections[tier3info].url }}" title="Browse {{ collections[tier3info].title }}">{{ collections[tier3info].title }}</a></li>
+				{% endif %}
+				{% if tier4info %}
+					{% assign count = count | plus: 1 %}
+					<li class="bc-{{ count }}"><a href="{{ collections[tier4info].url }}" title="Browse {{ collections[tier4info].title }}">{{ collections[tier4info].title }}</a></li>
+				{% endif %}
+				{% if tier5info %}
+      				{% assign count = count | plus: 1 %}
+					<li class="bc-{{ count }}"><a href="{{ collections[tier5info].url }}" title="Browse {{ collections[tier5info].title }}">{{ collections[tier5info].title }}</a></li>
+				{% endif %}
+
+				{% assign count = count | plus: 1 %}
+				<li class="bc-{{ count }}">{{ collection.title }}</li>
+
+			{% endif %}
+		{% endif %}
+
+	</ol>
+</nav>
+
+{% comment %}
+---------------------------
+BREADCRUMBS SCHEMA.ORG
+---------------------------
+Must be included inline
+{% endcomment %}
+{% include 'schema-breadcrumbs' %}

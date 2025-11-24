@@ -1,0 +1,195 @@
+{% liquid 
+  assign hero_type = section.settings["hero-type"]
+  if section.settings["hero-image"] != blank
+    assign background_image = section.settings["hero-image"] | img_url: 'x400'
+    if hero_type == 'grid'
+      assign background_image = section.settings["hero-image"] | img_url: 'x360'
+    endif
+  endif
+  if section.settings["hero-image-mobile"] != blank
+    assign mobile_image = section.settings["hero-image-mobile"] | img_url: 'x320'
+  endif
+  assign text_vertical_align = section.settings["hero-text-vertical-align"]
+  assign text_color = section.settings["hero-text-color"]
+  if section.settings["hero-text-title"] != blank
+    assign text_title = section.settings["hero-text-title"]
+  endif
+
+  assign text_content = section.settings["hero-text-content"]
+  assign button_text = section.settings["hero-button-label"]
+  assign button_url = section.settings["hero-button-url"]
+%}
+
+<div class="collection-header{% if hero_type != 'full' %} container{% endif %}{% if background_image %} has-hero{% endif %}">
+	<div class="collection-header-inner{% if hero_type == 'grid' %} grid{% endif %}">
+
+		<div class="collection-desc{% if hero_type == 'full' %} container{% endif %}">
+			<div class="collection-desc-inner">
+				<h1 class="collection-title">
+					{%- if section.settings.intro_header != blank -%}
+						{{ section.settings.intro_header }}
+					{%- else -%}
+						{{ page.title }}
+					{%- endif -%}
+				</h1>
+				{%- if section.settings.intro_content != blank -%}
+					<div class="collection-desc__text">
+            <div class="reveal-content">
+                <div class="reveal-content-box">{{ section.settings.intro_content }}</div>    
+                <div class="grad-border"></div>
+                <div class="read-more-btn reveal-show-title">READ MORE</div>
+            </div>
+					</div>
+				{%- endif -%}
+			</div>
+		</div>
+		
+		{% if background_image %}
+		<div class="collection-hero" role="banner">
+      <div class="{% if mobile_image %} hidden-mobile{% endif %}" role="img" aria-label="{{ page.title | escape }}">
+        <picture>
+          <source srcset="{{ section.settings.hero-image | image_url: width: 2048, format: 'webp' }}" type="image/webp">
+          <img src="{{ background_image }}" alt="{{ page.title }}" />
+        </picture>
+      </div>
+      {% if mobile_image %}
+        <div class="hidden-desktop" role="img" aria-label="{{ page.title | escape }}">
+          <picture>
+            <source srcset="{{ section.settings.hero-image-mobile | image_url: width: 600, format: 'webp' }}" type="image/webp">
+            <img src="{{ mobile_image }}" alt="{{ page.title }}" />
+          </picture>
+        </div>
+      {% endif %}
+		  {% if text_title != blank or text_content != blank  %}
+        <div class="collection-hero__text-overlay vertical-align-{{ text_vertical_align }} text-{{ text_color }} js-auto-height">
+          {% if hero_type == 'full' %}
+          <div class="container">
+          {% endif %}
+          <div class="text-wrapper{% if hero_type == 'full' %} text-wrapper--full{% endif %}">
+            {% if text_title != blank %}
+            <div class="collection-hero__title h5">
+              {{ text_title }}
+            </div>
+            {% endif %}
+            {% if text_content != blank %}
+            <div class="collection-hero__text">
+              {{ text_content }}
+            </div>
+            {% endif %}
+            {% if button_text != blank and button_url != blank %}
+            <div class="collection-hero__cta">
+              <a class="btn btn--readmore" href="{{ button_url }}">
+                {{ button_text }}
+              </a>
+            </div>
+            {% endif %}
+          </div>
+          {% if hero_type == 'full' %}
+          </div>
+          {% endif %}
+        </div>
+		  {% endif %}
+		</div>
+		{% endif %}
+
+	</div>
+</div>
+
+{% schema %}
+{
+  "name": "LP Hero Section",
+  "class": "lp-hero",
+  "settings": [
+  	{
+      "type": "header",
+      "content": "Intro Content"
+    },
+    {
+        "type": "text",
+        "id": "intro_header",
+        "label": "Header"
+    },
+    {
+        "type": "richtext",
+        "id": "intro_content",
+        "label": "Body Content"
+    },
+  	{
+      "type": "header",
+      "content": "Hero"
+    },
+  	{
+      "type": "select",
+      "id": "hero-type",
+      "label": "Hero type",
+      "default": "container",
+      "options": [
+      	{"value": "container", "label": "Container"},
+        {"value": "full", "label": "Full width"},
+        {"value": "grid", "label": "Grid"}
+      ]
+    },
+  	{
+      "type": "image_picker",
+      "id": "hero-image",
+      "label": "Background Image",
+      "info": "Upload at 1440x400 for Full width, 1180 x 400 for Container, 780 x 360 for Grid layout"
+    },
+    {
+      "type": "image_picker",
+      "id": "hero-image-mobile",
+      "label": "Background Image Mobile",
+      "info": "Upload at 375x200"
+    },
+    {
+      "type": "select",
+      "id": "hero-text-vertical-align",
+      "label": "Text vertical align",
+      "default": "top",
+      "options": [
+      	{"value": "top", "label": "Top"},
+        {"value": "middle", "label": "Middle"},
+        {"value": "bottom", "label": "Bottom"}
+      ]
+    },
+    {
+      "type": "text",
+      "id": "hero-text-title",
+      "label": "Hero heading"
+    },
+    {
+      "type": "richtext",
+      "id": "hero-text-content",
+      "label": "Hero content",
+      "default": "<p>Copeland's Essentials Collection features wood recovered from other Copeland furniture designs.</p>"
+    },
+    {
+      "type": "text",
+      "id": "hero-button-label",
+      "label": "Button label"
+    },
+    {
+      "type": "url",
+      "id": "hero-button-url",
+      "label": "Button url"
+    },
+    {
+      "type": "select",
+      "id": "hero-text-color",
+      "label": "Text color",
+      "default": "dark",
+      "options": [
+      	{"value": "dark", "label": "Dark"},
+        {"value": "light", "label": "Light"}
+      ]
+    }
+  ],
+  "presets": [
+    {
+        "name": "LP Hero Section",
+        "category": "Landing Page"
+    }
+  ],
+  "templates": ["page"]
+}
+{% endschema %}

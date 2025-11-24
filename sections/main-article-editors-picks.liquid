@@ -1,0 +1,138 @@
+{% render 'shogun-products', content: article %}
+{%- comment -%}
+  In order to avoid showing "success" message when we post comments
+  with invalid format (eg. blank fields), we added logic to make sure it doesn't show.
+
+  Comment help page:
+  http://docs.shopify.com/themes/liquid-variables/comment
+{%- endcomment -%}
+<div class="breadcrumbs-wrapper container">
+  {% include 'breadcrumbs' %}
+</div>
+<div class="article-template article-template--editors-picks">
+  {%- assign background_image = article.metafields["global"]["hero-image"] -%}
+  {%- assign mobile_image = article.metafields["global"]["hero-image-mobile"] -%}
+  {% if background_image == blank and article.image %}
+    {% assign background_image = article.image | img_url: 'master' %}
+  {% endif %}
+  
+  {% comment %}{% render 'page-hero', background_image: background_image, mobile_image: mobile_image %}{% endcomment %}
+
+  <div class="container">
+    <article class="article" role="article">
+      <h1 class="article__title">{{ article.title }}</h1>
+      <div class="article__content">
+        <div class="rte">
+          {% assign article_content = article.content %}
+          {% assign cta_readmore_html = '' %}
+          {% if article_content contains '<!-- cta-readmore -->' %}
+            {% assign ctas_readmore = article_content | split: '<!-- cta-readmore -->' %}
+            {% assign article_content = ctas_readmore | first %}
+            {% assign cta_readmore_html = ctas_readmore | last %}
+          {% endif %}
+
+          {% assign rte_html = article_content %}
+          {% assign ctas_html = '' %}
+          {% if article_content contains '<!-- cta -->' %}
+            {% assign content_arr = article_content | split: '<!-- cta -->' %}
+            {% assign rte_html = content_arr | first %}
+            {% if content_arr.size > 1 %}
+              {% for content in content_arr %}
+                {% if forloop.index > 1 %}
+                  {% capture cta_count_html %}
+                    <span class="article__cta-count"><span>{{ forloop.index0 }}</span></span>
+                  {% endcapture %}
+                  {% assign ctas_html = ctas_html | append: '<div class="article__cta grid__item grid-6 grid-sm-12">' | append: cta_count_html | append: content | append: '</div>' %}
+                {% endif %}
+              {% endfor %}
+            {% else %}
+            {% endif %}
+          {% endif %}
+
+          {{ rte_html }}
+        </div>
+      </div>
+      {% if ctas_html != '' %}
+        <div class="article-cta-wrapper">
+          <div class="grid grid-flex">
+            {{ ctas_html }}
+          </div>
+          {% if cta_readmore_html != '' %}
+            <div class="article-cta-actions">
+              {{ cta_readmore_html }}
+            </div>
+          {% endif %}
+        </div>
+      {% endif %}
+    </article>
+
+    {% comment %}Featured articles from other blog{% endcomment %}
+    {% assign r_blog = blog %}
+    
+    {% if r_blog.articles_count > 0 and r_blog.title != blank %}
+      <div class="blog-related-articles">
+        <div class="h3">{{ r_blog.title }}</div>
+        <div class="grid grid-flex">
+        {% for r_article in r_blog.articles limit: 3 %}
+          <div class="grid__item grid-4 grid-sm-12">
+            {% render 'article-grid-item', article: r_article ,blog: r_blog %}
+          </div>
+        {% endfor %}
+        </div>
+      </div>
+    {% endif %}
+
+    {% if settings.ss_enable %}
+      <script type="searchspring/personalized-recommendations" profile="recently-viewed"></script>
+    {% endif %}
+  </div>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "http://schema.org",
+  "@type": "Article",
+  "articleBody": "{{ article.content | strip_html | replace: '"','\"' }}",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "{{ shop.url }}{{ page.url }}"
+  },
+  "headline": "{{ article.title }}",
+  {% if article.excerpt != blank %}
+    "description": "{{ article.excerpt | strip_html | replace: '"','\"' }}",
+  {% endif %}
+  {% if article.image %}
+    {% assign image_size = article.image.width | append: 'x' %}
+    "image": [
+      "https:{{ article | img_url: image_size }}"
+    ],
+  {% endif %}
+  "datePublished": "{{ article.published_at | date: '%Y-%m-%dT%H:%M:%SZ' }}",
+  "dateCreated": "{{ article.created_at | date: '%Y-%m-%dT%H:%M:%SZ' }}",
+  "author": {
+    "@type": "Person",
+    "name": "{{ article.author }}"
+  },
+  "publisher": {
+    "@type": "Organization",
+    {% if settings.share_image %}
+      {% assign image_size = settings.share_image.width | append: 'x' %}
+      "logo": {
+        "@type": "ImageObject",
+        "height": "{{ settings.share_image.height }}",
+        "url": "https:{{ settings.share_image | img_url: image_size }}",
+        "width": "{{ settings.share_image.width }}"
+      },
+    {% elsif article.image %}
+      {% assign image_size = article.image.width | append: 'x' %}
+      "logo": {
+        "@type": "ImageObject",
+        "height": "{{ article.image.height }}",
+        "url": "https:{{ article.image | img_url: image_size }}",
+        "width": "{{ article.image.width }}"
+      },
+    {% endif %}
+    "name": "{{ shop.name }}"
+  }
+}
+</script>

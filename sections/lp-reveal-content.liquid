@@ -1,0 +1,51 @@
+{% unless section.blocks.size == 0 %}
+<section class="seo-content section-wrapper">
+    <div class="inner-section-wrapper inner-section-wrapper--border-top vert-pad-lg">
+        <div class="reveal-content-seo">
+            {% for block in section.blocks %}
+                {% if forloop.last == true %}
+                    <h1 class="page-header intro-header">{{block.settings.seo_header }}</h1>
+                    <div class="reveal-body-copy last-reveal-body">{{ block.settings.seo_content }}  </div>
+                {% else %}
+                    <h1 class="page-header intro-header">{{block.settings.seo_header }}</h1>
+                    <div class="reveal-body-copy">{{ block.settings.seo_content }}  </div>
+                {% endif %}
+            {% endfor %}
+            <div class="grad-border-seo"></div>
+            <a href="javascript:void(0);" class="read-more-btn-seo reveal-show-title">READ MORE</a>
+        </div>
+    </div>
+</section>
+{% endunless %}
+
+{% schema %}
+{
+    "name": "LP Seo Content",
+    "class": "lp-reveal-content",
+    "blocks": [
+        {
+            "type": "seo_content",
+            "name": "Seo Content",
+            "settings": [
+                {
+                    "type": "text",
+                    "id": "seo_header",
+                    "label": "Header"
+                },
+                {
+                    "type": "richtext",
+                    "id": "seo_content",
+                    "label": "Body Content"
+                }
+            ]
+        }
+    ],
+    "presets": [
+      {
+        "name": "LP Seo Content",
+        "category": "Landing Page"
+      }
+    ],
+    "templates": ["page"]
+}
+{% endschema %}

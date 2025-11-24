@@ -1,0 +1,110 @@
+{%- comment -%}
+  This is a required section for the Shopify Theme Store.
+  It is available when you add the "Image with text" section in the theme editor.
+
+  Theme Store required settings
+  - Image
+  - Heading: title of the block
+  - Text: description of the block
+
+  Theme Store optional settings
+  - Button label: label associated with the button
+  - Button link: link of the button
+{%- endcomment -%}
+
+<section class="gradient color-{{ section.settings.img_color_scheme }} image-with-text image--{{ section.settings.image_width }} media-align-{{ section.settings.layout }} {% if section.settings.layout == 'right' %}hc-right{% else %}hc-left{% endif %}"  data-section-id="{{ section.id }}" data-section-type="hp-image-with-text">
+  {% capture image_layout %}
+    <div class="image-with-text__media">
+      {% if section.settings.image != blank %}
+        {% capture img_id %}FeatureRowImage-{{ section.id }}{% endcapture %}
+        {% capture wrapper_id %}FeatureRowImageWrapper-{{ section.id }}{% endcapture %}
+        {%- assign img_url_webp = section.settings.image | img_url: '1x1' | replace: '_1x1.', '_{width}x.webp' -%}
+        {%- assign img_url_jpg = section.settings.image | img_url: '1x1' | replace: '_1x1.', '_{width}x.jpg' -%}
+
+        {% assign aspect_ratio = section.settings.image.aspect_ratio %}
+        {% if section.settings.image_mobile != blank %}
+           {% assign aspect_ratio = section.settings.image_mobile.aspect_ratio %} 
+        {% endif %}
+        <div id="{{ wrapper_id }}" class="image-with-text__image-wrapper js">
+          <a href="{{ section.settings.button_link }}">
+            <div class="responsive-image__wrapper js-auto-height {% if section.settings.image_mobile != blank %} hidden-mobile{% endif %}" style="padding-top:64.5%;">
+              <picture>
+                <source srcset="{{ section.settings.image | image_url: width: 1224, format: 'webp' }}" type="image/webp">
+                <img id="{{ img_id }}" class="responsive-image__image"
+                  src="{{ section.settings.image | img_url: '900x', scale: 2 }}"
+                  data-src="{{ img_url_webp }}"
+                  data-widths="[180, 360, 540, 720, 900, 1080, 1296, 1512, 1728, 2048]"
+                  data-aspectratio="{{ section.settings.image.aspect_ratio }}"
+                  data-sizes="auto"
+                  alt="{{ section.settings.title | escape }}"
+                >
+              </picture>
+            </div>
+          {% if section.settings.image_mobile != blank %}
+            <div class="responsive-image__wrapper js-auto-height hidden-desktop" style="padding-top:65%;">
+              {%- assign img_url_webp = section.settings.image_mobile | img_url: '1x1' | replace: '_1x1.', '_{width}x.webp' -%}
+              {%- assign img_url_jpg = section.settings.image_mobile | img_url: '1x1' | replace: '_1x1.', '_{width}x.jpg' -%}
+
+              <picture>
+                  <source srcset="{{ section.settings.image_mobile | image_url: width: 900, format: 'webp' }}" type="image/webp">
+                  <source srcset="{{ section.settings.image_mobile | image_url: width: 900, format: 'jpg' }}" type="image/jpeg">
+                  <img 
+                      class="responsive-image__image"
+                      src="{{ section.settings.image_mobile | image_url: width: 475, scale: 2, format: 'jpg' }}" 
+                      data-src="{{ img_url_webp }}" 
+                      data-widths="[180, 360, 540, 720, 900]"
+                      data-aspectratio="{{ section.settings.image_mobile.aspect_ratio }}"
+                      data-sizes="auto"
+                      loading="lazy"
+                      alt="{{ section.settings.title | escape }}">
+              </picture>
+            </div>
+          {% endif %}
+          </a>
+        </div>
+        <noscript>
+          {% if section.settings.image_mobile != blank %}
+            {{ section.settings.image | img_url: '720x600', scale: 2 | img_tag: section.settings.image.alt, 'image-with-text__image hidden-mobile' }}
+            {{ section.settings.image_mobile | img_url: '375x375', scale: 2 | img_tag: section.settings.image.alt, 'image-with-text__image hidden-desktop' }}
+          {% elsif section.settings.image != blank %}
+            {{ section.settings.image | img_url: '720x600', scale: 2 | img_tag: section.settings.image.alt, 'image-with-text__image' }}
+          {% endif %}
+        </noscript>
+      {% elsif section.settings.video != blank %}
+        <div class="rte__video-wrapper">
+          <iframe class="video" src="{{ section.settings.image }}" frameborder="0"
+              allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+      {% else %}
+        {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
+      {% endif %}
+    </div>
+  {% endcapture %}
+  {{ image_layout }}
+  <div class="image-with-text__text js-auto-height">
+    <div class="container">
+      <div class="grid-flex">
+        <div class="">
+          <div class="image-with-text__text-inner text--{{ section.settings.text_align }}">
+            {% if section.settings.subtitle != blank %}
+              <div class="section__title--small">{{ section.settings.subtitle | escape }}</div>
+            {% endif %}
+            {% if section.settings.title != blank %}
+            <div class="section__title">
+                {{ section.settings.title }}
+            </div>
+            {% endif %}
+            {% if section.settings.text != blank %}
+              <div>{{ section.settings.text }}</div>
+            {% endif %}
+            {% if section.settings.button_label != blank and section.settings.button_link != blank %}
+              <a class="btn btn--readmore" href="{{ section.settings.button_link }}">
+                {{ section.settings.button_label | escape }}
+              </a>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

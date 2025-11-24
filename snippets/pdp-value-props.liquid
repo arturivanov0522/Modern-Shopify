@@ -1,0 +1,72 @@
+{% assign showReturnPolicy = true %}
+
+{% for variant in product.variants %}
+  {% assign noReturnsMetafield = variant.metafields.variant_data.no_returns | downcase | strip | default: "false" %}
+  {% assign madeToOrderMetafield = variant.metafields.variant_data.made_to_order | downcase | strip | default: "false" %}
+  {% if noReturnsMetafield == 'true' or madeToOrderMetafield == 'true' %}
+    {% assign showReturnPolicy = false %}
+    {% break %}
+  {% endif %}
+{% endfor %}
+<div class="pdp-value-props">
+  <div class="container">
+    <h3>Why Shop With Us?</h3>
+    <div class="pdp-vp">
+      <div class="pdp-vp-whyshop">
+        <ul>
+          {% if product.metafields.duoplane.shipping_cost == '0' %}
+            <li>Free Shipping*</li>
+            {% if showReturnPolicy %}
+              <li>30 Day Return Policy</li>
+            {% endif %}
+          {% endif %}
+         
+          <li>Authentic Modern Design</li>
+          {% if product.metafields.duoplane.shipping_cost != '0' %}
+            {% if showReturnPolicy %}
+              <li>30 Day Return Policy</li>
+            {% endif %}
+          {% endif %}
+          
+          <li>100% Price Match</li>
+          <li>A+ Rated by BBB</li> 
+          <li>Since 2003</li>
+        </ul>
+      </div>
+  
+      <div class="pdp-vp-experts">
+        {% capture brand %}{{ product.metafields.duoplane.brand | strip }}{% endcapture %}
+        {% capture brand_url %}{{ brand | replace: '+','and' | replace: '.', '-' | replace: ' ','-' | replace:  '&', 'and' | replace: "'", "-" | replace: ':', '-' | downcase | strip }}{% endcapture %}
+  
+        {% assign has_brand = false %}
+        {% for collection in product.collections %}
+          {% if collection.handle == brand_url %}
+            {% assign has_brand = true %}
+            {% assign brand_collection_link = collection.url %}
+            {% capture brand_logo %}{{ collection.metafields.category.logo_url }}{% endcapture %}
+          {% endif %}
+        {% endfor %}
+        {% if brand_logo == blank %}
+          {% capture brand_logo %}https://cdn.shopify.com/s/files/1/0265/0083/files/brand-{{ brand_url }}-logo.png{% endcapture %}  
+        {% endif %}
+        
+        <div class="brand-logo">
+          {% if has_brand %}<a href="{{ brand_collection_link }}" aria-label="{{ brand }}" style="display:block;">{% endif %}
+            <picture>
+              <source srcset="{{ brand_logo | format: 'webp' }}" type="image/webp">
+              <img class="lazyload" src="{{ brand_logo }}" data-src="{{ brand_logo }}" width="250" height="75" alt="{{ brand }} logo">
+            </picture>
+          {% if has_brand %}</a>{% endif %} 
+        </div>
+       
+       <div class="brand-content">
+          <span>Expert Advice</span> 
+          <p class="pdp-vp-dealer">2Modern is an Authorized {{ brand }} Dealer</p>
+          <a href="https://www.2modern.com/pages/contact-us">Contact</a> our {{ brand }} specialist today via chat or (888) 222-4410.
+       </div>
+     
+      </div>
+    </div>
+    
+  </div>
+</div>

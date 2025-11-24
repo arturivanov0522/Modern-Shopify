@@ -1,0 +1,96 @@
+{%- assign background_image = blog.metafields["global"]["hero-image"] -%}
+{%- assign mobile_image = blog.metafields["global"]["hero-image-mobile"] -%}
+
+<div class="breadcrumbs-wrapper container">
+	{% include 'breadcrumbs' %}
+</div>
+{% render 'page-hero', background_image: background_image, mobile_image: mobile_image %}
+{%- assign blog_title = blog.title -%}
+{% if current_tags %}
+  {% capture blog_title %}{{ blog.title | link_to: blog.url }} &mdash; {{ current_tags.first }}{% endcapture %}
+{% endif %}
+<div class="blog-container" data-section-id="{{ section.id }}" data-section-type="blog-list">
+	<div class="container">
+
+		<h1 class="page-title">
+			{{ blog_title }}
+		</h1>
+		{% if blog.metafields["global"].description_tag != blank %}
+			<div class="rte blog-description">
+			  {{ blog.metafields["global"].description_tag }}
+			</div>
+		{% endif %}
+		{% assign top_article = blog.articles | first %}
+
+		{% assign featured_index = 1 %}
+		{% for article in blog.articles %}
+      {% if article.tags contains 'featured' %}
+          {% assign top_article = article %}
+          {% assign featured_index = forloop.index %}
+          {% break %}
+      {% endif %}
+    {% endfor %}
+    {% assign limit = 14 %}
+    {% if featured_index <= 15 %}
+    	{% assign limit = 15 %}
+    {% endif %}
+
+		{% paginate blog.articles by limit %}
+			<div class="articles-listing js-articles-listing grid grid-flex">
+				{% unless paginate.current_page != 1 %}
+					<div class="grid__item grid-12 grid-sm-12">
+						{% render 'article-grid-item', article: top_article,blog: blog, featured: true %}
+					</div>
+				{% endunless %}
+				{% assign count = 0 %}
+				{% for article in blog.articles %}
+				{% if article != top_article %}
+					{% assign count = count | plus: 1 %}
+					{% assign full_article = false %}
+					{% if count == 7 or count == 14 %}
+						{% assign full_article = true %}
+					{% endif %}
+					<div class="grid__item {% if full_article %}grid-12{% else %}grid-4{% endif %} grid-sm-12">
+						{% render 'article-grid-item', article: article, blog: blog, full_article: full_article %}
+					</div>
+					{% if count == 7 and paginate.current_page == 1 %}
+					<div class="grid__item grid-12 grid-sm-12">
+                      {% if settings.ss_enable %}
+                        <script type="searchspring/personalized-recommendations" profile="24-blogs">
+                            options= { title : "Best Sellers" };
+                        </script>
+                      {% endif %}
+				  </div>
+					{% endif %}
+				{% endif %}
+				{% endfor %}
+			</div>
+			{% if paginate.next.is_link %}
+				<div class="blog-pagination">
+					{% assign in_page = featured_index | divided_by: limit | plus: 1 %}
+			    <a class="btn btn--primary js-loadmore-articles" href="" data-href="{{ paginate.next.url }}" featured-in-page="{{ in_page }}">Load More</a>
+			  </div>
+			{% endif %}
+		{% endpaginate %}
+
+		{% comment %}Featured articles from other blog{% endcomment %}
+		{% assign r_blog_handle = blog.metafields["global"]["related-blog-handle"] %}
+		
+		{% if r_blog_handle != blank %}
+			{% assign r_blog = blogs[r_blog_handle] %}
+		{% endif %}
+		{% if r_blog.articles_count > 0 and r_blog.title != blank %}
+			<div class="blog-related-articles">
+				<div class="h3">{{ r_blog.title }}</div>
+				<div class="grid grid-flex">
+				{% for r_article in r_blog.articles limit: 3 %}
+					<div class="grid__item grid-4 grid-sm-12">
+						{% render 'article-grid-item', article: r_article ,blog: r_blog %}
+					</div>
+				{% endfor %}
+				</div>
+			</div>
+		{% endif %}
+	
+	</div>
+</div>

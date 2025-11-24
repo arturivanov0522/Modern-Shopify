@@ -1,0 +1,31 @@
+  {% if gift_card %}
+    {%- assign formatted_initial_value = gift_card.initial_value | money_without_trailing_zeros: gift_card.currency -%}
+    {%- assign formatted_initial_value_stripped = formatted_initial_value | strip_html -%}
+    {% capture seo_title %}
+      {{ 'gift_cards.issued.title' | t: value: formatted_initial_value_stripped, shop: shop.name }}
+    {% endcapture %}
+  {% else %}
+    {%- capture seo_title -%}
+      {%- if template contains "index" and page_title != 'Welcome' -%}
+        Modern Furniture, Lighting, and Accessories - 2Modern
+      {%- elsif template contains "login" -%}
+        Account Login - 2Modern
+      {%- else -%}
+        {% if template contains 'product' -%}{{ product.metafields.duoplane.brand }}{%- endif %}
+        {%- if template == 'search' -%}
+          {% if search.performed %}Search Results for "{{ search.terms }}"{% else %}{{ 'general.search.title' | t }}{% endif %}
+        {%- else -%} 
+          {{ page_title }}
+        {%- endif -%}
+        {%- if current_tags -%}
+          {%- assign meta_tags = current_tags | join: ', ' -%} &ndash; {{ 'general.meta.tags' | t: tags: meta_tags -}}
+        {%- endif -%}
+        {%- if current_page != 1 -%}
+          &ndash; {{ 'general.meta.page' | t: page: current_page }}
+        {%- endif -%}
+        {%- assign escaped_page_title = page_title | escape -%}
+        {% unless page_title contains '2Modern' %} - 2Modern{% endunless %}
+      {%- endif -%}
+    {%- endcapture -%}
+  {% endif %}
+  <title>{{ seo_title | strip }}</title>

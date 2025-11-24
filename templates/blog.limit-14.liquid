@@ -1,0 +1,27 @@
+{% layout none %}
+
+{% paginate blog.articles by 14 %}
+	<div class="articles-listing js-articles-listing grid grid-flex">
+		{% assign count = 0 %}
+		{% for article in blog.articles %}
+		{% if article != top_article %}
+			{% assign count = count | plus: 1 %}
+			{% assign full_article = false %}
+			{% if count == 7 or count == 14 %}
+				{% assign full_article = true %}
+			{% endif %}
+			<div class="grid__item {% if full_article %}grid-12{% else %}grid-4{% endif %} grid-sm-12">
+				{% render 'article-grid-item', article: article, blog: blog, full_article: full_article %}
+			</div>
+		{% endif %}
+		{% endfor %}
+	</div>
+	{% if paginate.next.is_link %}
+		<div class="blog-pagination">
+			{% assign in_page = featured_index | divided_by: limit | plus: 1 %}
+			{% assign num_posts = paginate.current_page | times: limit %}
+			{{ in_page }}
+	    <a class="btn btn--primary js-loadmore-articles" href="" data-href="{{ paginate.next.url }}" featured-in-page="{{ in_page }}">Load More</a>
+	  </div>
+	{% endif %}
+{% endpaginate %}

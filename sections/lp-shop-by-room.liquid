@@ -1,0 +1,98 @@
+<section class="lp-shop-by-room shop-by-slider section-wrapper shop-slider-padding">
+    <div class="inner-section-wrapper">
+        <div class="plp-sbc plp-sbr">
+            {% if section.settings.header != blank %}
+            <div class="page-header h4">
+                {{ section.settings.header }}
+            </div>
+            {% endif %}
+            <div class="grid lp-slider plp-sbc__listing" tiny-slider>
+                {% for block in section.blocks %}
+                    <div class="grid__item grid-4 grid-sm-6 plp-sbc__category">
+                        {% if block.settings.slide_url != blank %}
+                            <a href="{{ block.settings.slide_url }}">
+                        {% else %}
+                            <div>
+                        {% endif %}
+                            {% assign image_mobile = block.settings.image_small_url %}
+                            <picture>
+                              <source srcset="{{ block.settings.image_url | image_url: width: 500, format: 'webp' }}" type="image/webp">                            
+                              <img
+                                src="{{ block.settings.image_url | img_url: '1x1' }}" 
+                                data-src="{{ block.settings.image_url | img_url: '600x600' }}"
+                                data-sizes="auto"
+                                alt=""
+                                class="responsive-image__image lazyload {% if image_mobile != blank %} hidden-xsmall{% endif %}"
+                              />
+                            </picture>
+                            {% if image_mobile != blank %}
+                              <picture>
+                                <source srcset="{{ image_mobile | image_url: width: 100, format: 'webp' }}" type="image/webp">
+                                <img src="{{ image_mobile | img_url: '1x1' }}" data-src="{{ image_mobile | img_url: '48x48' }}" data-sizes="auto" alt="{{ block.settings.slide_title }}" class="responsive-image__image lazyload hidden-xsmall-up" />
+                              </picture>
+                            {% endif %}
+                            <p class="plp-sbc__category-title">{{ block.settings.slide_title }}</p>
+                        {% if block.settings.slide_url != blank %}
+                            </a>
+                        {% else %}
+                            </div>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+
+{% schema %}
+{
+    "name": "LP Shop By Room",
+    "settings": [
+        {
+            "type": "text",
+            "id": "header",
+            "label": "Header"
+        }
+    ],
+    "blocks": [
+	  {
+	    "type": "column-item",
+	    "name": "Product Tile",
+	    "settings": [
+		    {
+		      "type": "image_picker",
+		      "id": "image_url",
+		      "label": "Image",
+              "info": "Upload at 280px 280px"
+		    },
+            {
+              "type": "image_picker",
+              "id": "image_small_url",
+              "label": "Image Mobile",
+              "info": "Upload at 48px 48px"
+            },
+            {
+                "type": "text",
+                "id": "slide_title",
+                "label": "Title"
+            },
+            {
+                "type": "url",
+                "id": "slide_url",
+                "label": "Link"
+            }
+	    ]
+	  }
+    ],
+    "presets": [
+        {
+            "name": "LP Shop By Room",
+            "category": "Landing Page"
+        }
+    ],
+    "templates": ["page"]
+}
+{% endschema %}

@@ -1,0 +1,45 @@
+{{ 'page-about.css' | asset_url | stylesheet_tag }}
+
+{% if section.settings.intro_header %}
+    <section id="" class="block__page-intro color-{{ section.settings.color_scheme_intro }} gradient">
+        <div class="block__page-intro--wrapper">
+            <h1 class="block__page-intro--header">{{ section.settings.intro_header }}</h1>
+            <div class="block__page-intro--copy-row">
+                <div class="copy-item">{{ section.settings.intro_copy_1 | newline_to_br}}</div>
+                <div class="copy-item">{{ section.settings.intro_copy_2 | newline_to_br}}</div>
+            </div>
+        </div>
+    </section>
+{% endif %}
+
+{% schema %}
+{
+    "name": "About Us Page",
+    "settings": [
+        {
+            "type": "text",
+            "id": "intro_header",
+            "label": "Header",
+            "info":"Intro Header"
+        },
+        {
+            "type": "color_scheme",
+            "id": "color_scheme_intro",
+            "label": "Background",
+            "default": "background-1"
+        },
+        {
+            "type": "richtext",
+            "id": "intro_copy_1",
+            "label": "Column text 1",
+            "info":"Intro Header"
+        },
+        {
+            "type": "richtext",
+            "id": "intro_copy_2",
+            "label": "Column text 2",
+            "info":"Intro Header"
+        }        
+    ]
+}
+{% endschema %}

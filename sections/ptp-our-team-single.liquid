@@ -1,0 +1,95 @@
+<div class="container">
+  <div class="ptp-members-wrapper">
+    {% if section.settings.title != blank %}
+      <div class="ptp-section__title h4">
+        {{ section.settings.title }}
+      </div>
+    {% endif %}
+    <div class="grid grid-flex ptp-members-listing">
+    {% for block in section.blocks %}
+      {% case section.blocks.size %}
+        {% when 1 %}
+          {% assign grid_class = 'grid-12' %}
+        {% when 2 %}
+          {% assign grid_class = 'grid-6' %}
+        {% else %}
+          {% assign grid_class = 'grid-4' %}
+      {% endcase %}
+      <div class="grid__item {{ grid_class }}">
+        <div class="ptp-member">
+          {% if block.settings.image != blank %}
+          <div class="ptp-single-member__image">
+              <img src="{{ block.settings.image | img_url: '20x20'  }}" data-src="{{ block.settings.image | img_url: '600x600' }}" data-sizes="auto" alt="{{ block.settings.text | escape }}" class="lazyload" />
+          </div>
+          {% endif %}
+          <div class="ptp-single-member-details">
+          {% if block.settings.experience != blank %}
+            <div class="ptp-member__experience">
+              <ul>
+              {% assign experience = block.settings.experience %}
+              {{ experience | replace: '<p>','<li>'  | replace: '</p>','</li>' }}
+              </ul>
+            </div>
+          {% endif %}
+          {% if block.settings.name != blank %}
+            <p class="ptp-member__name">{{ block.settings.name }}</p>
+            <p class="ptp-member__job">{{ block.settings.job-title }}</p>
+            <p class="ptp-member__phone">{{ block.settings.phone-number }}</p>
+          {% endif %}
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Ptp Our team (Single)",
+  "class": "ptp-section ptp-section--member-single",
+  "max_blocks": 1,
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Meet Our Trade Team Member"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "member",
+      "name": "Member",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image",
+          "info": "Upload at 600x600"
+        },
+        {
+          "type": "richtext",
+          "id": "experience",
+          "label": "Experience"
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Name"
+        },
+        {
+          "type": "text",
+          "id": "job-title",
+          "label": "Job title"
+        },
+        {
+          "type": "text",
+          "id": "phone-number",
+          "label": "Phone Number"
+       	}
+      ]
+    }
+  ]
+}
+{% endschema %}

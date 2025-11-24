@@ -1,0 +1,80 @@
+{{ 'section-featured-article.css' | asset_url | stylesheet_tag }}
+
+{% render 'component-featured-article', section: section %}
+
+{% schema %}
+{
+  "name": "Featured Article",
+  "class": "section-featured-article",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Featured Article"
+    },
+    {
+      "type": "image_picker",
+      "id": "col_img_1",
+      "label": "Column Image 1",
+      "info":"Upload image at 380 x 520"
+    },
+    {
+      "type": "text",
+      "id": "col_header_1",
+      "label": "Column Header 1",
+      "info":"Featured Article"
+    },
+    {
+      "type": "richtext",
+      "id": "col_copy_1",
+      "label": "Column Copy 1",
+      "info":"Featured Article"
+    },
+    {
+      "type": "url",
+      "id": "col_link_1",
+      "label": "Link Url 1",
+      "info":"Featured Article"
+    },
+    {
+      "type": "text",
+      "id": "col_button_1",
+      "label": "Button Text 1",
+      "info":"Featured Article"
+    },
+    {
+      "type": "image_picker",
+      "id": "col_img_2",
+      "label": "Column Image 2",
+      "info":"Upload image at 380 x 520"
+    },
+    {
+      "type": "text",
+      "id": "col_header_2",
+      "label": "Column Header 2",
+      "info":"Featured Article"
+    },
+    {
+      "type": "richtext",
+      "id": "col_copy_2",
+      "label": "Column Copy 2",
+      "info":"Featured Article"
+    },
+    {
+      "type": "url",
+      "id": "col_link_2",
+      "label": "Link Url 2",
+      "info":"Featured Article"
+    },
+    {
+      "type": "text",
+      "id": "col_button_2",
+      "label": "Button Text 2",
+      "info":"Featured Article"
+    }
+  ],
+  "presets": [{
+    "name": "Featured Article",
+    "category": "Section"
+  }]
+}
+{% endschema %}

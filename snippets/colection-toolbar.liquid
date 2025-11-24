@@ -1,0 +1,42 @@
+<div class="plp-toolbar">
+	<button class="plp-slideout-button js-filter-slideout" type="button" slideout="">Sort & Filter <span>(3)</span></button>
+	<div class="plp-toolbar__count">
+		<span>{% if template.name == 'search' %}Results{% else %}Products{% endif %}</span>
+	</div>
+	<div class="plp-pagination-top">
+		{% render 'pagination', paginate: paginate %}
+	</div>
+	<div class="plp-toolbar__per-page">
+		<div class="dropdown-select">
+			<label>Show</label>
+			<div class="dropdown-select__label">
+				96
+			</div>
+			<ul class="dropdown-select__list">
+				<li>48</li>
+				<li class="is-active">96</li>
+				<li>144</li>
+			</ul>
+		</div>
+	</div>
+	<div class="plp-toolbar__sort-by">
+		<div class="dropdown-select">
+			<label>Sort by</label>
+			<div class="dropdown-select__label">
+				Featured
+			</div>
+			<ul class="dropdown-select__list">
+				<li class="is-active">Featured</li>
+				<li>Best Selling</li>
+				<li>Price (Low to High)</li>
+				<li>Price (High to Low)</li>
+				<li>Newest to Oldest</li>
+				<li>Oldest to Newest</li>
+			</ul>
+		</div>
+	</div>
+</div>
+<div class="plp-filters-selected">
+	<div class="plp-facet__List">
+	</div>
+</div>

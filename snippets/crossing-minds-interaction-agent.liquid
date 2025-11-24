@@ -1,0 +1,15 @@
+<script type="module">
+  globalThis.interactionAgentContext = {
+    productPageItemId: '{{ product.selected_or_first_available_variant.id }}' || undefined,
+  };
+  const searchParams = new URLSearchParams(location.search);
+  const isStagingConfig = searchParams.has('cm-ia-config-staging');
+  const urlPrefix = isStagingConfig ? 'staging-' : '';
+  const randomQuery = isStagingConfig ? `?cache=${encodeURIComponent(crypto.randomUUID())}` : '';
+
+  import(
+    `https://${urlPrefix}cdn.crossingminds.com/interaction-agent-manual-config/${
+      '{{ shop.permanent_domain }}'.split('.')[0]
+    }/index.js${randomQuery}`
+  );
+</script>

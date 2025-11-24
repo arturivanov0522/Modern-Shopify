@@ -1,0 +1,52 @@
+{%- assign background_image = page.metafields["global"]["hero-image"] -%}
+{%- assign mobile_image = page.metafields["global"]["hero-image-mobile"] -%}
+
+{% render 'page-hero', background_image: background_image, mobile_image: mobile_image %}
+<div class="container">
+	<div class="page-container page-container__sidebar">
+		<div class="sidebar">
+      {% if section.blocks.size > 0 %}
+        <nav class="menu-sidebar">
+          <button class="menu-sidebar__toggle js-menu__sidebar--toggle"><span>Menu</span>
+          </button>
+          <div class="menu-sidebar__inner">
+            {% for block in section.blocks %}
+              {% if linklists[block.settings.menu].links.size > 0 %}
+                {% render 'page-sidebar-menu', menu: block.settings.menu %}
+              {% endif %}
+            {% endfor %}
+          </div>
+        </nav>
+      {% endif %}
+		</div>
+		<div class="content content--right">
+			<h1 class="page-title">{{ page.title }}</h1>
+			<div class="rte">
+			  {{ page.content }}
+			</div>
+		</div>
+	</div>
+</div>
+
+
+{% schema %}
+{
+  "name": "Page Sidebar",
+  "max_blocks": 4,
+  "settings": [
+  ],
+  "blocks": [
+	  {
+	    "type": "sidebar-menu",
+	    "name": "Menu",
+	    "settings": [
+		    {
+		      "type": "link_list",
+		      "id": "menu",
+		      "label": "Menu"
+		    }
+	    ]
+	  }
+  ]
+}
+{% endschema %}

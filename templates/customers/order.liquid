@@ -1,0 +1,206 @@
+{{ 'customer.css' | asset_url | stylesheet_tag }}
+
+<section data-section-type="account-subpage">
+  <div class="container order-histories-details">
+    <div class="grid-flex">
+      <div class="account-sidebar">
+        {%- section 'account-nav' -%}
+      </div>
+      <div class="account-section">
+        <div class="order-histories" >
+          <div class="order-histories__heading">
+            <a class="back-to-all" href="/account">
+              {%- render 'icon-chevron-left' -%}
+              Back to all orders
+            </a>
+            <h1 class="section__title h4">Order {{order.name}}</h1>
+          </div>
+          <table class="order-table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Status</th>
+                <th>Total</th>
+                <th>Order Number</th>
+              </tr>
+            </thead>
+            <tbody>           
+              <tr>
+                <td>{{ order.created_at | date: '%-m/%-d/%Y' }}</td>
+                <td>{{ order.fulfillment_status_label }}</td>
+                <td>{{ order.total_price | money }}</td>
+                <td>{{ order.name }}</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="order-histories__mobile order-history-detail">
+            <div class="order-history-item clearfix">
+              <span>
+                <span class="order-history-item__title">Date</span>
+                {{ order.created_at | date: '%-m/%-d/%Y' }}
+              </span>
+              <span>
+                <span class="order-history-item__title">Status</span>
+                {{ order.fulfillment_status_label }}
+              </span>
+              <span>
+                <span class="order-history-item__title">Total</span>
+                {{ order.total_price | money }}
+              </span>
+              <span>
+                <span class="order-history-item__title">Order Number</span>
+                {{ order.name | link_to: order.customer_url }}
+              </span>
+            </div>
+          </div>
+
+          <div class="grid order-information">
+            <div class="grid__item grid-4 grid-sm-12">
+              <h3>{{ 'customer.order.shipping_address' | t }}</h3>
+              {{ order.shipping_address | format_address }}
+            </div>
+            <div class="grid__item grid-4 grid-sm-12">
+              <h3>{{ 'customer.order.billing_address' | t }}</h3>
+              {{ order.billing_address | format_address }}
+            </div>
+            <div class="grid__item grid-4 grid-sm-12">
+              <h3>{{ 'customer.order.summary' | t }}</h3>
+              <ul>
+                <li>
+                  <span>{{ 'customer.order.subtotal' | t }}</span>
+                  <span> {{ order.subtotal_price | money }}</span>
+                </li>
+                <li>
+                  <span>{{ 'customer.order.shipping' | t }}</span>
+                  <span>{{ order.shipping_price | money }}</span>
+                </li>
+                <li>
+                  <span>{{ 'customer.order.tax' | t }}</span>
+                  <span>{{ order.tax_price | money }}</span>
+                </li>
+                <li>
+                  <span>{{ 'customer.order.total' | t }}</span>
+                  <span>{{ order.total_price | money }}</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <table class="ordered-items">
+            <thead>
+              <tr>
+                <th>({{order.line_items.size}}) Items Ordered</th>
+                <th>Shipping</th>
+                <th>Quantity</th>
+                <th>Price</th>
+                <th>Tracking</th>
+              </tr>
+            </thead>
+            <tbody>
+              {%- for line_item in order.line_items -%}
+                {% assign ship_date_text = blank %}
+                {% capture shipping_price %}{{item.product.metafields.duoplane.shipping_cost | times:100}}{% endcapture %}
+                {% capture shipping_price %}{{shipping_price | times:item.quantity}}{% endcapture %}
+
+                <tr class="ordered-item">
+                  <td>
+                    {%- assign variant = line_item.variant -%}
+                    {%- assign has_variant_ship_dates = false -%}
+                    {%- assign gift_card = false -%}
+                    {%- if product.gift_card? -%}
+                      {%- assign gift_card = true -%}
+                    {%- endif -%}
+                    {%- unless line_item.product.has_only_default_variant -%}
+                      {%- if variant != blank and variant.metafields.variant_shipping.ship_date_begin and variant.metafields.variant_shipping.ship_date_end -%}
+                        {%- assign has_variant_ship_dates = true -%}
+                      {%- endif -%}
+                    {%- endunless -%}
+
+                    <div class="ordered-item--cotainer">
+                      {%- if line_item.image != blank -%}
+                        <picture>
+                          <source srcset="{{ line_item.image | image_url: width: 160, format: 'webp' }}" type="image/webp">
+                          <img src="{{line_item.image | img_url: '80x', scale: 2}}" alt="{{line_item.title}}">
+                        </picture>
+                      {%- endif -%}
+                      <div class="ordered-item--container__inner">
+                        <h5 class="ordered-item__title">{{- line_item.product.title | default: line_item.title -}}</h5>
+                      
+                        {%- if line_item.vendor != blank -%}
+                        <div class="ordered-item__vendor">By {{ line_item.vendor }}</div>
+                        {%- endif -%}
+                        
+                        {%- for option in line_item.options_with_values -%}
+                          {%- unless option.name contains 'Default' -%}
+                            <div class="ordered-item__property">
+                              <span>{{ option.name }}:</span>
+                              {{- option.value -}}
+                            </div>
+                          {%- endunless -%}
+                        {%- endfor -%}
+
+                        {%- if line_item.properties.size > 0 -%}
+                          {%- for property in line_item.properties -%}
+                            <div class="ordered-item__property">
+                              <span>{{- property.first -}}:</span>
+                              {{- property.last -}}
+                            </div>
+                          {%- endfor -%}  
+                        {%- endif -%}
+
+                        {%- unless gift_card -%}
+                          {%- if has_variant_ship_dates == true -%}
+                            {% render 'pdp-shipping-info', has_variant_ship_dates: has_variant_ship_dates, selected_variant: variant %}  
+                          {%- endif -%}
+                        {%- endunless -%}
+                      </div>
+                    </div>
+                    <div class="ordered-item--foot">
+                      <span>
+                         <span class="order-history-item__title"> Shipping</span>
+                        {% if shipping_price != "0" %}
+                          {{ shipping_price | money }}
+                        {% else %}
+                          Free
+                        {% endif %}
+                      </span>
+                      <span><span class="order-history-item__title"> Quantity</span>{{ line_item.quantity }}</span>
+                      <span> <span class="order-history-item__title"> Price</span>{{ line_item.final_price | money }}</span>
+                      <span> <span class="order-history-item__title"> Tracking</span>{{ line_item.fulfillment.tracking_number }}</span>
+                    </div>
+                  </td>
+                  <td>
+                    {% if shipping_price != "0" %}
+                      {{ shipping_price | money }}
+                    {% else %}
+                      Free
+                    {% endif %}
+                  </td>
+                  <td> {{ line_item.quantity }}</td>
+                  <td>{{ line_item.final_price | money }}</td>
+                  <td>
+                    <a href="{{ line_item.fulfillment.tracking_url }}">
+                      {{ line_item.fulfillment.tracking_number }}
+                    </a>
+                  </td>
+                </tr>
+              {%- endfor -%}
+            </tbody>
+          </table>
+        </div>
+        {%- section 'account-nav' -%}
+      </div>
+    </div>
+  </div>
+  <div class="container">
+    {% if settings.ss_enable %}
+    <script type="searchspring/personalized-recommendations" profile="snap-my-account"></script>
+    <script type="searchspring/personalized-recommendations" profile="snap-trending">
+        	options = {
+            	title: "What's Trending"
+            }
+    	</script>
+    {% endif %}
+  </div>
+</section>

@@ -1,0 +1,28 @@
+  {% comment %}Block Googlebot from Search{% endcomment %}
+  {% if template contains 'search' %}
+    <meta name="googlebot" content="noindex">
+    {% assign no_robots_meta = true %}
+  {% endif %}
+  
+  {% comment %} {% if template contains 'noindex' %}
+    <meta name="robots" content="noindex">
+    {% assign no_robots_meta = true %}
+  {% endif %} {% endcomment %}
+  
+  {% if site_product %}
+  {% if product.metafields.seo.noindex == 1 %}
+    <meta name="robots" content="noindex">
+    {% assign no_robots_meta = true %}
+  {% endif %}
+  {% endif %}
+    
+  {% unless no_robots_meta %}
+    <meta name="robots" content="index,follow">
+    <meta name="robots" content="max-image-preview:large">
+  {% endunless %}
+
+  {%- if page_description -%}
+    <meta name="description" content="{{ page_description | escape }}">
+  {% elsif gift_card %}
+    <meta name="description" content="{{ 'gift_cards.issued.subtext' | t }}">
+  {%- endif -%}

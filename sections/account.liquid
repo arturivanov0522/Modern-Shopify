@@ -1,0 +1,105 @@
+<section data-section-type="account-subpage">
+  <div class="container clearfix">
+    <div class="grid">
+      <div class="grid__item grid-3 grid-sm-12">
+        {%- render 'account-nav' -%}
+      </div>
+      <div class="grid__item grid-9 grid-sm-12">
+        <div class="order-histories">
+          <h1 class="section__title h4">Order History</h1>
+          {%- paginate customer.orders by 20 -%}
+            {% if customer.orders.size != 0 %}
+              <table class="order-table">
+                <thead>
+                  <tr>
+                    <th>Order Number</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th>Total</th>
+                  </tr>
+                </thead>
+                <tbody>           
+                  {% for order in customer.orders %}
+                    <tr>
+                      <td>{{ order.name | link_to: order.customer_url }}</td>
+                      <td>{{ order.created_at | date: '%-m/%-d/%Y' }}</td>
+                      <td>{{ order.fulfillment_status_label }}</td>
+                      <td>{{ order.total_price | money }}</td>
+                    </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+
+              <div class="order-histories__mobile">
+                {%- for order in customer.orders -%}
+                  <div class="order-history-item clearfix">
+                    <span>
+                      <span class="order-history-item__title">Order Number</span>
+                      {{ order.name | link_to: order.customer_url }}
+                    </span>
+                    <span>
+                      <span class="order-history-item__title">Date</span>
+                      {{ order.created_at | date: '%-m/%-d/%Y' }}
+                    </span>
+                    <span>
+                      <span class="order-history-item__title">Status</span>
+                      {{ order.fulfillment_status_label }}
+                    </span>
+                    <span>
+                      <span class="order-history-item__title">Total</span>
+                      {{ order.total_price | money }}
+                    </span>
+                  </div>
+                {%- endfor -%}
+              </div>
+            {% else %}
+              <p class="order-empty">{{ 'customer.orders.none' | t }}</p>
+            {% endif %}
+            {% if paginate.pages > 1 %}
+              {% include 'pagination' %}
+            {% endif %}
+          {%- endpaginate -%}
+        </div>
+      </div>
+    </div>
+
+    {% if settings.ss_enable %}
+        <script type="searchspring/personalized-recommendations" profile="24-myaccount-personal">
+          options = { title: "Recommended For You" };
+        </script>
+    	<script type="searchspring/personalized-recommendations" profile="24-myaccount-recently-viewed">
+        	options = { title: "Recently Viewed" };
+    	</script>
+    {% endif %}  
+  </div>
+</section>
+{% schema %}
+  {
+    "name": "Contact Us",
+    "settings": [
+      {
+        "type": "text",
+        "id": "title",
+        "label": "Heading"
+      },
+      {
+        "type": "richtext",
+        "id": "text",
+        "label": "Text",
+        "default": "<p>Need assistance? We’re here to help you.</p>"
+      },
+      {
+        "type": "text",
+        "id": "button_text",
+        "label": "Button text",
+        "default": "Contact Us"
+      },
+      {
+        "type": "url",
+        "id": "button_url",
+        "label": "Button Url",
+        "default": "/"
+      }
+    ]
+  }
+{% endschema %}

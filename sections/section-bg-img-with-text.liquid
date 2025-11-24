@@ -1,0 +1,815 @@
+{{ 'section-hp-hero.css' | asset_url | stylesheet_tag }}
+{%- style -%}
+  .section-{{ section.id }}-margin {
+    margin-top: {{ section.settings.margin_top | times: 0.75 | round: 0 }}px;
+    margin-bottom: {{ section.settings.margin_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 768px) {
+    .section-{{ section.id }}-margin {
+      margin-top: {{ section.settings.margin_top }}px;
+      margin-bottom: {{ section.settings.margin_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+{% liquid 
+  assign background = nil
+  assign background_mobile = nil
+  if section.settings.image != blank
+    assign background = section.settings.image
+  endif
+  if section.settings.image_mobile != blank
+    assign background_mobile = section.settings.image_mobile
+  endif  
+%}
+
+{% if section.blocks.size > 0 %}
+<section data-section-id="{{ section.id }}" data-section-type="hero-slider" class="hp-hero hp-hero--{{ section.settings.hero_type }} {% if section.settings.hero_type == 'collage' and section.settings.overhang %}hp-hero--overhang{% endif %} section-{{ section.id }}-margin">
+	<div class="hp-hero-slider" tiny-slider>
+	  {% for block in section.blocks %}
+      {% liquid 
+        assign block_bg = background
+        assign block_bg_m = background_mobile
+        if block.settings.image != blank
+          assign block_bg = block.settings.image
+        endif
+        if block.settings.image_mobile != blank
+          assign block_bg_m = block.settings.image_mobile
+        endif
+      %}
+	  	{% capture image_layout %}
+		    <div class="hp-hero__media {% if section.settings.hero_type == 'collage' and section.settings.overhang == true or section.settings.hero_type != 'collage'%}js-auto-height{% endif %}">
+		      {% if block_bg != blank %}
+		      	{% if block.type == 'text-with-image' %}
+			        <div class="hp-hero__image-wrapper js">
+			        	{% if block_bg != blank %}
+                  {%- assign img_url = block_bg | img_url: '1x1' | replace: '_1x1.', '_{width}x.' -%}
+                  <picture>
+                      <source srcset="{{ block_bg | image_url: width: 1440, format: 'webp' }}" type="image/webp">
+                      <source srcset="{{ block_bg | image_url: width: 1440, format: 'jpg' }}" type="image/jpeg">
+                      <img 
+                          class="{% if block_bg_m != blank %} hidden-mobile{% endif %}{% unless forloop.index == 1 %} lazypreload{% endunless %}"
+                          src="{{ block_bg | image_url: width: 1440, format: 'jpg' }}" 
+                          data-src="{{ block_bg | image_url: width: 1440, format: 'webp' }}" 
+                          data-widths="[180, 360, 540, 720, 900, 1080, 1296, 1512, 1728, 2048, 2880]"
+                          data-aspectratio="{{ block_bg.aspect_ratio }}"
+                          data-sizes="auto"
+                          loading="lazy"
+                          alt="">
+                  </picture>
+			          {% endif %}
+			          {% if block_bg_m != blank %}
+                  {%- assign img_url = block_bg_m | img_url: '1x1' | replace: '_1x1.', '_{width}x.' -%}
+                  <picture>
+                      <source srcset="{{ block_bg_m | image_url: width: 375, format: 'webp' }}" type="image/webp">
+                      <source srcset="{{ block_bg_m | image_url: width: 375, format: 'jpg' }}" type="image/jpeg">
+                      <img 
+                          class="hero-slide__img-mobile{% unless i == 1 %} lazypreload{% endunless %}"
+                          src="{{ block_bg_m | image_url: width: 375, format: 'jpg' }}" 
+                          data-src="{{ block_bg_m | image_url: width: 375, format: 'webp' }}" 
+                          data-widths="[180, 360, 540, 720, 900]"
+                          data-aspectratio="{{ block_bg_m.aspect_ratio }}"
+                          data-sizes="auto"
+                          loading="lazy"
+                          alt="{{ block.settings.title | escape }}">
+                  </picture>
+			          {% endif %}
+			        </div>
+			        <noscript>
+			          {{ block_bg | img_url: '1440x526' | img_tag: block.settings.image.title, 'hp-hero__image hidden-mobile' }}
+                {% if block_bg_m != blank %}
+                  {{ block_bg_m | img_url: '375x' | img_tag: block.settings.image.title, 'hp-hero__image hidden-desktop' }}
+                {% endif %}
+			        </noscript>
+			      {% else %}
+			      	<div class="hp-hero__video">
+				      	<div class="rte__video-wrapper">
+                  {%- assign video_height = section.settings.slide_max_height -%}
+                  {%- assign video_height = section.settings.slide_max_height -%}
+                  {%- if section.settings.hero_type == 'collage' and section.settings.overhang == false -%}
+                    {%- assign video_height = section.settings.slide_max_height | minus: 80 -%}
+                  {%- endif -%}
+				      		{% if block_bg contains 'youtube.com' %}
+				      			<iframe class="youtube-video {% if section.settings.hero_type == 'collage' %}hero-iframe-embed{% endif %}" src="{{ block_bg }}?enablejsapi=1&autoplay=0&mute=1&controls=0&showinfo=0&autohide=1&rel=0&loop=1&modestbranding=0&playsinline=1&background=1" frameborder="0"
+						          allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen width="{{video_height | divided_by: 9.0 | times: 16.0 }}" height="{{video_height}}" {% if section.settings.hero_type == 'collage' %}style="width: {{video_height | divided_by: 9.0 | times: 16.0 }}px;height: {{video_height}}px;"{% endif %}></iframe>
+                  {% elsif block_bg contains 'vimeo.com' %}
+                    <iframe src="{{block_bg}}?autoplay=1&muted=true&playsinline=true&loop=1&controls=false&autopause=0" {% if section.settings.hero_type == 'collage' %}class="hero-iframe-embed"{% endif %} frameborder="0" allow="autoplay; fullscreen" allowfullscreen width="{{video_height | divided_by: 9.0 | times: 16.0 }}" height="{{video_height}}" {% if section.settings.hero_type == 'collage' %}style="width: {{video_height | divided_by: 9.0 | times: 16.0 }}px;height: {{video_height}}px;"{% endif %}></iframe>
+				      		{% elsif block_bg contains 'wistia.net' %}
+                    <iframe {% if section.settings.hero_type == 'collage' %}class="hero-iframe-embed"{% endif %} src="{{block_bg}}?videoFoam=true&autoPlay=true&controlsVisibleOnLoad=false&muted=true&playsinline=true&endVideoBehavior=loop" allowtransparency="true" frameborder="0" scrolling="no" name="wistia_embed" allowfullscreen mozallowfullscreen webkitallowfullscreen oallowfullscreen msallowfullscreen width="{{video_height | divided_by: 9.0 | times: 16.0 }}" height="{{video_height}}" {% if section.settings.hero_type == 'collage' %}style="width: {{video_height | divided_by: 9.0 | times: 16.0 }}px;height: {{video_height}}px;"{% endif %}></iframe>
+                  {% else %}
+				      			<video width="100%" height="100%" autoplay loop="" muted="" playsinline>
+					            <source src="{{ block_bg }}" type="video/mp4">
+					            Your browser does not support the video tag.
+					          </video>
+				      		{% endif %}
+						  	</div>
+						  </div>
+		      	{% endif %}
+		      {% else %}
+		        {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
+		      {% endif %}
+		    </div>
+		  {% endcapture %}
+
+		  <div class="hp-hero-slide text-layout-{% if section.settings.hero_type == 'collage' and block.settings.align_layout_text == 'center' %}left{% else %}{{ block.settings.align_layout_text }}{% endif %} hero-type-{{ section.settings.hero_type }} {% if section.settings.text_container_overlay %}hp-hero-text-overlayed{% endif %}" data-slide="{{ forloop.index0 }}" data-block-id="{{block.id}}" >
+        <style type="text/css">
+          [data-block-id="{{ block.id }}"] .hp-hero__text-inner{
+          	margin: {{ block.settings.margins_box_desktop }};
+          	padding: {{ block.settings.paddings_box_desktop }};
+          	max-width: {{ block.settings.max_width }};
+          }
+          [data-block-id="{{ block.id }}"] .hp-hero__text-inner .section__title--small{
+          	margin: {{ block.settings.margins_sub_header_desktop }};
+          	font-size: {{ block.settings.sub_heading_font_size | append:'px' }};
+          }
+          [data-block-id="{{ block.id }}"] .hp-hero__text-inner .hp-hero__text-title{
+          	margin: {{ block.settings.margins_header_desktop }};
+            color: inherit;
+          	font-size: {{ block.settings.heading_font_size | append:'px' }};
+          }
+          [data-block-id="{{ block.id }}"] .hp-hero__text-inner .hp-hero__text-text{
+          	margin: {{ block.settings.margins_content_desktop }};
+          	font-size: {{ block.settings.content_font_size | append:'px' }};
+          }
+          [data-block-id="{{ block.id }}"] .hp-hero__actions .btn{
+          	padding:{{ block.settings.button_paddings }};
+          	margin:{{ block.settings.button_margins }};
+            font-size:{{ block.settings.button_font_size | append: 'px'}};
+          }
+          [data-block-id="{{ block.id }}"] .hp-hero__text-inner .hp-hero__actions{
+          	justify-content: {{ block.settings.align_text }};
+          }
+          {% if section.settings.hero_type == 'full' %}
+            [data-block-id="{{ block.id}}"] .hp-hero__text-inner{
+              background-color: rgba({{block.settings.bg_color.settings.background.red}}, {{block.settings.bg_color.settings.background.green}}, {{block.settings.bg_color.settings.background.blue}}, {{block.settings.opacity}}%)!important;
+            }            
+            [data-block-id="{{ block.id}}"] .hp-hero__text-inner .btn--secondary {
+              background-color: transparent !important;
+            }
+          {% endif %}
+          @media screen and (min-width:768px){
+            {% if section.settings.hero_type == 'collage' or section.settings.hero_type == 'grid'%}
+              [data-block-id="{{ block.id}}"].hp-hero-slide{
+                background-color: rgba({{block.settings.bg_color.settings.background.red}}, {{block.settings.bg_color.settings.background.green}}, {{block.settings.bg_color.settings.background.blue}}, {{block.settings.opacity}}%)!important;
+              }
+
+              [data-block-id="{{ block.id}}"].hp-hero-slide .hp-hero__text-inner{
+                background-color: transparent;
+              }
+            {% endif %}
+          }
+          @media screen and (max-width:767px){
+            [data-block-id="{{ block.id}}"] .hp-hero__text--overlay .hp-hero__text-inner{
+              margin: {{ block.settings.margins_box_mobile }};
+              padding: {{ block.settings.paddings_box_mobile }};	
+              max-width: {{ block.settings.max_width_mobile }};
+              background-color: rgba({{block.settings.bg_color.settings.background.red}}, {{block.settings.bg_color.settings.background.green}}, {{block.settings.bg_color.settings.background.blue}}, {{block.settings.opacity}}%)!important;
+            }
+            {% unless section.settings.text_container_overlay %}
+              [data-block-id="{{ block.id}}"] .hp-hero__text.hp-hero__text--below{
+                background-color: rgba({{block.settings.bg_color.settings.background.red}}, {{block.settings.bg_color.settings.background.green}}, {{block.settings.bg_color.settings.background.blue}}, {{block.settings.opacity}}%)!important;
+              }
+              [data-block-id="{{ block.id}}"] .hp-hero__text-inner{
+                background-color: transparent !important;
+              }
+            {% endunless %}
+            [data-block-id="{{ block.id}}"] .hp-hero__text-inner{ 
+              margin: {{ block.settings.margins_box_mobile }};
+            	padding: {{ block.settings.paddings_box_mobile }};	
+          		max-width: {{ block.settings.max_width_mobile }};
+            }
+          	[data-block-id="{{ block.id }}"] .hp-hero__text-inner .section__title--small{
+          	  margin: {{ block.settings.margins_sub_header_mobile }};
+              font-size: {{ block.settings.sub_heading_font_size_mobile | append:'px' }};
+            }
+            [data-block-id="{{ block.id }}"] .hp-hero__text-inner .hp-hero__text-title{
+              margin: {{ block.settings.margins_header_mobile }};
+              font-size: {{ block.settings.heading_font_size_mobile | append:'px' }};
+            }
+            [data-block-id="{{ block.id }}"] .hp-hero__text-inner .hp-hero__text-text{
+              margin: {{ block.settings.margins_content_mobile }};
+            }
+            [data-block-id="{{ block.id }}"] .hp-hero__text-inner .hp-hero__text-text, [data-block-id="{{ block.id }}"] .hp-hero__text-inner .hp-hero__text-text p {
+              font-size: {{ block.settings.content_font_size_mobile | append:'px' }};
+            }
+            [data-block-id="{{ block.id }}"] .hp-hero__actions .btn{
+              padding:{{ block.settings.button_paddings_mobile }};
+          	  margin:{{ block.settings.button_margins_mobile }};
+              font-size:{{ block.settings.button_font_size_mobile | append: 'px'}};
+            }
+          }
+        </style>
+        {% if section.settings.hero_type == 'grid' %}
+        <div class="hp-hero-type-grid text-layout-{% if section.settings.hero_type == 'collage' and block.settings.align_layout_text == 'center' %}left{% else %}{{ block.settings.align_layout_text }}{% endif %}">
+        {% elsif section.settings.hero_type == 'collage' %}
+        <div class="hp-hero-slide__inner">
+        {% endif %}
+  		  	{{ image_layout }}
+  			  <div class="hp-hero__text{% if section.settings.text_container_overlay %} hp-hero__text--overlay{% else %} hp-hero__text--below{% endif %} text-layout-{% if section.settings.hero_type == 'collage' and block.settings.align_layout_text == 'center' %}left{% else %}{{ block.settings.align_layout_text }}{% endif %} js-auto-height">
+  			    <div class="container">
+                  <!-- HC - 14 Apr '22 - link -->
+                    {% if block.settings.button_link != blank %}
+                      <a class="hc-hero-link" href="{{  block.settings.button_link }}"><span class="sr-only">{{  block.settings.title }}</span></a>
+                    {% endif %}
+  			      <div class="grid-flex">
+  			          <div class="gradient color-{{ block.settings.bg_color }} hp-hero__text-inner text-layout-{% if section.settings.hero_type == 'collage' and block.settings.align_layout_text == 'center' %}left{% else %}{{ block.settings.align_layout_text }}{% endif %} text-align-{{ block.settings.align_text }}">
+                {% if block.settings.subtitle != blank %}
+  						        <div class="section__title--small">{{ block.settings.subtitle | escape }}</div>
+  						      {% endif %}
+  			            {% if block.settings.title != blank %}
+  							    <div class="hp-hero__text-title h2">
+  							        {{ block.settings.title }}
+  							    </div>
+  							    {% endif %}
+  						      {% if block.settings.text != blank %}
+  						        <div class="hp-hero__text-text">{{ block.settings.text }}</div>
+  						      {% endif %}
+                    {% if block.settings.button_label != blank and block.settings.button_link != blank and block.settings.button_label2 != blank and block.settings.button_link2 != blank %}
+                      {% assign action_class = ' two-btns' %}
+                    {% else %}
+                      {% assign action_class = '' %}
+                    {% endif %}
+  						      <div class="hp-hero__actions{{ action_class }}">
+  						      {% if block.settings.button_label != blank and block.settings.button_link != blank %}
+                  <a href="{{ block.settings.button_link }}" class="btn hp-hero__cta1 {% if block.settings.button_style == 'outline' %} btn--secondary {% else %} btn--primary {% endif %}">
+  						          {{ block.settings.button_label | escape }}
+  						        </a>
+  						      {% endif %}
+  						    	</div>
+                    {% if section.settings.hero_type == 'full' and section.blocks.size > 1 %}
+  						    	<div class="tns-controls tns-controls--customize">
+  						      	<button type="button" data-controls="prev" tabindex="-1"><span class="icon-fallback-text">prev</span></button>
+  						      	<button type="button" data-controls="next" tabindex="-1"><span class="icon-fallback-text">next</span></button>
+  						      </div>
+                    {% endif %}
+
+  			          </div>
+  			      </div>
+              {%- if section.blocks.size > 1 -%}
+                {%- if section.settings.hero_type == 'grid' or section.settings.hero_type == 'collage' %}
+                <div class="tns-controls tns-controls--customize">
+                  <div class="container">
+                        <button type="button" data-controls="prev" tabindex="-1"><span class="icon-fallback-text">prev</span></button>
+                        <button type="button" data-controls="next" tabindex="-1"><span class="icon-fallback-text">next</span></button>
+                    </div>
+                </div>
+                {%- endif -%}
+              {%- endif -%}
+
+  			    </div>
+  			  </div>
+        {% if section.settings.hero_type == 'grid' %}
+        </div>
+        {% elsif section.settings.hero_type == 'collage' %}
+        </div>
+        {% endif %}
+
+			</div>
+	  {% endfor %}
+	</div>
+  {% assign slide_styles = '' %}
+  {%- if section.settings.slide_min_height != blank -%}
+    {%- capture slide_min_height -%}
+      min-height:{{ section.settings.slide_min_height }}px;
+    {%- endcapture -%}
+  {%- endif -%}
+  {%- if section.settings.slide_max_height != blank -%}
+    {%- capture slide_max_height -%}
+      max-height:{{ section.settings.slide_max_height }}px;
+    {%- endcapture -%}
+  {%- endif -%}
+  {%- assign slide_styles = slide_styles | append: slide_min_height | append: slide_max_height -%}
+  {% if section.blocks.size > 0 %}
+  <style type="text/css">
+    @media only screen and (min-width: 768px){
+      {% unless section.settings.hero_type == 'collage' and section.settings.overhang == false %}#shopify-section-{{ section.id  }} .hp-hero__media,{% endunless %}
+      #shopify-section-{{ section.id  }} .hp-hero__text{
+        {{ slide_styles  }}
+      }
+    }
+  </style>
+  {% endif %}
+</section>
+{% endif %}
+{% schema %}
+{
+  "name": "Hero Slideshow",
+  "class": "hp-section hp-section--hero section-hero-slideshow",
+  "settings": [
+    {
+      "type": "select",
+      "id": "hero_type",
+      "label": "Hero type",
+      "default": "full",
+      "options": [
+        {
+          "value": "full",
+          "label": "Full width"
+        },
+        {
+          "value": "grid",
+          "label": "Two Halfs"
+        },
+        {
+          "value": "collage",
+          "label": "Collage"
+        }
+      ]
+    },
+    {
+      "type": "number",
+      "id": "slide_min_height",
+      "label": "Custom slide min height",
+      "default": 526,
+      "info": "recommended height 526 for full width and two halfs layouts, 540 for collage layout"
+    },
+    {
+      "type": "number",
+      "id": "slide_max_height",
+      "label": "Custom slide max height",
+      "default": 526,
+      "info": "recommended height 526 for full width and two halfs layouts, 540 for collage layout"
+    },
+    {
+      "type": "checkbox",
+      "id": "text_container_overlay",
+      "label": "Text container show as overlay on mobile",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "overhang",
+      "label": "Media bottom overhang on desktop",
+      "info": "Display media in slides with or without bottom overhang on desktop for collage layout",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Section margin"
+    }, 
+    {
+      "type": "range",
+      "id": "margin_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Top margin",
+      "default": 36
+    }, 
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom margin",
+      "default": 36
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text-with-image",
+      "name": "Text with image",
+      "settings": [
+        {
+          "type": "color_scheme",
+          "id": "bg_color",
+          "label": "Background Color",
+          "default": "background-1"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image",
+          "info": "Upload at 2880 x 1052 for Full width, 1440 x 1052 for Two Halfs layout, 1000x920 for Collage layout, 1160x1080 for Collage layout and Overhang"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_mobile",
+          "label": "Image mobile",
+          "info": "Upload at 750 x 750"
+        },
+        {
+          "type": "select",
+          "id": "align_layout_text",
+          "label": "Text container Horizontal alignment",
+          "default": "left",
+          "options": [
+            {
+              "value": "left",
+              "label": "Left"
+            },
+            {
+              "value": "center",
+              "label": "Centered"
+            },
+            {
+              "value": "right",
+              "label": "Right"
+            }
+          ],
+          "info": "Centered alignment will not be available for collage Desktop layout so that it will be forced to left aligned"
+        },
+        {
+          "type": "select",
+          "id": "align_text",
+          "label": "Text alignment",
+          "default": "center",
+          "options": [
+            {
+              "value": "left",
+              "label": "Left"
+            },
+            {
+              "value": "center",
+              "label": "Centered"
+            },
+            {
+              "value": "right",
+              "label": "Right"
+            }
+          ]
+        },
+        {
+          "type": "header",
+          "content": "Desktop Box Styling"
+        },
+        {
+          "type": "text",
+          "id": "max_width",
+          "label": "Max width",
+          "default": "600px",
+          "info": "Define px or %"
+        },
+        {
+          "type": "text",
+          "id": "margins_box_desktop",
+          "label": "Margin",
+          "default": "10px 10px 10px 10px"
+        },
+        {
+          "type": "text",
+          "id": "paddings_box_desktop",
+          "label": "Padding",
+          "default": "10px 10px 10px 10px"
+        },
+        {
+          "type": "header",
+          "content": "Box Styling Mobile"
+        },
+        {
+          "type": "text",
+          "id": "max_width_mobile",
+          "label": "Max width",
+          "default": "600px",
+          "info": "Define px or %"
+        },
+        {
+          "type": "text",
+          "id": "margins_box_mobile",
+          "label": "Margin",
+          "default": "10px 10px 10px 10px"
+        },
+        {
+          "type": "text",
+          "id": "paddings_box_mobile",
+          "label": "Padding",
+          "default": "10px 10px 10px 10px"
+        },
+        {
+          "type": "header",
+          "content": "Text Container"
+        },
+        {
+          "type": "range",
+          "id": "opacity",
+          "min": 0,
+          "max": 100,
+          "step": 2,
+          "unit": "%",
+          "label": "Background Opacity",
+          "default": 100
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Heading",
+          "default": "Essentials Collection"
+        },
+        {
+          "type": "text",
+          "id": "subtitle",
+          "label": "Subtitle",
+          "default": "Copeland"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Text",
+          "default": "<p>Copeland's Essentials Collection features wood recovered from other Copeland furniture designs.</p>"
+        },
+        {
+          "type": "header",
+          "content": "Desktop Text styling"
+        },
+        {
+          "type": "text",
+          "id": "margins_header_desktop",
+          "label": "Heading margin",
+          "default": "10px 10px 10px 10px"
+        },
+        {
+          "type": "text",
+          "id": "heading_font_size",
+          "label": "HeadingFont Size",
+          "default": "10",
+          "info": "Units are on px"
+        },
+        {
+          "type": "text",
+          "id": "margins_sub_header_desktop",
+          "label": "Subtitle margin",
+          "default": "10px 10px 10px 10px"
+        },
+        {
+          "type": "text",
+          "id": "sub_heading_font_size",
+          "label": "Font Size",
+          "default": "10",
+          "info": "Units are on px"
+        },
+        {
+          "type": "text",
+          "id": "margins_content_desktop",
+          "label": "Text margin",
+          "default": "10px 10px 10px 10px"
+        },
+        {
+          "type": "text",
+          "id": "content_font_size",
+          "label": "Font Size",
+          "default": "10",
+          "info": "Units are on px"
+        },
+        {
+          "type": "header",
+          "content": "Mobile Text styling"
+        },
+        {
+          "type": "text",
+          "id": "margins_header_mobile",
+          "label": "Heading margin",
+          "default": "10px 10px 10px 10px"
+        },
+        {
+          "type": "text",
+          "id": "heading_font_size_mobile",
+          "label": "Heading Font Size",
+          "default": "10",
+          "info": "Units are on px"
+        },
+        {
+          "type": "text",
+          "id": "margins_sub_header_mobile",
+          "label": "Subtitle margin",
+          "default": "10px 10px 10px 10px"
+        },
+        {
+          "type": "text",
+          "id": "sub_heading_font_size_mobile",
+          "label": "Font Size",
+          "default": "10",
+          "info": "Units are on px"
+        },
+        {
+          "type": "text",
+          "id": "margins_content_mobile",
+          "label": "Text margin",
+          "default": "10px 10px 10px 10px"
+        },
+        {
+          "type": "text",
+          "id": "content_font_size_mobile",
+          "label": "Font Size",
+          "default": "10",
+          "info": "Units are on px"
+        },
+        {
+          "type": "header",
+          "content": "Button"
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "Button label"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "Button link"
+        },
+        {
+          "type": "select",
+          "id": "button_style",
+          "label": "Button style",
+          "options": [
+            {
+              "value": "outline",
+              "label": "Outline button"
+            },
+            {
+              "value": "solid",
+              "label": "Solid button"
+            }
+          ],
+          "default": "solid"
+        },
+        {
+          "type": "header",
+          "content": "Desktop Button Styling"
+        },
+        {
+          "type": "text",
+          "id": "button_paddings",
+          "label": "Button Padding",
+          "default": "10px 10px 10px 10px"
+        },
+        {
+          "type": "text",
+          "id": "button_margins",
+          "label": "Button Margins",
+          "default": "10px 10px 10px 10px"
+        },
+        {
+          "type": "text",
+          "id": "button_font_size",
+          "label": "Font size",
+          "default": "10"
+        },
+        {
+          "type": "header",
+          "content": "Mobile Button Styling"
+        },
+        {
+          "type": "text",
+          "id": "button_paddings_mobile",
+          "label": "Button Padding",
+          "default": "10px 10px 10px 10px"
+        },
+        {
+          "type": "text",
+          "id": "button_margins_mobile",
+          "label": "Button Margins",
+          "default": "10px 10px 10px 10px"
+        },
+        {
+          "type": "text",
+          "id": "button_font_size_mobile",
+          "label": "Font size",
+          "default": "10"
+        }
+      ]
+    },
+    {
+      "type": "text-with-video",
+      "name": "Text with video",
+      "settings": [
+        {
+          "type": "text",
+          "id": "image",
+          "label": "YouTube, Vimeo link, Wistia or MP4"
+        },
+        {
+          "type": "color_scheme",
+          "id": "bg_color",
+          "label": "Background Color",
+          "default": "background-1"
+        },
+        {
+          "type": "select",
+          "id": "align_layout_text",
+          "label": "Text container Horizontal alignment",
+          "default": "left",
+          "options": [
+            {
+              "value": "left",
+              "label": "Left"
+            },
+            {
+              "value": "center",
+              "label": "Centered"
+            },
+            {
+              "value": "right",
+              "label": "Right"
+            }
+          ],
+          "info": "Centered alignment will not be available for collage Desktop layout so that it will be forced to left aligned"
+        },
+        {
+          "type": "select",
+          "id": "align_text",
+          "label": "Text alignment",
+          "default": "center",
+          "options": [
+            {
+              "value": "left",
+              "label": "Left"
+            },
+            {
+              "value": "center",
+              "label": "Centered"
+            },
+            {
+              "value": "right",
+              "label": "Right"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "id": "width_text",
+          "label": "Text Block Width",
+          "default": "wide",
+          "options": [
+            {
+              "value": "small",
+              "label": "Small"
+            },
+            {
+              "value": "wide",
+              "label": "Wide"
+            }
+          ]
+        },
+        {
+          "type": "range",
+          "id": "opacity",
+          "min": 0,
+          "max": 100,
+          "step": 2,
+          "unit": "%",
+          "label": "Text Background Opacity",
+          "default": 100
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Heading",
+          "default": "Essentials Collection"
+        },
+        {
+          "type": "text",
+          "id": "subtitle",
+          "label": "Subtitle",
+          "default": "Copeland"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Text",
+          "default": "<p>Copeland's Essentials Collection features wood recovered from other Copeland furniture designs.</p>"
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "Button label"
+        },
+        {
+          "type": "url",
+          "id": "button_link2",
+          "label": "Button link"
+        },
+        {
+          "type": "select",
+          "id": "button_style",
+          "label": "Button style",
+          "options": [
+            {
+              "value": "outline",
+              "label": "Outline button"
+            },
+            {
+              "value": "solid",
+              "label": "Solid button"
+            }
+          ],
+          "default": "solid"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+        "name": "Hero Slideshow",
+        "category": "Section"
+    }
+  ],
+  "disabled_on": {
+    "templates": ["index"]
+  }
+}
+{% endschema %}

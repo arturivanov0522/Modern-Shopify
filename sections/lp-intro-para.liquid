@@ -1,0 +1,32 @@
+{% unless section.settings.intro_header == blank and section.settings.intro_content == blank %}
+<section id="intro" class="section-wrapper vert-pad-md">
+    <div class="inner-section-wrapper sm-inner-wrapper">
+        <div class="intro-wrapper">
+            <h1 class="page-header intro-header">{{section.settings.intro_header }}</h1>
+            <div class="reveal-content">
+                <div class="reveal-content-box">{{ section.settings.intro_content }}</div>    
+                <div class="grad-border"></div>
+                <div class="read-more-btn reveal-show-title">READ MORE</div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endunless %}
+
+{% schema %}
+{
+    "name": "Intro Content",
+    "settings": [
+        {
+            "type": "text",
+            "id": "intro_header",
+            "label": "Header"
+        },
+        {
+            "type": "richtext",
+            "id": "intro_content",
+            "label": "Body Content"
+        }
+    ]
+}
+{% endschema %}

@@ -1,0 +1,121 @@
+{% assign gift_card = false %}
+{% if product.gift_card? %}
+  {% assign gift_card = true %}
+{% endif %}
+
+{% unless gift_card %} 
+
+{% assign selected_variant = product.selected_variant %}
+{% if product.has_only_default_variant %}
+    {% assign selected_variant = product.selected_or_first_available_variant %}
+{% endif %}
+
+{% assign made_to_order = product.selected_or_first_available_variant.metafields.variant_data.made_to_order | downcase %}
+{% assign custom_made = false %}
+{% if made_to_order and made_to_order == 'true' %}
+  {% assign custom_made = true %}
+{% endif %}
+
+{% assign returnable_metafield = product.selected_or_first_available_variant.metafields.variant_data.no_returns | downcase | strip | default: "false" %}
+{% assign non_returnable = false %}
+{% if returnable_metafield == 'true' %}
+    {% assign non_returnable = true %}
+{% endif %}
+
+  {% assign show_prop65_warning = false %}
+  {% if product.tags contains "Prop 65" %}
+    {% assign show_prop65_warning = true %}
+  {% endif %}
+
+  <section class="product__details-accordion" style="background-color:{{ section.settings.details_section_bg }}">
+    <div class="details-accordion-wrap">
+      <div class="container">
+        <div class="product__details-tabs">
+          <button class="content__tab content__tab-active" data-tab="product-details"> DETAILS </button>
+          <button class="content__tab" data-tab="specifications">SPECIFICATIONS</button>
+          <button class="content__tab" data-tab="shipping-returns">SHIPPING & RETURNS</button>
+          {% if product.metafields.duoplane.wallpaper_width != blank and product.metafields.duoplane.wallpaper_length != blank and product.metafields.duoplane.wallpaper_match != blank %}
+            <button class="content__tab" data-tab="wallpaper-caculator">WALLPAPER CALCULATOR</button>
+          {% endif %}
+
+          {% if product.metafields.product_data.faq != blank %}
+            <button class="content__tab" data-tab="product-faq">PRODUCT FAQ </button>
+          {% endif %}
+        </div>
+        
+        <div class="grid grid-mobile-order">
+          <div class="details-accordion grid__item grid-12 grid-md-12 grid-sm-12">
+            <div class="pdp-details__content accordion">
+              <div class="accordion__panel accordion__panel--active" id="product-details">
+                  <button class="accordion__title accordion__title--pdp-details" >
+                      <span class="pdp-details__title">DETAILS</span>
+                  </button>
+                  <div class="accordion__content">
+                  
+                    {% unless gift_card %}
+                      {% liquid
+                        assign feature_settings = section.settings
+                        if product.tags contains "More Options"
+                          assign more_options_available = true
+                        endif 
+                      %}
+
+                      <div class="details-content-left">
+                        {% include 'pdp-features' with feature_settings %}
+                        {% comment %} <!-- Displays MTO Messaging -->{% endcomment %}
+                        {% assign selected_variant = product.selected_variant %}
+                        
+                        <div custom-made data-variant-mto class="custom-made-wrap pdp-messaging" {% if custom_made %}{% if product.has_only_default_variant or selected_variant != nil %}style="display:block;"{% else %}style="display:none;"{% endif %}{% else %}style="display:none;"{% endif %}>
+                          <p id="mto-variant-message" class="product-mto">* Please note, this product option is made-to-order, non-cancellable, and excluded from our 30-day return policy.</p>
+                        </div>
+
+                        <div non-refundable data-variant-non-returnable class="no-refund-wrap pdp-messaging" {% if custom_made or non_returnable == false %}style="display:none;"{% endif %}>
+                          <p id="noreturns-variant-message" class="product-nonreturnable">* Please note, this product option is non-returnable, non-cancellable, and excluded from our 30-day return policy.</p>
+                        </div>
+
+                        {% if more_options_available %}
+                          <div class="more-options-text-wrap pdp-messaging" {% if custom_made and non_returnable and selected_variant != nil or custom_made and product.has_only_default_variant %}style="padding-top:0"{% endif %}>
+                            <div class="more-options-text">* More options are available for this product. For inquiries, please contact our {% if product.type contains 'Furniture' %}Furniture {% elsif product.type contains 'Lighting' %}Lighting {% endif %}Sales team at (888) 222-4410.</div>
+                          </div>
+                        {% endif %}
+                      </div>
+                    {% endunless %}
+
+                    <div class="details-content">
+                      {% include 'pdp-accordion-product-details', custom_made: custom_made, non_returnable: non_returnable, selected_variant: selected_variant  %}
+                      {% if show_prop65_warning %}
+                        {% include 'pdp-accordion-prop-65' %}
+                      {% endif %}                      
+                    </div>
+                  </div>
+              </div>
+              
+              <div class="accordion__panel" id="specifications">
+                  <button class="accordion__title accordion__title--pdp-details">
+                      <span class="pdp-details__title">SPECIFICATIONS</span>
+                  </button>
+                  <div class="accordion__content">
+                      {% include 'pdp-accordion-specifications' %}
+                  </div>
+              </div>
+            
+              <div class="accordion__panel" id="shipping-returns">
+                  <button class="accordion__title accordion__title--pdp-details">
+                      <span class="pdp-details__title">SHIPPING & RETURNS</span>
+                  </button>
+                  <div class="accordion__content">
+                      {% include 'pdp-accordion-shipping-returns', custom_made: custom_made, non_returnable: non_returnable %}
+                  </div>
+              </div>
+
+              {% include 'pdp-accordion-wallpaper-calc' %}
+              {% include 'pdp-accordion-faq' %}
+            
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+{% endunless %}

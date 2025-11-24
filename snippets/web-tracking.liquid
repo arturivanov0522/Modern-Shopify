@@ -1,0 +1,86 @@
+<script type="text/javascript">
+  var _learnq = _learnq || [];
+  
+{% if customer %}
+	_learnq.push(['identify', {
+		'$email' : '{{customer.email}}'{%- if customer.b2b? -%},
+        'B2B Logged In' : 'True'{%- endif -%}
+	}]);
+{% endif %}
+
+  _learnq.push(['account', 'gg32hu']);
+
+  (function () {
+  var b = document.createElement('script'); b.type = 'text/javascript'; b.async = true;
+  b.src = ('https:' == document.location.protocol ? 'https://' : 'http://') + 'static.klaviyo.com/onsite/js/klaviyo.js ';
+  var a = document.getElementsByTagName('script')[0]; a.parentNode.insertBefore(b, a);
+  })();
+
+
+{% if template contains 'product' %}
+  // KLAVIYO WEB TRACKING
+  var item = {
+    Name: {{ product.title|json }},
+    ProductID: {{ product.id|json }},
+    Categories: {{ product.collections|map:'title'|json }},
+    Type: {{ product.type|json }},
+    ImageURL: "https:{{ product.featured_image | img_url: '420x420'}}",
+    URL: "{{ canonical_url }}",
+    Brand: {{ product.metafields.duoplane.brand|json }},
+    Price: {{ product.price|money|json }},
+    CompareAtPrice: {{ product.compare_at_price_max|money|json }}
+  };
+
+  _learnq.push(['track', 'Viewed Product', item]);
+    
+  _learnq.push(['trackViewedItem', {
+    Title: item.Name,
+    ItemId: item.ProductID,
+    Categories: item.Categories,
+    Type: item.Type,
+    ImageUrl: item.ImageURL,
+    Url: item.URL,
+    Metadata: {
+      Brand: item.Brand,
+      Price: item.Price,
+      CompareAtPrice: item.CompareAtPrice
+    }
+  }]);
+  
+  // Additional Scripts
+  // Fuction to find out the parameter value
+  function getParameterByName(name, url) {
+    if (!url) url = window.location.href;
+    name = name.replace(/[\[\]]/g, "\\$&");
+    var regex = new RegExp("[?&]" + name + "(=([^&#]*)|&|#|$)"),
+        results = regex.exec(url);
+    if (!results) return null;
+    if (!results[2]) return '';
+    return decodeURIComponent(results[2].replace(/\+/g, " "));
+  }
+  /*Function end*/
+  
+  // Send Add to Cart event
+  var classname = document.getElementsByClassName('btn--addtocart');
+  var addToCart = function() {
+  	_learnq.push(['track', 'Added to Cart', item]);
+
+  var currentPrice = document.querySelector('[data-product-price]').innerText;
+  if(currentPrice == ''){
+    var currentPrice = {{ product.price | money_without_currency | remove: ',' }};
+  }else{
+    currentPrice = currentPrice.replace('.00','').replace('$','');
+  }
+    
+    // GTM ADD TO CART
+	dataLayer.push({
+		'event': 'addToCart',
+		'productid': '{{ product.id }}',
+		'price': currentPrice
+	});
+  }; for (var i = 0; i < classname.length; i++) {
+  classname[i].addEventListener('click', addToCart, false);
+  }
+  
+{% endif %}
+</script>

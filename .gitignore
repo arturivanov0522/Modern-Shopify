@@ -1,0 +1,5 @@
+.DS_Store
+**/.DS_Store
+config.yml
+config/settings_data.json
+templates/*.json

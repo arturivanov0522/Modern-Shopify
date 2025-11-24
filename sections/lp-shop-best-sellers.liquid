@@ -1,0 +1,110 @@
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tiny-slider/2.9.3/tiny-slider.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/tiny-slider/2.9.2/min/tiny-slider.js"></script>
+
+<section class="shop-by-slider section-wrapper vert-pad-lg">
+    <div class="inner-section-wrapper">
+        <h1 class="page-header collection-slider-header">{{section.settings.header }}
+            <span class="collection-slider-nav">
+                <span class="col-nav-prev">{% include 'icon-prev' %}</span>
+                <span class="col-nav-next">{% include 'icon-next'%}</span>
+            </span>
+        </h1>
+        {% if section.settings.collection_link != blank %}
+            <div class="collection-section-slider">
+                {% for product in collections[section.settings.collection_link].products %}
+                    <div class="collection-slide">
+                        <div class="col-slide-inner">
+                            <div class="slide-image">
+                              <picture>
+                                  <source srcset="{{ product.featured_image | image_url: width: 280, format: 'webp' }}" type="image/webp">
+                                  <source srcset="{{ product.featured_image | image_url: width: 280, format: 'jpg' }}" type="image/jpeg">
+                                  <img 
+                                      class="slide-product-image"
+                                      src="{{ product.featured_image | image_url: width: 280, format: 'jpg' }}" 
+                                      loading="lazy"
+                                      alt="{{ product.title | escape }}">
+                              </picture>
+                                <span class="icon-wishlist">{% include 'icon-wishlist' %}</span>
+                            </div>
+                            <div class="slide-description">
+                                <span class="variant-swatches">
+                                    <span class="variant-swatch"></span>
+                                    <span class="variant-swatch active-swatch"></span>
+                                    <span class="variant-swatch"></span>
+                                    <span class="variant-swatch"></span>
+                                    <!-- {% for variant in product.variants %}
+                                        {% assign prod_variant_count = prod_variant_count | minus: 4 %}
+                                    {% endfor %} -->
+                                    <span class="variant-swatch more-swatch">+{{ product.variants.size }}</span>
+                                </span>
+                                <a class="plus-options" href="#">+ More Options</a>
+                                {% if section.settings.show_vendor %}<p class="slide-product-brand">{{ product.vendor }}</p>{% endif %}
+                                <p class="slide-product-title">{{ product.title | escape }}</p>
+                                <p class="slide-eco-notice">Eco-Friendly</p>
+                                <p class="slide-priced-from">FROM {% if product.price_varies %}{{ product.price_min | money }}{% else %}{{ product.price | money }}{% endif %}</p>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+                
+            </div>
+            <div class="col-nav-container">
+                {% for product in collections[section.settings.collection_link].products %}
+                    <div class="nav-dot"></div>
+                {% endfor %}
+            </div>
+            
+        {% endif %}
+    </div>
+</section>
+
+
+{% schema %}
+{
+    "name": "Shop Collection",
+    "settings": [
+        {
+            "type": "text",
+            "id": "header",
+            "label": "Header"
+        },
+        {
+            "type": "collection",
+            "id": "collection_link",
+            "label": "Collection"
+        },
+        {
+            "type": "radio",
+            "id": "collection_layout",
+            "label": "Collection Layout",
+            "options": [
+              { "value": "one", "label": "4 Up Row" },
+              { "value": "two", "label": "3 Up Left Align" },
+              { "value": "three", "label": "3 Up Right Align" }
+            ],
+            "default": "one"
+         }
+    ],
+    "presets": [
+        {
+            "name": "Shop Collection",
+            "category": "Landing Page"
+        }
+    ]
+}
+{% endschema %}
+
+
+<!-- <a class="collection-section-item" href="{{ product.url }}">
+    <div class="collection-section-image-wrapper">
+        <div class="">
+            <img class="collection-section-item-image" src="{{product.featured_image | img_url: '280x'}}" alt="{{ product.title | escape  }}" />
+            {%- include 'icon-wishlist' -%}    
+        </div>
+    </div>
+    <div class="collection-section-info-wrapper">
+        <div class=""></div>
+        <h5 class="collection-section-item-title">{{ product.title | escape }}</h5>
+    </div>
+    
+</a> -->

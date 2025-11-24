@@ -1,0 +1,18 @@
+<section class="hero__section--sm" style="background-image: url( {{ section.settings.hero_bg | img_url: 'master'}} );">
+</section>
+<div class="breadcrumb-placehold">HOME / FURNITURE</div>
+
+
+{% schema %}
+    {
+        "name": "Hero Section SM",
+        "settings": [
+            {
+                "type": "image_picker",
+                "id": "hero_bg",
+                "label": "Background Image",
+                "info": "Upload at 1440px 533px"
+            }
+        ]
+    }
+{% endschema %}

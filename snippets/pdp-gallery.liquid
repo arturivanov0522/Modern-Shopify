@@ -1,0 +1,106 @@
+{%- assign current_variant = product.selected_variant -%}
+{% assign main_image_html = blank %}
+{% assign thumbnails_html = blank %}
+{% assign current_variant_image_html = blank %}
+{% assign image_select = product.featured_image %}
+{% if current_variant.image %}
+	{% capture current_variant_image_html %}
+		<a class="pdp-product__image-viewer MagicZoomPlus" href="{{ current_variant.image | img_url: '1024x1024' }}" data-options="rightClick:true; zoomMode: off" data-mobile-options="zoomMode: off"><img src="{{ current_variant.image | img_url: '1024x1024' }}" data-src="{{ current_variant.image | img_url: '1024x1024' }}" class="lazyload"></a>
+	{% endcapture %}
+{% else %}
+	
+{% endif %}
+{% assign img_alt = image_select.alt | default: product.title %}
+{% capture main_image_html %}
+	<div class="pdp-product__media pdp-product__media--featured" data-product-image-wrapper data-image-id="{{ image_select.id }}">
+    <a class="pdp-product__image-link is-active" href="{{ image_select | img_url: 'master' }}" data-open="{{ image_select.id }}" data-options="rightClick:true; zoomMode: off" data-mobile-options="zoomMode: off">
+      <picture>
+          <source srcset="{{ image_select | image_url: width: 1024, height: 1024, format: 'webp' }}" type="image/webp">
+          <source srcset="{{ image_select | image_url: width: 1024, height: 1024, format: 'jpg' }}" type="image/jpeg">
+          <img 
+              class="featured-image responsive-image__image lazyload"
+              src="{{ image_select | image_url: width: 20, format: 'jpg' }}" 
+              data-src="{{ image_select | image_url: width: 1024, height: 1024, format: 'webp' }}" 
+              data-aspectratio="1"
+              data-sizes="auto"
+              loading="lazy"
+              alt="{{ img_alt | escape }}">
+      </picture>
+
+    </a>
+  </div>
+{% endcapture %}
+{% capture thumbnails_html %}
+	<li class="pdp-product__thumbnail pdp-product__thumbnail--featured" style="" aria-hidden="false"  data-thumbnail-id="{{ image_select.id }}" data-product-single-thumbnail aria-current>
+    <a href="javascript:void(0);" class="pdp-product__thumbnail-link">
+      <picture>
+          <source srcset="{{ product.featured_image | image_url: width: 150, format: 'webp' }}" type="image/webp">
+          <source srcset="{{ product.featured_image | image_url: width: 150, format: 'jpg' }}" type="image/jpeg">
+          <img 
+              class="pdp-product__thumbnail-image responsive-image__image lazyload"
+              src="{{ product.featured_image | image_url: width: 20, format: 'jpg' }}" 
+              data-src="{{ product.featured_image | image_url: width: 150, format: 'webp' }}" 
+              data-aspectratio="1"
+              data-sizes="auto"
+              loading="lazy"
+              alt="{{ product.featured_image.alt | default: product.title | escape }}">
+      </picture>
+    </a>
+  </li>
+{% endcapture %}
+
+{% for image in product.images %}
+	{% if image.src contains 'view-add' %}
+		{% assign img_alt = image.alt | default: product.title %}
+		{% if image == image_select %}
+			{% continue %}			
+			{% assign start_gallery = forloop.index0 %}
+		{% endif %}
+		{% assign start_gallery = 0 %}
+		{% capture main_image %}
+		<div class="pdp-product__media{% if image != image_select %} hide{% endif %}" data-product-image-wrapper data-image-id="{{ image.id }}" data-type="image">
+	    <a class="pdp-product__image-link {% if image == image_select %} is-active{% endif %}" href="{{ image | img_url: 'master' }}" data-open="{{ image.id }}" tabindex="-1"  data-options="rightClick:true; zoomMode: off" data-mobile-options="zoomMode: off">
+      <picture>
+          <source srcset="{{ image | image_url: width: 1024, height: 1024, format: 'webp' }}" type="image/webp">
+          <source srcset="{{ image | image_url: width: 1024, height: 1024, format: 'jpg' }}" type="image/jpeg">
+          <img 
+              class="featured-image responsive-image__image lazyload"
+              src="{{ image | image_url: width: 20, format: 'jpg' }}" 
+              data-src="{{ image | image_url: width: 1024, height: 1024, format: 'webp' }}" 
+              data-aspectratio="1"
+              data-sizes="auto"
+              loading="lazy"
+              alt="{{ img_alt | escape }}">
+      </picture>
+	    </a>
+	  </div>
+		{% endcapture %}
+		{% capture thumb %}
+		<li class="pdp-product__thumbnail{% if image == image_select %} tns-nav-active{% endif %}" style="" aria-hidden="false"  data-thumbnail-id="{{ image.id }}" data-product-single-thumbnail {% if image == image_select %} aria-current{% endif %}>
+	    <a href="javascript:void(0);" class="pdp-product__thumbnail-link">
+        <picture>
+            <source srcset="{{ image | image_url: width: 150, format: 'webp' }}" type="image/webp">
+            <source srcset="{{ image | image_url: width: 150, format: 'jpg' }}" type="image/jpeg">
+            <img 
+                class="pdp-product__thumbnail-image responsive-image__image lazyload"
+                src="{{ image | image_url: width: 20, format: 'jpg' }}" 
+                data-src="{{ image | image_url: width: 150, format: 'webp' }}" 
+                data-aspectratio="1"
+                data-sizes="auto"
+                loading="lazy"
+                alt="{{ img_alt | escape }}">
+        </picture>
+	    </a>
+	  </li>
+	  {% endcapture %}
+	  {% assign thumbnails_html = thumbnails_html | append: thumb %}
+	  {% assign main_image_html = main_image_html | append: main_image %}
+	{% endif %}
+{% endfor %}
+{{ current_variant_image_html }}
+<div class="pdp-product__image-primary" data-product-gallery gallery-start="{{ start_gallery }}" {% if current_variant_image_html != blank %} style="visibility:hidden;"{% endif %}>
+	{{ main_image_html }}
+</div>
+<div class="pdp-product__thumbnail-list">
+	{{ thumbnails_html }}
+</div>

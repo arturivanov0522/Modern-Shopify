@@ -1,0 +1,45 @@
+{% if section.settings.ss_collection_id and section.settings.ss_collection_id != '' or section.settings.ss_alternate_title and section.settings.ss_alternate_title != '' %}
+{% capture ss_options %}
+  options = {
+  	{% if section.settings.ss_collection_id %}categories : [{{ section.settings.ss_collection_id | escape | replace: '&#39;', '"' | replace: '&quot;', '"' }}],{% endif %}
+  	{% if section.settings.ss_alternate_title %}title : "{{ section.settings.ss_alternate_title | escape }}"{% endif %}
+  }
+{% endcapture %}
+{% endif %}
+
+{%- if section.settings.ss_profile_id -%}
+  <div class="container">
+    <script type="searchspring/personalized-recommendations" profile="{{ section.settings.ss_profile_id | escape }}">{{ ss_options }}</script>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "SS Recommendations",
+  "class": "hp-section hp-section--recommend",
+  "presets": [
+    {
+      "name": "Searchspring Recommendations"
+    }
+  ],
+  "settings": [
+    {
+      "type": "text",
+      "id": "ss_profile_id",
+      "label": "Profile ID"
+    },
+    {
+      "type": "text",
+      "id": "ss_collection_id",
+      "label": "Collection ID",
+      "info" : "Filter recommendations to a list of collection ids. The ids should be comma separated and have quotes around each value. Example: \"123456\"."
+    },
+    {
+      "type": "text",
+      "id": "ss_alternate_title",
+      "label": "Alternate Title",
+      "info" : "This title will replace a recommendations profile title that has been set in the Searchspring Management Console."
+    }
+  ]
+}
+{% endschema %}

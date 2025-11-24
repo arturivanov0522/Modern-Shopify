@@ -1,0 +1,43 @@
+{{ 'section-block-image.css' | asset_url | stylesheet_tag }}
+
+{% render 'component-block-image', section: section %}
+
+{% schema %}
+{
+    "name": "Block Image",
+    "settings": [
+        {
+            "type": "header",
+            "content": "Block Image"
+        },
+        {
+            "type": "color_scheme",
+            "id": "color_scheme_block_image",
+            "label": "Background",
+            "default": "background-1"
+        },
+        {
+            "type": "image_picker",
+            "id": "image_block_image",
+            "label": "Image Block Image",
+            "info":"Upload image at 710x"
+        },
+        {
+            "type": "text",
+            "id": "image_block_header",
+            "label": "Image Block Header",
+            "info":"Image + Text"
+        },
+        {
+            "type": "richtext",
+            "id": "image_block_copy",
+            "label": "Image Block Copy",
+            "info":"Image + Text"
+        }
+    ],
+    "presets": [{
+        "name": "Block Image",
+        "category": "Section"
+    }]
+}
+{% endschema %}

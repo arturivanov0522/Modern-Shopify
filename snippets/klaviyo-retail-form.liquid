@@ -1,0 +1,95 @@
+{% include 'klaviyo-form-checks'%}
+
+<form id="{{ klaviyo_form_id }}" class="klaviyo-form form-{{ klaviyo_list_id }}" action="//manage.kmail-lists.com/subscriptions/subscribe" data-ajax-submit="//manage.kmail-
+lists.com/ajax/subscriptions/subscribe" method="GET" 
+novalidate="novalidate">
+	<input type="hidden" name="g" value="{{ klaviyo_list_id }}">
+  <div class="klaviyo-form-text klaviyo_form_actions"><span>{{ klaviyo_form_line1 }}</span> {{ klaviyo_form_line2 }}</div>
+	<div class="klaviyo-fields klaviyo_form_actions">
+		<input class="klaviyo-form-input" type="email" value="" name="email" id="{{ klaviyo_form_id }}-email" placeholder="Your email"/>
+		<button type="submit" class="klaivyo-form-button btn btn--primary" id="{{ klaviyo_form_id }}-submit">{{ klaviyo_button_text }}</button>
+	</div>
+	<div class="klaviyo_messages">
+		<div id="{{ klaviyo_form_id }}-success" class="success_message" style="display:none;">Thank you for signing up! Your email has been added.</div>
+		<div id="{{ klaviyo_form_id }}-error" class="error_message" style="display:none;">Error</div>
+	</div>
+</form>
+
+{% comment %} klaviyo form process {% endcomment %}
+<script type="text/javascript" src="//www.klaviyo.com/media/js/public/klaviyo_subscribe.js"></script><script type="text/javascript">// <![CDATA[
+	KlaviyoSubscribe.attachToForms('#{{ klaviyo_form_id }}', {
+		hide_form_on_success: true,
+		custom_success_message: true,
+		extra_properties: {
+		 	$source: 'empty-collection'
+		},
+		success: function(){
+	   	//document.querySelector('#{{ klaviyo_form_id }}-error .klaviyo-fields').hide();
+	   	//document.querySelector('#{{ klaviyo_form_id }}-success').show();
+	  }
+	});
+// ]]></script>
+
+<style>
+.empty-col-email-signup {
+	background: #EDEDED;
+	margin: 25px auto 10px;
+	text-align: center;
+}
+.klaviyo-form-text {
+	font-size: 16px;
+	line-height: 1.25em;
+}
+.klaviyo-form-text span {
+	margin-right: 5px;
+  font-weight: 550;
+}
+input.klaviyo-form-input, button.klaivyo-form-button {
+	display: inline-block;
+	margin: 0;
+}
+.klaviyo-form {
+	margin: 0;
+	padding: 24px 20px;
+}
+input.klaviyo-form-input {
+	padding: 6px 16px;
+	width: 50%;
+	font-size: 14px;
+	box-shadow: none;
+}
+button.klaivyo-form-button {
+	padding: 6px 30px;
+	color: #FFFFFF;
+}
+.klaviyo-fields {
+	margin: 16px 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+@media only screen and (max-width: 767px) {
+	.empty-col-email-signup {
+		margin: 20px auto 10px;
+	}
+  .klaviyo-form-text {
+    font-size: 14px;
+    line-height: 1.5em;
+  }
+	.klaviyo-fields {
+		margin-top: 0;
+	}
+	.klaviyo-form-text span {
+		display: block;
+	}
+	.klaviyo-form input.klaviyo-form-input, .klaviyo-form button.klaivyo-form-button {
+		width: 100%;
+		margin-top: 16px;
+	  text-align: center;
+	}
+	.klaviyo-form button.klaivyo-form-button{
+		margin-top: 8px;
+	}
+}
+</style>

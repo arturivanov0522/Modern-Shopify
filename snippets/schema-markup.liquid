@@ -1,0 +1,184 @@
+{%- comment -%}
+---------------------------------
+ Global Helpers
+---------------------------------
+{%- endcomment -%}
+
+{%- comment -%} Construct Array for "sameAs" (Social Links) {%- endcomment -%}
+{%- assign delimiter = ',' -%}
+{%- assign social_links = '' -%}
+
+{%- if settings.social_twitter_link != blank -%}
+  {%- unless social_links == '' -%}{%- assign social_links = social_links | append: delimiter -%}{%- endunless -%}
+  {%- assign social_links = social_links | append: settings.social_twitter_link -%}
+{%- endif -%}
+
+{%- if settings.social_facebook_link != blank -%}
+  {%- unless social_links == '' -%}{%- assign social_links = social_links | append: delimiter -%}{%- endunless -%}
+  {%- assign social_links = social_links | append: settings.social_facebook_link -%}
+{%- endif -%}
+
+{%- if settings.social_pinterest_link != blank -%}
+  {%- unless social_links == '' -%}{%- assign social_links = social_links | append: delimiter -%}{%- endunless -%}
+  {%- assign social_links = social_links | append: settings.social_pinterest_link -%}
+{%- endif -%}
+
+{%- if settings.social_instagram_link != blank -%}
+  {%- unless social_links == '' -%}{%- assign social_links = social_links | append: delimiter -%}{%- endunless -%}
+  {%- assign social_links = social_links | append: settings.social_instagram_link -%}
+{%- endif -%}
+
+{%- if settings.social_youtube_link != blank -%}
+  {%- unless social_links == '' -%}{%- assign social_links = social_links | append: delimiter -%}{%- endunless -%}
+  {%- assign social_links = social_links | append: settings.social_youtube_link -%}
+{%- endif -%}
+
+{%- if settings.social_linkedin_link != blank -%}
+  {%- unless social_links == '' -%}{%- assign social_links = social_links | append: delimiter -%}{%- endunless -%}
+  {%- assign social_links = social_links | append: settings.social_linkedin_link -%}
+{%- endif -%}
+
+{% assign social_links = social_links | split: delimiter %}
+
+
+{%- comment -%}
+---------------------------------
+ Global Schema
+ renders on all pages
+---------------------------------
+{%- endcomment -%}
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "{{ shop.url }}#organization",
+  "name": "{{ shop.name }}",
+  "url": "{{ shop.url }}{{ page.url }}",
+  {% if settings.schema_logo %}"logo": "{{ settings.schema_logo | img_url: '300x' | prepend: 'https:' | split: '?' | first }}",{% endif %}
+  "description": "{{ settings.schema_description }}",
+  "sameAs": [{% for link in social_links %}
+      "{{ link }}"{% unless forloop.last %},{% endunless %}
+    {% endfor %}],
+  "contactPoint": [
+    {
+      "@type": "ContactPoint",
+      "telephone": "{{ settings.shopinfo_phone }}",
+      "contactType": "customer service",
+      "areaServed": "US",
+      "availableLanguage": ["English"],
+      "email": "{{ settings.schema_contact_email }}"
+    }
+  ],
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "{{ settings.schema_address_street }}",
+    "addressLocality": "{{ settings.schema_address_city }}",
+    "addressRegion": "{{ settings.schema_address_state }}",
+    "postalCode": "{{ settings.schema_address_zip }}",
+    "addressCountry": "US"
+  },
+  "foundingDate": "2003",
+  "founder": { 
+    "@type": "Person", 
+    "name": "{{ settings.schema_founder_name }}", 
+    "jobTitle": "{{ settings.schema_founder_title }}", 
+    "sameAs": "{{ settings.schema_founder_linkedin }}" 
+  }
+}
+</script>
+
+
+{%- comment -%}
+---------------------------------
+ Conditional Schema
+ renders based on page_type
+---------------------------------
+{%- endcomment -%}
+
+{% case page_type %}
+  {% when 'product' %}
+
+    {%- assign days_price_valid_until = 10 | times: 86400 -%}
+    {%- if product.variants.first.barcode -%}
+      {%- assign gtin_length = product.variants.first.barcode | size -%}
+      {%- if gtin_length == 8 -%}
+        {%- assign gtinx = "gtin8" -%}
+      {%- elsif gtin_length == 12 -%}
+        {%- assign gtinx = "gtin12" -%}
+      {%- elsif gtin_length == 13 -%}
+        {%- assign gtinx = "gtin13" -%}
+      {%- elsif gtin_length == 14 -%}
+        {%- assign gtinx = "gtin14" -%}
+      {%- endif -%}
+    {%- endif -%}
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org/",
+        "@type": "Product",
+        "name": "{{ product.title | escape }}",
+        "url": "{{ shop.url }}{{ product.url }}",
+        {% if product.featured_image %}
+          "image": [
+            "{{ product.featured_image | img_url: '800x' | prepend: 'https:' | split: '?' | first }}"
+          ],
+        {% endif %}
+        "description": "{{ product.description | strip_html | escape | truncate: 500 }}",
+        "brand": {
+          "@type": "Brand",
+          "name": "{{ product.metafields.duoplane.brand }}"
+        },
+        {% if product.variants.size == 1 %}
+          {% if product.variants.first.sku %}"sku": "{{ product.variants.first.sku }}",{% endif %}
+          {% if product.variants.first.barcode %}"{{ gtinx }}": "{{ product.variants.first.barcode }}",{% endif %}
+        {% endif %}
+
+        "offers": [
+          {% for variant in product.variants %}
+            {%- if product.tags contains 'No Cart Button' -%}
+              {%- assign stock_status = 'OutOfStock' -%}{%- else -%}
+                {%- if variant.available %}{%- assign stock_status = 'InStock' -%}
+                {%- else -%}{%- assign stock_status = 'OutOfStock' -%}{%- endif -%}
+              {%- endif -%}
+
+            {
+              "@type": "Offer",
+              {% if product.variants.size > 1 %}
+                {% if variant.sku %}"sku": "{{ variant.sku }}",{% endif %}
+                {% if variant.barcode %}"{{ gtinx }}": "{{ variant.barcode }}",{% endif %}
+              {% endif %}
+              "itemCondition": "https://schema.org/NewCondition",
+              "availability": "https://schema.org/{{ stock_status }}",
+              "price": {{ variant.price | divided_by: 100.0 | json }},
+              "priceCurrency": "USD",
+              "priceValidUntil": "{{ 'now' | date: '%s' | plus: days_price_valid_until | date: '%Y-%m-%d'}}",
+              "url": "{{ shop.url }}{% if product.variants.size == 1 %}{{ product.url }}{% else %}{{ variant.url }}{% endif %}"{% if variant.image %},
+              "image": "{{ variant.image | img_url: '800x' | prepend: 'https:' | split: '?' | first }}"{% endif %}
+            }{%- unless forloop.last -%},{%- endunless -%}
+          {% endfor %}
+        ]
+      }
+    </script>
+
+  {% when 'index' %}
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "{{ shop.name }}",
+      "url": "{{ shop.url }}",
+      "description": "{{ settings.schema_description }}",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "{{ shop.url }}/search?q={search_term_string}",
+        "query-input": "required name=search_term_string"
+      },
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "{{ shop.url }}#organization"
+      }
+    }
+    </script>
+
+{% endcase %}

@@ -1,0 +1,36 @@
+{% if section.settings.enable_border_top %}
+ <hr class="section-divider" /> 
+{% endif %}
+<section class="index-section nosto-module nosto-section-{{ section.id }}">
+  <div class="container">
+    <div class="nosto_element" id="frontpage-nosto-{{ section.settings.nosto-id }}"></div>
+  </div>
+</div>
+
+{% schema %}
+  {
+    "name": "Nosto Module",
+    "settings": [
+		{
+          "type": "text",
+          "id": "nosto-id",
+          "label": "Nosto ID",
+          "default": "1",
+		  "info": "frontpage-nosto-#"
+		},
+    {
+      "type": "checkbox",
+      "id": "enable_border_top",
+      "label": "Enable border at top",
+      "default": false
+    }
+	],
+	"presets": [
+      {
+        "name": "Nosto Module",
+        "category": "Content"
+      }
+    ],
+    "templates": ["index"]
+  } 
+{% endschema %}

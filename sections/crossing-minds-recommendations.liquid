@@ -1,0 +1,155 @@
+{% schema %}
+{
+  "name": "Crossing Minds",
+  "class": "container",
+  "settings": [
+    {
+      "type": "text",
+      "id": "id",
+      "label": "Element ID"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "You may also like"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle"
+    },
+    {
+      "type": "text",
+      "id": "margin-top",
+      "label": "Margin Top",
+      "default": "50px"
+    },
+    {
+      "type": "text",
+      "id": "margin-bottom",
+      "label": "Margin Bottom",
+      "default": "50px"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "recommendations",
+      "name": "Recommendations"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Recommendations",
+      "blocks": [
+        {
+          "type": "recommendations"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
+
+{% liquid
+  assign section_id = section.settings.id
+  assign section_title = section.settings.title
+  assign section_subtitle = section.settings.subtitle
+  assign section_margin_top = section.settings.margin-top
+  assign section_margin_bottom = section.settings.margin-bottom
+%}
+
+<style>
+    .recommendation-outer-container {
+    container-type: inline-size;
+    --title-container-width: 200px;
+    margin-right: auto;
+    margin-left: auto;
+  }
+  .recommendation-layout {
+    display: flex;
+    flex-direction: row;
+    text-align: start;
+  }
+
+  .external-recommendation-title-container {
+    max-width: var(--title-container-width);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .external-recommendation-title {
+    color: #252525;
+    font-family: miller-banner;
+    font-size: 30px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 1.2;
+    margin-bottom: 22px;
+  }
+
+  .external-recommendation-subtitle {
+    color: #545454;
+    font-family: Open Sans;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 21px;
+    padding-bottom: 18px;
+  }
+
+  .recommendation-container {
+    width: calc(100% - var(--title-container-width));
+    flex-shrink: 1;
+    flex-grow: 0;
+  }
+
+  @container (width < 1000px) {
+    .recommendation-layout {
+      flex-direction: column;
+    }
+
+    .external-recommendation-title-container {
+      max-width: unset;
+    }
+
+    .external-recommendation-title {
+      font-size: 25px;
+      margin-bottom: 8px
+    }
+
+    .recommendation-container {
+      width: 100%;
+    }
+  }
+</style>
+
+<div class="recommendation-outer-container" style="margin-top: {{ section_margin_top }}; margin-bottom: {{ section_margin_bottom }}">
+  <div class="recommendation-layout">
+    <div class="external-recommendation-title-container">
+      <h2 class="external-recommendation-title">{{ section_title }}</h2>
+      <p class="external-recommendation-subtitle">{{ section_subtitle }}</p>
+    </div>
+
+    <div class="recommendation-container">
+      <div
+        id="{{ section_id }}"
+        data-host-context='{"storeOrigin":"{{ routes.root_url }}"}'
+      ></div>
+    </div>
+  </div>
+</div>
+
+<script
+  type="module"
+>
+  const searchParams = new URLSearchParams(location.search);
+  const isStagingConfig = searchParams.has('cm-widget-config-staging');
+  const urlPrefix = isStagingConfig ? 'staging-' : '';
+  const randomQuery = isStagingConfig ? `?cache=${encodeURIComponent(crypto.randomUUID())}` : '';
+
+  import(
+    `https://${urlPrefix}cdn.crossingminds.com/widget-manual-config/${'{{ shop.permanent_domain }}'.split('.')[0]}/common-session/{{ section_id }}.js${randomQuery}`
+  );
+</script>

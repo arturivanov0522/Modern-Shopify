@@ -1,0 +1,123 @@
+{%- comment -%}
+  In order to avoid showing "success" message when we post comments
+  with invalid format (eg. blank fields), we added logic to make sure it doesn't show.
+
+  Comment help page:
+  http://docs.shopify.com/themes/liquid-variables/comment
+{%- endcomment -%}
+<div class="breadcrumbs-wrapper container">
+  {% include 'breadcrumbs' %}
+</div>
+<div class="article-template article-template--design-news">
+  <div class="container">
+    <article class="article" role="article">
+      <h1 class="article__title">{{ article.title }}</h1>
+      <div class="article__content">
+        <div class="rte">
+          {% capture article_meta %}
+            <div class="article__meta">
+              By <span class="author">{{ article.author }}</span> | 
+              <time class="article__published" pubdate="">{{ article.published_at | date: "%b %d, %Y" }}</time>
+            </div>
+          {% endcapture %}
+          
+          {% assign article_content = article.content %}
+
+          {% assign html = '' %}
+          {% if article_content contains '<!-- column -->' %}
+            {% assign content_arr = article_content | split: '<!-- column -->' %}
+            {% if content_arr.size > 2 %}
+              {% for content in content_arr %}
+                {% if forloop.first %}
+                  {% assign html = html | append: content %}
+                  {% assign html = html | append: '<div class="grid grid-flex">' %}
+                {% elsif forloop.last == false %}
+                  {% assign html = html | append: '<div class="grid__item grid-6 grid-sm-12">' | append: content | append: '</div>' %}
+                {% elsif forloop.last %}
+                  {% assign html = html | append: '</div>' | append: content %}
+                {% endif %}
+              {% endfor %}
+            {% else %}
+              {% assign html = article_content %}
+            {% endif %}
+          {% else %}
+            {% assign html = article_content %}
+          {% endif %}
+          {{ html | replace: '<!-- meta -->', article_meta }}
+        </div>
+      </div>
+    </article>
+
+
+      {% include 'social-sharing', share_title: article.title, share_permalink: article.url, share_image: article.image %}
+
+    {% comment %}Featured articles from other blog{% endcomment %}
+    {% assign r_blog = blog %}
+    
+    {% if r_blog.articles_count > 0 and r_blog.title != blank %}
+      <div class="blog-related-articles">
+        <div class="h3">{{ r_blog.title }}</div>
+        <div class="grid grid-flex">
+        {% for r_article in r_blog.articles limit: 3 %}
+          <div class="grid__item grid-4 grid-sm-12">
+            {% render 'article-grid-item', article: r_article ,blog: r_blog %}
+          </div>
+        {% endfor %}
+        </div>
+      </div>
+    {% endif %}
+
+    {% if settings.ss_enable %}
+      <script type="searchspring/personalized-recommendations" profile="recently-viewed"></script>
+    {% endif %}
+  </div>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "http://schema.org",
+  "@type": "Article",
+  "articleBody": "{{ article.content | strip_html | replace: '"','\"' }}",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "{{ shop.url }}{{ page.url }}"
+  },
+  "headline": "{{ article.title }}",
+  {% if article.excerpt != blank %}
+    "description": "{{ article.excerpt | strip_html | replace: '"','\"' }}",
+  {% endif %}
+  {% if article.image %}
+    {% assign image_size = article.image.width | append: 'x' %}
+    "image": [
+      "https:{{ article | img_url: image_size }}"
+    ],
+  {% endif %}
+  "datePublished": "{{ article.published_at | date: '%Y-%m-%dT%H:%M:%SZ' }}",
+  "dateCreated": "{{ article.created_at | date: '%Y-%m-%dT%H:%M:%SZ' }}",
+  "author": {
+    "@type": "Person",
+    "name": "{{ article.author }}"
+  },
+  "publisher": {
+    "@type": "Organization",
+    {% if settings.share_image %}
+      {% assign image_size = settings.share_image.width | append: 'x' %}
+      "logo": {
+        "@type": "ImageObject",
+        "height": "{{ settings.share_image.height }}",
+        "url": "https:{{ settings.share_image | img_url: image_size }}",
+        "width": "{{ settings.share_image.width }}"
+      },
+    {% elsif article.image %}
+      {% assign image_size = article.image.width | append: 'x' %}
+      "logo": {
+        "@type": "ImageObject",
+        "height": "{{ article.image.height }}",
+        "url": "https:{{ article.image | img_url: image_size }}",
+        "width": "{{ article.image.width }}"
+      },
+    {% endif %}
+    "name": "{{ shop.name }}"
+  }
+}
+</script>

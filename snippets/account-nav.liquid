@@ -1,0 +1,67 @@
+<div class="account-info">
+  <h3>Hi, {{customer.first_name}}</h3>
+  <p class="customer-email">{{ customer.email }}</p>
+</div>
+<ul class="account-nav">
+  <li class="account-nav__active">
+    {%- if request.path == '/account/addresses' -%}
+      Saved Addresses
+    {%- elsif request.path == '/pages/swym-wishlist' -%}
+      My Wishlist
+    {%- else -%}
+      Order History
+    {%- endif -%}
+    {%- render 'icon-chevron-down' -%}
+  </li>
+  <li class="{% if request.path == '/account' or request.path contains '/account/orders' %}account-nav__selected{% endif %}">
+    <a href="/account">Order History</a>
+  </li>
+  <li class="{% if request.path == '/account/addresses' %}account-nav__selected{% endif %}">
+    <a href="/account/addresses">Saved Addresses</a>
+  </li>
+  <li class="{% if request.path == '/pages/swym-wishlist' %}account-nav__selected{% endif %}">
+    <a href="/pages/swym-wishlist">My Wishlist</a>
+  </li>
+  <li>{{ 'Log out' | customer_logout_link }}</li>
+</ul>
+
+<div class="account-nav-mobile">
+  <nav class="menu-sidebar">
+    <button class="menu-sidebar__toggle js-menu__sidebar--toggle">
+      <span>
+        {%- if request.path == '/account/addresses' -%}
+          Saved Addresses
+        {%- elsif request.path == '/pages/swym-wishlist' -%}
+          My Wishlist
+        {%- else -%}
+          Order History
+        {%- endif -%}
+      </span>
+    </button>
+    <div class="menu-sidebar__inner">
+      <ul class="menu-sidebar__list">
+        <li class="menu-sidebar__item {% if request.path == '/account' or request.path contains '/account/orders' %}account-nav__selected{% endif %}">
+          <a class="menu-sidebar__link" href="/account">Order History</a>
+        </li>
+        <li class="menu-sidebar__item {% if request.path == '/account/addresses' %}account-nav__selected{% endif %}">
+          <a class="menu-sidebar__link" href="/account/addresses">Saved Addresses</a>
+        </li>
+        <li class="menu-sidebar__item {% if request.path == '/pages/swym-wishlist' %}account-nav__selected{% endif %}">
+          <a class="menu-sidebar__link" href="/pages/swym-wishlist">My Wishlist</a>
+        </li>
+        <li class="menu-sidebar__item">
+          <a class="menu-sidebar__link" href="/account/logout" id="customer_logout_link">Log out</a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+</div>
+
+{% if section.settings.text != blank %} 
+<div class="account-contact">
+  <div class="account-contact__text">{{ section.settings.text }}</div>
+  {% if section.settings.button_url != blank and section.settings.button_text != blank %}
+    <a class="btn btn--readmore" href="{{ section.settings.button_url }}">{{ section.settings.button_text }}</a>
+  {% endif %}
+</div>
+{% endif %}

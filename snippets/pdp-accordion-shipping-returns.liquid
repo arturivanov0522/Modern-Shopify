@@ -1,0 +1,76 @@
+{% comment %} Shipping Methods and Freight Fee {% endcomment %}
+{% if product.tags contains "Ship: IDPR" %}{% assign ship_idpr = true %}{% endif %}
+{% if product.tags contains "Ship: Comp IDPR" %}{% assign ship_comp_idpr = true %}{% endif %}
+{% if product.tags contains "Ship: WGD" %}{% assign ship_wgd = true %}{% endif %}
+{% if product.tags contains "Ship: Comp WGD" %}{% assign ship_comp_wgd = true %}{% endif %}
+{% if product.tags contains "Ship: WGD Assembly" %}{% assign ship_wgd_assembly = true %}{% endif %}
+{% comment %} Shipping Information Display and Variations {% endcomment %}
+{% if ship_idpr %}
+  {% assign shipping_inside_delivery = true %}
+{% elsif ship_comp_idpr %}
+  {% assign shipping_complimentary_inside_delivery = true %}
+{% elsif ship_wgd %}
+  {% assign shipping_whiteglove = true %}
+{% elsif ship_comp_wgd %}
+  {% assign shipping_complimentary_whiteglove = true %}
+{% elsif ship_wgd_assembly %}
+    {% assign shipping_whiteglove_assembly = true %}
+{% else %}
+  {% assign shipping_standard_delivery = true %}
+{% endif %}
+
+<div class="details-content details-content--shipping">
+    <p>Shipping: 
+        {% if product.metafields.duoplane.shipping_cost != '0' %}
+            {% capture shipping_price %}{{ product.metafields.duoplane.shipping_cost | times:100 }}{% endcapture %}
+            {{ shipping_price | money }}
+        {% else %}
+            Free
+        {% endif %}
+    </p>
+    
+    {% comment %} White Glove Delivery {% endcomment %}
+    {% if shipping_complimentary_whiteglove or shipping_whiteglove or shipping_whiteglove_assembly %}
+        <p><strong>Ships via {% if shipping_complimentary_whiteglove %}Complimentary {% endif %}2Modern White Glove Delivery &amp; Assembly.</strong></p>
+        <p>
+            <ul>
+                <li><strong>Delivery:</strong> This full-service delivery includes inside delivery to room of choice, unpacking, assembly, placement of product(s) in your room of choice, and removal of all packing materials. Please note, customer signature required and returns will not be accepted once successful delivery has been completed.</li>
+                <li><strong>Assembly:</strong> The delivery team will provide up to {% if shipping_whiteglove_assembly %}1 hour{% else %}30 minutes{% endif %} of basic assembly service. Assembly includes light set up requiring basic tools, such as a screw driver. Please note: Delivery team will not perform wall mounting, electrical wiring, or services requiring the use of power tools. Deliveries requiring window/door removal or crane services are available for additional fees; please contact customer service for an estimate (888) 222-4410.</li>
+                <li><strong>Scheduling:</strong> Customer will be notified of delivery date options via phone call and email and, once date is confirmed, will be provided with a 4-hour appointment window. The shipping company's contact info will be included in the email, in order to reschedule the appointment if necessary.</li>
+            </ul>
+        </p>
+
+    {% comment %} Inside Delivery &amp; Package Removal {% endcomment %}
+    {% elsif shipping_complimentary_inside_delivery or shipping_inside_delivery %}
+        <p><strong>Ships via {% if shipping_complimentary_inside_delivery %}Complimentary {% endif %}2Modern Inside Delivery &amp; Package Removal.</strong></p>
+        <p>
+            <ul>
+                <li><strong>Delivery:</strong> This level of service includes inside delivery to room of choice and package removal. Shipment can be brought up two flights of stairs in a walk-up; please let us know if you have additional stairs, which may incur additional costs. This is the recommended service for customers in multi-unit buildings or offices. Please note, customer signature is required and returns will not be accepted once successful delivery has been completed.</li>
+                <li><strong>Scheduling:</strong> Customer will be notified of delivery date options via phone call and email and, once date is confirmed, will be provided with a 4-hour appointment window. The shipping company's contact info will be included in the email, in order to reschedule the appointment if necessary.</li>
+                <li><strong>What's Included:</strong> Inside delivery to specified room, package removal, and customer signature required. This level of service does not include assembly or moving of existing items.</li>
+            </ul>
+        </p>
+
+    {% comment %} Standard Shipping {% endcomment %}
+    {% else %}
+        <p><strong>Ships via 2Modern Standard Delivery.</strong></p>
+        <p>
+            <ul>
+            <li><strong>Delivery:</strong> Standard shipping provides delivery to the front door of a residence or dock of a commercial building. The delivery team will transport the item(s) from the truck to the first available dry, protected area outside your home (front porch, garage, or similar).</li>
+            <li><strong>What's Included:</strong> Standard Delivery includes delivery to the front door. If the destination is a multi-unit building, the order may be delivered inside the entrance to the building, but not to specific apartment door. In some cases, a signature may be required. Please note: this option does not include inside delivery to room of choice, unpacking, assembly, or removal of packing debris. Please contact Customer Service at (888) 222-4410 if additional delivery options are needed.</li>
+            </ul>
+        </p>
+    {% endif %}
+
+    <strong>Cancellation Policy</strong>
+    <p class="tab_section_content generic_cancel_policy">
+        <span data-variant-mto{% if custom_made == false %} style="display: none;"{% endif %}>Please note, this product option is made-to-order, non-cancellable, and excluded from our 30-day return policy.</span>
+        <span data-variant-non-mto{% if custom_made %} style="display: none;"{% endif %}>To cancel an order, please notify us within 48 hours. We do not accept cancellations for made-to-order items after 48 hours. If an item has already shipped, customer will incur shipping charges which will be deducted from refund. For more information, please see <a href="https://www.2modern.com/pages/returns-exchanges">Cancellation Policy</a>.</span>
+    </p>
+
+    <strong>Return Policy</strong>
+    <p class="tab_section_content generic_return_policy">
+        <span data-variant-non-returnable {% if non_returnable == false %} style="display: none;"{% endif %}>Please note, this product option is non-returnable, non-cancellable, and excluded from our 30-day return policy.</span>
+        <span data-variant-returnable {% if non_returnable %} style="display: none;"{% endif %}>2Modern has a generous return policy accommodating product returns within 30 days on most items. Please note, we do not accept returns on made-to-order items. For more information, please see <a href="https://www.2modern.com/pages/returns-exchanges">Return Policy</a>.</span>
+    </p>
+</div>

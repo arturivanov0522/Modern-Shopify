@@ -1,0 +1,246 @@
+{{ 'component-product-card.css' | asset_url | stylesheet_tag }}
+
+{% assign option_index = 0 %}
+{% assign option_position= 'option-0' %}
+{% assign sizes_value = nil %}
+{% assign available_colors = '' %}
+
+{% if product.options_by_name['Color'].position %}
+    {% if available_colors.size == 0 %}
+        {% assign color_option = 'option' | append: product.options_by_name['Color'].position %}
+        {% assign available_variants = product.variants | where: "available" %}
+        {% assign available_colors = available_variants | map: color_option | uniq %} 
+    {% endif %}
+{% else %}
+    {% assign available_colors = '' %}
+{% endif %}
+{% if product.options_by_name['Color'].position %}
+    {% assign color_position = product.options_by_name['Color'].position %}
+    {% assign option_index = color_position | minus: 1 %}
+    {% assign option_position= 'option-' | append: color_position %}
+{% endif %}
+{% assign product_brand = nil %}
+{% assign label = '' %}
+{% assign definition = '' %}
+{% for t in product.tags %}
+	{% if t contains 'Brand:' %}
+		{% assign product_brand = t | split: ':' %}
+		{% assign product_brand = product_brand | last | strip %}
+	{% endif %}
+	{% if t contains 'Color:' %}
+		{% assign color = t | split: ':' %}
+		{% assign color = color | last | strip %}
+		{% assign available_colors = available_colors | concat: color %}
+	{% endif %}
+	{% if t contains 'Label:' %}
+		{% assign label =  t | split: ':' %}
+		{% assign label = label | last | strip %}
+	{% endif %}
+  {% if t contains 'Definition:' %}
+    {% assign definition =  t | split: ':' %}
+    {% assign definition = definition | last | strip %}
+  {% endif %}
+{% endfor %}
+{% assign colors_count = available_colors.size %}
+
+{% if product.first_available_variant.compare_at_price > product.first_available_variant.price %}
+  {% assign product_on_sale = true %}
+{% else %}
+  {% assign product_on_sale = false %}
+{% endif %}
+
+{% if imagesize == blank %}
+  {% assign imagesize = '480x480' %}
+{% endif %}
+{% assign low_stock_alert = settings.product_low_stock_alert | default: 0 | times: 1 %}
+
+{% render 'swym-product-view', product: product %}
+<div class="product-card">
+	{% assign date_created = product.created_at | date:'%s' %}
+	{% assign date_now = 'now' | date:'%s' %}
+	{% assign difference = date_now | minus: date_created %}
+
+  {% if label == '' %}
+    {% assign label = 'New Arrival' %}
+  {% endif %}
+
+	{% if product_on_sale %}
+		<div class="product-card__label">
+      <span class="label label--{{ label | handle }}">Sale</span>
+    </div>
+  {% elsif difference < 2592000 %}
+    <div class="product-card__label">
+      <span class="label label--new">New Arrival</span>
+    </div>
+  {% elsif label != '' %}
+    <div class="product-card__label">
+      <span class="label label--on-sale">{{ label }}</span>
+    </div>
+  {% endif %}
+  
+  <div class="wishlist-btn product-card__wishlist" productid="{{ product.id }}"  data-swaction="addToWishlist" data-product-id="{{product.id | json}}">
+    <span aria-hidden="true">
+      {% render 'icon-wishlist' %}
+    </span>
+  </div>
+
+	{% assign product_image = product.selected_or_first_available_variant.featured_image %}
+	{% unless product_image %}
+      {% assign product_image = product.featured_image %}
+  {% endunless %}
+  {% if product.images.size > 1 %}
+    {% for image in product.images reversed %}
+      {% if image.src contains 'view-add' and image != product_image %}
+        {% assign secondary_image = image %}
+        {% break %}
+      {% endif %}
+    {% endfor %}
+  {% endif %}
+	<a class="product-card__image{% if secondary_image and secondary_image != product_image %} has-secondary-image{% endif %}" 
+    href="{{ product.url | within: collection }}"
+    data-primary-image="{{ product.featured_image | img_url: imagesize }}"
+    data-secondary-image="{% if secondary_image %}{{secondary_image  | img_url: imagesize }}{% endif %}" data-expand="-200">
+    <div class="responsive-image__wrapper ">
+      <picture>
+          <source srcset="{{ product_image | image_url: width: 300, format: 'webp' }}" type="image/webp">
+          <source srcset="{{ product_image | image_url: width: 300, format: 'jpg' }}" type="image/jpeg">
+          <img 
+              class="featured-image responsive-image__image lazyload"
+              src="{{ product_image | image_url: width: 300, format: 'jpg' }}" 
+              data-src="{{ product_image | image_url: width: imagesize, format: 'webp' }}" 
+              data-aspectratio="1"
+              data-sizes="auto"
+              loading="lazy"
+              tabindex="-1"
+              alt="{{ product.title }}">
+      </picture>
+      {% if secondary_image and secondary_image != product_image %}
+      <picture>
+          <source srcset="{{ secondary_image | image_url: width: 300, format: 'webp' }}" type="image/webp">
+          <source srcset="{{ secondary_image | image_url: width: 300, format: 'jpg' }}" type="image/jpeg">
+          <img 
+              class="featured-image--hover responsive-image__image lazyload"
+              src="{{ secondary_image | image_url: width: 300, format: 'jpg' }}" 
+              data-src="{{ secondary_image | image_url: width: imagesize, format: 'webp' }}" 
+              data-aspectratio="1"
+              data-sizes="auto"
+              loading="lazy"
+              tabindex="-1"
+              alt="{{ product.title | escape }}">
+      </picture>
+      {% endif %}
+    </div>
+  </a>
+  {% unless available_colors.size < 1 or available_colors == false %}
+  <div class="product-card__swatches" data-option-index="{{ option_index }}">
+  	{% assign values = '' %}
+    {% assign sizes_values = '' %}
+    {% for variant in product.variants %}
+      {% assign value = variant.options[option_index] %}
+      {% unless values contains value %}
+        {% assign values = values | join: ',' %}
+        {% assign values = values | append: ',' | append: value %} 
+        {% assign values = values | split: ',' %}
+
+        {% assign variant_image = variant.image %}
+        {% assign second_image = nil %}
+        {% assign alt_hover = value | append: '::hover' %}
+        {% for image in product.images %}
+            {% if image.alt == alt_hover and image != variant.image %}
+                {% assign second_image = image %}
+            {% endif %}
+            {% unless variant_image %}
+                {% if image.alt == variant[color_option] %}
+                    {% assign variant_image = image %}
+                {% endif %}
+            {% endunless %}
+            {% if variant_image and second_image %}
+                {% break %}
+            {% endif %}
+        {% endfor %}
+        {% if available_colors contains value %}
+            <input type="radio"
+                {% if forloop.first %} checked="checked"{% endif %}
+                {% unless variant.available %}{% endunless %}
+                value="{{ value | escape }}"
+                data-img-src="{% if variant_image %}{{ variant_image | img_url: imagesize, crop: 'center' }}{% endif %}"
+                data-img-second="{% if second_image %}{{ second_image | img_url: imagesize, crop: 'center' }}{% endif %}"
+                data-index="{{ option_position }}"
+                data-variant-id="{{variant.id}}"
+                name="{{ option_position | append: product.id | handleize }}"
+                class="single-option-selector__radio{% unless variant.available %} disabled{% endunless %}"
+                id="ProductSelect-option-{{ value | append: product.id | handleize }}">
+            <label for="ProductSelect-option-{{ value | append: product.id | handleize }}" class="{% if variant.available %}available{% else %}disabled soldout{% endif %}">
+                <span style="background-color: {{  value }}"><span class="visually-hidden">{{  value }}</span></span>
+            </label>
+        {% endif %}
+      {% endunless %}
+      {% unless variant.available %}
+          {% assign sizes_values = sizes_values | append: ',' | append: variant.options[sizes_option_index] %}
+      {% endunless %}
+    {% endfor %}
+
+    {% if colors_count > 4 %}
+        <span class="more_colors">+{{colors_count | minus: 4}}<span class="hidden-desktop">Option{% if colors_count > 1 %}s{% endif %}</span></span>
+        <div class="more_colors-action">
+        	<a href="#">+ More Options</a>
+        </div>
+    {% endif %}
+  </div>
+  {% else %}
+  <div class="product-card__swatches" data-option-index="{{ option_index }}"></div>
+  {% endunless %}
+  <div class="product-info">
+  	{% if product_brand != blank %}
+  		<p class="product-card__brand">{{ product_brand }}</p>
+  	{% endif %}
+  	<h3 class="product-card__title">
+  		<a href="{{ product.url | within: collection }}">{{ product.title }}</a>
+  	</h3>
+    {% assign selected_or_first_available_variant = product.selected_or_first_available_variant %}
+    
+    {% if low_stock_alert > 0 and selected_or_first_available_variant.inventory_quantity < low_stock_alert and selected_or_first_available_variant.inventory_policy != 'continue' and selected_or_first_available_variant.inventory_management != blank %}
+      <p class="product-card__sale-treatment">Low Stock</p>
+      {% elsif definition != '' %}
+      <p class="product-card__sale-treatment">
+        {{ definition }}
+      </p>
+    {% endif %}
+  	<p class="product-card__price">
+      {%- if product.compare_at_price > product.price -%}
+        <span class="visually-hidden sale-notice">{{ 'products.product.on_sale' | t }}</span>
+        <span class="sale-price">
+        {%- if product.price_varies -%}
+            {%- assign sale_price = product.price | money_without_trailing_zeros -%}
+            {{ 'products.product.from_text_html' | t: price: sale_price }}
+        {%- else -%}
+            {{ product.price | money_without_trailing_zeros }}
+        {%- endif -%}
+        <span class="visually-hidden">{{ 'products.product.regular_price' | t }}</span>
+        <s>{{ product.compare_at_price | money_without_trailing_zeros }}</s>
+        </span>
+      {%- else -%}
+        {% if product.price_varies %}
+            {%- assign price = product.price | money_without_trailing_zeros -%}
+            {{ 'products.product.from_text_html' | t: price: price }}
+        {%- else -%}
+            {{ product.price | money_without_trailing_zeros }}
+        {%- endif -%}
+      {%- endif -%}
+    </p>
+  </div>
+  <div class="product-card__shipping">
+    <div class="product-card__shipping-via">
+      <strong>Ships via</strong>: Inside delivery & package removal
+    </div>
+    <div class="product-card__shipping-fee">
+      <strong>Freight Fee</strong>: $279.60
+    </div>
+    <div class="product-card__shipping-time">
+      <strong>Shipping Time</strong>: Please make a selection
+    </div>
+    <div class="product-card__confidence">
+      Shop with Confidence: 30 Day Returns
+    </div>
+  </div>
+</div>

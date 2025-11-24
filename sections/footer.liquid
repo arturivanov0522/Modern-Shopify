@@ -1,0 +1,273 @@
+{{ 'section-footer.css' | asset_url | stylesheet_tag }}
+
+<footer class="footer" data-section-id="{{ section.id }}" data-section-type="footer">
+  <div class="footer__section footer_menu-nav gradient color-{{ section.settings.background_color }}">
+    <div class="footer__wrapper wrapper-menu-nav">
+      
+      {%- for block in section.blocks -%}
+        {% if block.settings.footer_menu != blank %}
+        <div class="footer__column column-footer-menu bordered">
+          <h2 class="footer-menu-title">{{ block.settings.menu_title }}<span class="footer-toggle-icon">{% include 'icon-plus-alt' %}</span></h2>
+          <ul class="footer__menu footer-menu-toggle">
+              {% for link in linklists[block.settings.footer_menu].links %}
+                <li><a href="{{ link.url }}" alt="{{ link.title }}" class="footer-menu-item">{{ link.title }}</a></li>
+              {% endfor %}
+          </ul>
+        </div>
+        {% endif %}
+      {% endfor %}
+    
+      <div class="footer__column pad-5">
+         <div class="footer__column-row footer__column-flex">
+          {% if section.settings.trade_program_link != blank %}
+            <a class="full-link" aria-label="{{ section.settings.trade_program_title }}" href="{{ section.settings.trade_program_link }}"></a>
+          {% endif %}
+          {% if section.settings.trade_image != blank  %}
+            <div class="column-image">
+              <picture >
+                <source srcset="{{ section.settings.trade_image | image_url: width: 90, format: 'webp' }}" type="image/webp">
+                <img src="{{ section.settings.trade_image | img_url: '90x' }}" width="90" height="120" alt="{{ section.settings.trade_program_title }}" class="lazyload" />
+              </picture>
+            </div>
+          {% endif %}
+        
+          <div class="column-content">
+            {% if section.settings.trade_program_title != blank %}
+              <h2 class="footer-menu-title subscribe-form-title no-border">{{ section.settings.trade_program_title }}</h2>
+            {% endif %}
+            {% if section.settings.trade_program_content != blank %}
+              <div class="subscribe-text">{{ section.settings.trade_program_content }}</div>
+            {% endif %}
+            </div>
+          </div>
+
+         <div class="footer__column-row footer__column-flex">
+           {% if section.settings.catalog_link != blank %}
+             <a class="full-link" aria-label="{{ section.settings.catalog_title }}" href="{{section.settings.catalog_link}}"></a>
+           {% endif %}
+          {% if section.settings.catalog_image != blank  %}
+            <div class="column-image">
+              <picture>
+                <source srcset="{{ section.settings.catalog_image | image_url: width: 90, format: 'webp' }}" type="image/webp">            
+                <img src="{{ section.settings.catalog_image | img_url: '90x' }}" width="90" height="120" alt="{{ section.settings.catalog_title }}" class="lazyload" />
+              </picture>
+            </div>
+          {% endif %}
+        
+          <div class="column-content">
+            {% if section.settings.catalog_title != blank %}
+              <h2 class="footer-menu-title subscribe-form-title no-border">{{ section.settings.catalog_title }}</h2>
+            {% endif %}
+            {% if section.settings.catalog_content != blank %}
+              <div class="subscribe-text">{{ section.settings.catalog_content }}</div>
+            {% endif %}
+            </div>
+          </div>
+      </div>
+     
+      <div class="footer__column column-subscribe">
+        <div class="subscribe-row footer__column-row">
+          {% if section.settings.newsletter_title != blank %}
+            <h2 class="footer-menu-title subscribe-form-title no-border">{{ section.settings.newsletter_title }}</h2>
+          {% endif %}
+          {% if section.settings.newsletter_content != blank %}
+            <div class="subscribe-text">{{ section.settings.newsletter_content }}</div>
+          {% endif %}
+          <div class="subscribe-form">
+            <!-- <p class="fpo-placeholder">Enter your email address <span>{% include 'icon-plus-alt' %}</span></p> -->
+            {% include 'form-footer-subscribe' %}
+          </div>
+        </div>
+
+        <div class="social-row footer__column-row">
+          <!-- <h6 class="footer-menu-title social-list-title no-border">CONNECT WITH US</h6> -->
+          {%- assign social_accounts = 'Facebook, Instagram, Pinterest, YouTube' | split: ', ' -%}
+          <ul class="social-list">
+            {% for social in social_accounts %}
+              {%- assign social_handle = social | handleize -%}
+              {% capture social_link %}social_{{ social_handle }}_link{% endcapture %}
+              {% capture social_icon %}icon-{{ social_handle }}{% endcapture %}
+
+              <li>
+                <a href="{{ settings[social_link] }}" title="{{ 'layout.footer.social_platform' | t: name: shop.name, platform: social }}" alt="{{ social_handle }} link">
+                  {% include social_icon %}
+                  <span class="icon-fallback-text">{{ social }}</span>
+                </a>
+              </li>
+            {% endfor %}
+          </ul>
+        </div>
+
+        <div class="contact-row footer__column-row">
+          {% if section.settings.contact_title != blank %}
+            <h2 class="footer-menu-title contact-row-title no-border">{{ section.settings.contact_title }}</h2>
+          {% endif %}
+          {% if section.settings.contact_copy != blank %}
+            <div class="contact-text contact-text--first-row">{{ section.settings.contact_copy }}</div>
+          {% endif %}
+          {% if section.settings.contact_phone != blank %}
+            <p class="contact-text">{{ section.settings.contact_phone }}</p>
+          {% endif %}
+        </div>
+    
+      </div>
+      {% comment %}
+      <div class="return-policy">
+        <p class="return-policy--text">*Disclaimer: Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+      </div>{% endcomment %}
+    </div>
+  </div>
+  <svg class="back-to-top" width="48px" height="48px" viewBox="0 0 48 48">
+      <defs>
+          <filter x="-17.5%" y="-12.5%" width="135.0%" height="135.0%" filterUnits="objectBoundingBox" id="back-to-top-filter">
+              <feOffset dx="0" dy="2" in="SourceAlpha" result="shadowOffsetOuter1"></feOffset>
+              <feGaussianBlur stdDeviation="2" in="shadowOffsetOuter1" result="shadowBlurOuter1"></feGaussianBlur>
+              <feColorMatrix values="0 0 0 0 0   0 0 0 0 0   0 0 0 0 0  0 0 0 0.1 0" type="matrix" in="shadowBlurOuter1"></feColorMatrix>
+          </filter>
+      </defs>
+      <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+          <g transform="translate(-1356.000000, -333.000000)">
+              <g transform="translate(0.000000, 80.000000)">
+                  <g transform="translate(0.000000, 197.000000)">
+                      <g transform="translate(1360.000000, 58.000000)">
+                          <g>
+                              <circle fill="black" fill-opacity="1" filter="url(#back-to-top-filter)" xmlns="http://www.w3.org/2000/svg" cx="20" cy="20" r="20"/>
+                              <circle fill="#FFFFFF" fill-rule="evenodd" xmlns="http://www.w3.org/2000/svg" id="path-1" cx="20" cy="20" r="20"/>
+                          </g>
+                          <g transform="translate(20.000000, 22.000000) rotate(-180.000000) translate(-20.000000, -22.000000) translate(12.000000, 11.500000)" fill-rule="nonzero" stroke="#252525" stroke-width="0.5">
+                              <path d="M0.2,20.7333333 L15.8,20.7333333 C15.9104492,20.7333333 16,20.6437826 16,20.5333333 C16,20.4228841 15.9104492,20.3333333 15.8,20.3333333 L0.2,20.3333333 C0.08955078,20.3333333 0,20.4228841 0,20.5333333 C0,20.6437826 0.08955078,20.7333333 0.2,20.7333333 Z" ></path>
+                              <path d="M7.975,0.333333333 C7.86455078,0.333333333 7.775,0.440267431 7.775,0.572156708 L7.775,15.6618758 L2.09833984,11.3920917 C2.00478516,11.3218907 1.88125,11.355242 1.82246094,11.4668406 C1.76357422,11.5785558 1.79164531,11.7259546 1.8850586,11.7962723 L7.86835938,16.2966002 C7.90097656,16.321089 7.93798828,16.3333333 7.975,16.3333333 C8.01201172,16.3333333 8.04902344,16.321089 8.08164062,16.2966002 L14.0649414,11.7962723 C14.1583547,11.7259546 14.1864258,11.5785558 14.1275391,11.4668406 C14.0688477,11.3553586 13.9452148,11.3222405 13.8516602,11.3920917 L8.175,15.6618758 L8.175,0.572156708 C8.175,0.440267431 8.08544922,0.333333333 7.975,0.333333333 Z" ></path>
+                          </g>
+                      </g>
+                  </g>
+              </g>
+          </g>
+      </g>
+  </svg>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Main Footer"
+    },
+    {
+      "type": "color_scheme",
+      "id": "background_color",
+      "label": "Background Color",
+      "default": "accent-2"
+    },  
+    {
+      "type": "header",
+      "content": "Shop Contact Content"
+    },
+    {
+      "type": "text",
+      "id": "contact_title",
+      "label": "Contact Title"
+    },
+    {
+      "type": "richtext",
+      "id": "contact_copy",
+      "label": "Contact Copy"
+    },
+    {
+      "type": "text",
+      "id": "contact_phone",
+      "label": "Contact Copy 2"
+    },
+    {
+      "type": "header",
+      "content": "Newsletter Content"
+    },
+    {
+      "type": "text",
+      "id": "newsletter_title",
+      "label": "Newsletter Title"
+    },
+    {
+      "type": "richtext",
+      "id": "newsletter_content",
+      "label": "Newsletter Content"
+    }, 
+    {
+      "type": "header",
+      "content": "Catalog Content"
+    },
+    {
+      "type": "text",
+      "id": "catalog_title",
+      "label": "Catalog Title",
+      "default": "Catalog"
+    },
+    {
+      "type": "image_picker",
+      "id": "catalog_image",
+      "label": "Image"
+    },
+    {
+      "type": "richtext",
+      "id": "catalog_content",
+      "label": "Catalog Content",
+      "default": "<p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium</p>"
+    },
+    {
+      
+      "type": "url",
+      "id": "catalog_link",
+      "label": "Catalog Link"
+    },
+    {
+      "type": "header",
+      "content": "Trade Program Content"
+    },
+    {
+      "type": "text",
+      "id": "trade_program_title",
+      "label": "Trade Program Title",
+      "default": "Trade Program"
+    },
+    {
+      "type": "image_picker",
+      "id": "trade_image",
+      "label": "Image"
+    },
+    {
+      "type": "richtext",
+      "id": "trade_program_content",
+      "label": "Trade Program Content",
+      "default": "<p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium</p>"
+    },
+    {
+      "type": "url",
+      "id": "trade_program_link",
+      "label": "Trade Program Link"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "footer_menu",
+      "name": "Footer Menu",
+      "settings": [
+        {
+          "type": "header",
+          "content": "Footer Menus"
+        },
+        {
+          "type": "link_list",
+          "id": "footer_menu",
+          "label": "Footer Menu"
+        },
+        {
+          "type": "text",
+          "id": "menu_title",
+          "label": "Menu Title"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

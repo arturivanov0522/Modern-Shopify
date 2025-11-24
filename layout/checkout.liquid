@@ -1,0 +1,216 @@
+{% include 'shogun-content-handler' %}
+<!DOCTYPE html>
+<html lang="{{ locale }}" dir="{{ direction }}" class="{{ checkout_html_classes }}">
+  <head>
+{% render 'shogun-optimizer' %}
+
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, height=device-height, minimum-scale=1.0, user-scalable=0">
+    <meta name="referrer" content="origin">
+    
+    <title>{{ page_title }}</title>
+    
+    {% liquid 
+      include 'consent-layer'
+      include 'osano'
+      include 'yottaa'
+      # GTM Integration
+      include 'gtm-checkout-head'
+      
+      echo content_for_header
+      
+      include 'css-variables'
+      
+      echo checkout_stylesheets
+      
+      echo 'icomoon-fonts.css' | asset_url | stylesheet_tag
+      echo 'checkout.css' | asset_url | stylesheet_tag
+      echo 'additions.css' | asset_url | stylesheet_tag
+      
+      echo checkout_scripts
+
+      include 'polar-analytics'
+    
+    %}
+
+
+  {% render 'shogun-head' %}
+</head>
+  <body>
+    {{ skip_to_content_link }}
+
+    {% include 'gtm-body' %}{% comment %} GTM Integration {% endcomment %}
+
+    <header class="main__header" role="banner">
+      <div class="main__header-top">
+        <div class="main__header-logo">
+        {{ content_for_logo }}
+        {{ breadcrumb }}
+        </div>
+        <div class="main__header-contact">
+          <div class="checkout-badges">
+            <a class="checkout-badge bbb" alt="Better Business Bureau" rel="nofollow" href="https://www.bbb.org/us/ca/mill-valley/profile/baby-accessories-wholesale/2moderncom-1116-118106/accreditation-information" target="_blank" title="2Modern is a BBB Accredited business, rated A+">
+              <img src="{{ 'bbb.png' | asset_img_url }}" alt="Better Business Bureau A+ Accredited Business" />
+            </a>
+               <a class="checkout-badge trustlink" href="https://secure.trust-guard.com/security/9454" rel="nofollow" target="_blank" onclick="var nonwin=navigator.appName!='Microsoft Internet Explorer'?'yes':'no'; window.open(this.href,'welcome','location='+nonwin+',scrollbars=yes,width=517,height='+screen.availHeight+',menubar=no,toolbar=no'); return false;" oncontextmenu="var d = new Date(); alert('Copying Prohibited by Law - This image and all included logos are copyrighted by trust-guard \251 '+d.getFullYear()+'.'); return false;"><img name="trustseal" alt="Security scanned. Trust Guard. 2modern.com. {{'today' | date: '%Y-%m-%d'}}" style="border: 0;" src="//secure.trust-guard.com/seals/logo/9454-lg.gif" /></a>
+          </div>
+          <p class="checkout-desktop">Have Questions? Call our Product & Design Specialists!</p>
+          <span class="checkout-desktop"><span class="lock-secure-checkout"><svg width="12" height="13" viewBox="0 0 12 13" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M1.1753 5.56575H1.43779L1.44232 3.50762C1.49669 2.5369 1.99537 1.66678 2.76825 1.03684L2.77428 1.03176C3.56176 0.392901 4.63113 0 5.8021 0C6.97532 0 8.04757 0.394278 8.83585 1.03684C9.6231 1.67882 10.1263 2.57004 10.1646 3.56297L10.1668 5.56575H10.4288C10.7525 5.56575 11.0479 5.67772 11.2594 5.85619L11.3161 5.90997C11.495 6.08462 11.6038 6.31081 11.6038 6.55674V11.626C11.6038 11.899 11.471 12.1482 11.2594 12.3266C11.0479 12.505 10.7525 12.617 10.4288 12.617H1.17497C0.851268 12.617 0.555847 12.505 0.344366 12.3266C0.132769 12.1482 0 11.899 0 11.626V6.55674C0 6.28607 0.132175 6.03884 0.344366 5.85853C0.555847 5.67772 0.851268 5.56576 1.17497 5.56576L1.1753 5.56575ZM5.80206 7.36446C6.23627 7.36446 6.58827 7.66133 6.58827 8.02755C6.58827 8.31708 6.36844 8.56304 6.06177 8.65358L6.19511 9.1695L6.58839 10.69H5.01595L5.40923 9.1695L5.54257 8.65358C5.2359 8.56303 5.01607 8.31711 5.01607 8.02755C5.01607 7.66133 5.36807 7.36446 5.80228 7.36446H5.80206ZM2.84699 5.56575H8.75689V3.58165C8.72744 2.91698 8.38762 2.32098 7.86066 1.89111C7.32766 1.45548 6.6015 1.1896 5.80185 1.1896C5.00288 1.1896 4.27708 1.45518 3.74676 1.8878C3.22282 2.31583 2.88448 2.90264 2.84622 3.55731L2.8468 5.56575H2.84699Z" fill="#6D5E68"></path></svg> Secure Checkout</span> <a href="tel:{{ settings.shopinfo_phone }}">{{ settings.shopinfo_phone }}</a></span>
+        </div>
+        
+        <!-- HC Adjusting content heading on checkout page 27 may '22 -->
+        <div class="hc-only-mobile">
+            <p>Have Questions? Call our Product & Design Specialists! <a href="tel:{{ settings.shopinfo_phone }}">{{ settings.shopinfo_phone }}</a></p>
+            <span class="lock-secure-checkout">
+              <svg width="12" height="13" viewBox="0 0 12 13" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M1.1753 5.56575H1.43779L1.44232 3.50762C1.49669 2.5369 1.99537 1.66678 2.76825 1.03684L2.77428 1.03176C3.56176 0.392901 4.63113 0 5.8021 0C6.97532 0 8.04757 0.394278 8.83585 1.03684C9.6231 1.67882 10.1263 2.57004 10.1646 3.56297L10.1668 5.56575H10.4288C10.7525 5.56575 11.0479 5.67772 11.2594 5.85619L11.3161 5.90997C11.495 6.08462 11.6038 6.31081 11.6038 6.55674V11.626C11.6038 11.899 11.471 12.1482 11.2594 12.3266C11.0479 12.505 10.7525 12.617 10.4288 12.617H1.17497C0.851268 12.617 0.555847 12.505 0.344366 12.3266C0.132769 12.1482 0 11.899 0 11.626V6.55674C0 6.28607 0.132175 6.03884 0.344366 5.85853C0.555847 5.67772 0.851268 5.56576 1.17497 5.56576L1.1753 5.56575ZM5.80206 7.36446C6.23627 7.36446 6.58827 7.66133 6.58827 8.02755C6.58827 8.31708 6.36844 8.56304 6.06177 8.65358L6.19511 9.1695L6.58839 10.69H5.01595L5.40923 9.1695L5.54257 8.65358C5.2359 8.56303 5.01607 8.31711 5.01607 8.02755C5.01607 7.66133 5.36807 7.36446 5.80228 7.36446H5.80206ZM2.84699 5.56575H8.75689V3.58165C8.72744 2.91698 8.38762 2.32098 7.86066 1.89111C7.32766 1.45548 6.6015 1.1896 5.80185 1.1896C5.00288 1.1896 4.27708 1.45518 3.74676 1.8878C3.22282 2.31583 2.88448 2.90264 2.84622 3.55731L2.8468 5.56575H2.84699Z" fill="#6D5E68"></path></svg> Secure Checkout
+            </span>
+        </div>
+        
+      </div>
+    </header>
+
+    <div class="content" data-content>
+      {{ order_summary_toggle }}
+      <div class="wrap">
+        <div class="main">
+          {{ breadcrumb }}
+          <!-- HC Adjusting content heading on checkout page 27 may '22 -->
+          <div class="main__header-contact hc-only-desktop">
+            <p>Have Questions? Call our Product & Design Specialists!</p>
+            <a href="tel:{{ settings.shopinfo_phone }}">{{ settings.shopinfo_phone }}</a>
+          </div>
+          {{ alternative_payment_methods }}
+          <main class="main__content" role="main">
+            {{ content_for_layout }}
+          </main>
+          <footer class="main__footer" role="contentinfo">
+            <div class="main__footer-row">
+              <div class="main__footer-links">
+                {{ content_for_footer }}
+              </div>
+              <div class="main__footer-badges">
+                <a class="badge-link bbb" alt="Better Business Bureau" rel="nofollow" href="https://www.bbb.org/us/ca/mill-valley/profile/baby-accessories-wholesale/2moderncom-1116-118106/accreditation-information" target="_blank" title="2Modern is a BBB Accredited business, rated A+">
+                  <img src="{{ 'bbb.png' | asset_img_url: '300x' }}" alt="Better Business Bureau badge" />
+                </a>
+               <a class="checkout-badge trustlink" href="https://secure.trust-guard.com/security/9454" rel="nofollow" target="_blank" onclick="var nonwin=navigator.appName!='Microsoft Internet Explorer'?'yes':'no'; window.open(this.href,'welcome','location='+nonwin+',scrollbars=yes,width=517,height='+screen.availHeight+',menubar=no,toolbar=no'); return false;" oncontextmenu="var d = new Date(); alert('Copying Prohibited by Law - This image and all included logos are copyrighted by trust-guard \251 '+d.getFullYear()+'.'); return false;"><img name="trustseal" alt="Security scanned. Trust Guard. 2modern.com. {{'today' | date: '%Y-%m-%d'}}" style="border: 0;" src="//secure.trust-guard.com/seals/logo/9454-lg.gif" /></a>
+              </div>
+            </div>
+          </footer>
+        </div>
+        <aside class="sidebar" role="complementary">
+          <div class="sidebar__header">
+            {{ content_for_logo }}
+          </div>
+          <div class="sidebar__content">
+            {{ content_for_order_summary }}
+          </div>
+        </aside>
+      </div>
+    </div>
+    
+    {% capture sidebar_footer %}
+      <div class="about-us">
+        <p class="text-with-img">The <img src="{{ '2modern-commitment.png' | asset_img_url: 'master' }}" width="12px" height="11px" align="2Modern Commitment" alt="*" /> 2Modern Commitment</p>
+        <p>Independently curated by design enthusiasts since 2003</p>
+      </div>
+      <div class="return-policy">
+        <p>Authentic Modern Design · 100% Price Match Guarantee · A+ Rated by BBB · Since 2003</p>
+      </div>
+    {% endcapture %}
+    
+    <script id="sidebar-footer" type="text/x-template">
+      {{ sidebar_footer }}
+    </script>
+    <script type="text/javascript">
+      const debounce = function(func, wait) {
+        let timeout;
+        return function(...args) {
+          const context = this;
+          clearTimeout(timeout);
+          timeout = setTimeout(() => func.apply(context, args), wait);
+        };
+      }
+      const viewportWidth = function() {
+        if (window.innerWidth) return window.innerWidth;
+        var
+        doc = document,
+        html = doc && doc.documentElement,
+        body = doc && (doc.body || doc.getElementsByTagName("body")[0]),
+        getWidth = function (elm) {
+          if (!elm) return 0;
+          var setOverflow = function (style, value) {
+            var oldValue = style.overflow;
+            style.overflow = value;
+            return oldValue || "";
+          }, style = elm.style, oldValue = setOverflow(style, "hidden"), width = elm.clientWidth || 0;
+          setOverflow(style, oldValue);
+          return width;
+        };
+        return Math.max(
+          getWidth(html),
+          getWidth(body)
+        );
+      }
+      const renderSidebarFooter = function(){
+        const sidebar_footer = document.querySelector('#sidebar-footer'),
+              main_footer = document.querySelector('.main__footer')
+              order_summary = document.querySelector('#order-summary');
+        let sidebar_footer_el = document.querySelector('.sidebar-footer-content');
+        if ( order_summary && sidebar_footer ) {
+          if (!sidebar_footer_el) {
+            sidebar_footer_el = document.createElement("div");
+            sidebar_footer_el.classList.add('sidebar-footer-content');
+          }
+
+          sidebar_footer_el.innerHTML = sidebar_footer.innerHTML;
+          if (viewportWidth() < 1000 ) {
+            main_footer.insertBefore(sidebar_footer_el, main_footer.querySelector('.main__footer-row'));
+          }else{
+            order_summary.appendChild(sidebar_footer_el);
+          }
+          
+        }
+      }
+      const removeOptionalText = function(){
+        const labels = document.querySelectorAll('.main__content form .field__label');
+        labels.forEach( label => {
+          let text = label.innerHTML;
+          if ( text.indexOf('(optional)') != -1 ){
+            label.innerHTML = text.replace(/[\s]\(optional\)/i, '');
+          }
+        })
+      }
+      const addIconLock = function(){
+        if( !document.querySelector('.section--payment-method .section__text') ){
+          return;
+        }
+        document.querySelector('.section--payment-method .section__text').innerHTML = '<span aria-hiddden="true"><i class="icon-lock-s"  ></i></span>' + document.querySelector('.section--payment-method .section__text').innerHTML;
+      }
+      document.addEventListener('page:load', (e) => {
+        renderSidebarFooter();
+        removeOptionalText();
+        addIconLock();
+      });
+      document.addEventListener('page:change', (e) => {
+        removeOptionalText();
+      });
+      window.addEventListener('resize', debounce(renderSidebarFooter, 300),false);
+
+      (function($) {
+        $(document).on("page:load page:change", function() {
+          $(".product__description__property:contains('VENDOR Promise Date')").each(function(){
+            $(this).addClass('shipping-note');
+              $(this).html($(this).html().split("VENDOR Promise Date:").join(""));
+          });
+        });
+      })(Checkout.$);
+    </script>
+    
+    {% liquid 
+      echo tracking_code
+      include 'checkout-extras'
+    %}
+    {% render 'osano-shopify' %}
+  </body>
+</html>

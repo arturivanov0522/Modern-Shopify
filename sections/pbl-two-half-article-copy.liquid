@@ -1,0 +1,132 @@
+<div class="container">
+  {% if section.settings.title != blank %}
+  <div class="pbl-section__title h3">
+    {{ section.settings.title }}
+  </div>
+  {% endif %}
+  {% if section.settings.text != blank %}
+  <div class="pbl-section__description">
+    {{ section.settings.text }}
+  </div>
+  {% endif %}
+
+  <div class="grid grid-flex pbl-section-articles clearfix">
+  {% for block in section.blocks %}
+    {% assign category = blogs[block.settings.blog] %}
+    {% assign blog_title = category.title %}
+    {% if block.settings.sub-title != blank %}
+      {% assign blog_title = block.settings.sub-title  %}
+    {% endif %}
+
+    {% if block.settings.title != blank and block.settings.image %}
+    <div class="grid__item grid-6 grid-sm-12 pbl-article">
+      <div class="pbl-article__image">
+        <div class="responsive-image__wrapper ">
+          <picture>
+            <source srcset="{{ block.settings.image | image_url: width: 1000, format: 'webp' }}" type="image/webp">
+            <img class="responsive-image__image lazyload"
+              src="{{ block.settings.image | img_url: '580x400', crop: 'center', format: 'pjpg' }}"
+              data-src="{{ block.settings.image | img_url: '870x600' }}"
+              data-aspectratio="1"
+              data-sizes="auto"
+              tabindex="-1"
+              alt="{{ block.settings.sub-title | escape }}"
+            >
+          </picture>
+        </div>
+      </div>
+      <div class="pbl-article__blog"><a href="blogs/{{ category.url }}">{{ blog_title }}</a></div>
+      <div class="pbl-article__title">{{ block.settings.title }}</div>
+      <div class="pbl-article__text">
+        {{ block.settings.description }}
+      </div>
+      <div class="pbl-article__actions">
+        <a class="btn btn--readmore" href="blogs/{{ category.url }}">Read more</a>
+      </div>
+    </div>
+    {% endif %}
+  {% endfor %}
+    {% if section.settings.button_label != '' %}
+    {% assign btn_link = section.settings.button_link %}
+    {% if btn_link == '' %}
+      {% assign btn_link = 'blogs/' | append: category.url %}
+    {% endif %}
+    <div class="grid__item grid-12 pbl-section__actions">
+      <a class="btn btn--primary" href="{{ btn_link }}">{{ section.settings.button_label }}</a>
+    </div>
+    {% endif %}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Page landing two grid",
+  "class": "pbl-section pbl-section--two-half",
+  "max_blocks": 2,
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Design News"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore.</p>"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "More Design News"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "article",
+      "name": "Article",
+      "settings": [
+        {
+          "type": "blog",
+          "id": "blog",
+          "label": "Blog"
+        },
+        {
+          "type": "text",
+          "id": "sub-title",
+          "label": "Blog title"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Article title"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image",
+          "info": "Upload at 580x400"
+        },
+        {
+          "type": "richtext",
+          "id": "description",
+          "label": "Description"
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "Button label",
+          "default": "Read More"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

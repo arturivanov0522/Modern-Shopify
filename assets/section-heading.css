@@ -1,0 +1,29 @@
+.block__heading--wrapper:after {
+    display: none;
+}
+
+.block__heading--wrapper {
+    padding-top: 63px;
+    padding-bottom: 63px;
+}
+
+.block__heading .block__heading--copy{
+    color: inherit;
+    text-align: center;
+    font-family: miller-banner;
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 30px; /* 150% */
+}
+
+@media (min-width: 768px) {
+    .block__heading--wrapper {
+        padding-top: 120px;
+        padding-bottom: 85px;
+    }
+
+    .block__heading .block__heading--copy{
+        font-size: 26px;
+        line-height: 38px; /* 150% */
+    }
+}

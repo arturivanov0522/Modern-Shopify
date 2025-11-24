@@ -1,0 +1,160 @@
+{% assign duo_metafields = product.metafields.duoplane %}
+{% comment %} Check for wallpaper-specific fields and set is_product_wallpaper var if any true {% endcomment %}
+{% if duo_metafields.wallpaper_length
+or duo_metafields.wallpaper_match
+or duo_metafields.wallpaper_repeat
+or duo_metafields.wallpaper_width %}
+    {% assign is_product_wallpaper = true %}
+{% endif %}
+
+<div class="details-content-left">
+    {% assign accordion_image = blank %}
+    {% assign accordion_image_alt = blank %}
+
+    {% if product.images.size > 1 %}
+      {% for image in product.images reversed %}
+        {% if image.src contains 'view-add' %}
+          {% assign spec_image = image  %}
+          {% break %}
+        {% endif %}
+      {% endfor %}
+    
+      {% assign accordion_image1 = spec_image | img_url: '590x590' %}
+      {% assign accordion_small_image = spec_image | img_url: '20x20' %}
+      {% assign accordion_image1_alt = spec_image.alt %}
+
+      {% if accordion_image == blank and accordion_image1 %}
+          {% assign accordion_image = accordion_image1 %}
+          {% if accordion_image1_alt != blank %}
+              {% assign accordion_image_alt = accordion_image1_alt %}
+          {% endif %}
+      {% endif %}
+
+      {% if accordion_image != blank %}
+        {% unless accordion_image contains 'no-image' %}
+            {% if accordion_image_alt == blank %}
+              {% assign accordion_image_alt = product.title %}
+            {% endif %}
+            <div class="details-image">
+              <picture>
+                <source srcset="{{ spec_image | image_url: width: 800, format: 'webp' }}" type="image/webp">
+                <img {%  if accordion_small_image != blank %}src="{{ accordion_small_image }}" data-src="{{ accordion_image }}"{% else %}data-src="{{ accordion_image }}"{% endif %} data-sizes="auto" alt="{{ accordion_image_alt | escape }}" class="lazyload" />
+              </picture>
+            </div>
+        {% endunless %}
+         
+      {% endif %}
+    {% endif %}
+</div>
+
+<div class="details-content">
+
+  <button id="print-specs" onClick="printSpecs();">
+    {% render 'icon-print' %}
+    Print Specs
+  </button>
+
+  {% if product.metafields.global.alpha_specifications != blank%}
+   <strong>{{ product.metafields.global.alpha_specifications }}</strong> 
+  {% elsif is_product_wallpaper %}
+    <ul>
+      <li>Roll Length: {{ duo_metafields.wallpaper_length }} (inches)</li>
+      <li>Roll Width: {{ duo_metafields.wallpaper_width }} (inches)</li>
+      {% if duo_metafields.wallpaper_repeat %}
+          <li>Pattern Repeat: {{ duo_metafields.wallpaper_repeat }}</li>
+      {% endif %}
+      {% if duo_metafields.wallpaper_match %}
+          <li>Pattern Match: {{ duo_metafields.wallpaper_match }}</li>
+      {% endif %}
+    </ul>
+  {% else %}
+    {% assign specifications_list = product.metafields.duoplane.specifications | split: '</ul>' %}
+      
+    {% if product.metafields.duoplane.specifications %}
+      <div class="page-accordion-wrapper">
+        {% for item in specifications_list %}
+          {% assign faq_page = item | split: '</ul>' %}
+          {% if faq_page != blank %}
+              <div class="specifications-list product-mb">
+                <p>
+                  {{ faq_page[0]}}
+                </p>
+                {{ faq_page[1] | append: '</ul>'}}
+              </div>
+          {% endif %}
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endif %}
+  {% if product.metafields.duoplane.material_rich_text != blank %}
+    <div class="product-mb">
+      <strong>Materials</strong>
+      <p>{{ product.metafields.duoplane.material_rich_text }}</p>
+    </div>
+  {% endif %}
+</div>
+
+<div class="details-content-print" style="display: none;">
+  <div class="details-content-left">
+    {% assign accordion_image = blank %}
+      {% assign accordion_image_alt = blank %}
+      {% assign accordion_image1 = product.images.last | img_url: '590x590' %}
+      {% assign accordion_small_image = product.images.last | img_url: '20x20' %}
+      {% assign accordion_image1_alt = product.images.last.alt %}
+      {% if accordion_image == blank and accordion_image1 %}
+          {% assign accordion_image = accordion_image1 %}
+          {% if accordion_image1_alt != blank %}
+              {% assign accordion_image_alt = accordion_image1_alt %}
+          {% endif %}
+      {% endif %}
+      {% if accordion_image != blank %}
+          {% if accordion_image_alt == blank %}
+              {% assign accordion_image_alt = product.title %}
+          {% endif %}
+          <div class="details-image" style="width: 383px;">
+              <img width="100%" src="{{ accordion_image1 }}" data-sizes="auto" alt="{{ accordion_image_alt | escape }}" class="lazyload" />
+          </div>
+      {% endif %}
+  </div>
+  <div class="details-content">
+    {% if product.metafields.global.alpha_specifications != blank%}
+      <strong>{{ product.metafields.global.alpha_specifications }}</strong> 
+
+    {% elsif is_product_wallpaper %}
+      <ul>
+        <li>Roll Length: {{ duo_metafields.wallpaper_length }} (inches)</li>
+        <li>Roll Width: {{ duo_metafields.wallpaper_width }} (inches)</li>
+        {% if duo_metafields.wallpaper_repeat %}
+            <li>Pattern Repeat: {{ duo_metafields.wallpaper_repeat }}</li>
+        {% endif %}
+        {% if duo_metafields.wallpaper_match %}
+            <li>Pattern Match: {{ duo_metafields.wallpaper_match }}</li>
+        {% endif %}
+      </ul>
+    {% else %}
+      {% assign specifications_list = product.metafields.duoplane.specifications | split: '</ul>' %}
+      {% if product.metafields.duoplane.specifications contains '</ul>' %}
+        <div class="page-accordion-wrapper">
+          {% for item in specifications_list %}
+            {% assign faq_page = item | split: '</ul>' %}
+            {% if faq_page != blank %}
+              <div class="specifications-list">
+                <p>
+                  {{ faq_page[0]}}
+                </p>
+                {{ faq_page[1] | append: '</ul>'}}
+              </div>
+            {% endif %}
+            
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endif %}
+    {% if product.metafields.duoplane.material_rich_text != blank %}
+      <div class="product-mb">
+        <strong>Materials</strong>
+        <p>{{ product.metafields.duoplane.material_rich_text }}</p>
+      </div>
+    {% endif %}
+    </div>
+</div>

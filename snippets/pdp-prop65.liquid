@@ -1,0 +1,89 @@
+<!-- {% comment %} 
+Setting the custom variables up for Prop 65 checks.
+{% endcomment %}
+
+{% assign show_prop65_warning = false %}
+{% assign prop65_type_cancer = false %}
+{% assign prop65_type_developmental = false %}
+{% assign prop65_type_no_response = false %}
+{% assign prop65_notice = false %}
+
+{% comment %} 
+Tags Added August 29, 2018 - Prop 65
+Check the product's tags to see if any Prop 65 related tags are present, and assign the prop65_type.
+{% endcomment %}
+
+{% for tag in product.tags %}
+  	{% if tag == "Prop 65 Type: Cancer" %}{% assign prop65_type_cancer = true %}{% endif %}
+  	{% if tag == "Prop 65 Type: Developmental" %}{% assign prop65_type_developmental = true %}{% endif %}
+  	{% if tag == "Prop 65 Type: No Response" %}{% assign prop65_type_no_response = true %}{% endif %}
+{% endfor %}
+
+{% comment %} 
+Check prop65_types from above and set the prop65_notice text accordingly.
+{% endcomment %}
+
+{% if prop65_type_cancer %}
+	{% capture prop65_notice %}Cancer{% endcapture %}
+{% endif %}
+{% if prop65_type_developmental %}
+	{% capture prop65_notice %}Reproductive Harm{% endcapture %}
+{% endif %}
+{% if prop65_type_cancer and prop65_type_developmental %}
+	{% capture prop65_notice %}Cancer and Reproductive Harm{% endcapture %}
+{% endif %}
+
+{% comment %}
+Prop 65 Warning Display
+Controls display of divs according to above checks. 
+{% endcomment %}
+
+{% if prop65_notice %}
+  <tr class="prop65_specs" id="prop65_specs">
+    <th>Proposition 65</th>
+    <td><img src="{%comment %}{{ 'warning.svg' | asset_url }}{% endcomment %}"> <span style="font-weight: 400">WARNING</span> For California Residents &mdash; <a id="prop65help">Proposition 65 ></a>
+      <div id="prop65_moreinfo" style="display:none;">
+        <p>This product may expose you to chemicals which are known to the State of California to cause {{ prop65_notice }}. For more information, visit <a href="https://www.p65warnings.ca.gov" target="_blank">https://www.p65warnings.ca.gov</a></p>
+        <p>Proposition 65 is "The Safe Drinking Water and Toxic Enforcement Act of 1986". California residents are generally familiar with Proposition 65 warnings, as they are in coffee shops, apparel stores, airports, etc. Proposition 65 aims to protect drinking water sources from toxic substances that cause cancer, birth defects, and other reproductive harm.</p>
+        <div id="closeprop65">^ close</div>
+      </div>
+    </td>
+	</tr>
+{% endif %}
+
+
+
+{% comment %}
+<script>
+  $("#prop65help, #closeprop65").live('click',function(){
+    $("#prop65_moreinfo").slideToggle();
+  });
+</script>
+
+<style>
+  .prop65_specs img {
+    width: 18px;
+    height: 18px;
+    float: left;
+    vertical-align: middle;
+    margin-right: 5px;
+  }
+  #prop65help {
+    font-weight: 400;
+    color: #000000;
+    cursor: pointer;
+  }
+  #prop65_moreinfo {
+    padding: 10px;
+  }
+  #prop65_moreinfo a {
+    font-weight: 400;
+  }
+  #closeprop65 {
+    cursor: pointer;
+    font-size: 12px;
+    text-align: right;
+  }
+</style>
+
+{% endcomment %} -->

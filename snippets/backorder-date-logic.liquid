@@ -1,0 +1,16 @@
+{% comment %} Check if the backorder date is a timestamp and fix it {% endcomment %}
+
+{% if backorder_date.size > 6 %}
+
+	{% if backorder_date contains '-' %}
+    	{% assign backorder_date = backorder_date | replace: '-','/' %}
+	{% endif %}
+
+	{% assign check_dates = backorder_date | split: '/' %}
+
+	{% if check_dates[0].size > 2 %}
+		{% capture backorder_date %}{{ backorder_date | date: '%m/%d/%Y' }}{% endcapture %}
+	{% endif %}
+{% else %}
+	{% assign backorder_date = false %}
+{% endif %}

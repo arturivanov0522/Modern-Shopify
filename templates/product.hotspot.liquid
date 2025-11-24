@@ -1,0 +1,131 @@
+{% layout none %}
+<div class="grid grid-flex">
+  <div class="grid__item grid-6 grid-sm-12">
+    <div class="responsive-image__wrapper">
+      <img src="{{ product.featured_image | img_url: '20x' }}" data-src="{{ product.featured_image | img_url: '580x580' }}" data-sizes="auto" alt="{{ product.title | escape }}" class="responsive-image__image lazyload" />
+    </div>
+  </div>
+  <div class="grid__item grid-6 grid-sm-12">
+    
+    {% comment %} Brand Info 
+    NOTE: See if we should 'handleize' brand_url instead of using replace
+    {% endcomment %}
+    {% capture brand %}{{ product.metafields.duoplane.brand | strip }}{% endcapture %}
+    {% capture brand_url %}{{ brand | replace: '+','and' | replace: '.', '-' | replace: ' ','-' | replace:  '&', 'and' | replace: "'", "-" | replace: ':', '-' | downcase | strip }}{% endcapture %}
+    {% comment %} Tag Powered Data {% endcomment %}
+    {% for tag in product.tags %}
+      {% assign t = tag | downcase %}
+      {% comment %} Add "More Options Available" Messaging to PDP {% endcomment %}
+      {% if t == "more options" %}{% assign more_options_available = true %}{% endif %}
+
+      {% comment %} Remove Add to Cart button from Product {% endcomment %}
+      {% if t == "no cart button" %}{% assign remove_addtocart = true %}{% endif %}
+
+      {% comment %} Check if product is a Pre-Order {% endcomment %}
+      {% if t == "pre-order" %}{% assign pre_order = true %}{% endif %}
+
+      {% comment %} Shipping Methods and Freight Fee {% endcomment %}
+      {% if t == "ship: idpr" %}{% assign ship_idpr = true %}{% endif %}
+      {% if t == "ship: comp idpr" %}{% assign ship_comp_idpr = true %}{% endif %}
+      {% if t == "ship: wgd" %}{% assign ship_wgd = true %}{% endif %}
+      {% if t == "ship: comp wgd" %}{% assign ship_comp_wgd = true %}{% endif %}
+      {% if t == "freight fee" %}{% assign freight_fee = true %}{% endif %}
+
+      {% comment %} Product Features {% endcomment %}
+      {% if tag == "Feature: Quick Ship" %}{% assign quickship = true %}{% endif %}
+      {% if tag == "Feature: Eco Friendly" %}{% assign eco_friendly = true %}{% endif %}
+      {% if tag == "Feature: Made in USA" %}{% assign american_made = true %}{% endif %}
+      {% if tag == "Feature: Handmade" %}{% assign handmade = true %}{% endif %}
+      {% if tag == "Feature: Energy Star" %}{% assign energystar = true %}{% endif %}
+      {% if tag == "Feature: UL Listed" %}{% assign ullisted = true %}{% endif %}
+      {% if tag == "Feature: ADA Compliant" %}{% assign ada_compliant = true %}{% endif %}
+      {% if tag contains "Feature:" %}{% assign has_features = true %}{% endif %}
+      {% if tag == "Feature: Natural Flaws" %}{% assign natural_flaws = true %}{% endif %}
+
+      {% comment %} Designates returns not accepted for this product {% endcomment %}
+      {% if tag == "No Returns" %}{% assign non_returnable = true %}{% endif %}
+
+      {% comment %} Determines which banners to show {% endcomment %}
+      {% if tag == "Exclusive" %}{% assign exclusive_product = true %}{% endif %}
+      {% if tag == "Exclusive Sale" %}{% assign exclusive_sale = true %}{% endif %}
+      {% if tag == "On Sale" %}{% assign on_sale = true %}{% endif %}
+      {% if tag == "New" %}{% assign new_product = true %}{% endif %}
+      {% if tag == "Best Seller" %}{% assign best_seller = true %}{% endif %}
+      {% if tag contains "Editor's Pick" %}{% assign editors_pick = true %}{% endif %}
+      {% if t == "bundle and save" %}{% assign bundle_and_save = true %}{% endif %}
+      {% if t == "final sale" %}{% assign final_sale = true %}{% endif %}
+
+      {% comment %} Swatch Request 6/04/19 {% endcomment %}
+      {% if tag == "Swatch Request" %}{% assign swatch_request = true %}{% endif %}
+
+    {% endfor %}
+    {% assign custom_made = false %} {% comment %} custom made / made to order product {% endcomment %}
+    {% if product.metafields.duoplane.custom_made == 'TRUE' or product.description contains 'custom item' or product.metafields.duoplane.highlight_green_rich_text contains 'custom item' or product.description contains 'Custom orders' or product.metafields.duoplane.highlight_green_rich_text contains 'Custom orders' %}
+      {% assign custom_made = true %}
+    {% endif %}
+
+    <div class="pdp-buybox__meta">
+      {% if brand != blank %}
+        <a class="pdp-brand-name" href="/collections/{{ brand_url }}">{{ brand }}</a>
+      {% endif %}
+      {% if exclusive_sale or on_sale or best_seller or eco_friendly or editors_pick or new_product %}
+      <div class="pdp-label">
+        {% if exclusive_sale %}
+          <span class="pdp-label__text pdp-label__text--exclusive-sale">Exclusive Sale</span>
+        {% elsif on_sale %}
+           <span class="pdp-label__text pdp-label__text--on-sale">Sale</span>
+        {% elsif best_seller %}
+          <span class="pdp-label__text pdp-label__text--best-eller">Best Seller</span>
+        {% elsif eco_friendly %}
+          <span class="pdp-label__text pdp-label__text--eco-friendly">Eco-Friendly</span>
+        {% elsif editors_pick %}
+          <span class="pdp-label__text pdp-label__text--editors-pick">Editor's Pick</span>
+        {% elsif new_product %}
+          <span class="pdp-label__text pdp-label__text--new-product">New</span>
+        {% endif %}
+      </div>
+      {% endif %}
+      <h1 class="pdp-title h4">{{ product.title }}</h1>
+      {% if product.metafields.product_data.tagline != blank %}
+      <div class="pdp-tagline">
+        {{ product.metafields.product_data.tagline }}
+      </div>
+      {% endif %}
+
+      {% assign current_variant = product.selected_or_first_available_variant %}
+      {% assign selected_variant = product.selected_variant %}
+      <div class="pdp-price-container">
+        <div class="pdp-price{% if product.price_varies and current_variant.compare_at_price > current_variant.price %} pdp-price--sale{% endif %}" data-price-wrapper>
+          <span data-product-price>
+            {{ current_variant.price | money }}
+          </span>
+
+          {% if product.compare_at_price_max > product.price %}
+            <span class="visually-hidden" data-compare-text>{{ 'products.product.regular_price' | t }}</span>
+            <s data-compare-price>
+              {% if current_variant.compare_at_price > current_variant.price %}
+                {{ current_variant.compare_at_price | money }}
+              {% endif %}
+            </s>
+          {% endif %}
+        </div>
+        {% if bundle_and_save %}
+          <div class="pdp-label">
+             <span class="pdp-label__text pdp-label__text--bundle-save">Bundle and Save!</span>
+          </div>
+        {% elsif final_sale %}
+          <div class="pdp-label">
+            <span class="pdp-label__text pdp-label__text--final-sale">Final Sale</span>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="hp-hotspot__action">
+      <a href="{{ product.url }}" class="btn btn--primary">
+        View This Product
+      </a>
+    </div>
+
+  </div>
+</div>

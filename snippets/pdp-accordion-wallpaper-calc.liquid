@@ -1,0 +1,162 @@
+<script language="JavaScript">
+  
+    var widthin='{{ product.metafields.duoplane.wallpaper_width }}';
+    var lengthin='{{ product.metafields.duoplane.wallpaper_length }}';
+    var patternrepeat='{{ product.metafields.duoplane.wallpaper_repeat }}';
+    var patternmatch='{{ product.metafields.duoplane.wallpaper_match }}';
+  
+  // for (i = 0; i < nvPairs.length; i++)
+  // {
+  //      var nvPair = nvPairs[i].split("=");
+  //      var name = nvPair[0];
+  //      var value = nvPair[1];
+  //    if(name=='width'){
+  //     widthin=value;
+  //    }
+  //    if(name=='length'){
+  //     lengthin=value;
+  //    }
+  // }
+  
+  function tileCalc() {
+    var length  = document.tilecalc.length.value;
+    var width   = document.tilecalc.width.value;
+    var dimUnit = document.tilecalc.dimUnit.value;
+    var areaIn   = document.tilecalc.areaIn.value;
+    var areaUnit = document.tilecalc.areaUnit.value;
+  
+    if ((length && !width) || (width && !length)) {
+      alert("Please enter both a length and a width");
+      return;
+    } else if (!length && !width && !areaIn) {
+      alert("Please enter both a length and a width.");
+      return;
+    } else if (isNaN(length) || isNaN(width) || isNaN(areaIn) ||
+               (length && length <= 0) || (width && width <=0) ||
+               (areaIn && areaIn <= 0)) {
+      alert("Please enter only positive numeric values.");
+      return;
+    }
+  
+    var overage = document.tilecalc.overage.value;
+    var areaOut = 0;
+  
+    if (dimUnit == 'm') {
+      length *= 100;
+      width  *= 100;
+    } else if (dimUnit == 'in') {
+      length *= 2.54;
+      width  *= 2.54;
+    } else if (dimUnit == 'ft') {
+      length = length * 12 * 2.54;
+      width  = width  * 12  *  2.54;
+    } else if (dimUnit == 'yd') {
+      length = length * 3 * 12 * 2.54;
+      width  = width  * 3 * 12 * 2.54; 
+    }
+    areaOut = length * width;
+   
+    if (areaIn > 0) {
+      if      (areaUnit == 'sqm')  {areaOut = areaIn * 10000;}
+      else if (areaUnit == 'sqin') {areaOut = areaIn * 6.45;}
+      else if (areaUnit == 'sqft') {areaOut = areaIn * 6.45 * 144;}
+      else if (areaUnit == 'sqyd') {areaOut = areaIn * 6.45 * 144 * 9;}
+      else                         {areaOut = areaIn;}
+    }
+    
+    var areaEn=Math.round(widthin*lengthin*6.45);  	
+  
+    var tiles = areaOut / areaEn;
+  
+    if ((overage != null) && (overage > 0)) {
+      tiles += tiles * overage;
+    }
+  
+    tiles = Math.round(tiles)+1;
+  
+    // document.tilecalc.tiles.value = tiles;
+  
+    if (patternrepeat > 0) {
+      document.getElementById("calculator_results").innerHTML = "<p class='calculator_results'><strong>You will need approximately " + tiles + " single rolls.</strong> Please note: This applies to the smallest single roll available. The single roll for this wallpaper measures " + lengthin + " x " + widthin + " inches. The pattern match is "+ patternmatch +" and the pattern repeats every "+ patternrepeat +" inches.</p>";
+    } else {
+      document.getElementById("calculator_results").innerHTML = "<p class='calculator_results'><strong>You will need approximately " + tiles + " single rolls.</strong> Please note: This applies to the smallest single roll available. The single roll for this wallpaper measures " + lengthin + " x " + widthin + " inches. The pattern match is "+ patternmatch +".</p>";
+    }
+  }
+  
+  
+  function clearing(e) {
+    document.getElementById('dimUnit').value="ft";
+    document.getElementById('length').value="0";
+    document.getElementById('width').value="0";
+    document.getElementById('areaUnits').value="sqft";
+    document.getElementById('areaIn').value="";
+    document.getElementById('calculator_results').value="";
+  }
+  </script>
+  
+
+{% if product.metafields.duoplane.wallpaper_width != blank and product.metafields.duoplane.wallpaper_length != blank and product.metafields.duoplane.wallpaper_match != blank %}
+  <div class="accordion__panel" id="wallpaper-caculator">
+      <button class="accordion__title accordion__title--pdp-details" >
+        <span class="pdp-details__title">WALLPAPER CALCULATOR </span>
+      </button>
+      <div class="accordion__content">
+          <div class="details-content">
+              <p class="wallpaper-content">Use our wallpaper calculator to determine how many single wallpaper rolls you may need. Calculation is specific to this wallpaper and automatically adds 10% to ensure complete wall coverage.</p>
+              
+              <form name="tilecalc" class="wallpaper__calc-form" method="POST">
+                  <div class="wallpaper__calc">
+                    
+                      <div class="wallpaper__calc-quantity">
+                        <label class="wallpaper__calc-quantity__label" for="width">WIDTH:</label>
+                        <div class="wallpaper__calc-quantity__input-wrapper">
+                          <button class="js--qty-adjuster js--add">{% render 'icon-chevron-up' %}<span class="visually-hidden">Increase desired width by one</span></button>
+                          <input class="styled__input wallpaper__calc-quantity__input js--qty-num" type="text" id="width" name="width" value="0" min="0" oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*?)\..*/g, '$1');">
+                          <button class="js--qty-adjuster js--minus">{% render 'icon-chevron-down' %}<span class="visually-hidden">Decrease desired width by onee</span></button>
+                        </div>
+                      </div>
+
+                      <div class="wallpaper__calc-quantity">
+                        <label class="wallpaper__calc-quantity__label" for="length">LENGTH:</label>
+                        <div class="wallpaper__calc-quantity__input-wrapper">
+                          <button class="js--qty-adjuster js--add">{% render 'icon-chevron-up' %}<span class="visually-hidden">Increase desired length by one</span></button>
+                          <input class="styled__input wallpaper__calc-quantity__input js--qty-num" type="text" id="length" name="length" value="0" min="0" oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*?)\..*/g, '$1');">
+                          <button class="js--qty-adjuster js--minus">{% render 'icon-chevron-down' %}<span class="visually-hidden">Decrease desired width by one</span></button>
+                        </div>
+                      </div>
+
+                      <div class="wallpaper__calc-quantity wallpaper__calc-select">
+                        <label class="wallpaper__calc-quantity__label" for="dimUnit">UNIT OF MEASUREMENT:</label>
+                        <div class="wallpaper__calc-quantity__input-wrapper">
+                          <select class="styled__input wallpaper__calc-quantity__input custom__input--select js--qty-num" name="dimUnit" id="dimUnit">
+                            <option value="in">in</option>
+                            <option value="ft" selected>ft</option>
+                            <option value="yd">yd</option>
+                            <option value="cm">cm</option>
+                            <option value="m">m</option>
+                          </select>
+                        </div>
+                      </div>
+                  </div>
+                  <div style="display: none;">
+                    <input type="text" name="areaIn" id="areaIn" size="4" maxlength="6" aria-label="area In">
+                    <select name="areaUnit" id="areaUnits" aria-label="area Units">
+                      <option value="sqin">sq in</option>
+                      <option value="sqft" selected>sq ft</option>
+                      <option value="sqyd">sq yd</option>
+                      <option value="sqcm">sq cm</option>
+                      <option value="sqm">sq m</option>
+                    </select>
+                  </div>
+                <input type="hidden" name="overage" value=".10">
+                <input name="button" class="btn btn--primary btn--wallpaper-calc" type="button" onclick='tileCalc()' value="Calculate">
+                <input name="button" class="button_reset" type="button" onclick='clearing()' value="Reset">
+              </form>
+              
+              <div id="calculator_results">
+              </div>
+          </div>
+        </div>
+    </div>
+
+{% endif %}

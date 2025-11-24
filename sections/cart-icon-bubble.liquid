@@ -1,0 +1,7 @@
+{% render 'icon-cart' %}
+{%- if cart != empty -%}
+  <div class="cart-count-bubble">
+    <span class="hidden-mobile hidden-tablet">{% unless cart.item_count == 0 %}({{ cart.item_count }}){% endunless %}</span>
+  </div>
+{%- endif -%}
+<span class="visually-hidden">Cart</span>

@@ -1,0 +1,66 @@
+<!-- Preload link in the header -->
+{% case media.media_type %}
+  {% when 'image' %}
+    <picture>
+      <source srcset="{{ media | image_url: width: 280, format: 'webp' }}" type="image/webp">
+      <img 
+        class="hc-thumbnail" 
+        width="80"
+        height="{{ 80 | divided_by: media.preview_image.aspect_ratio | ceil }}"
+        src="{{ media | img_url:'140x140' }}"
+        alt="{% if media.alt != blank %}{{ media.alt | escape }}{% else %}{ product.title }} Additional Image {{ i }}{% endif %}"
+      />
+    </picture>
+    <div class="product-single__media hide" data-media="{{ media.id }}">
+      <img data-lazy="{{ media | img_url: '580x'}}" width="517" height="{{ 517 | divided_by: media.preview_image.aspect_ratio | ceil }}" alt="{{ media.alt | escape }}">
+    </div>
+  {% when 'external_video' %}
+    <!-- HC adding play icon on thumbs images 30 Sep '22 -->
+    <div class="hc-thumbnail-wrapper">
+      <picture>
+        <source srcset="{{ media | image_url: width: 280, format: 'webp' }}" type="image/webp">
+        <source srcset="{{ media | image_url: width: 280 }}" type="image/jpeg">
+        <img 
+          class="hc-thumbnail" 
+          width="80"
+          height="{{ 80 | divided_by: media.preview_image.aspect_ratio | ceil }}"
+          src="{{ media | image_url: width: 140, format: 'webp' }}" 
+          alt="{% if media.alt != blank %}{{ media.alt | escape }}{% else %}{{ product.title }} Additional Image {{ i }}{% endif %}"
+        />
+      </picture>
+      <div class="product-single__media-thumb product-single__media hide" data-media="{{ media.id }}"> 
+        {{ media | external_video_tag }}
+      </div>
+      <div class="hc-overlay">
+        <img src="{{ 'play_button.png' | asset_img_url:'30x' }}">
+      </div>
+    </div>
+  {% when 'video' %}
+    <!-- HC adding play icon on thumbs images 30 Sep '22 -->
+    <div class="hc-thumbnail-wrapper">
+      <picture>
+        <source srcset="{{ media | image_url: width: 160, format: 'webp' }}" type="image/webp">
+        <img 
+          class="hc-thumbnail" 
+          width="80"
+          height="{{ 80 | divided_by: media.preview_image.aspect_ratio | ceil }}"
+          src="{{ media | image_url: width: 160 }}"
+          alt="{% if media.alt != blank %}{{ media.alt | escape }}{% else %}{% if product.title %}{{ product.title }}{% else %}Additional Image {{ i }}{% endif %}{% endif %}"
+        />
+      </picture>
+      <div class="product-single__media hide" data-media="{{ media.id }}">
+        {{ media | video_tag: controls: false,loop:true, muted:true, autoplay:true }}
+      </div>
+      <div class="hc-overlay">
+        <img src="{{ 'play_button.png' | asset_img_url:'30x' }}">
+      </div>
+    </div>
+  {% when 'model' %}
+      <div class="product-single__media" data-media="{{ media.id }}">
+        {{ media | model_viewer_tag }}
+      </div>
+  {% else %}
+    <div class="product-single__media" data-media="{{ media.id }}">
+      {{ media | media_tag }}
+    </div>
+{% endcase %}

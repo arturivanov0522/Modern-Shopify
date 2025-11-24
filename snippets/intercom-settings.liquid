@@ -1,0 +1,16 @@
+<script type="text/javascript" id="">
+	window.intercomSettings={app_id:"ipe6ugp2",custom_launcher_selector:'#tcw_open_messenger, .open-intercom'};
+</script>
+<script type="text/javascript">
+	document.querySelector('#tcw_open_messenger, .open-intercom') ?
+	document.querySelector('#tcw_open_messenger, .open-intercom').addEventListener('click', (e) =>{
+		e.preventDefault();
+		if( document.querySelector('.intercom-lightweight-app-launcher-icon-open') ){
+			document.querySelector('.intercom-lightweight-app-launcher-icon-open').click();
+		}
+		if( document.querySelector('#intercom-container .intercom-launcher-frame') ){
+			var intercom_launcher = document.querySelector('#intercom-container .intercom-launcher-frame').contentWindow.document.querySelector('.intercom-launcher');
+			intercom_launcher.click();
+		}
+  }) : !1;
+</script>

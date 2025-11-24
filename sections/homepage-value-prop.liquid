@@ -1,0 +1,62 @@
+{% if template contains "page.tier1-" %}
+  {% assign tier1 = true %}
+{% endif % %}
+
+<div id="sub_header_value_text" class="gradient color-{{ section.settings.bg_color }}{% if tier1 %} tier1_value-prop{% endif %}">
+  <h2>{{ section.settings.title }}</h2>
+  <ul id="sub_header_value_text_list">
+    {% for block in section.blocks %}
+       <li> {{ block.settings.text }} </li>
+    {% endfor %}
+  </ul>
+</div>
+
+{% if tier1 %}
+  <style>
+  .tier1_value-prop {
+    border-top: solid 1px #EFEFEF;
+    border-bottom: solid 1px #EFEFEF;
+  }
+  </style>
+{% endif %}
+
+{% schema %}
+  {
+    "name": "Homepage Value Prop",
+    "max_blocks": 5,
+    "settings": [
+      {
+        "type": "text",
+        "id": "title",
+        "label": "Heading",
+        "default": "Beautiful Design Curated Daily Since 2003"
+      },
+      {
+        "type": "color_scheme",
+        "id": "bg_color",
+        "label": "Background Color",
+        "default": "accent-1"
+      }
+    ],
+    "blocks": [
+      {
+        "type": "content",
+        "name": "Content",
+        "settings": [
+          {
+            "label": "Text",
+            "id": "text",
+            "type": "text"
+          }
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "name": "Homepage Value Prop",
+        "category": "Home Page"
+      }
+    ],
+    "templates": ["index", "page"]
+  }
+{% endschema %}

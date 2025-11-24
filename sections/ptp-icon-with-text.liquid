@@ -1,0 +1,100 @@
+<div class="container">
+  <div class="grid grid-flex ptp-icons-container">
+  {% for block in section.blocks %}
+    {% case section.blocks.size %}
+      {% when 1 %}
+        {% assign grid_class = 'grid-12 grid-md-6 grid-sm-12' %}
+      {% when 2 %}
+        {% assign grid_class = 'grid-6 grid-md-6 grid-sm-12' %}
+      {% when 3 %}
+        {% assign grid_class = 'grid-4 grid-md-6 grid-sm-12' %}
+      {% when 6 %}
+        {% assign grid_class = 'grid-4 grid-md-6 grid-sm-12' %}
+      {% else %}
+        {% assign grid_class = 'grid-3 grid-md-6 grid-sm-12' %}
+    {% endcase %}
+    <div class="grid__item {{ grid_class }}">
+      <div class="ptp-icon-with-text">
+        {% if block.settings.svg_image != blank or block.settings.image %}
+        <div class="ptp-icon-with-text__image">
+          <div class="responsive-image__wrapper">
+            {% assign image_url = block.settings.image | img_url: '100x100' %}
+            {% assign small_image_url = block.settings.image | img_url: '20x20' %}
+            {% if block.settings.svg_image != blank %}
+              {% assign image_url = block.settings.svg_image %}
+              {% assign small_image_url = image_url %}
+            {% endif %}
+            <img src="{{ small_image_url }}" {% unless block.settings.svg_image != blank %} data-src="{{ image_url }}" data-sizes="auto"{% endunless %} alt="{% if block.settings.title != blank %}{{ block.settings.title }}{% else %}{% endif %}" class="responsive-image__image lazyload" />
+          </div>
+        </div>
+        {% endif %}
+        {% if block.settings.title != blank %}
+          <div class="ptp-icon-with-text__text"><span>{{ block.settings.title }}</span></div>
+        {% endif %}
+      </div>
+    </div>
+  {% endfor %}
+    {% if section.settings.button_label != blank and section.settings.button_link != blank %}
+      <div class="grid__item grid-12 grid-sm-12 ptp-button-wrapper">
+      <a href="{{ section.settings.button_link }}" class="btn btn--primary">
+        {{ section.settings.button_label | escape }}
+      </a>
+      </div>
+    {% endif %}
+  </div>
+</div>
+
+<style>
+.ptp-icon-with-text {
+  margin: 20px;
+}
+</style>
+{% schema %}
+{
+  "name": "Ptp Featured icon & text",
+  "class": "ptp-section ptp-section--icon-with-text",
+  "max_blocks": 6,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Button settings"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Apply Now"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "icon",
+      "name": "Icon",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image",
+          "info": "Upload at 100x100"
+        },
+        {
+          "type": "text",
+          "id": "svg_image",
+          "label": "SVG Icon URL",
+          "info": "Upload your SVG in the admin and copy the hosted URL here"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Text"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

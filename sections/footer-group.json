@@ -1,0 +1,104 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "name": "Footer",
+  "type": "footer",
+  "sections": {
+    "footer-top": {
+      "type": "footer-top",
+      "blocks": {
+        "1": {
+          "type": "column",
+          "settings": {
+            "value_icon": "shopify://shop_images/cash_800c0c5c-a721-44cb-8c87-e44408e89670_40x_png.png",
+            "value_header": "100% PRICE MATCH GUARANTEE",
+            "link": ""
+          }
+        },
+        "12": {
+          "type": "column",
+          "settings": {
+            "value_icon": "shopify://shop_images/refund_9e73b429-e588-48f6-ade0-a1c31b160844_40x_png.png",
+            "value_header": "EASY 30 DAY RETURN POLICY*",
+            "link": ""
+          }
+        },
+        "13": {
+          "type": "column",
+          "settings": {
+            "value_icon": "shopify://shop_images/shipping_40x_png.png",
+            "value_header": "FREE SHIPPING OVER $50*",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "1",
+        "12",
+        "13"
+      ],
+      "settings": {
+        "value_background_color": "scheme-cf8ed504-eeb0-4bab-84f8-f4a813a6393b"
+      }
+    },
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "e86454dd-1667-4506-8146-14490e965547": {
+          "type": "footer_menu",
+          "settings": {
+            "footer_menu": "help-support",
+            "menu_title": "HELP & SUPPORT"
+          }
+        },
+        "fcf794db-8848-47fd-960c-f059e616e3b5": {
+          "type": "footer_menu",
+          "settings": {
+            "footer_menu": "about-2modern",
+            "menu_title": "ABOUT 2MODERN"
+          }
+        }
+      },
+      "block_order": [
+        "e86454dd-1667-4506-8146-14490e965547",
+        "fcf794db-8848-47fd-960c-f059e616e3b5"
+      ],
+      "settings": {
+        "background_color": "scheme-bf79c950-b3ac-4362-933a-ad6c89944a35",
+        "contact_title": "",
+        "contact_copy": "<p>1-888-222-4410 | 6am-4pm PT M-F</p>",
+        "contact_phone": "",
+        "newsletter_title": "GET THE LATEST",
+        "newsletter_content": "<p>Join our list for exclusive access to events.</p>",
+        "catalog_title": "Catalog",
+        "catalog_image": "shopify://shop_images/2024_FW2_Thumbnail_647eaef4-1d13-4953-be82-b8a64c2af2c0.jpg",
+        "catalog_content": "<p>View the <a href=\"/pages/catalog\" title=\"The 2Modern Catalog\">Print Catalog</a> and request to receive our next one.</p>",
+        "catalog_link": "shopify://pages/catalog",
+        "trade_program_title": "TRADE PROGRAM",
+        "trade_image": "shopify://shop_images/trade-image.jpg",
+        "trade_program_content": "<p>Join our <a href=\"/pages/trade-program\" title=\"2Modern Trade Program\">Trade Program</a> for access to trade pricing and benefits.<br/><br/></p>",
+        "trade_program_link": "shopify://pages/trade-program"
+      }
+    },
+    "footer-legal": {
+      "type": "footer-legal",
+      "settings": {
+        "copywrite_text": "© 2003-[now] 2Modern · San Francisco, CA",
+        "copywrite_menu": "footer-copywrite",
+        "background_color": "inverse"
+      }
+    }
+  },
+  "order": [
+    "footer-top",
+    "footer",
+    "footer-legal"
+  ]
+}
