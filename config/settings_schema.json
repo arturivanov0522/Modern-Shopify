@@ -1107,6 +1107,58 @@
     ]
   },
   {
+    "name": "Cross-sell",
+    "settings": [      
+      {
+        "type": "header",
+        "content": "Cross-sell Products"
+      },
+      {
+        "type": "checkbox",
+        "id": "is_cross_sell",
+        "label": "Enable cross-sell products",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "crosssell_heading",
+        "label": "Cross-sell heading",
+        "default": "Complete the Look"
+      },
+      {
+        "type": "select",
+        "id": "layout",
+        "label": "Layout Style",
+        "default": "stacked",
+        "options": [
+          { "value": "single", "label": "Single Product" },
+          { "value": "stacked", "label": "Stacked Products" },
+          { "value": "carousel", "label": "Carousel" }
+        ]
+      },
+      {
+        "type": "select",
+        "id": "cross_sell_def_state",
+        "label": "Default State",
+        "default": "expanded",
+        "options": [
+          { "value": "expanded", "label": "Expanded" },
+          { "value": "collapsed", "label": "Collapsed" }
+        ]
+      },
+      {
+        "type": "range",
+        "id": "cross_sell_item_limit",
+        "label": "Items Limit",
+        "min": 1,
+        "max": 12,
+        "default": 3,
+        "unit": "x",
+        "step": 1
+      }
+    ]
+  },
+  {
     "name": "Schema.org Settings",
     "settings": [
       {

@@ -1,0 +1,299 @@
+{% assign current_variant = product.first_available_variant %}
+{% capture brand %}{{ product.metafields.duoplane.brand | strip }}{% endcapture %}
+{% capture brand_url %}{{ brand | replace: '+','and' | replace: '.', '-' | replace: ' ','-' | replace:  '&', 'and' | replace: "'", "-" | replace: ':', '-' | downcase | strip }}{% endcapture %}
+
+{% comment %} Line Item Properties Setup - matching PDP logic {% endcomment %}
+{% comment %} Check for coupon messaging {% endcomment %}
+{% if product.metafields.duoplane.coupon_message %}
+  {% capture coupon_message %}{{ product.metafields.duoplane.coupon_message }}{% endcapture %}
+{% endif %}
+{% capture private_promo_code %}{{ product.metafields.product_data.private_promo_code }}{% endcapture %}
+
+{% comment %} Set up list of promo codes to send to PO {% endcomment %}
+{% capture promo_codes %}{% unless customer.b2b? %}{{ coupon_message | append: ' ' }}{{ private_promo_code }}{% endunless %}{% endcapture %}
+
+{% comment %} Check for shipping method tags and pre-order {% endcomment %}
+{% for tag in product.tags %}
+  {% assign t = tag | downcase %}
+  {% if t == 'ship: idpr' %}{% assign ship_idpr = true %}{% endif %}
+  {% if t == 'ship: comp idpr' %}{% assign ship_comp_idpr = true %}{% endif %}
+  {% if t == 'ship: wgd' %}{% assign ship_wgd = true %}{% endif %}
+  {% if t == 'ship: comp wgd' %}{% assign ship_comp_wgd = true %}{% endif %}
+  {% if t == 'ship: wgd assembly' %}{% assign ship_wgd_assembly = true %}{% endif %}
+  {% if t == 'freight fee' %}{% assign freight_fee = true %}{% endif %}
+  {% if t == 'pre-order' %}{% assign pre_order = true %}{% endif %}
+{% endfor %}
+
+{% if ship_idpr or ship_comp_idpr or ship_wgd or ship_comp_wgd or ship_wgd_assembly %}
+  {% assign shipping_nonstandard = true %}
+{% endif %}
+
+{% comment %} Set up "2M Internal Tracking" Notes {% endcomment %}
+{% capture tracking_notes %}{% if shipping_nonstandard %}-IDPR {% endif %}{% if freight_fee %}-FF {% endif %}{% if ship_wgd_assembly %}-WGDA {% endif %}{% endcapture %}
+
+{% comment %} Set up vendor notes for current variant {% endcomment %}
+{% if current_variant.available %}
+  {% assign vendor_notes = current_variant.metafields.variant_data.vendor_notes %}
+{% else %}
+  {% assign vendor_notes = '' %}
+{% endif %}
+
+{% comment %} Set up promise date - dynamic based on variant availability {% endcomment %}
+{% if current_variant.available %}
+  {% capture promise_date %}In Stock. Usually ships within 1-2 business days.{% endcapture %}
+{% else %}
+  {% capture promise_date %}Out of Stock. Please check back later.{% endcapture %}
+{% endif %}
+
+<div class="quick-view-product" data-product-id="{{ product.id }}">
+  <div id="quick-view-image" class="mb-4">
+    <div class="responsive-image__wrapper ">
+      {%- assign quick_view_image = product.selected_or_first_available_variant.image -%}
+
+      <picture>
+        <source srcset="{{ quick_view_image | image_url: width: 524, format: 'webp' }}" type="image/webp">
+        <source srcset="{{ quick_view_image | image_url: width: 524, format: 'jpg' }}" type="image/jpeg">
+        <img
+          class="responsive-image__image lazyload"
+          src="{{ quick_view_image | image_url: width: 524, format: 'jpg' }}"
+          data-src="{{ quick_view_image | image_url: width: 524, format: 'webp' }}"
+          data-aspectratio="1"
+          data-sizes="auto"
+          loading="lazy"
+          tabindex="-1"
+          width="410"
+          height="410"
+          alt="{{ product.title | escape }}"
+        >
+      </picture>
+    </div>
+  </div>
+
+  <div class="quick-view__header">
+    {% if brand != blank %}
+      <a class="pdp-brand-name" href="{{ routes.collections_url }}/{{ brand_url }}">{{ brand }}</a>
+    {% endif %}
+
+    <h2 class="quick-view__title">
+      <a href="{{ product.url }}">
+        {{ product.title | escape }}
+      </a>
+    </h2>
+    {% if product.metafields.product_data.tagline != blank %}
+      <div class="pdp-tagline">
+        {{ product.metafields.product_data.tagline }}
+      </div>
+    {% endif %}
+  </div>
+
+  <div class="quick-view__price">
+    {% comment %} Check if variants have different prices {% endcomment %}
+    {% assign min_price = product.price_min %}
+    {% assign max_price = product.price_max %}
+    {% assign has_different_prices = false %}
+    {% if min_price != max_price %}
+      {% assign has_different_prices = true %}
+    {% endif %}
+
+    <span data-qv-product-price>
+      {% if has_different_prices %}
+        From {{ min_price | money }}
+      {% else %}
+        {{ current_variant.price | default: '1999' | money }}
+      {% endif %}
+    </span>
+
+    {% if product.compare_at_price_max > product.price %}
+      <span class="visually-hidden" data-compare-text>{{ 'products.product.regular_price' | t }}</span>
+      <s data-qv-compare-price>
+        {% if current_variant.compare_at_price > current_variant.price %}
+          {{ current_variant.compare_at_price | money }}
+        {% endif %}
+      </s>
+    {% endif %}
+  </div>
+
+  {% if product.has_only_default_variant %}
+    <!-- Simple product -->
+    <form method="post" action="{{ routes.cart_add_url }}" class="recommended-product-form">
+      <input type="hidden" name="id" value="{{ product.variants.first.id }}">
+      <input type="hidden" name="quantity" value="1" min="1" class="border px-2 py-1 w-20">
+
+      {% comment %} Line Item Properties for simple product {% endcomment %}
+      <div id="atc-line-item-props" class="line-item-properties hide">
+        {% if promo_codes != '' and promo_codes != ' ' %}
+          <label for="line-item_vendor-promo-code">VENDOR Promo Code</label>
+          <input id="line-item_vendor-promo-code" name="properties[_VENDOR Promo Code]" value="{{ promo_codes }}">
+        {% endif %}
+        {% if vendor_notes != blank and vendor_notes != '' %}
+          <label for="line-item_vendor-notes">VENDOR Notes</label>
+          <input id="line-item_vendor-notes" name="properties[_VENDOR Notes]" value="{{ vendor_notes }}">
+        {% endif %}
+        <label for="line-item_promise-date">VENDOR Promise Date</label>
+        <input id="line-item_promise-date" name="properties[Shipping Time]" value="{{ promise_date }}">
+        {% if tracking_notes != '' and tracking_notes != ' ' %}
+          <label for="line-item_internal-tracking">2M Internal Tracking</label>
+          <input id="line-item_internal-tracking" name="properties[_2M Internal Tracking]" value="{{ tracking_notes }}">
+        {% endif %}
+        {% if customer.b2b? %}
+          <label for="line-item_order-type">Order Type</label>
+          <input id="line-item_order-type" name="properties[_Order Type]" value="B2B">
+        {% endif %}
+      </div>
+
+      <button type="submit" class="bg-black text-white px-4 py-2 mt-2">Add to Cart</button>
+    </form>
+  {% else %}
+    <!-- Product with multiple variants -->
+    <form id="quick-view-form" method="post" action="{{ routes.cart_add_url }}">
+      <input type="hidden" name="id" value="{{ current_variant.id }}" id="selected-variant-id">
+      <input type="hidden" name="quantity" value="1">
+
+      {% for option in product.options_with_values %}
+        {% assign option_idx = forloop.index0 %}
+        {% assign option_name = option.name | downcase %}
+        {% assign is_color_option = false %}
+        {% if option_name contains 'color'
+          or option_name contains 'colour'
+          or option_name contains 'pattern'
+          or option_name contains 'finish'
+        %}
+          {% assign is_color_option = true %}
+        {% endif %}
+
+        <div class="option-group mb-4">
+          <div class="option-group__header">
+            <p class="option-group__title">
+              <strong>{{ option.name | upcase }}:</strong>
+              <span class="selected-value" data-option="{{ option_idx }}"></span>
+            </p>
+          </div>
+
+          <div class="option-group__values{% if is_color_option %} pdp-option-with-image{% else %} pdp-option-no-image{% endif %}">
+            {% for value in option.values %}
+              {% assign matching_variant = null %}
+              {% for v in product.variants %}
+                {% if v.options[option_idx] == value %}
+                  {% assign matching_variant = v %}
+                  {% break %}
+                {% endif %}
+              {% endfor %}
+
+              {% if matching_variant %}
+                <label
+                  class="variant-label cursor-pointer border p-2 rounded hover:border-black transition-colors"
+                  data-option="{{ option_idx }}"
+                  data-value="{{ value }}"
+                >
+                  <input
+                    type="radio"
+                    name="option-{{ option_idx }}"
+                    value="{{ value }}"
+                    class="hidden"
+                    data-variant-id="{{ matching_variant.id }}"
+                    data-color-option="{{ is_color_option }}"
+                    data-image="{{ matching_variant.featured_image | image_url: '600x' }}"
+                  >
+
+                  {% if is_color_option and matching_variant.featured_image %}
+                    <!-- Color variant with image thumbnail -->
+                    <div class="color-variant-thumbnail">
+                      <div class="responsive-image__wrapper ">
+                        <picture>
+                          <source
+                            srcset="{{ matching_variant.featured_image | image_url: width: 75, format: 'webp' }}"
+                            type="image/webp"
+                          >
+                          <source
+                            srcset="{{ matching_variant.featured_image | image_url: width: 75, format: 'jpg' }}"
+                            type="image/jpeg"
+                          >
+                          <img
+                            class="responsive-image__image lazyload"
+                            src="{{ matching_variant.featured_image | image_url: width: 75, format: 'jpg' }}"
+                            data-src="{{ matching_variant.featured_image | image_url: width: 75, format: 'webp' }}"
+                            data-aspectratio="1"
+                            data-sizes="auto"
+                            loading="lazy"
+                            tabindex="-1"
+                            width="50"
+                            height="50"
+                          >
+                        </picture>
+                      </div>
+                    </div>
+                  {% else %}
+                    <!-- Size or other variant with text -->
+                    <span class="variant-text text-sm font-medium">{{ value }}</span>
+                  {% endif %}
+                </label>
+              {% endif %}
+            {% endfor %}
+          </div>
+        </div>
+      {% endfor %}
+
+      <div id="quick-view-unavailable-msg" class="pdp-unavailable-msg hide">
+        <strong>Selection Not Available.</strong> This option or combination of options is not currently available.
+        Please select another option.
+      </div>
+
+      <div class="quick-view__btns">
+        <button type="submit" class="btn btn--primary" data-quick-add-btn disabled>Make a Selection</button>
+        <a href="{{ product.url }}" class="btn btn--link view-details">View Details</a>
+      </div>
+
+      {% comment %} Line Item Properties - matching PDP logic {% endcomment %}
+      <div id="atc-line-item-props" class="line-item-properties hide">
+        {% if promo_codes != '' and promo_codes != ' ' %}
+          <label for="line-item_vendor-promo-code">VENDOR Promo Code</label>
+          <input id="line-item_vendor-promo-code" name="properties[_VENDOR Promo Code]" value="{{ promo_codes }}">
+        {% endif %}
+        {% if vendor_notes != blank and vendor_notes != '' %}
+          <label for="line-item_vendor-notes">VENDOR Notes</label>
+          <input id="line-item_vendor-notes" name="properties[_VENDOR Notes]" value="{{ vendor_notes }}">
+        {% endif %}
+        <label for="line-item_promise-date">VENDOR Promise Date</label>
+        <input id="line-item_promise-date" name="properties[Shipping Time]" value="{{ promise_date }}">
+        {% if tracking_notes != '' and tracking_notes != ' ' %}
+          <label for="line-item_internal-tracking">2M Internal Tracking</label>
+          <input id="line-item_internal-tracking" name="properties[_2M Internal Tracking]" value="{{ tracking_notes }}">
+        {% endif %}
+        {% if customer.b2b? %}
+          <label for="line-item_order-type">Order Type</label>
+          <input id="line-item_order-type" name="properties[_Order Type]" value="B2B">
+        {% endif %}
+      </div>
+    </form>
+  {% endif %}
+</div>
+
+{% comment %} Variants data for dynamic vendor notes and shipping data {% endcomment %}
+{%- capture variants_data -%}
+{ {%- for variant in product.variants -%}
+  "{{variant.id}}": {
+    "vendor_notes": {{ variant.metafields.variant_data.vendor_notes | json }},
+    "variant_shipping": {
+      "backorder_date": {{ variant.metafields.variant_shipping.backorder_date | json }},
+      "stock_notes": {{ variant.metafields.variant_shipping.stock_notes | json }},
+      "ship_date_begin": {{ variant.metafields.variant_shipping.ship_date_begin | json }},
+      "ship_date_end": {{ variant.metafields.variant_shipping.ship_date_end | json }}
+    },
+    "variant_data": {
+      "in_stock_newyork": {{ variant.metafields.variant_data.in_stock_newyork | json }},
+      "in_stock_florida": {{ variant.metafields.variant_data.in_stock_florida | json }},
+      "in_stock_utah": {{ variant.metafields.variant_data.in_stock_utah | json }}
+    }
+  }{%- unless forloop.last -%},{%- endunless -%}
+{%- endfor -%} }
+{%- endcapture -%}
+<script type="application/json" data-variants-data-json>
+  {{ variants_data }}
+</script>
+<script type="application/json" data-product-tags-json>
+  {{ product.tags | json }}
+</script>
+
+<script id="product-info">
+  {{ product | json }}
+</script>

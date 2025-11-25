@@ -1,0 +1,88 @@
+{% if settings.is_cross_sell %}  
+  {% assign layout = settings.layout %}
+  {% assign cross_sell_product = product.metafields.bundles_data.cross_sell_items.value %}
+
+  {% assign products_count = 0 %}
+  {% for item in cross_sell_product %}
+    {% unless item.tags contains 'No Cart Button' %}
+      {% assign products_count = products_count | plus: 1 %}
+    {% endunless %}
+  {% endfor %}
+
+  {% if products_count > 0 %}
+    <cross-sell-product class="pdp-buybox__cross-sell">
+      {% if settings.crosssell_heading != blank %}
+        <h2 class="pdp-buybox__cross-sell-heading">{{ settings.crosssell_heading }}</h2>
+      {% endif %}
+
+      <div class="pdp-buybox__cross-sell-wrapper {{ layout }}">
+        {% case layout %}
+          {% when 'single' %}
+            {% assign single_product = null %}
+
+            {% for item in group.products.value %}
+              {% if forloop.first %}
+                {% assign single_product = item %}
+              {% endif %}
+            {% endfor %}
+
+            <div class="product-list">
+              {% render 'recommended-product-card', item: single_product %}
+            </div>
+          {% when 'stacked' %}
+            <div class="product-list">
+              {% assign item_count = 0 %}
+              {% for item in cross_sell_product limit: settings.cross_sell_item_limit %}
+                {% if item_count < settings.cross_sell_item_limit %}
+                  {% unless item.tags contains 'No Cart Button' or item.available == false %}
+                    {% render 'recommended-product-card', item: item %}
+                    {% assign item_count = item_count | plus: 1 %}
+                  {% endunless %}
+                {% endif %}
+              {% endfor %}
+            </div>
+          {% when 'carousel' %}
+            <div class="product-list" id="swiper-list">
+              {% assign item_count = 0 %}
+              {% for item in cross_sell_product limit: settings.cross_sell_item_limit %}
+                {% if item_count < settings.cross_sell_item_limit %}
+                  {% unless item.tags contains 'No Cart Button' or item.available == false %}
+                    <div class="product-item">
+                      {% render 'recommended-product-card', item: item %}
+                      {% assign item_count = item_count | plus: 1 %}
+                    </div>
+                  {% endunless %}
+                {% endif %}
+              {% endfor %}
+            </div>
+          {% when 'carousel_grouped' %}
+            {%- comment -%}
+              <div class="product-tabs">
+                {% for group in groups %}
+                  {% assign group_label = group.layout %}
+                  <div class="product-tab__heading{% if forloop.first %} active{% endif %}" data-title="{{ group_label }}">
+                    {{ group_label }}
+                  </div>
+                {% endfor %}
+              </div>
+
+              {% for group in groups %}
+                {% assign group_label = group.layout %}
+                <div class="product-tab__content{% unless forloop.first %} hidden{% endunless %}" data-title="{{ group_label }}">
+                  <div class="product-list" id="swiper-group-list">
+                    {% for item in group.products.value %}
+                      <div class="product-item">
+                        {% render 'recommended-product-card', item: item, layout: 'grouped' %}
+                      </div>
+                    {% endfor %}
+                  </div>
+                </div>
+              {% endfor %}
+            {%- endcomment -%}
+          {% else %}
+
+        {% endcase %}
+      </div>
+    </cross-sell-product>
+  {% endif %}
+{% endif %}

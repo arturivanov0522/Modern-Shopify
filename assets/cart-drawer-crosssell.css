@@ -1,0 +1,325 @@
+.cart-drawer__cross-sell {
+  padding: 2rem !important;  
+  padding-bottom: 0 !important;
+}
+
+.cart-drawer__cross-sell__tab {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-top: 1px solid #D4D4D3;
+  cursor: pointer;
+  user-select: none;
+}
+
+.cart-drawer__cross-sell__tab .heading {
+  font-size: 13px;
+  font-family: Brandon Grotesque;
+  font-weight: 500;
+  line-height: 160%;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.cart-drawer__cross-sell__tab svg {
+  transform: rotateZ(180deg);
+}
+
+.cart-drawer__cross-sell__tab.active svg {
+  transform: rotateZ(0);
+}
+
+.cart-drawer__cross-sell__content {
+  width: 100%;
+  overflow-y: auto;
+  display: none;
+  transition: all 0.25s ease;
+  padding-bottom: 3rem;
+  max-height: 250px;
+}
+
+.cart-drawer__cross-sell__content.active {
+  display: block;
+}
+
+.cart-drawer__cross-sell__content::-webkit-scrollbar {
+  width: 3px;
+}
+
+.cart-drawer__cross-sell__content::-webkit-scrollbar-thumb {
+  background-color: rgba(var(--color-foreground), 0.7);
+  border-radius: 100px;
+}
+
+.cart-drawer__cross-sell__content::-webkit-scrollbar-track-piece {
+  margin-top: 31px;
+}
+
+.pdp-buybox__cross-sell .product-item__vendor {
+  font-family: Brandon Grotesque, sans-serif;
+  font-size: 10px;
+  line-height: 1.6;
+  letter-spacing: 0.15em;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+  color: #252525;  
+}
+
+
+/* Recommended products */
+.pdp-buybox__cross-sell {
+  margin-top: 24px;
+  padding: 12px 0;
+}
+
+.pdp-buybox__cross-sell-heading {
+  margin: 0;
+  font-family: Brandon Grotesque, sans-serif;
+  font-size: 14px;
+  line-height: 160%;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #252525;
+  font-weight: 600;
+}
+
+.pdp-buybox__cross-sell-wrapper.carousel_grouped {
+  background-color: transparent;
+}
+
+.pdp-buybox__cross-sell-wrapper .product-list {
+  display: inline-block;
+  width: 100%; 
+}
+
+.pdp-buybox__cross-sell-wrapper.stacked {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 12px;
+}
+
+.pdp-buybox__cross-sell .product-list .product-item {
+  background-color: #fff;
+  display: flex;
+  flex-direction: row;
+  gap: 18px;
+  padding: 24px 0;
+  position: relative;
+  border-bottom: 1px solid #ECEDED;
+}
+
+.pdp-buybox__cross-sell-wrapper.carousel_grouped .product-list .product-item {
+  padding: 0;
+}
+
+.pdp-buybox__cross-sell-wrapper.stacked .product-list .product-item:last-of-type {
+  margin-bottom: 0;
+}
+
+.pdp-buybox__cross-sell .product-list .product-item .responsive-image__wrapper {
+  width: 100px;
+  height: 100px;
+  min-width: 100px;
+  margin: 0;
+}
+
+.pdp-buybox__cross-sell .product-list .product-item .product-item__title {
+  font-family: miller-banner;
+  font-size: 20px;
+  line-height: 1;
+  letter-spacing: 0;
+  font-weight: 400;
+  margin-bottom: 12px;
+  text-decoration: none;
+}
+
+.pdp-buybox__cross-sell .product-list .product-item .product-item__title a {
+  color: #252525;
+  text-decoration: none;
+}
+
+.pdp-buybox__cross-sell .product-list .product-item .product-item__title a:hover {
+  color: #368090;
+  text-decoration: underline;
+}
+
+.pdp-buybox__cross-sell .product-list .product-item .product-item__price {
+  font-family: Brandon Grotesque, sans-serif;
+  font-size: 14px;
+  line-height: 100%;
+  letter-spacing: 0.15em;
+  font-weight: 700;  
+}
+
+@media screen and (max-width: 749px) {
+  .pdp-buybox__cross-sell .product-list .product-item .product-item__price [data-compare-price] {
+    display: block;
+  }
+}
+
+.pdp-buybox__cross-sell .product-list .product-item .product-item__price i {
+  font-size: 16px;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.75;
+}
+
+.pdp-buybox__cross-sell .product-list .product-item button {
+  position: absolute;
+  bottom: 24px;
+  right: 0;
+  text-transform: uppercase;  
+  cursor: pointer;
+  background: transparent;
+  color: #252525;
+  font-family: Brandon Grotesque, sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.13em;
+  width: 109px;
+  height: 32px;
+  font-weight: 500;
+  border: 1px solid #6D5E68;
+}
+
+@media screen and (min-width: 750px) {
+  .pdp-buybox__cross-sell .product-list .product-item button {
+    right: 12px;
+  }
+}
+
+.pdp-buybox__cross-sell .product-list .product-item button:hover {
+  background-color: #6d5e68;
+  color: #fff;
+  border-color: #6d5e68;
+}
+
+.pdp-buybox__cross-sell .product-list#swiper-list,
+.pdp-buybox__cross-sell .product-list#swiper-group-list {
+  overflow: hidden;
+  padding: 12px;
+  display: block;
+}
+
+.pdp-buybox__cross-sell .product-list#swiper-list .product-item,
+.pdp-buybox__cross-sell .product-list#swiper-group-list .product-item {
+  margin: 0;
+  width: 100%;
+}
+
+.pdp-buybox__cross-sell-wrapper #swiper-list .slick-prev,
+.pdp-buybox__cross-sell-wrapper #swiper-list .slick-next,
+.pdp-buybox__cross-sell-wrapper #swiper-group-list .slick-prev,
+.pdp-buybox__cross-sell-wrapper #swiper-group-list .slick-next {
+  z-index: 1;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  font-size: 20px;
+  color: #252525;
+  cursor: pointer;
+}
+
+.pdp-buybox__cross-sell-wrapper #swiper-list .slick-prev,
+.pdp-buybox__cross-sell-wrapper #swiper-group-list .slick-prev {
+  left: -30px;
+}
+
+.pdp-buybox__cross-sell-wrapper #swiper-list .slick-next,
+.pdp-buybox__cross-sell-wrapper #swiper-group-list .slick-next {
+  right: -30px;
+}
+
+.pdp-buybox__cross-sell-wrapper.carousel_grouped {
+  position: relative;
+}
+
+.pdp-buybox__cross-sell-wrapper.carousel_grouped .product-tabs {
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+  border-bottom: 1px solid #ececec;
+  margin-bottom: 16px;
+  margin-top: 8px;
+}
+
+.pdp-buybox__cross-sell-wrapper.carousel_grouped .product-tabs .product-tab__heading {
+  font-family: Brandon Grotesque, sans-serif;
+  font-size: 10px;
+  text-transform: uppercase;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  color: #252525;
+  padding-bottom: 10px;
+  border-bottom: 1px solid transparent;
+  cursor: pointer;
+  user-select: none;
+  outline: none;
+}
+
+.pdp-buybox__cross-sell-wrapper.carousel_grouped .product-tabs .product-tab__heading.active {
+  border-color: #252525;
+}
+
+.pdp-buybox__cross-sell-wrapper.carousel_grouped .product-tab__content {
+  display: block;
+}
+
+.pdp-buybox__cross-sell-wrapper.carousel_grouped .product-tab__content.hidden {
+  display: none;
+}
+
+.pdp-buybox__cross-sell-wrapper.carousel_grouped .product-list .product-item .responsive-image__wrapper {
+  width: 100%;
+  height: 100%;
+}
+
+.pdp-buybox__cross-sell-wrapper.carousel_grouped .product-list .product-item .product-item__title {
+  font-size: 12px;
+}
+
+.pdp-buybox__cross-sell-wrapper.carousel_grouped .product-list .product-item .product-item__price {
+  font-size: 9px;
+  letter-spacing: 0.05em;
+}
+
+.pdp-buybox__cross-sell-wrapper.carousel_grouped .product-list .product-item button {
+  font-size: 9px;
+  width: auto;
+}
+
+.pdp-buybox__cross-sell-wrapper.carousel_grouped #swiper-group-list {
+  background-color: #f6f6f6;
+}
+
+.pdp-buybox__cross-sell-wrapper.carousel_grouped .product-list .swiper-slide  {
+  height: auto;
+}
+
+.pdp-buybox__cross-sell-wrapper.carousel_grouped .product-list .product-item {
+  flex-direction: column;
+  height: 100%;
+  justify-content: space-between;
+}
+
+.pdp-buybox__cross-sell-wrapper.carousel_grouped .product-list .product-item .product-item__content {
+  padding: 8px;
+}
+.pdp-buybox__cross-sell-wrapper.carousel_grouped .product-list .product-item button {
+  position: relative;
+  top: 0;
+  left: 0;
+}
+
+.recommended-product-content {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+/* Recommended products */

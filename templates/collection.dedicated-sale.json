@@ -1,1 +1,42 @@
-{"sections":{"shogun-helper":{"type":"shogun-helper","settings":{}},"shogun-above":{"type":"shogun-above","settings":{}},"main-collection":{"type":"main-collection","settings":{"show_promotion_bar":true}},"shogun-below":{"type":"shogun-below","settings":{}},"shogun-optimizer":{"type":"shogun-optimizer","settings":{}}},"order":["shogun-helper","shogun-above","main-collection","shogun-below","shogun-optimizer"]}
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "shogun-helper": {
+      "type": "shogun-helper",
+      "settings": {}
+    },
+    "shogun-above": {
+      "type": "shogun-above",
+      "settings": {}
+    },
+    "main-collection": {
+      "type": "main-collection",
+      "settings": {
+        "show_promotion_bar": true
+      }
+    },
+    "shogun-below": {
+      "type": "shogun-below",
+      "settings": {}
+    },
+    "shogun-optimizer": {
+      "type": "shogun-optimizer",
+      "settings": {}
+    }
+  },
+  "order": [
+    "shogun-helper",
+    "shogun-above",
+    "main-collection",
+    "shogun-below",
+    "shogun-optimizer"
+  ]
+}

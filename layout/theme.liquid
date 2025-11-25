@@ -75,6 +75,8 @@
     endif
     
     include 'screen-reader-styles'
+    include 'polar-analytics'
+
   %}
 
 <style>
@@ -337,5 +339,10 @@
     include 'tab-indexing'
   %}
   {% render 'osano-shopify' %}
+
+  {{ 'quick-view-modal.css' | asset_url | stylesheet_tag }}
+  
+  {% render 'quick-view-modal' %}
+  <script src="{{ 'recommended.js' | asset_url }}" defer></script>
 </body>
 </html>

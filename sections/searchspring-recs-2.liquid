@@ -12,6 +12,29 @@
   </div>
 {%- endif -%}
 
+{% style %}
+@media only screen and (min-width: 1221px) {
+  .new-rec-style .ss__recommendation--carousel {
+    display: inherit;
+  }
+  .new-rec-style .ss__recommendation.ss__results {
+    max-width: 100%;
+  }
+  .new-rec-style div .ss__recommendation__header {
+    max-width: 100%;
+    padding-top: 0;
+  }
+}
+@media only screen and (min-width: 768px) {
+  .new-rec-style div .ss__theme.ss__recommendation--carousel.ss__recommendation--border {
+    margin-top: 50px;
+  }
+  .new-rec-style .ss__theme.ss__recommendation--carousel .ss__recommendation__header {
+    text-align: center;
+  }
+}
+{% endstyle %}
+
 {% schema %}
 {
   "name": "Recommendation Module",

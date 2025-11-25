@@ -11,7 +11,8 @@
   "sections": {
     "main-page-digital-marketing": {
       "type": "main-page-digital-marketing",
-      "settings": {}
+      "settings": {
+      }
     },
     "section_bg_img_with_text_HptPGq": {
       "type": "section-bg-img-with-text",
@@ -21,7 +22,7 @@
           "disabled": true,
           "settings": {
             "bg_color": "background-2",
-            "image": "shopify://shop_images/Hero_253c24a2-ee2b-41c9-a5c4-b9ecf7de6903.jpg",
+            "image": "shopify:\/\/shop_images\/Hero_253c24a2-ee2b-41c9-a5c4-b9ecf7de6903.jpg",
             "align_layout_text": "left",
             "align_text": "center",
             "max_width": "500px",
@@ -33,7 +34,7 @@
             "opacity": 100,
             "title": "Headline",
             "subtitle": "Lorem ipsum",
-            "text": "<p>Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua magna aliqua</p>",
+            "text": "<p>Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua magna aliqua<\/p>",
             "margins_header_desktop": "0px 10px 10px 10px",
             "heading_font_size": "66",
             "margins_sub_header_desktop": "30px 10px 10px 10px",
@@ -47,7 +48,7 @@
             "margins_content_mobile": "10px 10px 10px 10px",
             "content_font_size_mobile": "12",
             "button_label": "shop digital catalog",
-            "button_link": "shopify://pages/catalog",
+            "button_link": "shopify:\/\/pages\/catalog",
             "button_style": "solid",
             "button_paddings": "10px 10px 10px 10px",
             "button_margins": "10px 10px 30px 10px",
@@ -61,7 +62,7 @@
           "type": "text-with-image",
           "settings": {
             "bg_color": "background-1",
-            "image": "shopify://shop_images/Hero_253c24a2-ee2b-41c9-a5c4-b9ecf7de6903.jpg",
+            "image": "shopify:\/\/shop_images\/Hero_253c24a2-ee2b-41c9-a5c4-b9ecf7de6903.jpg",
             "align_layout_text": "left",
             "align_text": "center",
             "max_width": "600px",
@@ -120,7 +121,7 @@
           "type": "text-with-image",
           "settings": {
             "bg_color": "background-1",
-            "image": "shopify://shop_images/Hero_253c24a2-ee2b-41c9-a5c4-b9ecf7de6903.jpg",
+            "image": "shopify:\/\/shop_images\/Hero_253c24a2-ee2b-41c9-a5c4-b9ecf7de6903.jpg",
             "align_layout_text": "center",
             "align_text": "center",
             "max_width": "600px",
@@ -132,7 +133,7 @@
             "opacity": 96,
             "title": "Nature Inspired",
             "subtitle": "",
-            "text": "<p>Just In! Discover our spring catalog brimming with nature-inspired beauty and personality-driven design.</p>",
+            "text": "<p>Just In! Discover our spring catalog brimming with nature-inspired beauty and personality-driven design.<\/p>",
             "margins_header_desktop": "30px 10px 0px 10px",
             "heading_font_size": "66",
             "margins_sub_header_desktop": "10px 10px 10px 10px",
@@ -146,7 +147,7 @@
             "margins_content_mobile": "10px 10px 10px 10px",
             "content_font_size_mobile": "13",
             "button_label": "Shop the catalog",
-            "button_link": "shopify://pages/catalog-february-2024",
+            "button_link": "shopify:\/\/pages\/catalog-february-2024",
             "button_style": "solid",
             "button_paddings": "10px 10px 10px 10px",
             "button_margins": "10px 10px 40px 10px",
@@ -183,17 +184,17 @@
         "text_KaHAbW": {
           "type": "text",
           "settings": {
-            "text": "<p>This season, 2Modern is devoted to nature-inspired beauty and personality-driven design. Our forever styles invite color, texture and areas of intrigue into your home, as you make it your own. We travel the globe to gather remarkable pieces, each chosen to resonate with your good taste in mind. Discover the best of modern here.</p>"
+            "text": "<p>This season, 2Modern is devoted to nature-inspired beauty and personality-driven design. Our forever styles invite color, texture and areas of intrigue into your home, as you make it your own. We travel the globe to gather remarkable pieces, each chosen to resonate with your good taste in mind. Discover the best of modern here.<\/p>"
           }
         },
         "button_ahqEbp": {
           "type": "button",
           "settings": {
             "button_label": "digital catalog",
-            "button_link": "shopify://pages/catalog-february-2024",
+            "button_link": "shopify:\/\/pages\/catalog-february-2024",
             "button_style_secondary": false,
             "button_label_2": "",
-            "button_link_2": "shopify://pages/catalog-february-2024",
+            "button_link_2": "shopify:\/\/pages\/catalog-february-2024",
             "button_style_secondary_2": false
           }
         }
@@ -221,7 +222,7 @@
           "settings": {
             "heading": "nature-inspired",
             "sub_heading": "Fresh designs that reference flora & fauna",
-            "link": "shopify://collections/nature-inspired-decor"
+            "link": "shopify:\/\/collections\/nature-inspired-decor"
           }
         },
         "cta_ikiwk8": {
@@ -229,7 +230,7 @@
           "settings": {
             "heading": "tailored eclectic",
             "sub_heading": "Chic looks with personality-driven design",
-            "link": "shopify://collections/tailored-eclectic-design"
+            "link": "shopify:\/\/collections\/tailored-eclectic-design"
           }
         },
         "cta_dTD3da": {
@@ -237,7 +238,7 @@
           "settings": {
             "heading": "Cool Metallics",
             "sub_heading": "Shop chrome & cool metals on the rise",
-            "link": "shopify://collections/cool-metallic-decor"
+            "link": "shopify:\/\/collections\/cool-metallic-decor"
           }
         }
       },
@@ -257,7 +258,7 @@
           "type": "text-with-image",
           "settings": {
             "bg_color": "background-1",
-            "image": "shopify://shop_images/mashup2.jpg",
+            "image": "shopify:\/\/shop_images\/mashup2.jpg",
             "align_layout_text": "center",
             "align_text": "center",
             "max_width": "500px",
@@ -269,7 +270,7 @@
             "opacity": 96,
             "title": "New + Now",
             "subtitle": "",
-            "text": "<p>Stay ahead of the design curve with the latest personality-driven styles to enliven your space.</p>",
+            "text": "<p>Stay ahead of the design curve with the latest personality-driven styles to enliven your space.<\/p>",
             "margins_header_desktop": "",
             "heading_font_size": "50",
             "margins_sub_header_desktop": "",
@@ -283,7 +284,7 @@
             "margins_content_mobile": "10px 4px 10px 4px",
             "content_font_size_mobile": "13",
             "button_label": "shop new & now",
-            "button_link": "shopify://collections/new",
+            "button_link": "shopify:\/\/collections\/new",
             "button_style": "solid",
             "button_paddings": "10px 24px 10px 24px",
             "button_margins": "12px 10px 30px 10px",
@@ -317,35 +318,35 @@
         "row_WKDhAW": {
           "type": "row",
           "settings": {
-            "image": "shopify://shop_images/Curve-appeal2_9fb41384-fcc2-41ba-9390-33ef925db676.jpg",
+            "image": "shopify:\/\/shop_images\/Curve-appeal2_9fb41384-fcc2-41ba-9390-33ef925db676.jpg",
             "caption": "",
             "heading": "Curve Appeal",
-            "text": "<p>Alluring shapes and statement-making contours are a fresh update for modern lounging.</p>",
+            "text": "<p>Alluring shapes and statement-making contours are a fresh update for modern lounging.<\/p>",
             "button_label": "shop living room",
-            "button_link": "shopify://collections/living-room-furniture"
+            "button_link": "shopify:\/\/collections\/living-room-furniture"
           }
         },
         "row_Cy8pwy": {
           "type": "row",
           "settings": {
-            "image": "shopify://shop_images/table-manners.jpg",
+            "image": "shopify:\/\/shop_images\/table-manners.jpg",
             "caption": "",
             "heading": "Table Manners",
-            "text": "<p>Gather family and friends around a beautifully inspired space warmed by natural wood.</p>",
+            "text": "<p>Gather family and friends around a beautifully inspired space warmed by natural wood.<\/p>",
             "button_label": "view dining tables",
-            "button_link": "shopify://collections/dining-tables"
+            "button_link": "shopify:\/\/collections\/dining-tables"
           }
         },
         "row_YJepTp": {
           "type": "row",
           "disabled": true,
           "settings": {
-            "image": "shopify://shop_images/portable.jpg",
+            "image": "shopify:\/\/shop_images\/portable.jpg",
             "caption": "",
             "heading": "Glow on the Go",
-            "text": "<p>Made to move, portable lamps light your way with no strings attached.</p>",
+            "text": "<p>Made to move, portable lamps light your way with no strings attached.<\/p>",
             "button_label": "shop portable lamps",
-            "button_link": "shopify://collections/portable-lamps-and-lanterns"
+            "button_link": "shopify:\/\/collections\/portable-lamps-and-lanterns"
           }
         }
       },
@@ -354,7 +355,9 @@
         "row_Cy8pwy",
         "row_YJepTp"
       ],
-      "custom_css": [],
+      "custom_css": [
+
+      ],
       "settings": {
         "image_height": "medium",
         "desktop_image_width": "medium",
@@ -377,23 +380,23 @@
         "row_VzKBVJ": {
           "type": "row",
           "settings": {
-            "image": "shopify://shop_images/portable.jpg",
+            "image": "shopify:\/\/shop_images\/portable.jpg",
             "caption": "",
-            "heading": "Glow <em>on the</em> Go",
-            "text": "<p>Made to move, chic portable lamps light your way with no strings attached.</p>",
+            "heading": "Glow <em>on the<\/em> Go",
+            "text": "<p>Made to move, chic portable lamps light your way with no strings attached.<\/p>",
             "button_label": "shop portable lamps",
-            "button_link": "shopify://collections/portable-lamps-and-lanterns"
+            "button_link": "shopify:\/\/collections\/portable-lamps-and-lanterns"
           }
         },
         "row_HR3EQU": {
           "type": "row",
           "settings": {
-            "image": "shopify://shop_images/lights.jpg",
+            "image": "shopify:\/\/shop_images\/lights.jpg",
             "caption": "",
             "heading": "Switch It Up",
-            "text": "<p>Dining pendants can make a striking statement, setting the mood with sky-high style. </p>",
+            "text": "<p>Dining pendants can make a striking statement, setting the mood with sky-high style. <\/p>",
             "button_label": "View Pendant Lights",
-            "button_link": "shopify://collections/pendants"
+            "button_link": "shopify:\/\/collections\/pendants"
           }
         }
       },
