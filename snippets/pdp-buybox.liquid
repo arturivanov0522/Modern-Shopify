@@ -1099,6 +1099,8 @@ NOTE: See if we should 'handleize' brand_url instead of using replace
   {% endunless %}
 {% endunless %} 
 
+{% render 'pdp-cross-sell', product: product %}
+
 <style>
 .pdp-option-selectors label {
   position: relative;

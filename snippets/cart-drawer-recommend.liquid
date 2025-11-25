@@ -1,0 +1,142 @@
+{{ 'cart-drawer-crosssell.css' | asset_url | stylesheet_tag }}
+{% if settings.is_cross_sell %}
+  {% assign layout = settings.layout %}
+  {% assign cross_sell_products = product.metafields.custom.related_products.value %}
+
+  {% assign product_count = 0 %}
+  {% for item in cart.items %}
+    {% assign product_count = product_count | plus: 1 %}
+  {% endfor %}
+
+  {% if product_count > 0 %}
+    <div class="pdp-buybox__cross-sell cart-drawer__cross-sell">
+      <div
+        class="cart-drawer__cross-sell__tab {% if settings.cross_sell_def_state == 'expanded' %}active{% endif %}"
+        data-title="{{ settings.crosssell_heading }}"
+      >
+        {% if settings.crosssell_heading != blank %}
+          <h3 class="heading">{{ settings.crosssell_heading }}</h3>
+        {% endif %}
+
+        <svg width="14" height="7" viewBox="0 0 14 7" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M13.4375 0.657878L7.4375 5.99121L1.4375 0.657879" stroke="#252525" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <div
+        class="cart-drawer__cross-sell__content {% if settings.cross_sell_def_state == 'expanded' %}active{% endif %}"
+        data-title="{{ settings.crosssell_heading }}"
+      >
+        {% assign first_item = cart.items[1] %}
+        {% assign last_item = cart.items.last %}
+        {% assign cross_sell_product = first_item.product.metafields.bundles_data.cross_sell_items.value %}
+        {% assign item_count = 0 %}
+        {% assign first_handles = '' %}
+        {% assign last_handles = '' %}
+        {% assign all_handles = '' %}
+        {% for cItem in cross_sell_product %}
+          {% if item_count < 3 %}
+            {% unless cItem.tags contains 'No Cart Button' or cItem.available == false %}
+              {% assign isExist = false %}
+              {% for replaceItem in cart.items %}
+                {% if cItem.id == replaceItem.product.id %}
+                  {% assign isExist = true %}
+                {% endif %}
+              {% endfor %}
+
+              {% unless isExist %}
+                {% assign first_handles = first_handles | append: cItem.handle | append: ',' %}
+                {% assign item_count = item_count | plus: 1 %}
+              {% endunless %}
+            {% endunless %}
+          {% endif %}
+        {% endfor %}
+        {% assign item_count = 0 %}
+        {% assign cross_sell_product = last_item.product.metafields.bundles_data.cross_sell_items.value %}
+        {% for cItem in cross_sell_product %}
+          {% if item_count < 3 %}
+            {% unless cItem.tags contains 'No Cart Button' or cItem.available == false %}
+              {% assign isExist = false %}
+              {% for replaceItem in cart.items %}
+                {% if cItem.id == replaceItem.product.id or first_handles contains replaceItem.product.handle %}
+                  {% assign isExist = true %}
+                {% endif %}
+              {% endfor %}
+
+              {% unless isExist %}
+                {% assign last_handles = last_handles | append: cItem.handle | append: ',' %}
+                {% assign item_count = item_count | plus: 1 %}
+              {% endunless %}
+            {% endunless %}
+          {% endif %}
+        {% endfor %}
+        {% for item in cart.items %}
+          {% unless forloop.index == 2 or forloop.last %}
+            {% assign cross_sell_product = item.product.metafields.bundles_data.cross_sell_items.value %}
+            {% for cItem in cross_sell_product %}
+              {% unless cItem.tags contains 'No Cart Button' or cItem.available == false %}
+                {% assign isExist = false %}
+                {% for replaceItem in cart.items %}
+                  {% if cItem.id == replaceItem.product.id
+                    or first_handles contains replaceItem.product.handle
+                    or last_handles contains replaceItem.product.handle
+                    or all_handles contains replaceItem.product.handle
+                  %}
+                    {% assign isExist = true %}
+                  {% endif %}
+                {% endfor %}
+
+                {% unless isExist %}
+                  {% assign all_handles = all_handles | append: cItem.handle | append: ',' %}
+                  {% assign item_count = item_count | plus: 1 %}
+                {% endunless %}
+              {% endunless %}
+            {% endfor %}
+          {% endunless %}
+        {% endfor %}
+
+        {% assign first_handles_split = first_handles | split: ',' %}
+        {% if cart.items.size == 1 %}
+          {% assign handles = last_handles %}
+        {% else %}
+          {% if first_handles_split[0] != blank %}
+            {% assign handles = handles | append: first_handles_split[0] | append: ',' %}
+          {% endif %}
+          {% if first_handles_split[1] != blank %}
+            {% assign handles = handles | append: first_handles_split[1] | append: ',' %}
+          {% endif %}
+          {% assign last_handles_split = last_handles | split: ',' %}
+          {% for last_handle_item in last_handles_split %}
+            {% assign handles = handles | append: last_handle_item | append: ',' %}
+          {% endfor %}
+          {% assign all_handles_split = all_handles | split: ',' %}
+          {% for all_handle_item in all_handles_split %}
+            {% assign handles = handles | append: all_handle_item | append: ',' %}
+          {% endfor %}
+        {% endif %}
+        {% assign handles_split = handles | split: ',' %}
+        {% if handles_split.size == 2 and first_handles_split[2] != blank %}
+          {% assign handles = handles | append: first_handles_split[2] | append: ',' %}
+          {% assign handles_split = handles | split: ',' %}
+        {% endif %}
+
+        {% if handles_split.size > 0 %}
+          <div class="product-list">
+            {% for handle in handles_split limit: 3 %}
+              {% if handle != blank %}
+                {% assign cartProduct = all_products[handle] %}
+                {% render 'recommended-product-card', item: cartProduct, is_cart: true %}
+              {% endif %}
+            {% endfor %}
+          </div>
+        {% else %}
+          <style>
+            cross-sell-cart-products {
+              display: none;
+            }
+          </style>
+        {% endif %}
+      </div>
+    </div>
+  {% endif %}
+{% endif %}

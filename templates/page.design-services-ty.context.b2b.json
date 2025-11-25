@@ -1,1 +1,27 @@
-{"parent":"page.design-services-ty.json","context":{"b2b":true},"sections":{"hc_hero_KfyrzC":{"settings":{},"blocks":{"text_with_image_3DePAe":{"settings":{"subtitle":"2Modern Trade Program"}}}}}}
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "parent": "page.design-services-ty.json",
+  "context": {
+    "b2b": true
+  },
+  "sections": {
+    "hc_hero_KfyrzC": {
+      "settings": {},
+      "blocks": {
+        "text_with_image_3DePAe": {
+          "settings": {
+            "subtitle": "2Modern Trade Program"
+          }
+        }
+      }
+    }
+  }
+}

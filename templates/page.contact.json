@@ -11,7 +11,8 @@
   "sections": {
     "contact-hero": {
       "type": "contact-hero",
-      "settings": {}
+      "settings": {
+      }
     },
     "page-sidebar": {
       "type": "page-sidebar",
@@ -47,7 +48,8 @@
         "b0a2ecbe-f6fa-4b2d-904d-36ed1019f98c",
         "a5a6caad-4c34-4537-b032-3401b88672d1"
       ],
-      "settings": {}
+      "settings": {
+      }
     },
     "contact-template": {
       "type": "contact-template",
@@ -56,7 +58,7 @@
           "type": "grid-content",
           "settings": {
             "title": "Trade Program",
-            "text": "<p>We provide volume discounts and useful information to the architectural and interior design sector. Sign up today!</p>",
+            "text": "<p>We provide volume discounts and useful information to the architectural and interior design sector. Sign up today!<\/p>",
             "readmore_url": "#"
           }
         },
@@ -64,7 +66,7 @@
           "type": "grid-content",
           "settings": {
             "title": "Press Inquiries",
-            "text": "<p>For general press inquiries or requests for 2Modern product images or information, click below.</p>",
+            "text": "<p>For general press inquiries or requests for 2Modern product images or information, click below.<\/p>",
             "readmore_url": "#"
           }
         },
@@ -73,7 +75,7 @@
           "disabled": true,
           "settings": {
             "title": "Special offers",
-            "text": "<p>Subscribe to 2Modern e-mails, and receive the latest design news, sale previews, and special offers.</p>",
+            "text": "<p>Subscribe to 2Modern e-mails, and receive the latest design news, sale previews, and special offers.<\/p>",
             "readmore_url": "#"
           }
         },
@@ -81,7 +83,7 @@
           "type": "grid-content",
           "settings": {
             "title": "Designers & Manufacturers",
-            "text": "<p>If you're a designer or manufacturer with a product or idea that may interest 2Modern, click below.</p>",
+            "text": "<p>If you're a designer or manufacturer with a product or idea that may interest 2Modern, click below.<\/p>",
             "readmore_url": "#"
           }
         },
@@ -90,7 +92,7 @@
           "disabled": true,
           "settings": {
             "title": "Careers",
-            "text": "<p>Join the design-enthusiastic 2Modern team! Review our job listings to see if your skills match our needs.</p>",
+            "text": "<p>Join the design-enthusiastic 2Modern team! Review our job listings to see if your skills match our needs.<\/p>",
             "readmore_url": "#"
           }
         },
@@ -98,7 +100,7 @@
           "type": "grid-content",
           "settings": {
             "title": "Non-Profits & Charities",
-            "text": "<p>We support select non-profit and charitable organizations. Click below to see if your organization qualifies for 2Modern discounts and donations.</p>",
+            "text": "<p>We support select non-profit and charitable organizations. Click below to see if your organization qualifies for 2Modern discounts and donations.<\/p>",
             "readmore_url": "#"
           }
         }
@@ -113,7 +115,7 @@
       ],
       "settings": {
         "contact_title": "Our Customer Care team is here to answer your questions and address your concerns via phone or email.",
-        "contact_text": "<p>For immediate assistance, call us at <a href=\"tel:1-888-222-4410\" title=\"1-888-222-4410\">1-888-222-4410</a> (available Monday through Friday, 6:00 am-4:00 pm PST). To send us a message via email, please complete the form, and a 2Modern team member will reply in a timely manner.</p>",
+        "contact_text": "<p>For immediate assistance, call us at <a href=\"tel:1-888-222-4410\" title=\"1-888-222-4410\">1-888-222-4410<\/a> (available Monday through Friday, 6:00 am-4:00 pm PST). To send us a message via email, please complete the form, and a 2Modern team member will reply in a timely manner.<\/p>",
         "phone_title1": "Phone (Toll Free):",
         "phone_number1": "1-888-222-4410",
         "experience_hours_title": "Customer Experience Hours:",

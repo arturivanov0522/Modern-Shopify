@@ -11,15 +11,18 @@
   "sections": {
     "main-page": {
       "type": "main-page",
-      "settings": {}
+      "settings": {
+      }
     },
     "shogun-helper": {
       "type": "shogun-helper",
-      "settings": {}
+      "settings": {
+      }
     },
     "shogun-optimizer": {
       "type": "shogun-optimizer",
-      "settings": {}
+      "settings": {
+      }
     }
   },
   "order": [

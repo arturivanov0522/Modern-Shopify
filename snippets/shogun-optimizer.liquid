@@ -18,9 +18,8 @@ This file can be re-written at any time.
   {% assign content = metaobject.system %}
 {% endif %}
 
-<script src="/cdn/shopifycloud/consent-tracking-api/v0.1/consent-tracking-api.js"></script>
 <script type="text/javascript">
-  var Y=Object.defineProperty;var Q=(b,p,g)=>p in b?Y(b,p,{enumerable:!0,configurable:!0,writable:!0,value:g}):b[p]=g;var n=(b,p,g)=>Q(b,typeof p!="symbol"?p+"":p,g);(function(){"use strict";var b=" daum[ /]| deusu/| yadirectfetcher|(?:^|[^g])news(?!sapphire)|(?<! (?:channel/|google/))google(?!(app|/google| pixel))|(?<! cu)bots?(?:\\b|_)|(?<!(?:lib))http|(?<![hg]m)score|(?<!cam)scan|@[a-z][\\w-]+\\.|\\(\\)|\\.com\\b|\\btime/|\\||^<|^[\\w \\.\\-\\(?:\\):%]+(?:/v?\\d+(?:\\.\\d+)?(?:\\.\\d{1,10})*?)?(?:,|$)|^[^ ]{50,}$|^\\d+\\b|^\\w*search\\b|^\\w+/[\\w\\(\\)]*$|^active|^ad muncher|^amaya|^avsdevicesdk/|^biglotron|^bot|^bw/|^clamav[ /]|^client/|^cobweb/|^custom|^ddg[_-]android|^discourse|^dispatch/\\d|^downcast/|^duckduckgo|^email|^facebook|^getright/|^gozilla/|^hobbit|^hotzonu|^hwcdn/|^igetter/|^jeode/|^jetty/|^jigsaw|^microsoft bits|^movabletype|^mozilla/\\d\\.\\d\\s[\\w\\.-]+$|^mozilla/\\d\\.\\d\\s\\(compatible;?(?:\\s\\w+\\/\\d+\\.\\d+)?\\)$|^navermailapp|^netsurf|^offline|^openai/|^owler|^php|^postman|^python|^rank|^read|^reed|^rest|^rss|^snapchat|^space bison|^svn|^swcd |^taringa|^thumbor/|^track|^w3c|^webbandit/|^webcopier|^wget|^whatsapp|^wordpress|^xenu link sleuth|^yahoo|^yandex|^zdm/\\d|^zoom marketplace/|^{{.*}}$|analyzer|archive|ask jeeves/teoma|audit|bit\\.ly/|bluecoat drtr|browsex|burpcollaborator|capture|catch|check\\b|checker|chrome-lighthouse|chromeframe|classifier|cloudflare|convertify|crawl|cypress/|dareboost|datanyze|dejaclick|detect|dmbrowser|download|evc-batch/|exaleadcloudview|feed|firephp|functionize|gomezagent|grab|headless|httrack|hubspot marketing grader|hydra|ibisbrowser|infrawatch|insight|inspect|iplabel|ips-agent|java(?!;)|library|linkcheck|mail\\.ru/|manager|measure|neustar wpm|node|nutch|offbyone|onetrust|optimize|pageburst|pagespeed|parser|perl|phantomjs|pingdom|powermarks|preview|proxy|ptst[ /]\\d|retriever|rexx;|rigor|rss\\b|scrape|server|sogou|sparkler/|speedcurve|spider|splash|statuscake|supercleaner|synapse|synthetic|tools|torrent|transcoder|url|validator|virtuoso|wappalyzer|webglance|webkit2png|whatcms/|xtate/",p=/bot|crawl|http|lighthouse|scan|search|spider/i,g;function k(){if(g instanceof RegExp)return g;try{g=new RegExp(b,"i")}catch{g=p}return g}function A(o){return!!o&&k().test(o)}/*! js-cookie v3.0.5 | MIT */function I(o){for(var e=1;e<arguments.length;e++){var t=arguments[e];for(var i in t)o[i]=t[i]}return o}var C={read:function(o){return o[0]==='"'&&(o=o.slice(1,-1)),o.replace(/(%[\dA-F]{2})+/gi,decodeURIComponent)},write:function(o){return encodeURIComponent(o).replace(/%(2[346BF]|3[AC-F]|40|5[BDE]|60|7[BCD])/g,decodeURIComponent)}};function V(o,e){function t(r,s,a){if(!(typeof document>"u")){a=I({},e,a),typeof a.expires=="number"&&(a.expires=new Date(Date.now()+a.expires*864e5)),a.expires&&(a.expires=a.expires.toUTCString()),r=encodeURIComponent(r).replace(/%(2[346B]|5E|60|7C)/g,decodeURIComponent).replace(/[()]/g,escape);var c="";for(var h in a)a[h]&&(c+="; "+h,a[h]!==!0&&(c+="="+a[h].split(";")[0]));return document.cookie=r+"="+o.write(s,r)+c}}function i(r){if(!(typeof document>"u"||arguments.length&&!r)){for(var s=document.cookie?document.cookie.split("; "):[],a={},c=0;c<s.length;c++){var h=s[c].split("="),f=h.slice(1).join("=");try{var l=decodeURIComponent(h[0]);if(a[l]=o.read(f,l),r===l)break}catch{}}return r?a[r]:a}}return Object.create({set:t,get:i,remove:function(r,s){t(r,"",I({},s,{expires:-1}))},withAttributes:function(r){return V(this.converter,I({},this.attributes,r))},withConverter:function(r){return V(I({},this.converter,r),this.attributes)}},{attributes:{value:Object.freeze(e)},converter:{value:Object.freeze(o)}})}var P=V(C,{path:"/"});const O=o=>{const e=window.innerWidth<768||window.outerWidth<768?"mobile":"desktop";return o===e},U=(o,e)=>{const t=!!e,i=String(o)==="true";return t===i},S="shg_geo_data";function F(o,e){const t=o-e;return Math.floor(t/(1e3*60*60*24))}function L(){if(new URLSearchParams(window.location.search).get("shg_geo_cache")==="false")return null;let e=null;try{const t=localStorage.getItem(S);if(t){const i=JSON.parse(t),r=Date.now();i.timestamp&&F(r,i.timestamp)<=7?e=i:localStorage.removeItem(S)}}catch(t){return console.error("Error reading geo data from cache:",t),localStorage.removeItem(S),null}return e}function M(o){let e=null;if(!o)return console.warn("Geo location API URL not configured."),e;try{const t=new XMLHttpRequest;t.open("GET",o,!1),t.send(null),t.status===200?(e=JSON.parse(t.responseText),e?(e.timestamp=Date.now(),localStorage.setItem(S,JSON.stringify(e))):(console.error("Geo API response parsed to null or undefined."),e=null)):console.error(`Geo API request failed with status: ${t.status}`)}catch(t){console.error("Error fetching geo data from API:",t)}return e}function B(o){let e=null;try{const t=L();t?(e=t,console.debug("Loaded geo data from cache:",e)):(e=M(o),console.debug("Fetched geo data from API:",e))}catch(t){console.error("Error initializing geo data:",t),e=null}return e}const N=(o,e)=>{const{type:t,country_code:i,toponym_name:r,parent_name:s}=o||{},{country:a,region:c,city:h}=e||{};if(!t||!i||!e)return!1;switch(t){case"country":return a===i;case"region":return c===r&&a===i;case"city":return h===r&&c===s&&a===i;default:return console.debug("Unknown location type:",t),!1}},j=o=>typeof o!="string"?!1:document.referrer.toLowerCase().includes(o.toLowerCase()),G=o=>typeof o!="string"?!1:window.location.href.toLowerCase().includes(o.toLowerCase()),$=(o,e,t)=>{if(!e)return!1;const{expectedTimeInMillseconds:i,withinOrAfter:r}=o||{};if(typeof i!="number"||!r)return!1;const s=e.first_visit_timestamp;return r==="within"?s+i>t:s+i<t},x=(o,e,t)=>e?t-e.first_visit_timestamp<18e5===o:o===!0;function K(o,e){return o===e}const v=class v{constructor(e){n(this,"visitorDetails",null);n(this,"currentTime");n(this,"geoLocationApi");n(this,"customerId");n(this,"isB2B");n(this,"internalGeoData");n(this,"isGeoDataInitialized",!1);n(this,"checkers",{device:e=>O(e),logged_in:(e,t)=>U(e,this.customerId),new_visitor:(e,t)=>x(e,t.visitorDetails,t.currentTime),returning_visitor:(e,t)=>$(e,t.visitorDetails,t.currentTime),url_contains:e=>G(e),referrer_contains:e=>j(e),location:(e,t)=>N(e,t.geoData),b2b:e=>K(e,this.isB2B)});this.geoLocationApi=e.geoLocationApi,this.customerId=e.customerId,this.isB2B=e.isB2B,this.currentTime=Date.now(),this.initializeVisitorDetails()}initializeVisitorDetails(){var e;try{const t=localStorage.getItem(v.VISITOR_DETAILS_KEY);t&&(this.visitorDetails=JSON.parse(t),typeof((e=this.visitorDetails)==null?void 0:e.first_visit_timestamp)!="number"&&(console.warn("Invalid visitor details found in storage, resetting."),this.visitorDetails=null)),this.visitorDetails===null?(console.debug("Initializing new visitor details."),this.visitorDetails={first_visit_timestamp:this.currentTime},localStorage.setItem(v.VISITOR_DETAILS_KEY,JSON.stringify(this.visitorDetails))):console.debug("Loaded visitor details from storage:",this.visitorDetails)}catch(t){console.error("Error initializing visitor details:",t),localStorage.removeItem(v.VISITOR_DETAILS_KEY),this.visitorDetails={first_visit_timestamp:this.currentTime},localStorage.setItem(v.VISITOR_DETAILS_KEY,JSON.stringify(this.visitorDetails))}}check(e){const t=this.checkers[e.audience_type];if(!t)return console.warn(`Unknown audience type: ${e.audience_type}`),!1;e.audience_type==="location"&&!this.isGeoDataInitialized&&(console.debug("Location check required, initializing geoData..."),this.internalGeoData=B(this.geoLocationApi),this.isGeoDataInitialized=!0,console.debug("GeoData initialization result:",this.internalGeoData));const i={geoData:this.internalGeoData===void 0?null:this.internalGeoData,visitorDetails:this.visitorDetails,currentTime:this.currentTime};try{const r=!!t(e.value,i);return console.debug("Audience check result:",{audience:e,internalContext:i,matched:r}),e.condition==="is_not"?!r:r}catch(r){return console.error("Error during audience check:",{audience:e,internalContext:i,error:r}),!1}}};n(v,"VISITOR_DETAILS_KEY","_shg_ab_visitor_details");let T=v;class q{constructor(e){this.trackingService=e}extractViewParamFromFullTemplateKey(e){const t=e.split("/").pop().split(".");return t.slice(1,t.length-1).join(".")}async handleRedirect(e){const t=new URL(window.location.href),i=new URL(window.location.href);if(e.optimization.scope==="theme")i.searchParams.set("preview_theme_id",e.selectedVariant.config.theme_id);else if(e.optimization.scope==="url_redirect")i.pathname=e.languageRootUrl!=="/"?e.languageRootUrl+e.selectedVariant.config.path:e.selectedVariant.config.path;else{const r=this.extractViewParamFromFullTemplateKey(e.selectedVariant.config.full_template_key);i.searchParams.set("view",r)}t.toString()===i.toString()?this.hideViewParam():this.redirectWithoutCache(i)}hideViewParam(){const e=new URL(window.location.href);e.searchParams.delete("view"),window.history.replaceState({},"",e.toString())}dispatch(e,t){if(e[0].optimization.scope=="price"){const i=e[0];if(t)console.debug("shogun: price variant already assigned, returning");else{const r=i.selectedVariant.id;console.debug("shogun: assigning price variant");const s=JSON.stringify({attributes:{shogun_variant_id:r}}),a=new XMLHttpRequest;a.open("POST","/cart/update.js",!0),a.setRequestHeader("Content-Type","application/json"),a.onreadystatechange=()=>{if(a.readyState==4&&a.status==200){console.debug("shogun: reloading to reflect cart pricing");const c=new URL(window.location.href);this.redirectWithoutCache(c)}},a.send(s)}}else{const i=e.find(s=>s.matchingVariant.id!==s.selectedVariant.id);if(console.debug("redirectingSelection",i),i&&(i.optimization.scope!=="url_redirect"||i.isFirstAssignment===!0||i.optimization.config.permanent_redirect===!0))return this.handleRedirect(i);const r=new Set(e.map(s=>s.optimization.scope));(r.has("template")||r.has("page"))&&this.hideViewParam()}e.filter(i=>i.current()).forEach(i=>{this.trackingService.trackVariantImpression(i.selectedVariant,i.optimization.type)})}redirectWithoutCache(e){typeof e=="string"&&(e=new URL(e)),e.searchParams.delete("cache"),document.referrer!=""&&sessionStorage.setItem(R,document.referrer),console.debug("shogun: redirecting to ",e),window.location.replace(e)}}class y{constructor(e){n(this,"optimization");n(this,"matchingVariant");n(this,"selectedVariant");n(this,"isFirstAssignment");n(this,"languageRootUrl");this.optimization=e.optimization,this.matchingVariant=e.matchingVariant,this.selectedVariant=e.selectedVariant,this.isFirstAssignment=e.isFirstAssignment,this.languageRootUrl=e.languageRootUrl}current(){return this.matchingVariant.id===this.selectedVariant.id}}const w=class w{constructor(){n(this,"ran",!1)}removePreviewBarIframe(){console.debug("Setting up preview bar iframe removal");const e=()=>{w.PREVIEW_BAR_IFRAME_IDS.forEach(t=>{const i=document.getElementById(t);i&&(console.debug(`Removing preview bar iframe with id: ${t}`),i.remove())})};e(),document.addEventListener("DOMContentLoaded",()=>{console.debug("DOM loaded, setting up mutation observer for preview bar");const t=new MutationObserver(i=>{i.forEach(r=>{r.addedNodes.forEach(s=>{if(s.nodeType===Node.ELEMENT_NODE){const a=s;w.PREVIEW_BAR_IFRAME_IDS.includes(a.id)&&(console.debug(`Detected and removing preview bar iframe with id: ${a.id} via observer`),a.remove())}})})});if(document.body)t.observe(document.body,{childList:!0,subtree:!0});else{const i=new MutationObserver(()=>{document.body&&(t.observe(document.body,{childList:!0,subtree:!0}),e(),i.disconnect())});i.observe(document.documentElement,{childList:!0})}e()})}run(){this.ran||(this.removePreviewBarIframe(),this.ran=!0)}};n(w,"PREVIEW_BAR_IFRAME_IDS",["preview-bar-iframe","PBarNextFrameWrapper"]);let E=w;const m=class m{constructor(e,t,i,r,s,a){n(this,"publishable",!1);n(this,"allowed",null);n(this,"queue",[]);n(this,"trackVariantImpression",(e,t)=>{const i={page_type:this.pageType,page_id:this.pageId,app_type:t=="ab_test"?"ab_testing":"personalization",original_referrer:this.originalReferrer};i.optimization_id=e.optimization_id,i.variant_id=e.id,console.debug(`Tracking variant impression: optimization=${e.optimization_id}, variant=${e.id}`),this.shogunLoaded(i)});n(this,"trackPage",()=>{const e={page_type:this.pageType,page_id:this.pageId,app_type:"ab_testing"};this.shogunLoaded(e)});n(this,"trackDispatch",(e,t)=>{if(!this.publishable||this.allowed==null){this.queue.push({type:"dispatch",event:e,data:t});return}if(!this.allowed){t.shop_id=this.shopId,t.dispatcher_session_id=this.dispatcherSessionId,this.trackDispatchFallback(e,t);return}const i=`shogun:dispatcher:${e}`;try{console.debug(`Firing ${i} event`,t),window.Shopify.analytics.publish(i,t)}catch(r){console.error(`Error publishing ${i} event:`,r),t.shop_id=this.shopId,t.dispatcher_session_id=this.dispatcherSessionId,t.details.error=`Error publishing ${i} event: ${r.message}`,this.trackDispatchFallback(e,t)}});n(this,"waitForPublishable",()=>{var i,r;let e=0;const t=()=>{var s,a;if(typeof((a=(s=window.Shopify)==null?void 0:s.analytics)==null?void 0:a.publish)>"u")if(e<=m.retryAttemptsLimit){setTimeout(t,m.retryIntervalInMs);return}else console.warn("shogun:ts: Shopify analytics unavailable after 30s"),this.handleError("Error initializing TrackingService: Shopify analytics not available after 30s");console.debug("shogun:ts: publishable"),this.publishable=!0,this.processQueue()};(r=(i=window.Shopify)==null?void 0:i.analytics)!=null&&r.publish?(console.debug("shogun:ts: publishable"),this.publishable=!0):(console.debug("shogun:ts: analytics api not available yet, waiting..."),t())});n(this,"waitForConsent",()=>{var i,r;let e=0;const t=()=>{if(typeof window.Shopify>"u"&&e<=m.retryAttemptsLimit){setTimeout(t,m.retryIntervalInMs);return}window.Shopify.loadFeatures([{name:"consent-tracking-api",version:"0.1"}],s=>{if(s&&s.length>0){let a=[];s.forEach(c=>{console.error(c),a.push(c.message)}),this.handleError(`Error initializing TrackingService: ${a.join(", ")}`)}else console.debug("shogun:ts: consent available"),this.handleConsentChange(window.Shopify.customerPrivacy.analyticsProcessingAllowed())})};(r=(i=window.Shopify)==null?void 0:i.customerPrivacy)!=null&&r.analyticsProcessingAllowed?(console.debug("shogun:ts: consent available"),this.allowed=window.Shopify.customerPrivacy.analyticsProcessingAllowed()):(console.debug("shogun:ts: privacy api not available yet, waiting..."),t())});n(this,"handleConsentChange",e=>{this.allowed=e,console.debug("shogun: analytics consent updated to: ",this.allowed),this.processQueue()});n(this,"processQueue",()=>{console.debug("shogun: processing queue");let e=this.queue;this.queue=[],e.forEach(t=>{t.type=="shogunLoaded"?this.shogunLoaded(t.data):t.type=="dispatch"&&t.event&&this.trackDispatch(t.event,t.data)})});n(this,"shogunLoaded",e=>{if(!this.publishable||!this.allowed){console.debug("shogun: not ready, enqueueing shogunLoaded"),this.queue.push({type:"shogunLoaded",data:e});return}try{console.debug("Firing shogun:load event",e),window.Shopify.analytics.publish("shogun:load",e)}catch(t){console.error("Error publishing shogun:load event:",t),this.trackDispatchFallback("errored",{shop_id:this.shopId,dispatcher_session_id:this.dispatcherSessionId,optimization_id:e.optimization_id,variant_id:e.variant_id,details:{error:`Error publishing shogun:load event: ${t.message}`}})}});n(this,"handleError",e=>{let t,i,r=this.queue.find(s=>s.type=="shogunLoaded");r&&(t=r.data.optimization_id,i=r.data.variant_id),this.trackDispatchFallback("errored",{shop_id:this.shopId,dispatcher_session_id:this.dispatcherSessionId,optimization_id:t,variant_id:i,details:{error:e}})});n(this,"trackDispatchFallback",(e,t)=>{console.debug(`shogun: sending dispatch:${e} via fallback`),t.name=e,fetch(`${this.analyticsUrl}/dispatcher/${e}`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(t),keepalive:!0})});this.shopId=e,this.pageType=t,this.pageId=i,this.originalReferrer=r,this.analyticsUrl=s,this.dispatcherSessionId=a,this.waitForPublishable(),this.waitForConsent(),document.addEventListener("visitorConsentCollected",c=>{this.handleConsentChange(c.detail.analyticsAllowed)})}};n(m,"retryIntervalInMs",250),n(m,"retryAttemptsLimit",3e4/m.retryIntervalInMs);let D=m;const R="_shg_referrer",d=class d{constructor(e){n(this,"shopId");n(this,"optimizations");n(this,"currentThemeId");n(this,"pageId");n(this,"pageType");n(this,"currentPartialTemplateKey");n(this,"distributionMethod");n(this,"cachedOptimizations");n(this,"audienceChecker");n(this,"personalizations");n(this,"abTests");n(this,"dispatcher");n(this,"trackingService");n(this,"currentPath");n(this,"themeTestHandler");n(this,"currentPricingVariantId");n(this,"languageRootUrl");n(this,"dispatcherSessionId");n(this,"originalReferrer");n(this,"inAudience",e=>this.audienceChecker.check(e));if(this.originalReferrer=sessionStorage.getItem(R),this.originalReferrer){sessionStorage.removeItem(R),console.debug("shogun: retaining original referrer: ",this.originalReferrer);try{Object.defineProperty(document,"referrer",{get:()=>this.originalReferrer})}catch(a){console.debug("shogun: failed to set original referrer via `Object.defineProperty`"),console.error(a);try{window.document.__defineGetter__("referrer",()=>this.originalReferrer)}catch(c){console.debug("shogun: failed to set original referrer via `__defineGetter__`"),console.error(c)}}}this.shopId=e.shopId,this.currentThemeId=e.currentThemeId,this.currentPricingVariantId=e.currentPricingVariantId;const t=e.optimizations||[];e.defaultThemeId!==this.currentThemeId?this.optimizations=t.filter(a=>a.scope==="price"||a.variants.some(c=>c.config.theme_id===this.currentThemeId)):this.optimizations=t,this.personalizations=this.optimizations.filter(a=>a.type==="personalization"),this.abTests=this.optimizations.filter(a=>a.type==="ab_test"),this.distributionMethod=e.distributionMethod||d.DEFAULT_DISTRIBUTION_METHOD,this.pageId=e.pageId,this.pageType=e.pageType,this.languageRootUrl=e.languageRootUrl;const i=this.pageType==="metaobject"?"templates/metaobject/":"templates/",r=[e.templateName,e.templateSuffix].filter(Boolean).join(".");this.currentPartialTemplateKey=i+r,this.currentPath=window.location.pathname,this.cachedOptimizations=JSON.parse(localStorage.getItem(d.OPTIMIZATIONS_CACHE_KEY)||"{}"),this.audienceChecker=new T(e),e.sessionIdOverride?this.dispatcherSessionId=e.sessionIdOverride:(this.dispatcherSessionId=P.get(d.DISPATCHER_SESSION_COOKIE)||crypto.randomUUID(),P.set(d.DISPATCHER_SESSION_COOKIE,this.dispatcherSessionId,{path:"/",expires:1/48})),this.trackingService=new D(this.shopId,this.pageType,this.pageId,this.originalReferrer,e.analyticsUrl,this.dispatcherSessionId);const s=new E;this.themeTestHandler=s,this.dispatcher=new q(this.trackingService)}getOptimizationPriority(e){return{theme:1,template:2,page:3,url_redirect:4,price:5}[e.scope]}sortMatches(e){return[...e].sort((t,i)=>{const r=this.getOptimizationPriority(t.optimization),s=this.getOptimizationPriority(i.optimization);return r===s?0:r-s})}audienceMatchesCurrentVisitor(e){const t=e.audiences||[];return t.length===0?!0:e.audiences_condition==="any"?t.some(this.inAudience):t.every(this.inAudience)}configAudiencesMatch(e,t){const i=e.audiences||[],r=t.audiences||[];if(i.length!==r.length)return!1;const s=i.map(c=>JSON.stringify(c)),a=r.map(c=>JSON.stringify(c));return!(s.some(c=>!a.includes(c))||a.some(c=>!s.includes(c))||i.length>1&&e.audiences_condition!==t.audiences_condition)}getCachedVariant(e){const t=this.cachedOptimizations[e.id];if(t)return e.variants.find(i=>i.id===t)}setCachedVariant(e,t){this.cachedOptimizations[e.id]=t.id,console.debug("setCachedVariant",e.id,t.id),localStorage.setItem(d.OPTIMIZATIONS_CACHE_KEY,JSON.stringify(this.cachedOptimizations))}extractPartialTemplateKeyFromFullTemplateKey(e){if(!e)return;const t=e.split(".");return t.length<2?e:t.slice(0,-1).join(".")}matchesAnyAttributeOfCurrentPage(e,t){const i=e.config.page_id,r=e.config.page_type,s=this.extractPartialTemplateKeyFromFullTemplateKey(t.config.full_template_key),a=t.config.theme_id,c=t.config.path,h=s===this.currentPartialTemplateKey,f=e.scope==="theme"&&a===this.currentThemeId,l=this.languageRootUrl!=="/"&&this.currentPath.startsWith(this.languageRootUrl)?this.currentPath.substring(this.languageRootUrl.length)||"/":this.currentPath,_=c&&decodeURIComponent(c)===decodeURIComponent(l),u=e.scope==="price"&&(!this.currentPricingVariantId||this.currentPricingVariantId===t.id),H=!r||r===this.pageType,J=!i||i===this.pageId,W=e.scope!=="url_redirect"&&H&&J;return f||h&&W||_||u}getMatchingVariant(e,t=void 0){var s;const i=e.config,r=(s=t==null?void 0:t.selectedVariant)==null?void 0:s.config;for(const a of e.variants){if(!this.matchesAnyAttributeOfCurrentPage(e,a))continue;const c=e.type==="ab_test"?e.config:a.config;if(this.audienceMatchesCurrentVisitor(c)&&!(r&&!this.configAudiencesMatch(i,r)))return a}}getPersonalizationMatches(){const e=[];for(const t of this.personalizations){const i=this.getMatchingVariant(t);i&&e.push({optimization:t,matchingVariant:i})}return e}getPrioritizedNonDefaultPersonalizationSelection(){const e=this.getPersonalizationMatches();if(e.length===0)return;const t=this.sortMatches(e);for(const i of t){const s=i.optimization.variants.sort((a,c)=>a.position-c.position).find(a=>!a.config.original&&this.audienceMatchesCurrentVisitor(a.config));if(s)return new y({optimization:i.optimization,matchingVariant:i.matchingVariant,selectedVariant:s,languageRootUrl:this.languageRootUrl})}}getDefaultPersonalizationSelectionsForImpressionTracking(e){return this.getPersonalizationMatches().filter(r=>r.matchingVariant.config.original&&r.optimization.id!==(e==null?void 0:e.optimization.id)).map(r=>new y({optimization:r.optimization,matchingVariant:r.matchingVariant,selectedVariant:r.matchingVariant,languageRootUrl:this.languageRootUrl}))}getRandomVariantForOptimization(e){const t=`${this.dispatcherSessionId}-${e.id}`,r=this.hashWithDjb2(t)%d.DEFAULT_NUMBER_OF_BINS;let s=0;for(const a of e.variants)if(s+=d.DEFAULT_NUMBER_OF_BINS*(a.config.percentage||0)/100,r<s)return a;return e.variants[0]}hasAnyCachedVariants(){return this.abTests.some(e=>!!this.cachedOptimizations[e.id])}getGreedySelections(e){const t=e[Math.floor(Math.random()*e.length)],i=t.cachedVariant||this.getRandomVariantForOptimization(t.optimization);return[new y({optimization:t.optimization,matchingVariant:t.matchingVariant,selectedVariant:i,isFirstAssignment:!t.cachedVariant,languageRootUrl:this.languageRootUrl})]}userBin(){const e=this.dispatcherSessionId;return e?this.hashWithDjb2(e)%d.DEFAULT_NUMBER_OF_BINS:0}hashWithDjb2(e){let t=5381;for(let i=0;i<e.length;i++)t=(t<<5)-t+e.charCodeAt(i),t|=0;return Math.abs(t)}getVariantForUserBin(){const e=this.userBin(),t=this.abTests.flatMap(r=>r.variants);let i=0;for(const r of t)if(i+=d.DEFAULT_NUMBER_OF_BINS*(r.traffic_percentage||0)/100,e<i)return r;return null}getEvenSelections(e){const t=this.getVariantForUserBin();if(!t)return[];const i=e.find(r=>r.optimization.variants.some(s=>s.id===t.id));return i?[new y({optimization:i.optimization,matchingVariant:i.matchingVariant,selectedVariant:t,isFirstAssignment:!i.cachedVariant,languageRootUrl:this.languageRootUrl})]:[]}getAbTestMatches(e){const t=[];return this.abTests.forEach(i=>{const r=this.getMatchingVariant(i,e);if(r){const s=this.getCachedVariant(i);(r.config.original||s)&&t.push({optimization:i,matchingVariant:r,cachedVariant:s})}}),t}getAbTestSelections(e){const t=this.getAbTestMatches(e);if(t.length===0)return[];const i=t.find(r=>!!r.cachedVariant);if(!i&&this.hasAnyCachedVariants())return[];if(i)return[new y({optimization:i.optimization,matchingVariant:i.matchingVariant,selectedVariant:i.cachedVariant,isFirstAssignment:!1,languageRootUrl:this.languageRootUrl})];switch(this.distributionMethod){case"greedy":return this.getGreedySelections(t);case"even":return this.getEvenSelections(t);default:throw new Error(`Unknown distribution method: ${this.distributionMethod}`)}}isBot(){const e=navigator.userAgent,t=A(e);return console.debug("Bot testing with user agent:",e),t}handleThemeReview(){const t=new URLSearchParams(location.search).get("shgpvid"),i=sessionStorage.getItem("_shg_preview_variant_id");if(i&&(!t||i==t)){console.debug(`shogun: theme review in progress, viewing variant: ${i}`);const r=document.getElementById("shogun-price-test-preview");if(!r){console.debug("shogun: sidebar not found!!!");return}const s=r.content.cloneNode(!0);document.addEventListener("DOMContentLoaded",()=>{document.body.style.paddingLeft="32rem",document.body.prepend(s)});return}else if(t&&(!i||i!=t)){console.debug(`shogun: theme review in progress, setting variant: ${t}`),sessionStorage.setItem("_shg_preview_variant_id",t);const r=JSON.stringify({attributes:{shogun_variant_id:t}}),s=new XMLHttpRequest;s.open("POST","/cart/update.js",!0),s.setRequestHeader("Content-Type","application/json"),s.onreadystatechange=()=>{s.readyState==4&&s.status==200&&(console.debug("shogun: reloading to reflect cart pricing"),location=location)},s.send(r)}}run(){var r,s,a,c;let e=null,t=this.distributionMethod,i=[];try{if(this.isBot()){console.debug("Bot traffic detected, optimizer disabled");return}this.handleThemeReview();const h=this.getPrioritizedNonDefaultPersonalizationSelection(),f=this.getAbTestSelections(h);f.forEach(u=>{this.setCachedVariant(u.optimization,u.selectedVariant)});const l=[];h&&l.push(h),l.push(...f),l.push(...this.getDefaultPersonalizationSelectionsForImpressionTracking(h)),localStorage.getItem("_shg_is_merchant")||this.themeTestHandler.run(),e=l.find(u=>u.matchingVariant.id===u.selectedVariant.id)||null,e&&!e.isFirstAssignment&&(t="cache"),i=l.map(u=>({optimization_id:u.optimization.id,selected_variant_id:u.selectedVariant.id,matching_variant_id:u.matchingVariant.id}));const _={shop_id:this.shopId,optimization_id:(r=e==null?void 0:e.optimization)==null?void 0:r.id,variant_id:(s=e==null?void 0:e.selectedVariant)==null?void 0:s.id,details:{optimization_ids:this.optimizations.map(u=>u.id),distribution_method:t,selection_details:i}};if(l.length===0){this.abTests.length>0&&(this.trackingService.trackPage(),this.trackingService.trackDispatch("skipped",_));return}this.dispatcher.dispatch(l,this.currentPricingVariantId),this.trackingService.trackDispatch("dispatched",_)}catch(h){const f={shop_id:this.shopId,optimization_id:(a=e==null?void 0:e.optimization)==null?void 0:a.id,variant_id:(c=e==null?void 0:e.selectedVariant)==null?void 0:c.id,details:{optimization_ids:this.optimizations.map(l=>l.id),distribution_method:t,selection_details:i,error:h.message}};this.trackingService.trackDispatch("errored",f)}}};n(d,"DEFAULT_NUMBER_OF_BINS",1e4),n(d,"DEFAULT_DISTRIBUTION_METHOD","greedy"),n(d,"OPTIMIZATIONS_CACHE_KEY","_shg_ab_optimizations_cache"),n(d,"DISPATCHER_SESSION_COOKIE","_shg_dispatcher_session");let z=d;window.ShogunOptimizer=z})();
+  var W=Object.defineProperty;var q=(f,m,p)=>m in f?W(f,m,{enumerable:!0,configurable:!0,writable:!0,value:p}):f[m]=p;var c=(f,m,p)=>q(f,typeof m!="symbol"?m+"":m,p);(function(){"use strict";var f=" daum[ /]| deusu/| yadirectfetcher|(?:^|[^g])news(?!sapphire)|(?<! (?:channel/|google/))google(?!(app|/google| pixel))|(?<! cu)bots?(?:\\b|_)|(?<!(?:lib))http|(?<![hg]m)score|(?<!cam)scan|@[a-z][\\w-]+\\.|\\(\\)|\\.com\\b|\\btime/|\\||^<|^[\\w \\.\\-\\(?:\\):%]+(?:/v?\\d+(?:\\.\\d+)?(?:\\.\\d{1,10})*?)?(?:,|$)|^[^ ]{50,}$|^\\d+\\b|^\\w*search\\b|^\\w+/[\\w\\(\\)]*$|^active|^ad muncher|^amaya|^avsdevicesdk/|^biglotron|^bot|^bw/|^clamav[ /]|^client/|^cobweb/|^custom|^ddg[_-]android|^discourse|^dispatch/\\d|^downcast/|^duckduckgo|^email|^facebook|^getright/|^gozilla/|^hobbit|^hotzonu|^hwcdn/|^igetter/|^jeode/|^jetty/|^jigsaw|^microsoft bits|^movabletype|^mozilla/\\d\\.\\d\\s[\\w\\.-]+$|^mozilla/\\d\\.\\d\\s\\(compatible;?(?:\\s\\w+\\/\\d+\\.\\d+)?\\)$|^navermailapp|^netsurf|^offline|^openai/|^owler|^php|^postman|^python|^rank|^read|^reed|^rest|^rss|^snapchat|^space bison|^svn|^swcd |^taringa|^thumbor/|^track|^w3c|^webbandit/|^webcopier|^wget|^whatsapp|^wordpress|^xenu link sleuth|^yahoo|^yandex|^zdm/\\d|^zoom marketplace/|^{{.*}}$|analyzer|archive|ask jeeves/teoma|audit|bit\\.ly/|bluecoat drtr|browsex|burpcollaborator|capture|catch|check\\b|checker|chrome-lighthouse|chromeframe|classifier|cloudflare|convertify|crawl|cypress/|dareboost|datanyze|dejaclick|detect|dmbrowser|download|evc-batch/|exaleadcloudview|feed|firephp|functionize|gomezagent|grab|headless|httrack|hubspot marketing grader|hydra|ibisbrowser|infrawatch|insight|inspect|iplabel|ips-agent|java(?!;)|library|linkcheck|mail\\.ru/|manager|measure|neustar wpm|node|nutch|offbyone|onetrust|optimize|pageburst|pagespeed|parser|perl|phantomjs|pingdom|powermarks|preview|proxy|ptst[ /]\\d|retriever|rexx;|rigor|rss\\b|scrape|server|sogou|sparkler/|speedcurve|spider|splash|statuscake|supercleaner|synapse|synthetic|tools|torrent|transcoder|url|validator|virtuoso|wappalyzer|webglance|webkit2png|whatcms/|xtate/",m=/bot|crawl|http|lighthouse|scan|search|spider/i,p;function D(){if(p instanceof RegExp)return p;try{p=new RegExp(f,"i")}catch{p=m}return p}function k(s){return!!s&&D().test(s)}/*! js-cookie v3.0.5 | MIT */function w(s){for(var e=1;e<arguments.length;e++){var t=arguments[e];for(var i in t)s[i]=t[i]}return s}var P={read:function(s){return s[0]==='"'&&(s=s.slice(1,-1)),s.replace(/(%[\dA-F]{2})+/gi,decodeURIComponent)},write:function(s){return encodeURIComponent(s).replace(/%(2[346BF]|3[AC-F]|40|5[BDE]|60|7[BCD])/g,decodeURIComponent)}};function S(s,e){function t(r,n,a){if(!(typeof document>"u")){a=w({},e,a),typeof a.expires=="number"&&(a.expires=new Date(Date.now()+a.expires*864e5)),a.expires&&(a.expires=a.expires.toUTCString()),r=encodeURIComponent(r).replace(/%(2[346B]|5E|60|7C)/g,decodeURIComponent).replace(/[()]/g,escape);var o="";for(var d in a)a[d]&&(o+="; "+d,a[d]!==!0&&(o+="="+a[d].split(";")[0]));return document.cookie=r+"="+s.write(n,r)+o}}function i(r){if(!(typeof document>"u"||arguments.length&&!r)){for(var n=document.cookie?document.cookie.split("; "):[],a={},o=0;o<n.length;o++){var d=n[o].split("="),g=d.slice(1).join("=");try{var h=decodeURIComponent(d[0]);if(a[h]=s.read(g,h),r===h)break}catch{}}return r?a[r]:a}}return Object.create({set:t,get:i,remove:function(r,n){t(r,"",w({},n,{expires:-1}))},withAttributes:function(r){return S(this.converter,w({},this.attributes,r))},withConverter:function(r){return S(w({},this.converter,r),this.attributes)}},{attributes:{value:Object.freeze(e)},converter:{value:Object.freeze(s)}})}var z=S(P,{path:"/"});const A=s=>{const e=window.innerWidth<768||window.outerWidth<768?"mobile":"desktop";return s===e},O=(s,e)=>{const t=!!e,i=String(s)==="true";return t===i},I="shg_geo_data";function C(s,e){const t=s-e;return Math.floor(t/(1e3*60*60*24))}function U(){if(new URLSearchParams(window.location.search).get("shg_geo_cache")==="false")return null;let e=null;try{const t=localStorage.getItem(I);if(t){const i=JSON.parse(t),r=Date.now();i.timestamp&&C(r,i.timestamp)<=7?e=i:localStorage.removeItem(I)}}catch(t){return console.error("Error reading geo data from cache:",t),localStorage.removeItem(I),null}return e}function M(s){let e=null;if(!s)return console.warn("Geo location API URL not configured."),e;try{const t=new XMLHttpRequest;t.open("GET",s,!1),t.send(null),t.status===200?(e=JSON.parse(t.responseText),e?(e.timestamp=Date.now(),localStorage.setItem(I,JSON.stringify(e))):(console.error("Geo API response parsed to null or undefined."),e=null)):console.error(`Geo API request failed with status: ${t.status}`)}catch(t){console.error("Error fetching geo data from API:",t)}return e}function L(s){let e=null;try{const t=U();t?(e=t,console.debug("Loaded geo data from cache:",e)):(e=M(s),console.debug("Fetched geo data from API:",e))}catch(t){console.error("Error initializing geo data:",t),e=null}return e}const F=(s,e)=>{const{type:t,countryCode:i,toponymName:r,parentName:n}=s||{},{country:a,region:o,city:d}=e||{};if(!t||!i||!e)return!1;switch(t){case"country":return a===i;case"region":return o===r&&a===i;case"city":return d===r&&o===n&&a===i;default:return console.debug("Unknown location type:",t),!1}},B=s=>typeof s!="string"?!1:document.referrer.toLowerCase().includes(s.toLowerCase()),N=s=>typeof s!="string"?!1:window.location.href.toLowerCase().includes(s.toLowerCase()),G=(s,e,t)=>{if(!e)return!1;const{expectedTimeInMillseconds:i,withinOrAfter:r}=s||{};if(typeof i!="number"||!r)return!1;const n=e.first_visit_timestamp;return r==="within"?n+i>t:n+i<t},$=(s,e,t)=>e?t-e.first_visit_timestamp<18e5===s:s===!0;function j(s,e){return s===e}const v=class v{constructor(e){c(this,"visitorDetails",null);c(this,"currentTime");c(this,"geoLocationApi");c(this,"customerId");c(this,"isB2B");c(this,"internalGeoData");c(this,"isGeoDataInitialized",!1);c(this,"checkers",{device:e=>A(e),logged_in:(e,t)=>O(e,this.customerId),new_visitor:(e,t)=>$(e,t.visitorDetails,t.currentTime),returning_visitor:(e,t)=>G(e,t.visitorDetails,t.currentTime),url_contains:e=>N(e),referrer_contains:e=>B(e),location:(e,t)=>F(e,t.geoData),b2b:e=>j(e,this.isB2B)});this.geoLocationApi=e.geoLocationApi,this.customerId=e.customerId,this.isB2B=e.isB2B,this.currentTime=Date.now(),this.initializeVisitorDetails()}initializeVisitorDetails(){var e;try{const t=localStorage.getItem(v.VISITOR_DETAILS_KEY);t&&(this.visitorDetails=JSON.parse(t),typeof((e=this.visitorDetails)==null?void 0:e.first_visit_timestamp)!="number"&&(console.warn("Invalid visitor details found in storage, resetting."),this.visitorDetails=null)),this.visitorDetails===null?(console.debug("Initializing new visitor details."),this.visitorDetails={first_visit_timestamp:this.currentTime},localStorage.setItem(v.VISITOR_DETAILS_KEY,JSON.stringify(this.visitorDetails))):console.debug("Loaded visitor details from storage:",this.visitorDetails)}catch(t){console.error("Error initializing visitor details:",t),localStorage.removeItem(v.VISITOR_DETAILS_KEY),this.visitorDetails={first_visit_timestamp:this.currentTime},localStorage.setItem(v.VISITOR_DETAILS_KEY,JSON.stringify(this.visitorDetails))}}check(e){const t=this.checkers[e.audience_type];if(!t)return console.warn(`Unknown audience type: ${e.audience_type}`),!1;e.audience_type==="location"&&!this.isGeoDataInitialized&&(console.debug("Location check required, initializing geoData..."),this.internalGeoData=L(this.geoLocationApi),this.isGeoDataInitialized=!0,console.debug("GeoData initialization result:",this.internalGeoData));const i={geoData:this.internalGeoData===void 0?null:this.internalGeoData,visitorDetails:this.visitorDetails,currentTime:this.currentTime};try{const r=!!t(e.value,i);return console.debug("Audience check result:",{audience:e,internalContext:i,matched:r}),e.condition==="is_not"?!r:r}catch(r){return console.error("Error during audience check:",{audience:e,internalContext:i,error:r}),!1}}};c(v,"VISITOR_DETAILS_KEY","_shg_ab_visitor_details");let V=v;class x{constructor(e){this.trackingService=e}extractViewParamFromFullTemplateKey(e){const t=e.split("/").pop().split(".");return t.slice(1,t.length-1).join(".")}async handleRedirect(e){const t=new URL(window.location.href),i=new URL(window.location.href);if(e.optimization.scope=="price")i.searchParams.set("preview_theme_id",e.optimization.config.theme_id);else if(e.optimization.scope==="theme")i.searchParams.set("preview_theme_id",e.selectedVariant.config.theme_id);else if(e.optimization.scope==="url_redirect")i.pathname=e.languageRootUrl!=="/"?e.languageRootUrl+e.selectedVariant.config.path:e.selectedVariant.config.path;else{const r=this.extractViewParamFromFullTemplateKey(e.selectedVariant.config.full_template_key);i.searchParams.set("view",r)}t.toString()===i.toString()?this.hideViewParam():this.redirectWithoutCache(i)}hideViewParam(){const e=new URL(window.location.href);e.searchParams.delete("view"),window.history.replaceState({},"",e.toString())}dispatch(e,t){if(e[0].optimization.scope=="price"){const i=e[0];if(t)console.debug("shogun: price variant already assigned, returning");else{const r=e[0].selectedVariant.id;console.debug("shogun: assigning price variant");const n=JSON.stringify({attributes:{shogun_variant_id:r}}),a=new XMLHttpRequest;a.open("POST","/cart/update.js",!0),a.setRequestHeader("Content-Type","application/json"),a.onreadystatechange=()=>{if(a.readyState==4&&a.status==200)return console.debug("shogun: reloading to reflect cart pricing"),this.handleRedirect(i)},a.send(n)}}else{const i=e.find(n=>n.matchingVariant.id!==n.selectedVariant.id);if(console.debug("redirectingSelection",i),i&&(i.optimization.scope!=="url_redirect"||i.isFirstAssignment===!0||i.optimization.config.permanent_redirect===!0))return this.handleRedirect(i);const r=new Set(e.map(n=>n.optimization.scope));(r.has("template")||r.has("page"))&&this.hideViewParam()}e.filter(i=>i.current()).forEach(i=>{this.trackingService.trackVariantImpression(i.selectedVariant,i.optimization.type)})}redirectWithoutCache(e){typeof e=="string"&&(e=new URL(e)),e.searchParams.delete("cache"),document.referrer!=""&&sessionStorage.setItem(R,document.referrer),console.debug("shogun: redirecting to ",e),window.location.replace(e)}}class b{constructor(e){c(this,"optimization");c(this,"matchingVariant");c(this,"selectedVariant");c(this,"isFirstAssignment");c(this,"languageRootUrl");this.optimization=e.optimization,this.matchingVariant=e.matchingVariant,this.selectedVariant=e.selectedVariant,this.isFirstAssignment=e.isFirstAssignment,this.languageRootUrl=e.languageRootUrl}current(){return this.matchingVariant.id===this.selectedVariant.id}}const y=class y{constructor(){c(this,"ran",!1)}removePreviewBarIframe(){console.debug("Setting up preview bar iframe removal");const e=()=>{y.PREVIEW_BAR_IFRAME_IDS.forEach(t=>{const i=document.getElementById(t);i&&(console.debug(`Removing preview bar iframe with id: ${t}`),i.remove())})};e(),document.addEventListener("DOMContentLoaded",()=>{console.debug("DOM loaded, setting up mutation observer for preview bar");const t=new MutationObserver(i=>{i.forEach(r=>{r.addedNodes.forEach(n=>{if(n.nodeType===Node.ELEMENT_NODE){const a=n;y.PREVIEW_BAR_IFRAME_IDS.includes(a.id)&&(console.debug(`Detected and removing preview bar iframe with id: ${a.id} via observer`),a.remove())}})})});if(document.body)t.observe(document.body,{childList:!0,subtree:!0});else{const i=new MutationObserver(()=>{document.body&&(t.observe(document.body,{childList:!0,subtree:!0}),e(),i.disconnect())});i.observe(document.documentElement,{childList:!0})}e()})}run(){this.ran||(this.removePreviewBarIframe(),this.ran=!0)}};c(y,"PREVIEW_BAR_IFRAME_IDS",["preview-bar-iframe","PBarNextFrameWrapper"]);let T=y;class K{constructor(e,t,i,r,n,a){this.shopId=e,this.pageType=t,this.pageId=i,this.originalReferrer=r,this.analyticsUrl=n,this.dispatcherSessionId=a}shogunLoaded(e){let t,i=0;const r=4*30,n=()=>{var a,o;try{(o=(a=window.Shopify)==null?void 0:a.analytics)!=null&&o.publish?(console.debug("Firing shogun:load event",e),window.Shopify.analytics.publish("shogun:load",e)):i<=r?(console.debug("Shopify analytics not available to publish shogun:load event, retrying in 250ms"),i+=1,t=setTimeout(n,250)):(console.warn("Shopify analytics not available after 30s!"),this.trackDispatchFallback("errored",{shop_id:this.shopId,dispatcher_session_id:this.dispatcherSessionId,optimization_id:e.optimization_id,variant_id:e.variant_id,details:{error:"Error publishing shogun:load event: Shopify analytics not available after 30s"}}))}catch(d){console.error("Error publishing shogun:load event:",d),this.trackDispatchFallback("errored",{shop_id:this.shopId,dispatcher_session_id:this.dispatcherSessionId,optimization_id:e.optimization_id,variant_id:e.variant_id,details:{error:`Error publishing shogun:load event: ${d.message}`}})}};document.readyState==="loading"?document.addEventListener("DOMContentLoaded",n):n()}trackVariantImpression(e,t){const i={page_type:this.pageType,page_id:this.pageId,app_type:t=="ab_test"?"ab_testing":"personalization",original_referrer:this.originalReferrer};i.optimization_id=e.optimization_id,i.variant_id=e.id,console.debug(`Tracking variant impression: optimization=${e.optimization_id}, variant=${e.id}`),this.shogunLoaded(i)}trackPage(){const e={page_type:this.pageType,page_id:this.pageId,app_type:"ab_testing"};this.shogunLoaded(e)}trackDispatch(e,t){let i,r=0;const n=4*30,a=`shogun:dispatcher:${e}`,o=()=>{var d,g;try{(g=(d=window.Shopify)==null?void 0:d.analytics)!=null&&g.publish?(console.debug(`Firing ${a} event`,t),window.Shopify.analytics.publish(a,t)):r<=n?(console.debug(`Shopify analytics not available to publish ${a} event, retrying in 250ms`),r+=1,i=setTimeout(o,250)):(console.warn("Shopify analytics not available after 30s!"),t.shop_id=this.shopId,t.dispatcher_session_id=this.dispatcherSessionId,t.details.error=`Error publishing ${a} event: Shopify analytics not available after 30s`,this.trackDispatchFallback(e,t))}catch(h){console.error(`Error publishing ${a} event:`,h),t.shop_id=this.shopId,t.dispatcher_session_id=this.dispatcherSessionId,t.details.error=`Error publishing ${a} event: ${h.message}`,this.trackDispatchFallback(e,t)}};document.readyState==="loading"?document.addEventListener("DOMContentLoaded",o):o()}trackDispatchFallback(e,t){fetch(`${this.analyticsUrl}/dispatcher/${e}`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(t),keepalive:!0})}}const R="_shg_referrer",l=class l{constructor(e){c(this,"shopId");c(this,"cacheEnabled");c(this,"optimizations");c(this,"currentThemeId");c(this,"pageId");c(this,"pageType");c(this,"currentPartialTemplateKey");c(this,"distributionMethod");c(this,"cachedOptimizations");c(this,"audienceChecker");c(this,"personalizations");c(this,"abTests");c(this,"dispatcher");c(this,"trackingService");c(this,"currentPath");c(this,"themeTestHandler");c(this,"currentPricingVariantId");c(this,"languageRootUrl");c(this,"dispatcherSessionId");c(this,"originalReferrer");c(this,"inAudience",e=>this.audienceChecker.check(e));if(this.originalReferrer=sessionStorage.getItem(R),this.originalReferrer){sessionStorage.removeItem(R),console.debug("shogun: retaining original referrer: ",this.originalReferrer);try{Object.defineProperty(document,"referrer",{get:()=>this.originalReferrer})}catch(a){console.debug("shogun: failed to set original referrer via `Object.defineProperty`"),console.error(a);try{window.document.__defineGetter__("referrer",()=>this.originalReferrer)}catch(o){console.debug("shogun: failed to set original referrer via `__defineGetter__`"),console.error(o)}}}this.shopId=e.shopId,this.currentThemeId=e.currentThemeId,this.currentPricingVariantId=e.currentPricingVariantId;const t=e.optimizations||[];e.defaultThemeId!==this.currentThemeId?this.optimizations=t.filter(a=>a.scope==="price"||a.variants.some(o=>o.config.theme_id===this.currentThemeId)):this.optimizations=t,this.personalizations=this.optimizations.filter(a=>a.type==="personalization"),this.abTests=this.optimizations.filter(a=>a.type==="ab_test"),this.distributionMethod=e.distributionMethod||l.DEFAULT_DISTRIBUTION_METHOD,this.pageId=e.pageId,this.pageType=e.pageType,this.cacheEnabled=e.cacheEnabled,this.languageRootUrl=e.languageRootUrl;const i=this.pageType==="metaobject"?"templates/metaobject/":"templates/",r=[e.templateName,e.templateSuffix].filter(Boolean).join(".");this.currentPartialTemplateKey=i+r,this.currentPath=window.location.pathname,this.cachedOptimizations=JSON.parse(localStorage.getItem(l.OPTIMIZATIONS_CACHE_KEY)||"{}"),this.audienceChecker=new V(e),e.sessionIdOverride?this.dispatcherSessionId=e.sessionIdOverride:(this.dispatcherSessionId=z.get(l.DISPATCHER_SESSION_COOKIE)||crypto.randomUUID(),z.set(l.DISPATCHER_SESSION_COOKIE,this.dispatcherSessionId,{path:"/",expires:1/48})),this.trackingService=new K(this.shopId,this.pageType,this.pageId,this.originalReferrer,e.analyticsUrl,this.dispatcherSessionId);const n=new T;this.themeTestHandler=n,this.dispatcher=new x(this.trackingService)}getOptimizationPriority(e){return{theme:1,template:2,page:3,url_redirect:4,price:5}[e.scope]}sortMatches(e){return[...e].sort((t,i)=>{const r=this.getOptimizationPriority(t.optimization),n=this.getOptimizationPriority(i.optimization);return r===n?0:r-n})}audienceMatchesCurrentVisitor(e){const t=e.audiences||[];return t.length===0?!0:e.audiences_condition==="any"?t.some(this.inAudience):t.every(this.inAudience)}configAudiencesMatch(e,t){const i=e.audiences||[],r=t.audiences||[];if(i.length!==r.length)return!1;const n=i.map(o=>JSON.stringify(o)),a=r.map(o=>JSON.stringify(o));return!(n.some(o=>!a.includes(o))||a.some(o=>!n.includes(o))||i.length>1&&e.audiences_condition!==t.audiences_condition)}getCachedVariant(e){if(!this.cacheEnabled)return;const t=this.cachedOptimizations[e.id];if(t)return e.variants.find(i=>i.id===t)}setCachedVariant(e,t){this.cachedOptimizations[e.id]=t.id,console.debug("setCachedVariant",e.id,t.id),localStorage.setItem(l.OPTIMIZATIONS_CACHE_KEY,JSON.stringify(this.cachedOptimizations))}extractPartialTemplateKeyFromFullTemplateKey(e){if(!e)return;const t=e.split(".");return t.length<2?e:t.slice(0,-1).join(".")}matchesAnyAttributeOfCurrentPage(e,t){const i=e.config.page_id,r=e.config.page_type,n=this.extractPartialTemplateKeyFromFullTemplateKey(t.config.full_template_key),a=t.config.theme_id,o=t.config.path,d=n===this.currentPartialTemplateKey,g=a===this.currentThemeId,h=this.languageRootUrl!=="/"&&this.currentPath.startsWith(this.languageRootUrl)?this.currentPath.substring(this.languageRootUrl.length)||"/":this.currentPath,_=o&&decodeURIComponent(o)===decodeURIComponent(h),u=e.scope==="price"&&(!this.currentPricingVariantId||this.currentPricingVariantId===t.id),H=!r||r===this.pageType,J=!i||i===this.pageId,Y=e.scope!=="url_redirect"&&H&&J;return g||d&&Y||_||u}getMatchingVariant(e,t=void 0){var n;const i=e.config,r=(n=t==null?void 0:t.selectedVariant)==null?void 0:n.config;for(const a of e.variants){if(!this.matchesAnyAttributeOfCurrentPage(e,a))continue;const o=e.type==="ab_test"?e.config:a.config;if(this.audienceMatchesCurrentVisitor(o)&&!(r&&!this.configAudiencesMatch(i,r)))return a}}getPersonalizationMatches(){const e=[];for(const t of this.personalizations){const i=this.getMatchingVariant(t);i&&e.push({optimization:t,matchingVariant:i})}return e}getPrioritizedNonDefaultPersonalizationSelection(){const e=this.getPersonalizationMatches();if(e.length===0)return;const t=this.sortMatches(e);for(const i of t){const n=i.optimization.variants.sort((a,o)=>a.position-o.position).find(a=>!a.config.original&&this.audienceMatchesCurrentVisitor(a.config));if(n)return new b({optimization:i.optimization,matchingVariant:i.matchingVariant,selectedVariant:n,languageRootUrl:this.languageRootUrl})}}getDefaultPersonalizationSelectionsForImpressionTracking(e){return this.getPersonalizationMatches().filter(r=>r.matchingVariant.config.original&&r.optimization.id!==(e==null?void 0:e.optimization.id)).map(r=>new b({optimization:r.optimization,matchingVariant:r.matchingVariant,selectedVariant:r.matchingVariant,languageRootUrl:this.languageRootUrl}))}getCryptoRandom(){const e=new Uint32Array(1);return crypto.getRandomValues(e),e[0]/2**32}getRandomInt(e){const t=new Uint32Array(1);return crypto.getRandomValues(t),t[0]%e}getRandomVariantForOptimization(e){const t=this.getCryptoRandom();let i=0;for(const n of e.variants){const a=(n.config.percentage||0)/100,o=i+a;if(t>=i&&t<o)return n;i=o}const r=this.getRandomInt(e.variants.length);return e.variants[r]}hasAnyCachedVariants(){return this.cacheEnabled===!1?!1:this.abTests.some(e=>!!this.cachedOptimizations[e.id])}getGreedySelections(e){const t=e[Math.floor(Math.random()*e.length)],i=t.cachedVariant||this.getRandomVariantForOptimization(t.optimization);return[new b({optimization:t.optimization,matchingVariant:t.matchingVariant,selectedVariant:i,isFirstAssignment:!t.cachedVariant,languageRootUrl:this.languageRootUrl})]}userBin(){const e=this.dispatcherSessionId;let t=0;if(!e)return 0;for(let i=0;i<e.length;i++)t=(t<<5)-t+e.charCodeAt(i),t|=0;return Math.abs(t)%l.DEFAULT_NUMBER_OF_BINS}getVariantForUserBin(){const e=this.userBin(),t=this.abTests.flatMap(r=>r.variants);let i=0;for(const r of t)if(i+=l.DEFAULT_NUMBER_OF_BINS*(r.traffic_percentage||0)/100,e<i)return r;return null}getEvenSelections(e){const t=this.getVariantForUserBin();if(!t)return[];const i=e.find(r=>r.optimization.variants.some(n=>n.id===t.id));return i?[new b({optimization:i.optimization,matchingVariant:i.matchingVariant,selectedVariant:t,isFirstAssignment:!i.cachedVariant,languageRootUrl:this.languageRootUrl})]:[]}getAbTestMatches(e){const t=[];return this.abTests.forEach(i=>{const r=this.getMatchingVariant(i,e);if(r){const n=this.getCachedVariant(i);(r.config.original||n)&&t.push({optimization:i,matchingVariant:r,cachedVariant:n})}}),t}getAbTestSelections(e){const t=this.getAbTestMatches(e);if(t.length===0)return[];const i=t.find(r=>!!r.cachedVariant);if(!i&&this.hasAnyCachedVariants())return[];if(i)return[new b({optimization:i.optimization,matchingVariant:i.matchingVariant,selectedVariant:i.cachedVariant,isFirstAssignment:!1,languageRootUrl:this.languageRootUrl})];switch(this.distributionMethod){case"greedy":return this.getGreedySelections(t);case"even":return this.getEvenSelections(t);default:throw new Error(`Unknown distribution method: ${this.distributionMethod}`)}}isBot(){const e=navigator.userAgent,t=k(e);return console.debug("Bot testing with user agent:",e),t}handleThemeReview(){const t=new URLSearchParams(location.search).get("shgpvid"),i=sessionStorage.getItem("_shg_preview_variant_id");if(i&&(!t||i==t)){console.debug(`shogun: theme review in progress, viewing variant: ${i}`);const r=document.getElementById("shogun-price-test-preview");if(!r){console.debug("shogun: sidebar not found!!!");return}const n=r.content.cloneNode(!0);document.addEventListener("DOMContentLoaded",()=>{document.body.style.paddingLeft="32rem",document.body.prepend(n)});return}else if(t&&(!i||i!=t)){console.debug(`shogun: theme review in progress, setting variant: ${t}`),sessionStorage.setItem("_shg_preview_variant_id",t);const r=JSON.stringify({attributes:{shogun_variant_id:t}}),n=new XMLHttpRequest;n.open("POST","/cart/update.js",!0),n.setRequestHeader("Content-Type","application/json"),n.onreadystatechange=()=>{n.readyState==4&&n.status==200&&(console.debug("shogun: reloading to reflect cart pricing"),location=location)},n.send(r)}}run(){var r,n,a,o;let e=null,t=this.distributionMethod,i=[];try{if(this.isBot()){console.debug("Bot traffic detected, optimizer disabled");return}this.handleThemeReview();const d=this.getPrioritizedNonDefaultPersonalizationSelection(),g=this.getAbTestSelections(d);g.forEach(u=>{this.setCachedVariant(u.optimization,u.selectedVariant)});const h=[];d&&h.push(d),h.push(...g),h.push(...this.getDefaultPersonalizationSelectionsForImpressionTracking(d)),localStorage.getItem("_shg_is_merchant")||this.themeTestHandler.run(),e=h.find(u=>u.matchingVariant.id===u.selectedVariant.id)||null,e&&!e.isFirstAssignment&&(t="cache"),i=h.map(u=>({optimization_id:u.optimization.id,selected_variant_id:u.selectedVariant.id,matching_variant_id:u.matchingVariant.id}));const _={shop_id:this.shopId,optimization_id:(r=e==null?void 0:e.optimization)==null?void 0:r.id,variant_id:(n=e==null?void 0:e.selectedVariant)==null?void 0:n.id,details:{optimization_ids:this.optimizations.map(u=>u.id),distribution_method:t,selection_details:i}};if(h.length===0){this.abTests.length>0&&(this.trackingService.trackPage(),this.trackingService.trackDispatch("skipped",_));return}this.dispatcher.dispatch(h,this.currentPricingVariantId),this.trackingService.trackDispatch("dispatched",_)}catch(d){const g={shop_id:this.shopId,optimization_id:(a=e==null?void 0:e.optimization)==null?void 0:a.id,variant_id:(o=e==null?void 0:e.selectedVariant)==null?void 0:o.id,details:{optimization_ids:this.optimizations.map(h=>h.id),distribution_method:t,selection_details:i,error:d.message}};this.trackingService.trackDispatch("errored",g)}}};c(l,"DEFAULT_NUMBER_OF_BINS",1e4),c(l,"DEFAULT_DISTRIBUTION_METHOD","greedy"),c(l,"OPTIMIZATIONS_CACHE_KEY","_shg_ab_optimizations_cache"),c(l,"DISPATCHER_SESSION_COOKIE","_shg_dispatcher_session");let E=l;window.ShogunOptimizer=E})();
 
 </script>
 
@@ -367,57 +366,62 @@ This file can be re-written at any time.
         }
 
         .shogun-price-test-preview-sidebar-header {
-          border: 1px solid #e5e7eb;
-          background-color: #CAE6FF;
+          border-bottom: 1px solid #e5e7eb;
           font-size: 1rem;
           display: flex;
-          flex-direction: column;
-          margin: 10px;
-          border-radius: 10px;
+          flex-direction: row;
+          align-items: center;
+          justify-content: space-between;
+          padding: 1rem;
         }
 
         .shogun-price-test-preview-sidebar-title {
           font-weight: 650;
           color: #251A00;
-          padding: 12px 16px;
         }
 
-        .shogun-price-test-preview-sidebar-description {
-          font-size: 1rem;
+        .shogun-price-test-preview-sidebar-subtitle {
+          font-weight: 550;
           color: #303030;
-          padding: 12px 8px;
-          background-color: #FFFFFF;
-          border-radius: 0 0 12px 12px;
         }
 
         .shogun-price-test-preview-sidebar-content {
-          padding: 0 1rem;
+          padding: 1rem;
           font-size: 1rem;
           color: #303030;
         }
 
         .shogun-price-test-preview-sidebar-contact-support-button {
-          background: #FFFFFF;
-          color: #303030;
-          font-weight: 550;
+          background: #303030;
+          font-weight: 650;
           font-size: 1rem;
-          border-radius: 8px;
+          color: #FFFFFF;
+          border-radius: 12px;
           padding: 6px 12px;
           cursor: pointer;
-          border: 1px solid #e5e7eb;
-          margin-top: 4px;
-          
+       
           &:hover {
-            background: #303030;
-            color: #FFFFFF;
+            background: #444444;
           }
         }
-          
+
+        .shogun-price-test-preview-sidebar-currency-warn {
+          background-color: red;
+          color: white;
+          padding: 10px;
+          margin: 10px 0;
+          border-radius: 10px;
+          text-align: center;
+          font-weight: 550;
+          font-size: 1.5rem;
+        }
+
         .shogun-price-test-preview-sidebar-product-collection-container {
           display: flex;
           flex-direction: column;
           justify-content: center;
           align-items: flex-start;
+          margin-top: 1.5rem;
           gap: 0.5rem;
           color: #303030;
         }
@@ -437,8 +441,6 @@ This file can be re-written at any time.
           flex-direction: row;
           align-items: center;
           gap: 0.75rem;
-          min-width: 150px;
-          justify-content: flex-end;
         }
 
         .shogun-price-test-preview-sidebar-image-container {
@@ -496,19 +498,6 @@ This file can be re-written at any time.
           line-height: 1.5rem;
         }
 
-        .shogun-price-test-preview-sidebar-currency-info {
-          background-color: #f3f4f6;
-          color: #374151;
-          margin: 10px 0;
-          border-radius: 10px;
-          text-align: center;
-          font-weight: 550;
-          font-size: 12px;
-          padding: 4px 8px;
-          width: fit-content;
-          line-height: normal;
-        }
-
         .shogun-price-test-preview-sidebar-count-badge {
           color: #5700D1;
           background: #F8F7FF;
@@ -557,14 +546,11 @@ This file can be re-written at any time.
           font-weight: 500;
           color: #374151;
           display: flex;
-          flex-direction: column;
-          line-height: normal;
-        }
-         
-        .shogun-price-test-preview-sidebar-product-collection-child-pricing-row {
-          display: flex;
-          flex-direction: row;
           gap: 0.5rem;
+        }
+
+        .shogun-price-test-preview-sidebar-product-collection-child-pricing > div {
+          display: inline-block;
         }
 
         .shogun-price-test-preview-sidebar-product-collection-child-main-content {
@@ -577,22 +563,15 @@ This file can be re-written at any time.
       <div class="shogun-price-test-preview-sidebar">
         <div class="shogun-price-test-preview-sidebar-header">
           <div class="shogun-price-test-preview-sidebar-title">
-            Check the updated theme for errors 
+            Something not working properly?
           </div>
-          <div class="shogun-price-test-preview-sidebar-description">
-            <span>We have created a variant theme with your chosen price changes. Please check everywhere your prices may appear such as product pages, collection pages, and featured product elements.</span>
-            <br>
-            <span>When you're done reviewing close this tab and return to Shogun.</span>
-            <br>
-            <span>If something is wrong please let us know.</span>
-            <br>
-            <button class="shogun-price-test-preview-sidebar-contact-support-button" onclick="contactSupport()">Contact support</button>
-          </div>
+          <button class="shogun-price-test-preview-sidebar-contact-support-button" onclick="contactSupport()">Contact us</button>
         </div>
 
         <div class="shogun-price-test-preview-sidebar-content">
-          <div class="shogun-price-test-preview-sidebar-currency-info">
-            Prices shown in {{ cart.currency.iso_code }}
+          <div class="shogun-price-test-preview-sidebar-subtitle">
+            Go check your product pages, collection pages,
+            and anywhere else the price might appear on your store.
           </div>
           <div class="shogun-price-test-preview-sidebar-product-collection-container">
             {% for collection_config in optimization_config.collections -%}
@@ -616,7 +595,7 @@ This file can be re-written at any time.
                     </div>
                     <div class="shogun-price-test-preview-sidebar-product-collection-header-child">
                       <div class="shogun-price-test-preview-sidebar-count-badge">
-                        {{ collection_config.product_ids.size }}
+                        {{ collection_config.productIds.size }}
                       </div>
                     </div>
                   </div>
@@ -624,7 +603,7 @@ This file can be re-written at any time.
                     {% for product in collection.products %}
                       {% for product_config in optimization_config.products %}
                         {% if product.title != blank and product.id == product_config.id and product.variants.size > 0 %}
-                          <div class="shogun-price-test-preview-sidebar-product-collection-child-item">
+                          <div class="shogun-price-test-preview-sidebar-product-collection-child-item shogun-price-test-preview-sidebar-product-collection-child-item-flex">
                             <div class="shogun-price-test-preview-sidebar-product-collection-child-main-content">
                               <div class="shogun-price-test-preview-sidebar-product-collection-child-arrow">
                                 {{ arrow_symbol }}
@@ -651,8 +630,6 @@ This file can be re-written at any time.
                                 {%- assign original_price = product_config.variant_pricing.first.original_price -%}
                                 {%- assign new_price = product_config.variant_pricing.first.test_price -%}
                                 {%- assign price_change = product_config.variant_pricing.first.price_change -%}
-                                {%- assign original_compare_at_price = product_config.variant_pricing.first.original_compare_at_price -%}
-                                {%- assign test_compare_at_price = product_config.variant_pricing.first.test_compare_at_price -%}
 
                                 {%- comment -%} Convert prices to presentment currency {%- endcomment -%}
                                 {%- assign variant = product.variants.first -%}
@@ -663,30 +640,16 @@ This file can be re-written at any time.
                                   {%- assign currency_ratio = presentment_price | divided_by: shop_currency_price_cents -%}
                                   {%- assign converted_original = original_price | times: currency_ratio | round: 2 | times: 100 -%}
                                   {%- assign converted_new = new_price | times: currency_ratio | round: 2 | times: 100 -%}
-                                  {%- if test_compare_at_price != blank -%}
-                                    {%- assign converted_test_compare_at = test_compare_at_price | times: currency_ratio | round: 2 | times: 100 -%}
-                                  {%- endif -%}
                                 {%- else -%}
                                   {%- assign converted_original = original_price | times: 100 -%}
                                   {%- assign converted_new = new_price | times: 100 -%}
-                                  {%- if test_compare_at_price != blank -%}
-                                    {%- assign converted_test_compare_at = test_compare_at_price | times: 100 -%}
-                                  {%- endif -%}
                                 {%- endif -%}
 
-                                <div class="shogun-price-test-preview-sidebar-product-collection-child-pricing-row">
                                 <div>{{ converted_original | money }}</div>
-                                <div>&#8594;</div>
+                                <div>{{ price_change }}%</div>
                                 <div>{{ converted_new | money }}</div>
-                                </div>
-                                {%- if converted_test_compare_at != blank -%}
-                                <div class="shogun-price-test-preview-sidebar-product-collection-child-pricing-row">
-                                  <div>Compare at: {{ converted_test_compare_at | money }}</div>
-                                </div>
-                                {%- endif -%}
                               </div>
                             {% endif %}
-                            {%- assign converted_test_compare_at = null -%}
                           </div>
                           {% if product.variants.size > 1 %}
                             <div class="shogun-price-test-preview-sidebar-product-collection-children" id="collection-{{ forloop.parentloop.index }}-product-{{ forloop.index }}">
@@ -707,8 +670,6 @@ This file can be re-written at any time.
                                         {%- assign original_price = variant_pricing.original_price -%}
                                         {%- assign new_price = variant_pricing.test_price -%}
                                         {%- assign price_change = variant_pricing.price_change -%}
-                                        {%- assign original_compare_at_price = variant_pricing.original_compare_at_price -%}
-                                        {%- assign test_compare_at_price = variant_pricing.test_compare_at_price -%}
 
                                         {%- comment -%} Convert prices to presentment currency {%- endcomment -%}
                                         {%- assign presentment_price = variant.price -%}
@@ -718,32 +679,17 @@ This file can be re-written at any time.
                                           {%- assign currency_ratio = presentment_price | divided_by: shop_currency_price_cents -%}
                                           {%- assign converted_original = original_price | times: currency_ratio | round: 2 | times: 100 -%}
                                           {%- assign converted_new = new_price | times: currency_ratio | round: 2 | times: 100 -%}
-                                          {%- if test_compare_at_price != blank -%}
-                                            {%- assign converted_test_compare_at = test_compare_at_price | times: currency_ratio | round: 2 | times: 100 -%}
-                                          {%- endif -%}
                                         {%- else -%}
                                           {%- assign converted_original = original_price | times: 100 -%}
                                           {%- assign converted_new = new_price | times: 100 -%}
-                                          {%- if test_compare_at_price != blank -%}
-                                            {%- assign converted_test_compare_at = test_compare_at_price | times: 100 -%}
-                                          {%- endif -%}
                                         {%- endif -%}
 
-                                        <div class="shogun-price-test-preview-sidebar-product-collection-child-pricing-row">
-                                          <div>{{ converted_original | money }}</div>
-                                          <div>&#8594;</div>
-                                          <div>{{ converted_new | money }}</div>
-                                        </div>
-                                        
-                                        {%- if converted_test_compare_at != blank -%}
-                                        <div class="shogun-price-test-preview-sidebar-product-collection-child-pricing-row">
-                                          <div>Compare at: {{ converted_test_compare_at | money }}</div>
-                                        </div>
-                                        {%- endif -%}
+                                        <div>{{ converted_original | money }}</div>
+                                        <div>{{ price_change }}%</div>
+                                        <div>{{ converted_new | money }}</div>
                                       </div>
                                     </div>
                                   {% endif %}
-                                  {%- assign converted_test_compare_at = null -%}
                                 {% endfor %}
                               {% endfor %}
                             </div>
@@ -797,8 +743,6 @@ This file can be re-written at any time.
                           {%- assign original_price = product_config.variant_pricing.first.original_price -%}
                           {%- assign new_price = product_config.variant_pricing.first.test_price -%}
                           {%- assign price_change = product_config.variant_pricing.first.price_change -%}
-                          {%- assign original_compare_at_price = product_config.variant_pricing.first.original_compare_at_price -%}
-                          {%- assign test_compare_at_price = product_config.variant_pricing.first.test_compare_at_price -%}
 
                           {%- comment -%} Convert prices to presentment currency {%- endcomment -%}
                           {%- assign variant = product.variants.first -%}
@@ -809,31 +753,17 @@ This file can be re-written at any time.
                             {%- assign currency_ratio = presentment_price | divided_by: shop_currency_price_cents -%}
                             {%- assign converted_original = original_price | times: currency_ratio | round: 2 | times: 100 -%}
                             {%- assign converted_new = new_price | times: currency_ratio | round: 2 | times: 100 -%}
-                            {%- if test_compare_at_price != blank -%}
-                              {%- assign converted_test_compare_at = test_compare_at_price | times: currency_ratio | round: 2 | times: 100 -%}
-                            {%- endif -%}
                           {%- else -%}
                             {%- assign converted_original = original_price | times: 100 -%}
                             {%- assign converted_new = new_price | times: 100 -%}
-                            {%- if test_compare_at_price != blank -%}
-                              {%- assign converted_test_compare_at = test_compare_at_price | times: 100 -%}
-                            {%- endif -%}
                           {%- endif -%}
 
-                          <div class="shogun-price-test-preview-sidebar-product-collection-child-pricing-row">
-                            <div>{{ converted_original | money }}</div>
-                            <div>&#8594;</div>
-                            <div>{{ converted_new | money }}</div>
-                          </div>
-                          {%- if converted_test_compare_at != blank -%}
-                            <div class="shogun-price-test-preview-sidebar-product-collection-child-pricing-row">
-                              <div>Compare at: {{ converted_test_compare_at | money }}</div>
-                            </div>
-                          {%- endif -%}
+                          <div>{{ converted_original | money }}</div>
+                          <div>{{ price_change }}%</div>
+                          <div>{{ converted_new | money }}</div>
                         </div>
                       {% endif %}
                     </div>
-                    {%- assign converted_test_compare_at = null -%}
                   </div>
                   {% if product.variants.size > 1 %}
                     <div class="shogun-price-test-preview-sidebar-product-collection-children" id="product-{{ forloop.index }}">
@@ -854,8 +784,6 @@ This file can be re-written at any time.
                                 {%- assign original_price = variant_pricing.original_price -%}
                                 {%- assign new_price = variant_pricing.test_price -%}
                                 {%- assign price_change = variant_pricing.price_change -%}
-                                {%- assign original_compare_at_price = variant_pricing.original_compare_at_price -%}
-                                {%- assign test_compare_at_price = variant_pricing.test_compare_at_price -%}
 
                                 {%- comment -%} Convert prices to presentment currency {%- endcomment -%}
                                 {%- assign presentment_price = variant.price -%}
@@ -865,31 +793,17 @@ This file can be re-written at any time.
                                   {%- assign currency_ratio = presentment_price | divided_by: shop_currency_price_cents -%}
                                   {%- assign converted_original = original_price | times: currency_ratio | round: 2 | times: 100 -%}
                                   {%- assign converted_new = new_price | times: currency_ratio | round: 2 | times: 100 -%}
-                                  {%- if test_compare_at_price != blank -%}
-                                    {%- assign converted_test_compare_at = test_compare_at_price | times: currency_ratio | round: 2 | times: 100 -%}
-                                  {%- endif -%}
                                 {%- else -%}
                                   {%- assign converted_original = original_price | times: 100 -%}
                                   {%- assign converted_new = new_price | times: 100 -%}
-                                  {%- if test_compare_at_price != blank -%}
-                                    {%- assign converted_test_compare_at = test_compare_at_price | times: 100 -%}
-                                  {%- endif -%}
                                 {%- endif -%}
 
-                                <div class="shogun-price-test-preview-sidebar-product-collection-child-pricing-row">
-                                  <div>{{ converted_original | money }}</div>
-                                  <div>&#8594;</div>
-                                  <div>{{ converted_new | money }}</div>
-                                </div>
-                                {%- if converted_test_compare_at != blank -%}                              
-                                  <div class="shogun-price-test-preview-sidebar-product-collection-child-pricing-row">
-                                    <div>Compare at: {{ converted_test_compare_at | money }}</div>
-                                  </div>
-                                {%- endif -%}
+                                <div>{{ converted_original | money }}</div>
+                                <div>{{ price_change }}%</div>
+                                <div>{{ converted_new | money }}</div>
                               </div>
                             </div>
                           {% endif %}
-                          {%- assign converted_test_compare_at = null -%}
                         {% endfor %}
                       {% endfor %}
                     </div>
@@ -1019,13 +933,14 @@ This file can be re-written at any time.
       optimizations: optimizationsData,
       distributionMethod: urlParams.get('shgMethod') || shopMetafieldConfig.method,
       defaultThemeId: String(shopMetafieldConfig.default_theme_id),
-      currentThemeId: "146657214509",
+      currentThemeId: "128558170157",
       pageId: "{{ content.id }}",
       pageType: "{% if template.name == 'list-collections' %}list-collections{% elsif article %}article{% elsif blog %}blog{% elsif page %}page{% elsif product %}product{% elsif collection %}collection{% elsif metaobject %}metaobject{% else %}homepage{% endif %}",
       templateName: "{{ template.name }}",
       templateSuffix: "{{ template.suffix }}",
       customerId: "{{ customer.id }}",
       isB2B: {{ customer.b2b? | default: false }},
+      cacheEnabled: urlParams.get('cache') !== "false",
       sessionIdOverride: urlParams.get('shgSessionId'),
       geoLocationApi: "https://ipinfo.io/json?token=f2ae3a557d807b",
       currentPricingVariantId: {% if cart.attributes.shogun_variant_id %}"{{ cart.attributes.shogun_variant_id }}"{% else %}null{%  endif %},
