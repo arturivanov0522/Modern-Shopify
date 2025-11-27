@@ -379,7 +379,8 @@
       "custom_css": [
         ".section__title--small {color: #ffffff;}",
         "@media only screen and (max-width: 767px) {.hp-hero__text-text p {font-size: 14px !important; padding: 0 8%; max-width: 90%; margin: 0 auto; }}",
-        "@media only screen and (max-width: 767px) {.hp-hero__text-title.h2 {padding: 0 12%; }}"
+        "@media only screen and (max-width: 767px) {.hp-hero__text-title.h2 {padding: 0 12%; }}",
+        "@media only screen and (max-width: 767px) {section .hp-hero__text--overlay {background: none; }}"
       ],
       "name": "Hero_Full Width_12/1",
       "settings": {
