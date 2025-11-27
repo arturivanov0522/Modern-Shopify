@@ -59,26 +59,26 @@
     "promotions": {
       "type": "promotions",
       "blocks": {
-        "2255a452-b3c7-4c11-a560-53f37453dea5": {
-          "type": "promotion",
-          "settings": {
-            "enable": true,
-            "text": "<p>Black Friday: Up to 30% Off</p>",
-            "link": "shopify://collections/on-sale"
-          }
-        },
         "promotion_HJABTh": {
           "type": "promotion",
           "settings": {
             "enable": true,
-            "text": "<p>Black Friday Editor's Picks</p>",
+            "text": "<p>Editor's Picks on Sale</p>",
             "link": "https://www.2modern.com/collections/black-friday-editors-picks"
+          }
+        },
+        "2255a452-b3c7-4c11-a560-53f37453dea5": {
+          "type": "promotion",
+          "settings": {
+            "enable": true,
+            "text": "<p>Black Friday Sale: Up to 30% Off</p>",
+            "link": "shopify://collections/on-sale"
           }
         }
       },
       "block_order": [
-        "2255a452-b3c7-4c11-a560-53f37453dea5",
-        "promotion_HJABTh"
+        "promotion_HJABTh",
+        "2255a452-b3c7-4c11-a560-53f37453dea5"
       ],
       "settings": {
         "home_page_only": false,
