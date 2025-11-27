@@ -1,1 +1,381 @@
-{"parent":"index.json","context":{"b2b":true},"sections":{"hc_hero_z3cNbT":{"type":"hc-hero","disabled":false,"custom_css":[".section__title--small {color: #ffffff;}","@media only screen and (max-width: 767px) {.hp-hero__text-text p {font-size: 14px !important; padding: 0 8%; max-width: 90%; margin: 0 auto; }}","@media only screen and (max-width: 767px) {.hp-hero__text-title.h2 {padding: 0 12%; }}"],"settings":{"hero_type":"full","slide_min_height":526,"slide_max_height":526,"text_container_overlay":true,"overhang":false,"header-f43cd62d01c6f8e4b469ee5adc5183ab":null,"margin_top":0,"margin_bottom":4},"blocks":{"text_with_image_KkNBRj":{"type":"text-with-image","disabled":false,"settings":{"bg_color":"accent-1","image":"shopify:\/\/shop_images\/Hero-2_1bb27c92-7507-434d-bec2-b0bb1963de94.jpg","image_mobile":"shopify:\/\/shop_images\/Mobile_5368a609-4737-43af-9446-edc9174b93a5.jpg","align_layout_text":"center","align_text":"center","header-d8a9c8e554cd5359a9cc071ec5981096":null,"max_width":"850px","margins_box_desktop":"20px 10px","paddings_box_desktop":"38px 2px 38px","header-8ac8145fe549e3618a2b8b4a04a3cbb9":null,"max_width_mobile":"500px","margins_box_mobile":"10px 2px 10px 2px","paddings_box_mobile":"21px 10px 0px 10px","header-b2d313155d54970652525415e50e1a75":null,"opacity":0,"title":"Black Friday Sale","subtitle":"New Brands Added","text":"<p>Our Black Friday sale keeps getting better—thousands of designs are now on sale.<\/p>","header-09a324cbf6c5dc6fa2337b4f8220c99e":null,"margins_header_desktop":"10px 20px 2px","heading_font_size":"70","margins_sub_header_desktop":"10px 30px 10px 30px","sub_heading_font_size":"22","margins_content_desktop":"12px 90px 14px","content_font_size":"18","header-e27538dee021c51b5b8c18829507b2b1":null,"margins_header_mobile":"2px 10px 10px 10px","heading_font_size_mobile":"38","margins_sub_header_mobile":"2px 2px 8px 2px","sub_heading_font_size_mobile":"14","margins_content_mobile":"8px 6px 10px","content_font_size_mobile":"","header-1db2260a21ef71dd53cf255a2cb567e3":null,"button_label":"Shop the sale","button_link":"shopify:\/\/collections\/on-sale","button_style":"solid","header-dfac743ab3ff7a094a07ae351019ca8b":null,"button_paddings":"11px 20px 11px 20px","button_margins":"8px 10px 8px 10px","button_font_size":"12","header-3d1c318dcf0125111d61f8dd549545f0":null,"button_paddings_mobile":"10px 20px 10px 20px","button_margins_mobile":"11px 10px 30px 10px","button_font_size_mobile":"12"}}},"block_order":["text_with_image_KkNBRj"],"name":"Hero_Full Width"},"section_multicolumn_RanmEP":{"type":"section-multicolumn","disabled":false,"custom_css":["h2 {text-align: center; font-size: 32px;}"],"settings":{"title":"Featured Projects","heading_size":"h2","image_width":"full","image_ratio":"adapt","columns_desktop":2,"column_alignment":"left","background_style":"none","button_label":"View All Projects","button_link":"shopify:\/\/blogs\/projects","color_scheme":"background-1","header-a98e317c79d6773c6a1c287aaca863c5":null,"columns_mobile":"1","swipe_on_mobile":false,"header-dbdeb21e7294462ed4c7012d96c8bedc":null,"padding_top":36,"padding_bottom":36},"blocks":{"column_WRBAjH":{"type":"column","disabled":false,"settings":{"image":"shopify:\/\/shop_images\/10-27_Project_Ethnicraft.jpg","title":"Ethnicraft: Fragma Restaurant","text":"<p>Ethnicraft’s solid wood furniture anchors the Belgian-based Fragma’s minimalist sophistication with earthy warmth and tactile richness.<\/p>","link_label":"READ MORE","link":"https:\/\/www.2modern.com\/blogs\/projects\/fragma-restaurant"}},"column_d9XXyq":{"type":"column","disabled":false,"settings":{"image":"shopify:\/\/shop_images\/10-13_Project_Slamp.jpg","title":"LZF: Kohakinho Sushi Restaurant","text":"<p>At the Swiss restaurant, LZF's hand-crafted Koi pendant celebrates the art of dreaming big with translucent wood veneer and a rippling glow.<\/p>","link_label":"READ MORE","link":"https:\/\/www.2modern.com\/blogs\/projects\/kohakinho-sushi-restaurant"}}},"block_order":["column_WRBAjH","column_d9XXyq"],"name":"Projects_Multicolumn"},"hp_3up_Miqm6L":{"type":"hp-3up","disabled":false,"settings":{"enable_border_top":false,"color_scheme":"inverse","title":"Trending Brands"},"blocks":{"item_Hyndw8":{"type":"item","disabled":false,"settings":{"image":"shopify:\/\/shop_images\/10-27_Feature_Four-Hands.jpg","url":"shopify:\/\/collections\/four-hands","color":"dark","title":"Four Hands | 20% OFF","text":"Trend-forward pieces that span diverse design eras through luxury, livability, and unexpected materials.","link_text":"SHOP THE LOOK"}},"item_dfDG4W":{"type":"item","disabled":false,"settings":{"image":"shopify:\/\/shop_images\/10-27_Feature_Sunpan.jpg","url":"shopify:\/\/collections\/sunpan","color":"dark","title":"Sunpan | 40% OFF","text":"Classic furnishings designed with beauty, comfort, and a modern sensibility for the whole home.","link_text":"SHOP THE LOOK"}},"item_xG8nmz":{"type":"item","disabled":false,"settings":{"image":"shopify:\/\/shop_images\/10-27_Feature_Fritz-Hansen.jpg","url":"shopify:\/\/collections\/fritz-hansen","color":"dark","title":"Fritz Hansen | 20% OFF","text":"Contemporary lines and considered details reimagine the Danish brand’s sophisticated silhouettes.","link_text":"Shop The Look"}}},"block_order":["item_Hyndw8","item_dfDG4W","item_xG8nmz"],"name":"Brands_Homepage 3 Up"},"image_with_text_anJ7b":{"type":"image-with-text","disabled":true,"custom_css":[".image-with-text__text {margin: 0; padding: 0;}",".image-with-text__text-inner {margin: 0; padding: 0;}","@media only screen and (max-width: 768px) {.image-with-text__text-inner {padding: 30px 0; }}"],"settings":{"enable_border_top":false,"color_scheme":"","paddings_box":"","image":"shopify:\/\/shop_images\/08-13_Vondom-Sale_Desktop_cf6be04f-9e87-48c2-b9e1-2c5dd03d9f59.jpg","image_mobile":null,"video":"","image_width":"equal","layout":"left","text_align":"left","title":"Header","title_size":"","subtitle":"Main Text","text":"<p>Pair large text with an image to give focus to your chosen product, collection, or blog post. Add details on availability, style, or even provide a review.<\/p>","button_label":"Link Text","button_link":"shopify:\/\/collections\/andtradition"},"blocks":{},"block_order":[]},"1b0a1951-c550-460c-b4d8-af01fde57fab":{"disabled":false,"settings":{"title":"Source for Top Modern Design Projects Since 2003"},"blocks":{"content_VKdzx":{"type":"content","disabled":false,"settings":{"text":"Exclusive Trade Pricing"}}},"block_order":["content_VKdzx","745a48aa-cc1c-49cd-aa1a-95876c84df39","a817bb20-846a-4b11-b603-2898467f653e","05268e14-af1b-4e9c-8f4d-d0238ea4a583"]},"1657299170d2af1a5d":{"disabled":true,"settings":{"hero_type":"full","slide_max_height":800,"text_container_overlay":false},"blocks":{"d7f238cb-8739-4ee8-abb2-6b5405d540ef":{"settings":{"bg_color":"background-1","image":"shopify:\/\/shop_images\/08-25_New-Fall-Arrivals.jpg","image_mobile":null,"align_layout_text":"center","max_width":"580px","max_width_mobile":"560px","opacity":94,"title":"New Fall Arrivals","subtitle":"","text":"","margins_header_desktop":"14px 12px 10px","heading_font_size":"66","margins_sub_header_desktop":"10px 10px 10px 10px","margins_content_desktop":"2px 74px 14px 74px","margins_header_mobile":"4px 1px 10px 1px","heading_font_size_mobile":"40","margins_content_mobile":"8px 2px 10px 2px","button_label":"Shop New Arrivals","button_link":"shopify:\/\/collections\/new"}}}},"searchspring_recs_2_TJ3Pi3":{"settings":{"rec_profile_id":"b2b-home-recently-viewed"},"blocks":{}},"1654547113204ab473":{"disabled":false,"settings":{"ss_profile_id":"b2b-home-custom-1","ss_alternate_title":"Trade Best Sellers"},"blocks":{}},"16212850025ab91045":{"disabled":false,"settings":{},"blocks":{},"block_order":["d0e77edc-9b0b-4e9d-ad8a-a979782b9792","8d90bee1-4fe0-4589-965c-1e09fa5c8ec2","f2f15121-80e6-4dfb-b8c9-cc5eed3b1179","803703b9-10c6-4d50-8990-62322b761285","78ce1e3b-7803-475f-8f9b-677c6b77c481","8df6d7ce-6c77-45da-b3b3-7aa601098e39"]},"166214587198e7a4a7":{"disabled":true,"settings":{},"blocks":{}},"c9726c6f-f795-4ca7-a12f-64c01460db3f":{"disabled":true,"settings":{},"blocks":{}},"1637795202713469c3":{"disabled":true,"settings":{},"blocks":{}},"1654546481fe6f1812":{"disabled":true,"settings":{},"blocks":{}},"f8f7d1e8-601b-4984-9356-d1350b91f640":{"disabled":true,"settings":{},"blocks":{}},"fb26eaa0-cb48-4218-ab13-b9b736269b9e":{"disabled":true,"settings":{},"blocks":{}},"92dd2fb1-81d7-4f1b-b048-112b49ed7ec9":{"disabled":true,"settings":{},"blocks":{}},"1654546405180948cc":{"disabled":true,"settings":{},"blocks":{}},"163881409754aec715":{"disabled":true,"settings":{},"blocks":{}},"16388962766afcccaf":{"disabled":true,"settings":{},"blocks":{}}},"order":["1b0a1951-c550-460c-b4d8-af01fde57fab","1657299170d2af1a5d","hc_hero_z3cNbT","searchspring_recs_2_TJ3Pi3","section_multicolumn_RanmEP","hp_3up_Miqm6L","1654547113204ab473","16212850025ab91045","166214587198e7a4a7","c9726c6f-f795-4ca7-a12f-64c01460db3f","1637795202713469c3","1654546481fe6f1812","f8f7d1e8-601b-4984-9356-d1350b91f640","381585dc-e6c2-49c3-be6c-23d2900145c2","fb26eaa0-cb48-4218-ab13-b9b736269b9e","92dd2fb1-81d7-4f1b-b048-112b49ed7ec9","1654546405180948cc","163881409754aec715","16388962766afcccaf","image_with_text_anJ7b"]}
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "parent": "index.json",
+  "context": {
+    "b2b": true
+  },
+  "sections": {
+    "hc_hero_z3cNbT": {
+      "type": "hc-hero",
+      "disabled": false,
+      "custom_css": [
+        ".section__title--small {color: #ffffff;}",
+        "@media only screen and (max-width: 767px) {.hp-hero__text-text p {font-size: 14px !important; padding: 0 8%; max-width: 90%; margin: 0 auto; }}",
+        "@media only screen and (max-width: 767px) {.hp-hero__text-title.h2 {padding: 0 12%; }}",
+        "@media only screen and (max-width: 767px) {section .hp-hero__text--overlay {background: none; }}"
+      ],
+      "settings": {
+        "hero_type": "full",
+        "slide_min_height": 526,
+        "slide_max_height": 526,
+        "text_container_overlay": true,
+        "overhang": false,
+        "header-11992b4ba00f0c2a0e536f17c50c2584": null,
+        "margin_top": 0,
+        "margin_bottom": 4
+      },
+      "blocks": {
+        "text_with_image_KkNBRj": {
+          "type": "text-with-image",
+          "disabled": false,
+          "settings": {
+            "bg_color": "accent-1",
+            "image": "shopify://shop_images/Hero_b06b611e-6cf0-48ca-892b-21c3566538bb.jpg",
+            "image_mobile": "shopify://shop_images/Mobile_11_25_Update.jpg",
+            "align_layout_text": "center",
+            "align_text": "center",
+            "header-b5715623b41acba74a785ab03560b83e": null,
+            "max_width": "850px",
+            "margins_box_desktop": "20px 10px",
+            "paddings_box_desktop": "38px 2px 38px",
+            "header-20533c821866cd626ce5391324dfaf5f": null,
+            "max_width_mobile": "500px",
+            "margins_box_mobile": "10px 2px 10px 2px",
+            "paddings_box_mobile": "21px 10px 0px 10px",
+            "header-5569f99261c20943db257746773906cc": null,
+            "opacity": 0,
+            "title": "Up To 30% Off",
+            "subtitle": "Black Friday Sale",
+            "text": "<p>It’s our best sale of the year—now’s the time to shop our most coveted designer brands.</p>",
+            "header-55f0d3c0af7508bf43732e0e3a71ae3e": null,
+            "margins_header_desktop": "10px 20px 2px",
+            "heading_font_size": "70",
+            "margins_sub_header_desktop": "10px 30px 10px 30px",
+            "sub_heading_font_size": "22",
+            "margins_content_desktop": "12px 90px 14px",
+            "content_font_size": "18",
+            "header-de78b482df57f472ff00a809eb2ec62e": null,
+            "margins_header_mobile": "2px 10px 10px 10px",
+            "heading_font_size_mobile": "38",
+            "margins_sub_header_mobile": "2px 2px 8px 2px",
+            "sub_heading_font_size_mobile": "14",
+            "margins_content_mobile": "8px 6px 10px",
+            "content_font_size_mobile": "",
+            "header-ae45bc8d60f70499b26db4dc8eca8e63": null,
+            "button_label": "Shop the sale",
+            "button_link": "shopify://collections/on-sale",
+            "button_style": "solid",
+            "header-e41dcfc66bc0b653898ea77e212a5c25": null,
+            "button_paddings": "11px 20px 11px 20px",
+            "button_margins": "8px 10px 8px 10px",
+            "button_font_size": "12",
+            "header-ce0d1d89de2a53189865e63ff188fa44": null,
+            "button_paddings_mobile": "10px 20px 10px 20px",
+            "button_margins_mobile": "11px 10px 30px 10px",
+            "button_font_size_mobile": "12"
+          }
+        }
+      },
+      "block_order": [
+        "text_with_image_KkNBRj"
+      ],
+      "name": "Hero_Full Width"
+    },
+    "section_multicolumn_RanmEP": {
+      "type": "section-multicolumn",
+      "disabled": false,
+      "custom_css": [
+        "h2 {text-align: center; font-size: 32px;}"
+      ],
+      "settings": {
+        "title": "Featured Projects",
+        "heading_size": "h2",
+        "image_width": "full",
+        "image_ratio": "adapt",
+        "columns_desktop": 2,
+        "column_alignment": "left",
+        "background_style": "none",
+        "button_label": "View All Projects",
+        "button_link": "shopify://blogs/projects",
+        "color_scheme": "background-1",
+        "header-ba08d22a3974c76b4801018f92c2af97": null,
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "header-e8c8eed7c3d49ccc19966651ebaa5a4b": null,
+        "padding_top": 36,
+        "padding_bottom": 36
+      },
+      "blocks": {
+        "column_WRBAjH": {
+          "type": "column",
+          "disabled": false,
+          "settings": {
+            "image": "shopify://shop_images/10-27_Project_Ethnicraft.jpg",
+            "title": "Ethnicraft: Fragma Restaurant",
+            "text": "<p>Ethnicraft’s solid wood furniture anchors the Belgian-based Fragma’s minimalist sophistication with earthy warmth and tactile richness.</p>",
+            "link_label": "READ MORE",
+            "link": "https://www.2modern.com/blogs/projects/fragma-restaurant"
+          }
+        },
+        "column_d9XXyq": {
+          "type": "column",
+          "disabled": false,
+          "settings": {
+            "image": "shopify://shop_images/10-13_Project_Slamp.jpg",
+            "title": "LZF: Kohakinho Sushi Restaurant",
+            "text": "<p>At the Swiss restaurant, LZF's hand-crafted Koi pendant celebrates the art of dreaming big with translucent wood veneer and a rippling glow.</p>",
+            "link_label": "READ MORE",
+            "link": "https://www.2modern.com/blogs/projects/kohakinho-sushi-restaurant"
+          }
+        }
+      },
+      "block_order": [
+        "column_WRBAjH",
+        "column_d9XXyq"
+      ],
+      "name": "Projects_Multicolumn"
+    },
+    "hp_3up_Miqm6L": {
+      "type": "hp-3up",
+      "disabled": false,
+      "settings": {
+        "enable_border_top": false,
+        "color_scheme": "inverse",
+        "title": "Trending Brands"
+      },
+      "blocks": {
+        "item_Hyndw8": {
+          "type": "item",
+          "disabled": false,
+          "settings": {
+            "image": "shopify://shop_images/10-27_Feature_Four-Hands.jpg",
+            "url": "shopify://collections/four-hands",
+            "color": "dark",
+            "title": "Four Hands | 20% OFF",
+            "text": "Trend-forward pieces that span diverse design eras through luxury, livability, and unexpected materials.",
+            "link_text": "SHOP THE LOOK"
+          }
+        },
+        "item_dfDG4W": {
+          "type": "item",
+          "disabled": false,
+          "settings": {
+            "image": "shopify://shop_images/10-27_Feature_Sunpan.jpg",
+            "url": "shopify://collections/sunpan",
+            "color": "dark",
+            "title": "Sunpan | 40% OFF",
+            "text": "Classic furnishings designed with beauty, comfort, and a modern sensibility for the whole home.",
+            "link_text": "SHOP THE LOOK"
+          }
+        },
+        "item_xG8nmz": {
+          "type": "item",
+          "disabled": false,
+          "settings": {
+            "image": "shopify://shop_images/10-27_Feature_Fritz-Hansen.jpg",
+            "url": "shopify://collections/fritz-hansen",
+            "color": "dark",
+            "title": "Fritz Hansen | 20% OFF",
+            "text": "Contemporary lines and considered details reimagine the Danish brand’s sophisticated silhouettes.",
+            "link_text": "Shop The Look"
+          }
+        }
+      },
+      "block_order": [
+        "item_Hyndw8",
+        "item_dfDG4W",
+        "item_xG8nmz"
+      ],
+      "name": "Brands_Homepage 3 Up"
+    },
+    "image_with_text_anJ7b": {
+      "type": "image-with-text",
+      "disabled": true,
+      "custom_css": [
+        ".image-with-text__text {margin: 0; padding: 0;}",
+        ".image-with-text__text-inner {margin: 0; padding: 0;}",
+        "@media only screen and (max-width: 768px) {.image-with-text__text-inner {padding: 30px 0; }}"
+      ],
+      "settings": {
+        "enable_border_top": false,
+        "color_scheme": "",
+        "paddings_box": "",
+        "image": "shopify://shop_images/08-13_Vondom-Sale_Desktop_cf6be04f-9e87-48c2-b9e1-2c5dd03d9f59.jpg",
+        "image_mobile": null,
+        "video": "",
+        "image_width": "equal",
+        "layout": "left",
+        "text_align": "left",
+        "title": "Header",
+        "title_size": "",
+        "subtitle": "Main Text",
+        "text": "<p>Pair large text with an image to give focus to your chosen product, collection, or blog post. Add details on availability, style, or even provide a review.</p>",
+        "button_label": "Link Text",
+        "button_link": "shopify://collections/andtradition"
+      },
+      "blocks": {},
+      "block_order": []
+    },
+    "1b0a1951-c550-460c-b4d8-af01fde57fab": {
+      "disabled": false,
+      "settings": {
+        "title": "Source for Top Modern Design Projects Since 2003"
+      },
+      "blocks": {
+        "content_VKdzx": {
+          "type": "content",
+          "disabled": false,
+          "settings": {
+            "text": "Exclusive Trade Pricing"
+          }
+        }
+      },
+      "block_order": [
+        "content_VKdzx",
+        "745a48aa-cc1c-49cd-aa1a-95876c84df39",
+        "a817bb20-846a-4b11-b603-2898467f653e",
+        "05268e14-af1b-4e9c-8f4d-d0238ea4a583"
+      ]
+    },
+    "1657299170d2af1a5d": {
+      "disabled": true,
+      "settings": {
+        "hero_type": "full",
+        "slide_max_height": 800,
+        "text_container_overlay": false
+      },
+      "blocks": {
+        "d7f238cb-8739-4ee8-abb2-6b5405d540ef": {
+          "settings": {
+            "bg_color": "background-1",
+            "image": "shopify://shop_images/08-25_New-Fall-Arrivals.jpg",
+            "image_mobile": null,
+            "align_layout_text": "center",
+            "max_width": "580px",
+            "max_width_mobile": "560px",
+            "opacity": 94,
+            "title": "New Fall Arrivals",
+            "subtitle": "",
+            "text": "",
+            "margins_header_desktop": "14px 12px 10px",
+            "heading_font_size": "66",
+            "margins_sub_header_desktop": "10px 10px 10px 10px",
+            "margins_content_desktop": "2px 74px 14px 74px",
+            "margins_header_mobile": "4px 1px 10px 1px",
+            "heading_font_size_mobile": "40",
+            "margins_content_mobile": "8px 2px 10px 2px",
+            "button_label": "Shop New Arrivals",
+            "button_link": "shopify://collections/new"
+          }
+        }
+      }
+    },
+    "searchspring_recs_2_TJ3Pi3": {
+      "settings": {
+        "rec_profile_id": "b2b-home-recently-viewed"
+      },
+      "blocks": {}
+    },
+    "1654547113204ab473": {
+      "disabled": false,
+      "settings": {
+        "ss_profile_id": "b2b-home-custom-1",
+        "ss_alternate_title": "Trade Best Sellers"
+      },
+      "blocks": {}
+    },
+    "16212850025ab91045": {
+      "disabled": false,
+      "settings": {},
+      "blocks": {},
+      "block_order": [
+        "d0e77edc-9b0b-4e9d-ad8a-a979782b9792",
+        "8d90bee1-4fe0-4589-965c-1e09fa5c8ec2",
+        "f2f15121-80e6-4dfb-b8c9-cc5eed3b1179",
+        "803703b9-10c6-4d50-8990-62322b761285",
+        "78ce1e3b-7803-475f-8f9b-677c6b77c481",
+        "8df6d7ce-6c77-45da-b3b3-7aa601098e39"
+      ]
+    },
+    "166214587198e7a4a7": {
+      "disabled": true,
+      "settings": {},
+      "blocks": {}
+    },
+    "c9726c6f-f795-4ca7-a12f-64c01460db3f": {
+      "disabled": true,
+      "settings": {},
+      "blocks": {}
+    },
+    "1637795202713469c3": {
+      "disabled": true,
+      "settings": {},
+      "blocks": {}
+    },
+    "1654546481fe6f1812": {
+      "disabled": true,
+      "settings": {},
+      "blocks": {}
+    },
+    "f8f7d1e8-601b-4984-9356-d1350b91f640": {
+      "disabled": true,
+      "settings": {},
+      "blocks": {}
+    },
+    "fb26eaa0-cb48-4218-ab13-b9b736269b9e": {
+      "disabled": true,
+      "settings": {},
+      "blocks": {}
+    },
+    "92dd2fb1-81d7-4f1b-b048-112b49ed7ec9": {
+      "disabled": true,
+      "settings": {},
+      "blocks": {}
+    },
+    "1654546405180948cc": {
+      "disabled": true,
+      "settings": {},
+      "blocks": {}
+    },
+    "163881409754aec715": {
+      "disabled": true,
+      "settings": {},
+      "blocks": {}
+    },
+    "16388962766afcccaf": {
+      "disabled": true,
+      "settings": {},
+      "blocks": {}
+    }
+  },
+  "order": [
+    "1b0a1951-c550-460c-b4d8-af01fde57fab",
+    "1657299170d2af1a5d",
+    "hc_hero_z3cNbT",
+    "searchspring_recs_2_TJ3Pi3",
+    "section_multicolumn_RanmEP",
+    "hp_3up_Miqm6L",
+    "1654547113204ab473",
+    "16212850025ab91045",
+    "166214587198e7a4a7",
+    "c9726c6f-f795-4ca7-a12f-64c01460db3f",
+    "1637795202713469c3",
+    "1654546481fe6f1812",
+    "f8f7d1e8-601b-4984-9356-d1350b91f640",
+    "381585dc-e6c2-49c3-be6c-23d2900145c2",
+    "fb26eaa0-cb48-4218-ab13-b9b736269b9e",
+    "92dd2fb1-81d7-4f1b-b048-112b49ed7ec9",
+    "1654546405180948cc",
+    "163881409754aec715",
+    "16388962766afcccaf",
+    "image_with_text_anJ7b"
+  ]
+}
