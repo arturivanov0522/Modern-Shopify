@@ -349,6 +349,7 @@
       "block_order": [
         "text_with_image_bKmf63"
       ],
+      "disabled": true,
       "custom_css": [
         ".section__title--small {color: #ffffff;}",
         "@media only screen and (max-width: 767px) {.hp-hero__text-text p {font-size: 14px !important; padding: 0 8%; max-width: 90%; margin: 0 auto; }}",
@@ -413,7 +414,6 @@
       "block_order": [
         "text_with_image_Qm4j7x"
       ],
-      "disabled": true,
       "custom_css": [
         ".section__title--small {color: #ffffff;}",
         "@media only screen and (max-width: 767px) {.hp-hero__text-text p {font-size: 14px !important; padding: 0 8%; max-width: 90%; margin: 0 auto; }}",

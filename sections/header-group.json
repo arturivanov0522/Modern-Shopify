@@ -71,7 +71,7 @@
           "type": "promotion",
           "settings": {
             "enable": true,
-            "text": "<p>Black Friday Sale: Up to 30% Off</p>",
+            "text": "<p>Black Friday Sale: Last Call</p>",
             "link": "shopify://collections/on-sale"
           }
         }
