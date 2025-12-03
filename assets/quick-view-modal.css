@@ -92,7 +92,10 @@
   cursor: pointer;
   position: relative;
   margin: 10px 10px 0 0;
-  padding: 0;
+  padding: 0;  
+}
+
+.pdp-option-with-image label {
   min-width: 40px;
   height: 40px;
   background-color: gray;
