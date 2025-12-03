@@ -27,8 +27,8 @@
         class="cart-drawer__cross-sell__content {% if settings.cross_sell_def_state == 'expanded' %}active{% endif %}"
         data-title="{{ settings.crosssell_heading }}"
       >
-        {% assign first_item = cart.items[1] %}
-        {% assign last_item = cart.items.last %}
+        {% assign first_item = cart.items[0] %}
+        {% assign last_item = cart.items[1] %}
         {% assign cross_sell_product = first_item.product.metafields.bundles_data.cross_sell_items.value %}
         {% assign item_count = 0 %}
         {% assign first_handles = '' %}
@@ -71,7 +71,7 @@
           {% endif %}
         {% endfor %}
         {% for item in cart.items %}
-          {% unless forloop.index == 2 or forloop.last %}
+          {% unless forloop.index == 1 or forloop.index == 2 %}
             {% assign cross_sell_product = item.product.metafields.bundles_data.cross_sell_items.value %}
             {% for cItem in cross_sell_product %}
               {% unless cItem.tags contains 'No Cart Button' or cItem.available == false %}
@@ -97,7 +97,7 @@
 
         {% assign first_handles_split = first_handles | split: ',' %}
         {% if cart.items.size == 1 %}
-          {% assign handles = last_handles %}
+          {% assign handles = first_handles %}
         {% else %}
           {% if first_handles_split[0] != blank %}
             {% assign handles = handles | append: first_handles_split[0] | append: ',' %}
@@ -120,8 +120,20 @@
           {% assign handles_split = handles | split: ',' %}
         {% endif %}
 
+        {% assign handles_merge = '' %}
         {% if handles_split.size > 0 %}
-          <div class="product-list">
+          {% for handle in handles_split %}
+            {% unless handles_merge contains handle %}
+              {% assign handles_merge = handles_merge | append: handle | append: ',' %}              
+            {% endunless %}
+          {% endfor %}
+        {% endif %}
+        
+
+        {% assign handles_split = handles_merge | split: ',' %}
+
+        {% if handles_split.size > 0 %}
+          <div class="product-list" data-handles="{{ first_handles }}">
             {% for handle in handles_split limit: 3 %}
               {% if handle != blank %}
                 {% assign cartProduct = all_products[handle] %}
@@ -134,6 +146,8 @@
             cross-sell-cart-products {
               display: none;
             }
+
+            
           </style>
         {% endif %}
       </div>
