@@ -925,7 +925,7 @@ This file can be re-written at any time.
       return;
     }
 
-    const shopMetafieldConfig = {{ shop.metafields.shgabc.optimizations }} || {};
+    const shopMetafieldConfig = {% if shop.metafields.shgabc.optimizations %}{{ shop.metafields.shgabc.optimizations }}{% else %}{}{% endif %} || {};
     const optimizationsData = shopMetafieldConfig.expires_at > Date.now() ? (shopMetafieldConfig.optimizations || []) : [];
 
     const optimizerConfig = {

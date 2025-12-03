@@ -4,7 +4,7 @@
 
   {% assign products_count = 0 %}
   {% for item in cross_sell_product %}
-    {% unless item.tags contains 'No Cart Button' %}
+    {% unless item.tags contains 'No Cart Button' or item.available == false %}
       {% assign products_count = products_count | plus: 1 %}
     {% endunless %}
   {% endfor %}

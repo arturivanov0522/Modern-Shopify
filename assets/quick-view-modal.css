@@ -93,6 +93,9 @@
   position: relative;
   margin: 10px 10px 0 0;
   padding: 0;
+  min-width: 40px;
+  height: 40px;
+  background-color: gray;
 }
 
 #quick-view-form .option-group .pdp-option-no-image {  
