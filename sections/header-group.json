@@ -61,18 +61,19 @@
       "blocks": {
         "promotion_HJABTh": {
           "type": "promotion",
+          "disabled": true,
           "settings": {
             "enable": true,
-            "text": "<p>Editor's Picks on Sale</p>",
-            "link": "https://www.2modern.com/collections/black-friday-editors-picks"
+            "text": "<p>Discover Our New Arrivals</p>",
+            "link": "shopify://collections/new"
           }
         },
         "2255a452-b3c7-4c11-a560-53f37453dea5": {
           "type": "promotion",
           "settings": {
             "enable": true,
-            "text": "<p>Black Friday Sale: Last Call</p>",
-            "link": "shopify://collections/on-sale"
+            "text": "<p>Discover Our New Arrivals</p>",
+            "link": "shopify://collections/new"
           }
         }
       },

@@ -15,7 +15,7 @@
   "sections": {
     "hc_hero_z3cNbT": {
       "type": "hc-hero",
-      "disabled": false,
+      "disabled": true,
       "custom_css": [
         ".section__title--small {color: #ffffff;}",
         "@media only screen and (max-width: 767px) {.hp-hero__text-text p {font-size: 14px !important; padding: 0 8%; max-width: 90%; margin: 0 auto; }}",
@@ -28,7 +28,7 @@
         "slide_max_height": 526,
         "text_container_overlay": true,
         "overhang": false,
-        "header-742b274bedefa1e9c2be9dbe8759fc37": null,
+        "header-8e4031e556dd7956d33ebccd37aff2a8": null,
         "margin_top": 0,
         "margin_bottom": 4
       },
@@ -42,42 +42,42 @@
             "image_mobile": "shopify://shop_images/Mobile_11_25_Update.jpg",
             "align_layout_text": "center",
             "align_text": "center",
-            "header-fc5a75eabe9be56e998a62a54569e1c7": null,
+            "header-e9f25c74c5673ef28130b859ff4f9a09": null,
             "max_width": "850px",
             "margins_box_desktop": "20px 10px",
             "paddings_box_desktop": "38px 2px 38px",
-            "header-d1090fcc5c5af4c4ba8b6f5707b5cc2c": null,
+            "header-712884626c9587c296e0d7eb32fe162a": null,
             "max_width_mobile": "500px",
             "margins_box_mobile": "10px 2px 10px 2px",
             "paddings_box_mobile": "21px 10px 0px 10px",
-            "header-2f19a9003e917d124af34170f32d61e6": null,
+            "header-32d7844f92b02dfc5e6551d544be79eb": null,
             "opacity": 0,
             "title": "Final Hours",
             "subtitle": "Up to 30% Off",
             "text": "<p>The clock is ticking on our Black Friday event—time to score your most coveted pieces, all on sale.</p>",
-            "header-684d743e5b275f47503f706d61aa7a21": null,
+            "header-6a1286dc1a69cdd9300776d1ee3162ae": null,
             "margins_header_desktop": "10px 20px 2px",
             "heading_font_size": "70",
             "margins_sub_header_desktop": "10px 30px 10px 30px",
             "sub_heading_font_size": "22",
             "margins_content_desktop": "12px 90px 14px",
             "content_font_size": "18",
-            "header-cb97e12f69ae2eb1c085d4af2d118f1b": null,
+            "header-9c3fc8b32e6437d83cbe62cf3fc40e6f": null,
             "margins_header_mobile": "2px 10px 10px 10px",
             "heading_font_size_mobile": "33",
             "margins_sub_header_mobile": "2px 2px 8px 2px",
             "sub_heading_font_size_mobile": "14",
             "margins_content_mobile": "8px 6px 10px",
             "content_font_size_mobile": "",
-            "header-4f813f145701ab77ffe4869397f80658": null,
+            "header-b0aa5624f4c1d39813f94f6cec9ea401": null,
             "button_label": "Shop the sale",
             "button_link": "shopify://collections/on-sale",
             "button_style": "solid",
-            "header-6bc0db5355810d288b57a60cca51a6cb": null,
+            "header-c829ea94ad672133b1527593f2bc92b5": null,
             "button_paddings": "11px 20px 11px 20px",
             "button_margins": "8px 10px 8px 10px",
             "button_font_size": "12",
-            "header-427437ccdbe6a29a2d5725a593a9efb1": null,
+            "header-c107be9e536a266f9cebe0d878971ecc": null,
             "button_paddings_mobile": "10px 20px 10px 20px",
             "button_margins_mobile": "11px 10px 30px 10px",
             "button_font_size_mobile": "12"
@@ -106,10 +106,10 @@
         "button_label": "View All Projects",
         "button_link": "shopify://blogs/projects",
         "color_scheme": "background-1",
-        "header-05ab141e9cba5b46fbdd58a0c9374316": null,
+        "header-8d249f84dcda98e2515c1bfd56cd8a46": null,
         "columns_mobile": "1",
         "swipe_on_mobile": false,
-        "header-4749ad81efb40cd7b935aeb09cc8917f": null,
+        "header-031ea637beabff216e9025b35a7b4568": null,
         "padding_top": 36,
         "padding_bottom": 36
       },
@@ -118,22 +118,22 @@
           "type": "column",
           "disabled": false,
           "settings": {
-            "image": "shopify://shop_images/10-27_Project_Ethnicraft.jpg",
-            "title": "Ethnicraft: Fragma Restaurant",
-            "text": "<p>Ethnicraft’s solid wood furniture anchors the Belgian-based Fragma’s minimalist sophistication with earthy warmth and tactile richness.</p>",
+            "image": "shopify://shop_images/12-03_B2B_Project_1_Flos.jpg",
+            "title": "Flos | Casa Italia Paris",
+            "text": "<p>Near the Champs Élysées, Flos lighting creates visual hierarchy and warmth—illuminating Italian artistry in a historic Parisian venue.</p>",
             "link_label": "READ MORE",
-            "link": "https://www.2modern.com/blogs/projects/fragma-restaurant"
+            "link": "https://www.2modern.com/blogs/projects/casa-italia-paris"
           }
         },
         "column_d9XXyq": {
           "type": "column",
           "disabled": false,
           "settings": {
-            "image": "shopify://shop_images/10-13_Project_Slamp.jpg",
-            "title": "LZF: Kohakinho Sushi Restaurant",
-            "text": "<p>At the Swiss restaurant, LZF's hand-crafted Koi pendant celebrates the art of dreaming big with translucent wood veneer and a rippling glow.</p>",
+            "image": "shopify://shop_images/12-03_B2B_Project_2_RS_Barcelona.jpg",
+            "title": "RS Barcelona | 225 West Wacker",
+            "text": "<p>RS Barcelona’s Plec Collection brings sleek modernity to a Chicago landmark’s reimagined lobby—where biophilic design meets urban connectivity.</p>",
             "link_label": "READ MORE",
-            "link": "https://www.2modern.com/blogs/projects/kohakinho-sushi-restaurant"
+            "link": "https://www.2modern.com/blogs/projects/225-west-wacker"
           }
         }
       },
@@ -156,10 +156,10 @@
           "type": "item",
           "disabled": false,
           "settings": {
-            "image": "shopify://shop_images/10-27_Feature_Four-Hands.jpg",
+            "image": "shopify://shop_images/12-03_B2B_Brand_1_Four_Hands.jpg",
             "url": "shopify://collections/four-hands",
             "color": "dark",
-            "title": "Four Hands | 20% OFF",
+            "title": "Four Hands",
             "text": "Trend-forward pieces that span diverse design eras through luxury, livability, and unexpected materials.",
             "link_text": "SHOP THE LOOK"
           }
@@ -168,11 +168,11 @@
           "type": "item",
           "disabled": false,
           "settings": {
-            "image": "shopify://shop_images/10-27_Feature_Sunpan.jpg",
-            "url": "shopify://collections/sunpan",
+            "image": "shopify://shop_images/12-03_B2B_Brand_2_Heller.jpg",
+            "url": "shopify://collections/heller",
             "color": "dark",
-            "title": "Sunpan | 40% OFF",
-            "text": "Classic furnishings designed with beauty, comfort, and a modern sensibility for the whole home.",
+            "title": "Heller",
+            "text": "Founded in 1971, Heller democratizes design through playful, award-winning furniture by celebrated architects.",
             "link_text": "SHOP THE LOOK"
           }
         },
@@ -180,11 +180,11 @@
           "type": "item",
           "disabled": false,
           "settings": {
-            "image": "shopify://shop_images/10-27_Feature_Fritz-Hansen.jpg",
-            "url": "shopify://collections/fritz-hansen",
+            "image": "shopify://shop_images/12-03_B2B_Brand_3_Gan_Rugs.jpg",
+            "url": "shopify://collections/gan-rugs",
             "color": "dark",
-            "title": "Fritz Hansen | 20% OFF",
-            "text": "Contemporary lines and considered details reimagine the Danish brand’s sophisticated silhouettes.",
+            "title": "GAN Rugs",
+            "text": "Hand-woven in Valencia, GAN Rugs’ mesmerizing motifs and unusual colorways transform traditional craft into modern mastery.",
             "link_text": "Shop The Look"
           }
         }
@@ -354,12 +354,83 @@
       "disabled": true,
       "settings": {},
       "blocks": {}
+    },
+    "hc_hero_8mk4t": {
+      "type": "hc-hero",
+      "disabled": false,
+      "settings": {
+        "hero_type": "full",
+        "slide_min_height": 526,
+        "slide_max_height": 526,
+        "text_container_overlay": true,
+        "overhang": false,
+        "header-8e4031e556dd7956d33ebccd37aff2a8": null,
+        "margin_top": 0,
+        "margin_bottom": 4
+      },
+      "blocks": {
+        "text_with_image_cfTit": {
+          "type": "text-with-image",
+          "disabled": false,
+          "settings": {
+            "bg_color": "background-1",
+            "image": "shopify://shop_images/12-03_B2B_Hero_Desktop.jpg",
+            "image_mobile": "shopify://shop_images/12-03_B2B_Hero_Mobile.jpg",
+            "align_layout_text": "center",
+            "align_text": "center",
+            "header-4856b0aadcbf0615514457d8a09808a5": null,
+            "max_width": "850px",
+            "margins_box_desktop": "20px 10px",
+            "paddings_box_desktop": "38px 2px 38px",
+            "header-d91fe0de70fbda88b8137ca94e048f6f": null,
+            "max_width_mobile": "500px",
+            "margins_box_mobile": "10px 2px 10px 2px",
+            "paddings_box_mobile": "21px 10px 0px 10px",
+            "header-f5062b370cf1ed2835114e551578739c": null,
+            "opacity": 90,
+            "title": "New & Now",
+            "subtitle": "",
+            "text": "<p>Discover our latest and greatest brands worth a double take—for you and your clients.</p>",
+            "header-85aa0c7ebe33d9538da2ebb1a67129fa": null,
+            "margins_header_desktop": "10px 20px 2px",
+            "heading_font_size": "70",
+            "margins_sub_header_desktop": "10px 30px 10px 30px",
+            "sub_heading_font_size": "22",
+            "margins_content_desktop": "12px 90px 14px",
+            "content_font_size": "18",
+            "header-e1785d6299b025320bf7d8494b71133f": null,
+            "margins_header_mobile": "2px 10px 10px 10px",
+            "heading_font_size_mobile": "33",
+            "margins_sub_header_mobile": "2px 2px 8px 2px",
+            "sub_heading_font_size_mobile": "14",
+            "margins_content_mobile": "8px 6px 10px",
+            "content_font_size_mobile": "",
+            "header-a04ced3fe243b0f07e9de9c8d78d2e91": null,
+            "button_label": "Shop New Arrivals",
+            "button_link": "shopify://collections/new",
+            "button_style": "solid",
+            "header-87baa63b96e75b27d87a805f1ba0f53b": null,
+            "button_paddings": "11px 20px 11px 20px",
+            "button_margins": "8px 10px 8px 10px",
+            "button_font_size": "12",
+            "header-a6c5cf0dab5ef826bd425b1df0d1159a": null,
+            "button_paddings_mobile": "10px 20px 10px 20px",
+            "button_margins_mobile": "11px 10px 30px 10px",
+            "button_font_size_mobile": "12"
+          }
+        }
+      },
+      "block_order": [
+        "text_with_image_cfTit"
+      ],
+      "name": "Hero_Full Width"
     }
   },
   "order": [
     "1b0a1951-c550-460c-b4d8-af01fde57fab",
     "1657299170d2af1a5d",
     "hc_hero_z3cNbT",
+    "hc_hero_8mk4t",
     "searchspring_recs_2_TJ3Pi3",
     "section_multicolumn_RanmEP",
     "hp_3up_Miqm6L",
