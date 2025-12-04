@@ -9,15 +9,12 @@
  */
 {
   "sections": {
-    "main-product": {
-      "type": "main-product",
-      "settings": {
-        "show_dynamic_checkout": false,
-        "show_share_buttons": true
-      }
+    "gift-card-product": {
+      "type": "gift-card-product",
+      "settings": { }
     }
   },
   "order": [
-    "main-product"
+    "gift-card-product"
   ]
 }
