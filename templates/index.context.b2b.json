@@ -13,65 +13,65 @@
     "b2b": true
   },
   "sections": {
-    "hc_hero_RFdX3C": {
+    "hc_hero_8mk4t": {
       "type": "hc-hero",
       "disabled": false,
       "settings": {
         "hero_type": "full",
         "slide_min_height": 526,
         "slide_max_height": 526,
-        "text_container_overlay": false,
+        "text_container_overlay": true,
         "overhang": false,
-        "header-2445ce9cc1230a56f3de9750365cb10f": null,
+        "header-e70201d760b8f08ea32db47cedf45f3a": null,
         "margin_top": 0,
         "margin_bottom": 4
       },
       "blocks": {
-        "text_with_image_xeAeCX": {
+        "text_with_image_cfTit": {
           "type": "text-with-image",
           "disabled": false,
           "settings": {
             "bg_color": "background-1",
-            "image": "shopify://shop_images/10-27_Hero-New_Desktop.jpg",
-            "image_mobile": null,
+            "image": "shopify://shop_images/12-03_B2B_Hero_Desktop.jpg",
+            "image_mobile": "shopify://shop_images/12-03_B2B_Hero_Mobile_1.jpg",
             "align_layout_text": "center",
             "align_text": "center",
-            "header-dea08a65ee44d18f71e8686a39342cf6": null,
-            "max_width": "540px",
+            "header-059d635774c458e95ccf0c254eed8638": null,
+            "max_width": "850px",
             "margins_box_desktop": "20px 10px",
-            "paddings_box_desktop": "38px 12px 38px 12px",
-            "header-770e839fddecc9515d56c80a1dc7bbc4": null,
-            "max_width_mobile": "560px",
+            "paddings_box_desktop": "38px 2px 38px",
+            "header-1d9677cbcfbf0a18ddc7ebf43269a211": null,
+            "max_width_mobile": "500px",
             "margins_box_mobile": "10px 2px 10px 2px",
             "paddings_box_mobile": "21px 10px 0px 10px",
-            "header-109e44edeb0bea2c98058da05e498f72": null,
-            "opacity": 94,
-            "title": "Just Landed",
+            "header-875ac3a518054af65b7c0fe3c46354d3": null,
+            "opacity": 90,
+            "title": "New & Now",
             "subtitle": "",
-            "text": "<p>Our latest and greatest discoveries from Four Hands, Arteriors, Turri, and more have arrived—just in time for a statement season ahead.</p>",
-            "header-aa3a349280027e10d89bdc40406fb9eb": null,
-            "margins_header_desktop": "6px 12px 10px",
-            "heading_font_size": "66",
-            "margins_sub_header_desktop": "10px 10px 10px 10px",
-            "sub_heading_font_size": "16",
-            "margins_content_desktop": "2px 34px 14px",
+            "text": "<p>Discover our latest and greatest brands worth a double take—for you and your clients.</p>",
+            "header-1f090442e7717923300c33ac55ee7437": null,
+            "margins_header_desktop": "10px 20px 2px",
+            "heading_font_size": "70",
+            "margins_sub_header_desktop": "10px 30px 10px 30px",
+            "sub_heading_font_size": "22",
+            "margins_content_desktop": "12px 90px 14px",
             "content_font_size": "18",
-            "header-dcc3aa87c5563b85e5ac40cc486c52af": null,
-            "margins_header_mobile": "4px 1px 10px 1px",
-            "heading_font_size_mobile": "40",
+            "header-962feea526cde39a9f2b9c11fe519c79": null,
+            "margins_header_mobile": "2px 10px 10px 10px",
+            "heading_font_size_mobile": "33",
             "margins_sub_header_mobile": "2px 2px 8px 2px",
             "sub_heading_font_size_mobile": "14",
-            "margins_content_mobile": "8px 2px 10px 2px",
-            "content_font_size_mobile": "12",
-            "header-1725c2ba48cd7754c9ad0d409b70e591": null,
-            "button_label": "shop now",
+            "margins_content_mobile": "8px 6px 10px",
+            "content_font_size_mobile": "",
+            "header-6ed3e77dd226331c6cd04deb7a26d6bb": null,
+            "button_label": "Shop New Arrivals",
             "button_link": "shopify://collections/new",
             "button_style": "solid",
-            "header-a02240dd430238b8b037590d4a7336e3": null,
+            "header-117a89af08611c9d8dbf7ba23c6ebb41": null,
             "button_paddings": "11px 20px 11px 20px",
             "button_margins": "8px 10px 8px 10px",
             "button_font_size": "12",
-            "header-de6e27de438685c2495133e83d7c6e20": null,
+            "header-a9310a207ebb485fa922ffbb39268d2a": null,
             "button_paddings_mobile": "10px 20px 10px 20px",
             "button_margins_mobile": "11px 10px 30px 10px",
             "button_font_size_mobile": "12"
@@ -79,9 +79,9 @@
         }
       },
       "block_order": [
-        "text_with_image_xeAeCX"
+        "text_with_image_cfTit"
       ],
-      "name": "Hero_Update 09-08-25"
+      "name": "Hero_Full Width"
     },
     "section_multicolumn_RanmEP": {
       "type": "section-multicolumn",
@@ -100,10 +100,10 @@
         "button_label": "View All Projects",
         "button_link": "shopify://blogs/projects",
         "color_scheme": "background-1",
-        "header-e8074b84726f1727f3135adc00d935ba": null,
+        "header-28f898e7f04757ea891277bfd529acdd": null,
         "columns_mobile": "1",
         "swipe_on_mobile": false,
-        "header-46db65548a3f2cadee0f83cfeac6f0bf": null,
+        "header-d9beb32a3997164afd132643a8d25ae3": null,
         "padding_top": 36,
         "padding_bottom": 36
       },
@@ -112,22 +112,22 @@
           "type": "column",
           "disabled": false,
           "settings": {
-            "image": "shopify://shop_images/10-27_Project_Ethnicraft.jpg",
-            "title": "Ethnicraft: Fragma Restaurant",
-            "text": "<p>Ethnicraft’s solid wood furniture anchors the Belgian-based Fragma’s minimalist sophistication with earthy warmth and tactile richness.</p>",
+            "image": "shopify://shop_images/12-03_B2B_Project_1_Flos.jpg",
+            "title": "Flos | Casa Italia Paris",
+            "text": "<p>Near the Champs Élysées, Flos lighting creates visual hierarchy and warmth—illuminating Italian artistry in a historic Parisian venue.</p>",
             "link_label": "READ MORE",
-            "link": "https://www.2modern.com/blogs/projects/fragma-restaurant"
+            "link": "https://www.2modern.com/blogs/projects/casa-italia-paris"
           }
         },
         "column_d9XXyq": {
           "type": "column",
           "disabled": false,
           "settings": {
-            "image": "shopify://shop_images/10-13_Project_Slamp.jpg",
-            "title": "LZF: Kohakinho Sushi Restaurant",
-            "text": "<p>At the Swiss restaurant, LZF's hand-crafted Koi pendant celebrates the art of dreaming big with translucent wood veneer and a rippling glow.</p>",
+            "image": "shopify://shop_images/12-03_B2B_Project_2_RS_Barcelona.jpg",
+            "title": "RS Barcelona | 225 West Wacker",
+            "text": "<p>RS Barcelona’s Plec Collection brings sleek modernity to a Chicago landmark’s reimagined lobby—where biophilic design meets urban connectivity.</p>",
             "link_label": "READ MORE",
-            "link": "https://www.2modern.com/blogs/projects/kohakinho-sushi-restaurant"
+            "link": "https://www.2modern.com/blogs/projects/225-west-wacker"
           }
         }
       },
@@ -150,11 +150,11 @@
           "type": "item",
           "disabled": false,
           "settings": {
-            "image": "shopify://shop_images/10-27_Feature_Four-Hands.jpg",
+            "image": "shopify://shop_images/12-03_B2B_Brand_1_Four_Hands.jpg",
             "url": "shopify://collections/four-hands",
             "color": "dark",
             "title": "Four Hands",
-            "text": "Four Hands curates trend-forward furniture that balance elegance with livability, blending diverse design eras and unexpected materials.",
+            "text": "Trend-forward pieces that span diverse design eras through luxury, livability, and unexpected materials.",
             "link_text": "SHOP THE LOOK"
           }
         },
@@ -162,11 +162,11 @@
           "type": "item",
           "disabled": false,
           "settings": {
-            "image": "shopify://shop_images/10-27_Feature_Sunpan.jpg",
-            "url": "shopify://collections/sunpan",
+            "image": "shopify://shop_images/12-03_B2B_Brand_2_Heller.jpg",
+            "url": "shopify://collections/heller",
             "color": "dark",
-            "title": "Sunpan",
-            "text": "With beautiful design, comfort, and heart at their core, Sunpan creates classic furnishings with a modern sensibility for the whole home.",
+            "title": "Heller",
+            "text": "Founded in 1971, Heller democratizes design through playful, award-winning furniture by celebrated architects.",
             "link_text": "SHOP THE LOOK"
           }
         },
@@ -174,11 +174,11 @@
           "type": "item",
           "disabled": false,
           "settings": {
-            "image": "shopify://shop_images/10-27_Feature_Fritz-Hansen.jpg",
-            "url": "shopify://collections/fritz-hansen",
+            "image": "shopify://shop_images/12-03_B2B_Brand_3_Gan_Rugs.jpg",
+            "url": "shopify://collections/gan-rugs",
             "color": "dark",
-            "title": "Fritz Hansen",
-            "text": "Featuring contemporary lines and carefully considered details, Fritz Hansen reimagines timeless silhouettes for luxe modern living.",
+            "title": "GAN Rugs",
+            "text": "Hand-woven in Valencia, GAN Rugs’ mesmerizing motifs and unusual colorways transform traditional craft into modern mastery.",
             "link_text": "Shop The Look"
           }
         }
@@ -353,7 +353,7 @@
   "order": [
     "1b0a1951-c550-460c-b4d8-af01fde57fab",
     "1657299170d2af1a5d",
-    "hc_hero_RFdX3C",
+    "hc_hero_8mk4t",
     "searchspring_recs_2_TJ3Pi3",
     "section_multicolumn_RanmEP",
     "hp_3up_Miqm6L",
