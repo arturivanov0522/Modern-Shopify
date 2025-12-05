@@ -13,81 +13,11 @@
     "b2b": true
   },
   "sections": {
-    "hc_hero_8mk4t": {
-      "type": "hc-hero",
-      "disabled": false,
-      "settings": {
-        "hero_type": "full",
-        "slide_min_height": 526,
-        "slide_max_height": 526,
-        "text_container_overlay": true,
-        "overhang": false,
-        "header-e70201d760b8f08ea32db47cedf45f3a": null,
-        "margin_top": 0,
-        "margin_bottom": 4
-      },
-      "blocks": {
-        "text_with_image_cfTit": {
-          "type": "text-with-image",
-          "disabled": false,
-          "settings": {
-            "bg_color": "background-1",
-            "image": "shopify://shop_images/12-03_B2B_Hero_Desktop.jpg",
-            "image_mobile": "shopify://shop_images/12-03_B2B_Hero_Mobile_1.jpg",
-            "align_layout_text": "center",
-            "align_text": "center",
-            "header-059d635774c458e95ccf0c254eed8638": null,
-            "max_width": "850px",
-            "margins_box_desktop": "20px 10px",
-            "paddings_box_desktop": "38px 2px 38px",
-            "header-1d9677cbcfbf0a18ddc7ebf43269a211": null,
-            "max_width_mobile": "500px",
-            "margins_box_mobile": "10px 2px 10px 2px",
-            "paddings_box_mobile": "21px 10px 0px 10px",
-            "header-875ac3a518054af65b7c0fe3c46354d3": null,
-            "opacity": 90,
-            "title": "New & Now",
-            "subtitle": "",
-            "text": "<p>Discover our latest and greatest brands worth a double take—for you and your clients.</p>",
-            "header-1f090442e7717923300c33ac55ee7437": null,
-            "margins_header_desktop": "10px 20px 2px",
-            "heading_font_size": "70",
-            "margins_sub_header_desktop": "10px 30px 10px 30px",
-            "sub_heading_font_size": "22",
-            "margins_content_desktop": "12px 90px 14px",
-            "content_font_size": "18",
-            "header-962feea526cde39a9f2b9c11fe519c79": null,
-            "margins_header_mobile": "2px 10px 10px 10px",
-            "heading_font_size_mobile": "33",
-            "margins_sub_header_mobile": "2px 2px 8px 2px",
-            "sub_heading_font_size_mobile": "14",
-            "margins_content_mobile": "8px 6px 10px",
-            "content_font_size_mobile": "",
-            "header-6ed3e77dd226331c6cd04deb7a26d6bb": null,
-            "button_label": "Shop New Arrivals",
-            "button_link": "shopify://collections/new",
-            "button_style": "solid",
-            "header-117a89af08611c9d8dbf7ba23c6ebb41": null,
-            "button_paddings": "11px 20px 11px 20px",
-            "button_margins": "8px 10px 8px 10px",
-            "button_font_size": "12",
-            "header-a9310a207ebb485fa922ffbb39268d2a": null,
-            "button_paddings_mobile": "10px 20px 10px 20px",
-            "button_margins_mobile": "11px 10px 30px 10px",
-            "button_font_size_mobile": "12"
-          }
-        }
-      },
-      "block_order": [
-        "text_with_image_cfTit"
-      ],
-      "name": "Hero_Full Width"
-    },
     "section_multicolumn_RanmEP": {
       "type": "section-multicolumn",
       "disabled": false,
       "custom_css": [
-        "h2 {text-align: center; font-size: 32px;}"
+        "h2 {text-align: center;}"
       ],
       "settings": {
         "title": "Featured Projects",
@@ -100,10 +30,10 @@
         "button_label": "View All Projects",
         "button_link": "shopify://blogs/projects",
         "color_scheme": "background-1",
-        "header-28f898e7f04757ea891277bfd529acdd": null,
+        "header-38c8b752af1c625178a6a004d419c12c": null,
         "columns_mobile": "1",
         "swipe_on_mobile": false,
-        "header-d9beb32a3997164afd132643a8d25ae3": null,
+        "header-13092f6f2a7d1b23c1e260d47c6c1161": null,
         "padding_top": 36,
         "padding_bottom": 36
       },
@@ -112,30 +42,29 @@
           "type": "column",
           "disabled": false,
           "settings": {
-            "image": "shopify://shop_images/12-03_B2B_Project_1_Flos.jpg",
-            "title": "Flos | Casa Italia Paris",
-            "text": "<p>Near the Champs Élysées, Flos lighting creates visual hierarchy and warmth—illuminating Italian artistry in a historic Parisian venue.</p>",
+            "image": "shopify://shop_images/05-05_Project_Karman.jpg",
+            "title": "Karman: <em>Saint Tropez Villa</em>",
+            "text": "<p>This modern villa reimagines Mediterranean architecture through a contemporary lens.</p>",
             "link_label": "READ MORE",
-            "link": "https://www.2modern.com/blogs/projects/casa-italia-paris"
+            "link": "shopify://blogs/projects/saint-tropez"
           }
         },
         "column_d9XXyq": {
           "type": "column",
           "disabled": false,
           "settings": {
-            "image": "shopify://shop_images/12-03_B2B_Project_2_RS_Barcelona.jpg",
-            "title": "RS Barcelona | 225 West Wacker",
-            "text": "<p>RS Barcelona’s Plec Collection brings sleek modernity to a Chicago landmark’s reimagined lobby—where biophilic design meets urban connectivity.</p>",
+            "image": "shopify://shop_images/05-05_Project_Kartell.jpg",
+            "title": "Kartell: <em>Bar Aperio</em>",
+            "text": "<p>This sleek bar combines moody elegance with playful modernity for a decadent destination.</p>",
             "link_label": "READ MORE",
-            "link": "https://www.2modern.com/blogs/projects/225-west-wacker"
+            "link": "shopify://blogs/projects/bar-aperio"
           }
         }
       },
       "block_order": [
         "column_WRBAjH",
         "column_d9XXyq"
-      ],
-      "name": "Projects_Multicolumn"
+      ]
     },
     "hp_3up_Miqm6L": {
       "type": "hp-3up",
@@ -146,27 +75,15 @@
         "title": "Trending Brands"
       },
       "blocks": {
-        "item_Hyndw8": {
-          "type": "item",
-          "disabled": false,
-          "settings": {
-            "image": "shopify://shop_images/12-03_B2B_Brand_1_Four_Hands.jpg",
-            "url": "shopify://collections/four-hands",
-            "color": "dark",
-            "title": "Four Hands",
-            "text": "Trend-forward pieces that span diverse design eras through luxury, livability, and unexpected materials.",
-            "link_text": "SHOP THE LOOK"
-          }
-        },
         "item_dfDG4W": {
           "type": "item",
           "disabled": false,
           "settings": {
-            "image": "shopify://shop_images/12-03_B2B_Brand_2_Heller.jpg",
-            "url": "shopify://collections/heller",
+            "image": "shopify://shop_images/05-05_Brand_BD-Barcelona.jpg",
+            "url": "shopify://collections/bd-barcelona",
             "color": "dark",
-            "title": "Heller",
-            "text": "Founded in 1971, Heller democratizes design through playful, award-winning furniture by celebrated architects.",
+            "title": "BD Barcelona",
+            "text": "Pushing boundaries, and challenging conventional norms to create original designs with artistic flair.",
             "link_text": "SHOP THE LOOK"
           }
         },
@@ -174,21 +91,32 @@
           "type": "item",
           "disabled": false,
           "settings": {
-            "image": "shopify://shop_images/12-03_B2B_Brand_3_Gan_Rugs.jpg",
-            "url": "shopify://collections/gan-rugs",
+            "image": "shopify://shop_images/05-05_Brand_Matthew-Fan.jpg",
+            "url": "shopify://collections/matthews-fan-company",
             "color": "dark",
-            "title": "GAN Rugs",
-            "text": "Hand-woven in Valencia, GAN Rugs’ mesmerizing motifs and unusual colorways transform traditional craft into modern mastery.",
+            "title": "Matthews Fan Company",
+            "text": "Inventive modern fans that combine supreme functionality with compelling contemporary design.",
             "link_text": "Shop The Look"
+          }
+        },
+        "item_Hyndw8": {
+          "type": "item",
+          "disabled": false,
+          "settings": {
+            "image": "shopify://shop_images/05-05_Brand_Cerno.jpg",
+            "url": "shopify://collections/cerno",
+            "color": "dark",
+            "title": "Cerno",
+            "text": "Smart modern lighting fusing quality & efficiency with a refined sculptural aesthetic.",
+            "link_text": "SHOP THE LOOK"
           }
         }
       },
       "block_order": [
-        "item_Hyndw8",
         "item_dfDG4W",
-        "item_xG8nmz"
-      ],
-      "name": "Brands_Homepage 3 Up"
+        "item_xG8nmz",
+        "item_Hyndw8"
+      ]
     },
     "image_with_text_anJ7b": {
       "type": "image-with-text",
@@ -240,43 +168,30 @@
       ]
     },
     "1657299170d2af1a5d": {
-      "disabled": true,
       "settings": {
         "hero_type": "full",
-        "slide_max_height": 800,
-        "text_container_overlay": false
+        "slide_max_height": 800
       },
       "blocks": {
         "d7f238cb-8739-4ee8-abb2-6b5405d540ef": {
           "settings": {
             "bg_color": "background-1",
-            "image": "shopify://shop_images/08-25_New-Fall-Arrivals.jpg",
-            "image_mobile": null,
+            "image": "shopify://shop_images/04-07-New_Outdoor_Desktop.jpg",
+            "image_mobile": "shopify://shop_images/04-07-New-Outdoor_Mobile.jpg",
             "align_layout_text": "center",
-            "max_width": "580px",
-            "max_width_mobile": "560px",
-            "opacity": 94,
-            "title": "New Fall Arrivals",
-            "subtitle": "",
-            "text": "",
-            "margins_header_desktop": "14px 12px 10px",
-            "heading_font_size": "66",
-            "margins_sub_header_desktop": "10px 10px 10px 10px",
+            "opacity": 96,
+            "title": "New for the Season",
+            "subtitle": "Outdoor Furniture",
+            "text": "<p>Shop chic outdoor staples ready to elevate your projects all season long.</p>",
+            "heading_font_size": "60",
             "margins_content_desktop": "2px 74px 14px 74px",
-            "margins_header_mobile": "4px 1px 10px 1px",
-            "heading_font_size_mobile": "40",
+            "heading_font_size_mobile": "34",
             "margins_content_mobile": "8px 2px 10px 2px",
-            "button_label": "Shop New Arrivals",
-            "button_link": "shopify://collections/new"
+            "button_label": "Shop Outdoor Furniture",
+            "button_link": "shopify://collections/outdoor-furniture"
           }
         }
       }
-    },
-    "searchspring_recs_2_TJ3Pi3": {
-      "settings": {
-        "rec_profile_id": "b2b-home-recently-viewed"
-      },
-      "blocks": {}
     },
     "1654547113204ab473": {
       "disabled": false,
@@ -353,8 +268,6 @@
   "order": [
     "1b0a1951-c550-460c-b4d8-af01fde57fab",
     "1657299170d2af1a5d",
-    "hc_hero_8mk4t",
-    "searchspring_recs_2_TJ3Pi3",
     "section_multicolumn_RanmEP",
     "hp_3up_Miqm6L",
     "1654547113204ab473",

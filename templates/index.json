@@ -54,35 +54,35 @@
         "d7f238cb-8739-4ee8-abb2-6b5405d540ef": {
           "type": "text-with-image",
           "settings": {
-            "bg_color": "scheme-a40b49dc-166f-4283-8156-8f3f6e7622d9",
-            "image": "shopify://shop_images/10-01_Hero-Blu-Dot-Sale_Desktop.jpg",
-            "image_mobile": "shopify://shop_images/10-01_Hero-Blu-Dot-Sale_Mobile.jpg",
-            "align_layout_text": "center",
+            "bg_color": "scheme-6248e4af-e66f-4a45-8291-677c7416bef2",
+            "image": "shopify://shop_images/04-28_Spring-Best-Sellers_Desktop.jpg",
+            "image_mobile": "shopify://shop_images/04-28_Spring-Best-Sellers_Mobile.jpg",
+            "align_layout_text": "left",
             "align_text": "center",
-            "max_width": "660px",
+            "max_width": "540px",
             "margins_box_desktop": "20px 10px",
-            "paddings_box_desktop": "38px 2px 38px",
-            "max_width_mobile": "500px",
-            "margins_box_mobile": "10px 2px 10px 2px",
-            "paddings_box_mobile": "21px 10px 0px 10px",
+            "paddings_box_desktop": "38px 12px 38px 12px",
+            "max_width_mobile": "420px",
+            "margins_box_mobile": "10px 10px 10px 10px",
+            "paddings_box_mobile": "21px 10px 0 10px",
             "opacity": 96,
-            "title": "Semi-Annual Blu Dot Sale",
-            "subtitle": "Save 20%",
-            "text": "<p>Our Fall Design Sale is nearing its end—don’t miss out on 20% off the best in design.</p>",
-            "margins_header_desktop": "10px 20px 2px",
-            "heading_font_size": "70",
-            "margins_sub_header_desktop": "10px 30px 10px 30px",
+            "title": "Spring Best Sellers",
+            "subtitle": "Trending Now",
+            "text": "<p>Plan a seasonal refresh with chic seating, artisan details & unforgettable accents.</p>",
+            "margins_header_desktop": "8px 2px 12px",
+            "heading_font_size": "60",
+            "margins_sub_header_desktop": "20px 40px 5px 40px",
             "sub_heading_font_size": "16",
-            "margins_content_desktop": "12px 90px 14px",
-            "content_font_size": "18",
-            "margins_header_mobile": "2px 1px 10px 1px",
-            "heading_font_size_mobile": "50",
+            "margins_content_desktop": "2px 60px 14px 60px",
+            "content_font_size": "16",
+            "margins_header_mobile": "10px 1px 10px 1px",
+            "heading_font_size_mobile": "36",
             "margins_sub_header_mobile": "2px 2px 8px 2px",
             "sub_heading_font_size_mobile": "14",
-            "margins_content_mobile": "8px 6px 10px",
+            "margins_content_mobile": "8px 4px 10px 4px",
             "content_font_size_mobile": "12",
-            "button_label": "Shop the sale",
-            "button_link": "shopify://collections/on-sale",
+            "button_label": "Shop Best Sellers",
+            "button_link": "shopify://collections/best-sellers",
             "button_style": "solid",
             "button_paddings": "11px 20px 11px 20px",
             "button_margins": "8px 10px 8px 10px",
@@ -96,11 +96,6 @@
       "block_order": [
         "d7f238cb-8739-4ee8-abb2-6b5405d540ef"
       ],
-      "disabled": true,
-      "custom_css": [
-        ".section__title--small {color: #ffffff;}"
-      ],
-      "name": "Hero_Split_Dark background",
       "settings": {
         "hero_type": "grid",
         "slide_min_height": 526,
@@ -109,396 +104,6 @@
         "overhang": false,
         "margin_top": 0,
         "margin_bottom": 4
-      }
-    },
-    "hc_hero_f7kNrg": {
-      "type": "hc-hero",
-      "blocks": {
-        "text_with_image_pXm7B3": {
-          "type": "text-with-image",
-          "settings": {
-            "bg_color": "scheme-dee8abf6-eb1b-42c9-b265-8367e3bacb03",
-            "image": "shopify://shop_images/10-27_Hero-Gift-Guide_Desktop.jpg",
-            "image_mobile": "shopify://shop_images/10-27_Hero-Gift-Guide_Mobile.jpg",
-            "align_layout_text": "center",
-            "align_text": "center",
-            "max_width": "660px",
-            "margins_box_desktop": "20px 10px",
-            "paddings_box_desktop": "38px 2px 38px",
-            "max_width_mobile": "500px",
-            "margins_box_mobile": "10px 2px 10px 2px",
-            "paddings_box_mobile": "21px 10px 0px 10px",
-            "opacity": 96,
-            "title": "The Ultimate Gift Guide",
-            "subtitle": "",
-            "text": "<p>Your shortcut to flawless gifting.</p>",
-            "margins_header_desktop": "10px 60px 2px",
-            "heading_font_size": "70",
-            "margins_sub_header_desktop": "10px 30px 10px 30px",
-            "sub_heading_font_size": "16",
-            "margins_content_desktop": "12px 90px 14px",
-            "content_font_size": "18",
-            "margins_header_mobile": "2px 1px 10px 1px",
-            "heading_font_size_mobile": "50",
-            "margins_sub_header_mobile": "2px 2px 8px 2px",
-            "sub_heading_font_size_mobile": "14",
-            "margins_content_mobile": "8px 6px 10px",
-            "content_font_size_mobile": "12",
-            "button_label": "shop the gift guide",
-            "button_link": "shopify://pages/modern-gift-guide",
-            "button_style": "solid",
-            "button_paddings": "11px 20px 11px 20px",
-            "button_margins": "8px 10px 8px 10px",
-            "button_font_size": "12",
-            "button_paddings_mobile": "10px 20px 10px 20px",
-            "button_margins_mobile": "11px 10px 30px 10px",
-            "button_font_size_mobile": "12"
-          }
-        }
-      },
-      "block_order": [
-        "text_with_image_pXm7B3"
-      ],
-      "disabled": true,
-      "name": "Hero_Split_Light background",
-      "settings": {
-        "hero_type": "grid",
-        "slide_min_height": 526,
-        "slide_max_height": 526,
-        "text_container_overlay": false,
-        "overhang": false,
-        "margin_top": 0,
-        "margin_bottom": 4
-      }
-    },
-    "hc_hero_n6YAJw": {
-      "type": "hc-hero",
-      "blocks": {
-        "text_with_image_NLDpYr": {
-          "type": "text-with-image",
-          "settings": {
-            "bg_color": "accent-1",
-            "image": "shopify://shop_images/Hero-2.jpg",
-            "image_mobile": "shopify://shop_images/Mobile.jpg",
-            "align_layout_text": "center",
-            "align_text": "center",
-            "max_width": "850px",
-            "margins_box_desktop": "20px 10px",
-            "paddings_box_desktop": "38px 2px 38px",
-            "max_width_mobile": "500px",
-            "margins_box_mobile": "10px 2px 10px 2px",
-            "paddings_box_mobile": "21px 10px 0px 10px",
-            "opacity": 0,
-            "title": "Black Friday Early Access",
-            "subtitle": "Up to 30% Off",
-            "text": "<p>Be the first to shop our Black Friday Sale—early access is all yours.</p>",
-            "margins_header_desktop": "10px 20px 2px",
-            "heading_font_size": "70",
-            "margins_sub_header_desktop": "10px 30px 10px 30px",
-            "sub_heading_font_size": "22",
-            "margins_content_desktop": "12px 90px 14px",
-            "content_font_size": "18",
-            "margins_header_mobile": "2px 10px 10px 10px",
-            "heading_font_size_mobile": "38",
-            "margins_sub_header_mobile": "2px 2px 8px 2px",
-            "sub_heading_font_size_mobile": "14",
-            "margins_content_mobile": "8px 6px 10px",
-            "content_font_size_mobile": "",
-            "button_label": "Shop the sale",
-            "button_link": "shopify://collections/on-sale",
-            "button_style": "solid",
-            "button_paddings": "11px 20px 11px 20px",
-            "button_margins": "8px 10px 8px 10px",
-            "button_font_size": "12",
-            "button_paddings_mobile": "10px 20px 10px 20px",
-            "button_margins_mobile": "11px 10px 30px 10px",
-            "button_font_size_mobile": "12"
-          }
-        }
-      },
-      "block_order": [
-        "text_with_image_NLDpYr"
-      ],
-      "disabled": true,
-      "custom_css": [
-        ".section__title--small {color: #ffffff;}",
-        "@media only screen and (max-width: 767px) {.hp-hero__text-text p {font-size: 14px !important; padding: 0 8%; max-width: 90%; margin: 0 auto; }}",
-        "@media only screen and (max-width: 767px) {.hp-hero__text-title.h2 {padding: 0 12%; } section .hp-hero__text--overlay {background: none; }}"
-      ],
-      "name": "Hero_Full Width",
-      "settings": {
-        "hero_type": "full",
-        "slide_min_height": 526,
-        "slide_max_height": 526,
-        "text_container_overlay": true,
-        "overhang": false,
-        "margin_top": 0,
-        "margin_bottom": 4
-      }
-    },
-    "hc_hero_YK7mXi": {
-      "type": "hc-hero",
-      "blocks": {
-        "text_with_image_bjVDjf": {
-          "type": "text-with-image",
-          "settings": {
-            "bg_color": "accent-1",
-            "image": "shopify://shop_images/Hero-2_1bb27c92-7507-434d-bec2-b0bb1963de94.jpg",
-            "image_mobile": "shopify://shop_images/Mobile_5368a609-4737-43af-9446-edc9174b93a5.jpg",
-            "align_layout_text": "center",
-            "align_text": "center",
-            "max_width": "850px",
-            "margins_box_desktop": "20px 10px",
-            "paddings_box_desktop": "38px 2px 38px",
-            "max_width_mobile": "500px",
-            "margins_box_mobile": "10px 2px 10px 2px",
-            "paddings_box_mobile": "21px 10px 0px 10px",
-            "opacity": 0,
-            "title": "Black Friday Sale",
-            "subtitle": "New Brands Added",
-            "text": "<p>Our Black Friday sale keeps getting better—thousands of designs on sale now.</p>",
-            "margins_header_desktop": "10px 20px 2px",
-            "heading_font_size": "70",
-            "margins_sub_header_desktop": "10px 30px 10px 30px",
-            "sub_heading_font_size": "22",
-            "margins_content_desktop": "12px 90px 14px",
-            "content_font_size": "18",
-            "margins_header_mobile": "2px 10px 10px 10px",
-            "heading_font_size_mobile": "38",
-            "margins_sub_header_mobile": "2px 2px 8px 2px",
-            "sub_heading_font_size_mobile": "14",
-            "margins_content_mobile": "8px 6px 10px",
-            "content_font_size_mobile": "",
-            "button_label": "Shop the sale",
-            "button_link": "shopify://collections/on-sale",
-            "button_style": "solid",
-            "button_paddings": "11px 20px 11px 20px",
-            "button_margins": "8px 10px 8px 10px",
-            "button_font_size": "12",
-            "button_paddings_mobile": "10px 20px 10px 20px",
-            "button_margins_mobile": "11px 10px 30px 10px",
-            "button_font_size_mobile": "12"
-          }
-        }
-      },
-      "block_order": [
-        "text_with_image_bjVDjf"
-      ],
-      "disabled": true,
-      "custom_css": [
-        ".section__title--small {color: #ffffff;}",
-        "@media only screen and (max-width: 767px) {.hp-hero__text-text p {font-size: 14px !important; padding: 0 8%; max-width: 90%; margin: 0 auto; }}",
-        "@media only screen and (max-width: 767px) {.hp-hero__text-title.h2 {padding: 0 12%; } section .hp-hero__text--overlay {background: none; }}"
-      ],
-      "name": "Hero_Full Width_11/21",
-      "settings": {
-        "hero_type": "full",
-        "slide_min_height": 526,
-        "slide_max_height": 526,
-        "text_container_overlay": true,
-        "overhang": false,
-        "margin_top": 0,
-        "margin_bottom": 4
-      }
-    },
-    "hc_hero_FngD9V": {
-      "type": "hc-hero",
-      "blocks": {
-        "text_with_image_bKmf63": {
-          "type": "text-with-image",
-          "settings": {
-            "bg_color": "accent-1",
-            "image": "shopify://shop_images/Hero_b06b611e-6cf0-48ca-892b-21c3566538bb.jpg",
-            "image_mobile": "shopify://shop_images/Mobile_11_25_Update.jpg",
-            "align_layout_text": "center",
-            "align_text": "center",
-            "max_width": "850px",
-            "margins_box_desktop": "20px 10px",
-            "paddings_box_desktop": "38px 2px 38px",
-            "max_width_mobile": "500px",
-            "margins_box_mobile": "10px 2px 10px 2px",
-            "paddings_box_mobile": "21px 10px 0px 10px",
-            "opacity": 0,
-            "title": "Up To 30% Off",
-            "subtitle": "Black Friday Sale",
-            "text": "<p>It’s our best sale of the year—now’s the time to bring home all the designer brands you covet most.</p>",
-            "margins_header_desktop": "10px 20px 2px",
-            "heading_font_size": "70",
-            "margins_sub_header_desktop": "10px 30px 10px 30px",
-            "sub_heading_font_size": "22",
-            "margins_content_desktop": "12px 90px 14px",
-            "content_font_size": "18",
-            "margins_header_mobile": "2px 10px 10px 10px",
-            "heading_font_size_mobile": "33",
-            "margins_sub_header_mobile": "2px 2px 8px 2px",
-            "sub_heading_font_size_mobile": "14",
-            "margins_content_mobile": "8px 6px 10px",
-            "content_font_size_mobile": "",
-            "button_label": "Shop the sale",
-            "button_link": "shopify://collections/on-sale",
-            "button_style": "solid",
-            "button_paddings": "11px 20px 11px 20px",
-            "button_margins": "8px 10px 8px 10px",
-            "button_font_size": "12",
-            "button_paddings_mobile": "10px 20px 10px 20px",
-            "button_margins_mobile": "11px 10px 30px 10px",
-            "button_font_size_mobile": "12"
-          }
-        }
-      },
-      "block_order": [
-        "text_with_image_bKmf63"
-      ],
-      "disabled": true,
-      "custom_css": [
-        ".section__title--small {color: #ffffff;}",
-        "@media only screen and (max-width: 767px) {.hp-hero__text-text p {font-size: 14px !important; padding: 0 8%; max-width: 90%; margin: 0 auto; }}",
-        "@media only screen and (max-width: 767px) {.hp-hero__text-title.h2 {padding: 0 12%; } section .hp-hero__text--overlay {background: none; }}"
-      ],
-      "name": "Hero_Full Width_11/27",
-      "settings": {
-        "hero_type": "full",
-        "slide_min_height": 526,
-        "slide_max_height": 526,
-        "text_container_overlay": true,
-        "overhang": false,
-        "margin_top": 0,
-        "margin_bottom": 4
-      }
-    },
-    "hc_hero_4waLib": {
-      "type": "hc-hero",
-      "blocks": {
-        "text_with_image_Qm4j7x": {
-          "type": "text-with-image",
-          "settings": {
-            "bg_color": "accent-1",
-            "image": "shopify://shop_images/Hero_b06b611e-6cf0-48ca-892b-21c3566538bb.jpg",
-            "image_mobile": "shopify://shop_images/Mobile_11_25_Update.jpg",
-            "align_layout_text": "center",
-            "align_text": "center",
-            "max_width": "850px",
-            "margins_box_desktop": "20px 10px",
-            "paddings_box_desktop": "38px 2px 38px",
-            "max_width_mobile": "500px",
-            "margins_box_mobile": "10px 2px 10px 2px",
-            "paddings_box_mobile": "21px 10px 0px 10px",
-            "opacity": 0,
-            "title": "Final Hours",
-            "subtitle": "Up to 30% Off",
-            "text": "<p>The clock is ticking on our Black Friday event—time to score your most coveted pieces, all on sale.</p>",
-            "margins_header_desktop": "10px 20px 2px",
-            "heading_font_size": "70",
-            "margins_sub_header_desktop": "10px 30px 10px 30px",
-            "sub_heading_font_size": "22",
-            "margins_content_desktop": "12px 90px 14px",
-            "content_font_size": "18",
-            "margins_header_mobile": "2px 10px 10px 10px",
-            "heading_font_size_mobile": "38",
-            "margins_sub_header_mobile": "2px 2px 8px 2px",
-            "sub_heading_font_size_mobile": "14",
-            "margins_content_mobile": "8px 6px 10px",
-            "content_font_size_mobile": "",
-            "button_label": "Shop the sale",
-            "button_link": "shopify://collections/on-sale",
-            "button_style": "solid",
-            "button_paddings": "11px 20px 11px 20px",
-            "button_margins": "8px 10px 8px 10px",
-            "button_font_size": "12",
-            "button_paddings_mobile": "10px 20px 10px 20px",
-            "button_margins_mobile": "11px 10px 30px 10px",
-            "button_font_size_mobile": "12"
-          }
-        }
-      },
-      "block_order": [
-        "text_with_image_Qm4j7x"
-      ],
-      "disabled": true,
-      "custom_css": [
-        ".section__title--small {color: #ffffff;}",
-        "@media only screen and (max-width: 767px) {.hp-hero__text-text p {font-size: 14px !important; padding: 0 8%; max-width: 90%; margin: 0 auto; }}",
-        "@media only screen and (max-width: 767px) {.hp-hero__text-title.h2 {padding: 0 12%; } section .hp-hero__text--overlay {background: none; }}"
-      ],
-      "name": "Hero_Full Width_12/1",
-      "settings": {
-        "hero_type": "full",
-        "slide_min_height": 526,
-        "slide_max_height": 526,
-        "text_container_overlay": true,
-        "overhang": false,
-        "margin_top": 0,
-        "margin_bottom": 4
-      }
-    },
-    "hc_hero_EQUtAP": {
-      "type": "hc-hero",
-      "blocks": {
-        "text_with_image_KixinJ": {
-          "type": "text-with-image",
-          "settings": {
-            "bg_color": "background-1",
-            "image": "shopify://shop_images/12-03_B2C_Hero_Desktop.jpg",
-            "image_mobile": "shopify://shop_images/12-03_B2C_Hero_Mobile_c5f1bee8-8156-41a3-a35e-fc5772c8beb0.jpg",
-            "align_layout_text": "center",
-            "align_text": "center",
-            "max_width": "850px",
-            "margins_box_desktop": "20px 10px",
-            "paddings_box_desktop": "38px 2px 38px",
-            "max_width_mobile": "500px",
-            "margins_box_mobile": "10px 2px 10px 2px",
-            "paddings_box_mobile": "21px 10px 0px 10px",
-            "opacity": 90,
-            "title": "New & Now",
-            "subtitle": "",
-            "text": "<p>Discover our latest and greatest finds that’ll make you look twice—they’re well worth the double take.</p>",
-            "margins_header_desktop": "10px 20px 2px",
-            "heading_font_size": "70",
-            "margins_sub_header_desktop": "10px 30px 10px 30px",
-            "sub_heading_font_size": "22",
-            "margins_content_desktop": "12px 90px 14px",
-            "content_font_size": "18",
-            "margins_header_mobile": "2px 10px 10px 10px",
-            "heading_font_size_mobile": "38",
-            "margins_sub_header_mobile": "2px 2px 8px 2px",
-            "sub_heading_font_size_mobile": "12",
-            "margins_content_mobile": "8px 6px 10px",
-            "content_font_size_mobile": "",
-            "button_label": "Shop New Arrivals",
-            "button_link": "shopify://collections/new",
-            "button_style": "solid",
-            "button_paddings": "11px 20px 11px 20px",
-            "button_margins": "8px 10px 8px 10px",
-            "button_font_size": "12",
-            "button_paddings_mobile": "10px 20px 10px 20px",
-            "button_margins_mobile": "11px 10px 30px 10px",
-            "button_font_size_mobile": "12"
-          }
-        }
-      },
-      "block_order": [
-        "text_with_image_KixinJ"
-      ],
-      "custom_css": [
-        "@media only screen and (max-width: 767px) {.hp-hero__text-text p {font-size: 13px !important; padding: 0 8%; max-width: 90%; margin: 0 auto; }}"
-      ],
-      "name": "Hero_Full Width_12/3",
-      "settings": {
-        "hero_type": "full",
-        "slide_min_height": 526,
-        "slide_max_height": 526,
-        "text_container_overlay": true,
-        "overhang": false,
-        "margin_top": 0,
-        "margin_bottom": 4
-      }
-    },
-    "searchspring_recs_2_TJ3Pi3": {
-      "type": "searchspring-recs-2",
-      "name": "SearchSpring Recommendations #2",
-      "settings": {
-        "rec_profile_id": "home-recently-viewed",
-        "rec_collection_id": ""
       }
     },
     "166214587198e7a4a7": {
@@ -507,25 +112,25 @@
         "14bf2146-b669-4865-9caf-e098e816dc46": {
           "type": "cta",
           "settings": {
-            "heading": "Holiday Entertaining",
-            "sub_heading": "Tabletop Essentials",
-            "link": "shopify://collections/modern-table-linens-textiles"
+            "heading": "Exclusive Brand",
+            "sub_heading": "Popham Design",
+            "link": "shopify://collections/popham-design"
           }
         },
         "0d76f9e8-4a21-4371-a557-b06237cea272": {
           "type": "cta",
           "settings": {
-            "heading": "2Modern Gift Card",
-            "sub_heading": "The Gift of Choice",
-            "link": "shopify://products/gift-card"
+            "heading": "New & Now",
+            "sub_heading": "Sunpan",
+            "link": "shopify://collections/sunpan"
           }
         },
         "cff7f64b-c574-420c-aa91-999ddc365b4a": {
           "type": "cta",
           "settings": {
-            "heading": "New Arrival",
-            "sub_heading": "Buster & Punch",
-            "link": "shopify://collections/buster-punch"
+            "heading": "Trending This Week",
+            "sub_heading": "Skargaarden",
+            "link": "shopify://collections/skargaarden"
           }
         }
       },
@@ -544,81 +149,89 @@
         "a3a6909e-f8a6-4a62-9f44-4e200557357b": {
           "type": "item",
           "settings": {
-            "image": "shopify://shop_images/11-13_SBC_Dining_Room.jpg",
-            "text": "Dining Room",
-            "url": "shopify://collections/dining-room-furniture"
+            "image": "shopify://shop_images/Lounge_Chair_600x_7c1801aa-12c1-43f4-8764-0b0d913b08a9.jpg",
+            "text": "Lounge Chairs",
+            "url": "shopify://collections/furniture-lounge-chairs"
           }
         },
         "fbdde56a-691e-4ab6-bfb5-535d2a568986": {
           "type": "item",
           "settings": {
-            "image": "shopify://shop_images/11-13_SBC_Bedroom.jpg",
-            "text": "Bedroom",
-            "url": "shopify://collections/bedroom-furniture"
+            "image": "shopify://shop_images/Side_Table_6c6f74e7-f70a-4db3-a1c1-619c13529dcd.jpg",
+            "text": "Side Tables",
+            "url": "shopify://collections/side-end-tables"
           }
         },
         "e48ac208-d501-452a-9b4a-b5da60bdbf78": {
           "type": "item",
           "settings": {
-            "image": "shopify://shop_images/11-13_SBC_Livingroom.jpg",
-            "text": "Living Room",
-            "url": "shopify://collections/living-room-furniture"
+            "image": "shopify://shop_images/Table_Lamp_db4dd239-e5a1-4e8c-b8f5-628650f0364b.jpg",
+            "text": "Table Lamps",
+            "url": "shopify://collections/lighting-table-lamps"
           }
         },
         "663e47ef-9682-4ef5-86f6-dcb4d20e1d1d": {
           "type": "item",
           "settings": {
-            "image": "shopify://shop_images/11-13_SBC_Office.jpg",
-            "text": "Office",
-            "url": "shopify://collections/modern-office-furniture"
+            "image": "shopify://shop_images/Cat_Stools3.jpg",
+            "text": "Bar & Counter Stools",
+            "url": "shopify://collections/furniture-counter-bar-stools"
           }
         },
         "54b76b48-2458-42cb-add3-95d15c4c4b16": {
           "type": "item",
           "settings": {
-            "image": "shopify://shop_images/11-13_SBC_Decor.jpg",
-            "text": "Decor",
-            "url": "shopify://collections/modern-home-decor"
+            "image": "shopify://shop_images/shop-by-dining-chairs_c15752f2-9426-4adb-8c1f-beeea507aad0.jpg",
+            "text": "Dining Chairs",
+            "url": "shopify://collections/furniture-chairs"
           }
         },
         "d36ac1da-902a-4384-9dfa-def928766b0f": {
           "type": "item",
           "settings": {
-            "image": "shopify://shop_images/11-13_SBC_Rugs.jpg",
-            "text": "Rugs",
-            "url": "shopify://collections/accents-rugs"
+            "image": "shopify://shop_images/Cat_Dining-Tables_b7295842-37c9-45ba-bb35-9fea27111b46.jpg",
+            "text": "Dining Tables",
+            "url": "shopify://collections/dining-tables"
           }
         },
         "992663f5-61a5-4b3a-901a-6ba638da7274": {
           "type": "item",
           "settings": {
             "image": "shopify://shop_images/pendants_2ba1a898-ab72-40c9-af8d-bfae283c1e2a.jpg",
-            "text": "Kitchen & Table",
-            "url": "https://www.2modern.com/pages/kitchen-table"
+            "text": "Pendants",
+            "url": "shopify://collections/pendants"
           }
         },
         "38f0083c-eb30-4330-8e3c-64632d521dbc": {
           "type": "item",
           "settings": {
-            "image": "shopify://shop_images/11-13_SBC_Lighting.jpg",
-            "text": "Lighting",
-            "url": "https://www.2modern.com/pages/lighting"
+            "image": "shopify://shop_images/homepage_shop_by_sofas_d16172ce-f0cb-4397-91c1-be6de0099201.jpg",
+            "text": "Modern Sofas",
+            "url": "shopify://collections/furniture-sofas"
           }
         },
         "f441b60c-4c9e-4a3d-8726-09cd971d31bb": {
           "type": "item",
           "settings": {
-            "image": "shopify://shop_images/11-13_SBC_Outdoor.jpg",
-            "text": "Outdoor",
-            "url": "https://www.2modern.com/pages/outdoor"
+            "image": "shopify://shop_images/Chandelier_c8b4e5ed-686d-47c5-abf3-9163ae149011.jpg",
+            "text": "Chandeliers",
+            "url": "shopify://collections/chandeliers"
           }
         },
         "6220bd40-eeee-4b2b-a4cd-d15c0931bbe2": {
           "type": "item",
           "settings": {
-            "image": "shopify://shop_images/11-13_SBC_Kids_and_Baby.jpg",
-            "text": "Kids & Baby",
-            "url": "https://www.2modern.com/pages/kids-baby"
+            "image": "shopify://shop_images/Planter_f0a69f5e-b015-44e2-926f-e6b13d3f130a.jpg",
+            "text": "Planters",
+            "url": "shopify://collections/planters"
+          }
+        },
+        "dabc2f2f-a5fb-4280-94c3-8b08a4c0e8f9": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/homepage_shop_by_outdoor_0e0b5d3a-06ac-466b-b8db-7f4caf2e9c44.jpg",
+            "text": "Outdoor Furniture",
+            "url": "shopify://collections/outdoor-furniture"
           }
         }
       },
@@ -632,7 +245,8 @@
         "992663f5-61a5-4b3a-901a-6ba638da7274",
         "38f0083c-eb30-4330-8e3c-64632d521dbc",
         "f441b60c-4c9e-4a3d-8726-09cd971d31bb",
-        "6220bd40-eeee-4b2b-a4cd-d15c0931bbe2"
+        "6220bd40-eeee-4b2b-a4cd-d15c0931bbe2",
+        "dabc2f2f-a5fb-4280-94c3-8b08a4c0e8f9"
       ],
       "settings": {
         "color_scheme": "",
@@ -642,23 +256,24 @@
         "cta_count": "4"
       }
     },
-    "92dd2fb1-81d7-4f1b-b048-112b49ed7ec9": {
+    "1637795202713469c3": {
       "type": "image-with-text",
       "settings": {
         "enable_border_top": false,
         "color_scheme": "inverse",
         "paddings_box": "",
-        "image": "shopify://shop_images/12-03_B2C_Feature_1_Pieces.jpg",
+        "image": "shopify://shop_images/04-28_1970_s-Trend_Desktop.jpg",
+        "image_mobile": "shopify://shop_images/04-28_1970_s-Trend_Mobile.jpg",
         "video": "",
         "image_width": "larger",
         "layout": "right",
         "text_align": "left",
-        "title": "",
+        "title": "Interior Inspiration",
         "title_size": "",
-        "subtitle": "Pieces",
-        "text": "<p>Bold color, ambitious risk-taking, and thematic storytelling create rugs with fresh perspectives.</p>",
-        "button_label": "Shop the Brand",
-        "button_link": "shopify://collections/pieces"
+        "subtitle": "Boho is Back",
+        "text": "<p>Fresh from Milan Design Week, a '70s revival is clearly evident in trending materials, colors & decorative motifs.</p>",
+        "button_label": "Shop the Look",
+        "button_link": "shopify://collections/1970s-interior-design"
       }
     },
     "1654546481fe6f1812": {
@@ -675,17 +290,17 @@
         "enable_border_top": false,
         "color_scheme": "inverse",
         "paddings_box": "",
-        "image": "shopify://shop_images/12-03_B2C_Feature_2_BDI.jpg",
+        "image": "shopify://shop_images/04-28_Venini.jpg",
         "video": "",
         "image_width": "larger",
         "layout": "left",
         "text_align": "left",
-        "title": "",
+        "title": "Avant Garde Accents",
         "title_size": "",
-        "subtitle": "BDI",
-        "text": "<p>Refined forms blend with discreet innovations for smart styles that work, from form to function.</p>",
-        "button_label": "Shop the Brand",
-        "button_link": "shopify://collections/bdi"
+        "subtitle": "Venini",
+        "text": "<p>An iconic Italian glassmaking brand renowned for masterful craftsmanship, bold colors, and innovative designs, Venini blends Murano glass traditions with contemporary artistry, creating timeless and decorative pieces.</p>",
+        "button_label": "Shop Venini",
+        "button_link": "shopify://collections/venini"
       }
     },
     "381585dc-e6c2-49c3-be6c-23d2900145c2": {
@@ -735,23 +350,23 @@
         "ss_alternate_title": "Recommended For You"
       }
     },
-    "1637795202713469c3": {
+    "92dd2fb1-81d7-4f1b-b048-112b49ed7ec9": {
       "type": "image-with-text",
       "settings": {
         "enable_border_top": false,
         "color_scheme": "inverse",
         "paddings_box": "",
-        "image": "shopify://shop_images/12-03_B2C_Feature_3_Umage.jpg",
+        "image": "shopify://shop_images/04-28_Ethnicraft.jpg",
         "video": "",
         "image_width": "larger",
         "layout": "right",
         "text_align": "left",
-        "title": "",
+        "title": "Here Comes The Sun",
         "title_size": "",
-        "subtitle": "Umage",
-        "text": "<p>Sophisticated pieces that honor craftsmanship, character, and nature for next-level Nordic design.</p>",
-        "button_label": "Shop the Brand",
-        "button_link": "shopify://collections/umage"
+        "subtitle": "Ethnicraft",
+        "text": "<p>Transform your backyard into an al fresco oasis, ready for summer, with light and airy dining and lounge designs from Ethnicraft.</p>",
+        "button_label": "Shop Ethnicraft",
+        "button_link": "shopify://collections/ethnicraft"
       }
     },
     "1654546405180948cc": {
@@ -933,21 +548,14 @@
   "order": [
     "1b0a1951-c550-460c-b4d8-af01fde57fab",
     "1657299170d2af1a5d",
-    "hc_hero_f7kNrg",
-    "hc_hero_n6YAJw",
-    "hc_hero_YK7mXi",
-    "hc_hero_FngD9V",
-    "hc_hero_4waLib",
-    "hc_hero_EQUtAP",
-    "searchspring_recs_2_TJ3Pi3",
     "166214587198e7a4a7",
     "c9726c6f-f795-4ca7-a12f-64c01460db3f",
-    "92dd2fb1-81d7-4f1b-b048-112b49ed7ec9",
+    "1637795202713469c3",
     "1654546481fe6f1812",
     "f8f7d1e8-601b-4984-9356-d1350b91f640",
     "381585dc-e6c2-49c3-be6c-23d2900145c2",
     "fb26eaa0-cb48-4218-ab13-b9b736269b9e",
-    "1637795202713469c3",
+    "92dd2fb1-81d7-4f1b-b048-112b49ed7ec9",
     "1654546405180948cc",
     "163881409754aec715",
     "1654547113204ab473",

@@ -59,12 +59,20 @@
     "promotions": {
       "type": "promotions",
       "blocks": {
-        "promotion_HJABTh": {
+        "42718158-3a83-4f59-a88d-8807181787be": {
           "type": "promotion",
           "disabled": true,
           "settings": {
             "enable": true,
-            "text": "<p>Discover Our New Arrivals</p>",
+            "text": "<p>Designer Lighting Sale</p>",
+            "link": "shopify://collections/modern-lighting-on-sale"
+          }
+        },
+        "1def3241-0348-4b1c-86b7-b939d7b58b2a": {
+          "type": "promotion",
+          "settings": {
+            "enable": true,
+            "text": "<p>Shop The Latest Spring Arrivals</p>",
             "link": "shopify://collections/new"
           }
         },
@@ -72,13 +80,14 @@
           "type": "promotion",
           "settings": {
             "enable": true,
-            "text": "<p>Discover Our New Arrivals</p>",
-            "link": "shopify://collections/new"
+            "text": "<p>Zafferano Sale</p>",
+            "link": "shopify://collections/zafferano"
           }
         }
       },
       "block_order": [
-        "promotion_HJABTh",
+        "42718158-3a83-4f59-a88d-8807181787be",
+        "1def3241-0348-4b1c-86b7-b939d7b58b2a",
         "2255a452-b3c7-4c11-a560-53f37453dea5"
       ],
       "settings": {
@@ -136,7 +145,7 @@
             "menu_list3": "furniture-office-ehs",
             "menu_title4": "Bedroom",
             "hide_menu_title4": true,
-            "menu_list4": "bfcm-furniture-bedroom-ehs",
+            "menu_list4": "furniture-bedroom-ehs",
             "menu_title5": "",
             "hide_menu_title5": true,
             "menu_list5": "",
@@ -166,7 +175,7 @@
             "menu_list3": "lighting-table-floor-lamps-ehs",
             "menu_title4": "Outdoor Lighting",
             "hide_menu_title4": true,
-            "menu_list4": "lighting-outdoor-lighting-ehs-bfcm",
+            "menu_list4": "lighting-outdoor-lighting-ehs",
             "menu_title5": "",
             "hide_menu_title5": true,
             "menu_list5": "",
@@ -196,7 +205,7 @@
             "menu_list3": "outdoor-outdoor-accessories-ehs",
             "menu_title4": "Outdoor Lighting",
             "hide_menu_title4": true,
-            "menu_list4": "outdoor-outdoor-lighting-ehs-copy",
+            "menu_list4": "outdoor-outdoor-lighting-ehs",
             "menu_title5": "",
             "hide_menu_title5": true,
             "menu_list5": "",
@@ -223,10 +232,10 @@
             "menu_list2": "kids-baby-kids-furniture-ehs",
             "menu_title3": "Kids & Baby Bedding",
             "hide_menu_title3": true,
-            "menu_list3": "navigation-kids-baby-column-3-bfcm",
+            "menu_list3": "kids-baby-kids-baby-bedding-ehs",
             "menu_title4": "Kids & Nursery Decor",
             "hide_menu_title4": true,
-            "menu_list4": "navigation-kids-baby-column-4-ehs-bfcm",
+            "menu_list4": "kids-baby-kids-nursery-decor-ehs",
             "menu_title5": "",
             "hide_menu_title5": true,
             "menu_list5": "",
@@ -253,10 +262,10 @@
             "menu_list2": "rugs-rugs-by-shape-ehs",
             "menu_title3": "Rugs by Size",
             "hide_menu_title3": true,
-            "menu_list3": "navigation-rugs-column-3-ehs-bfcm",
+            "menu_list3": "rugs-rugs-by-size-ehs",
             "menu_title4": "",
             "hide_menu_title4": true,
-            "menu_list4": "navigation-rugs-column-4-ehs-bfcm",
+            "menu_list4": "",
             "menu_title5": "",
             "hide_menu_title5": true,
             "menu_list5": "",
@@ -286,7 +295,7 @@
             "menu_list3": "decor-blankets-pillows-ehs",
             "menu_title4": "Bathroom Accessories",
             "hide_menu_title4": true,
-            "menu_list4": "navigation-decor-column-4-ehs-bfcm",
+            "menu_list4": "decor-bathroom-accessories-ehs",
             "menu_title5": "",
             "hide_menu_title5": true,
             "menu_list5": "",
@@ -307,16 +316,16 @@
             "item_as_heading": "",
             "menu_title1": "Drinkware",
             "hide_menu_title1": true,
-            "menu_list1": "navigation-kitchen-table-column-1-ehs-bfcm",
+            "menu_list1": "kitchen-table-drinkware-ehs",
             "menu_title2": "Barware",
             "hide_menu_title2": true,
             "menu_list2": "kitchen-table-barware-ehs",
             "menu_title3": "Dinnerware",
             "hide_menu_title3": true,
-            "menu_list3": "navigation-kitchen-table-column-3-ehs-bfcm",
+            "menu_list3": "kitchen-table-dinnerware-ehs",
             "menu_title4": "Table Linens",
             "hide_menu_title4": true,
-            "menu_list4": "navigation-kitchen-table-column-4-ehs-bfcm",
+            "menu_list4": "kitchen-table-table-linens-ehs",
             "menu_title5": "",
             "hide_menu_title5": true,
             "menu_list5": "",
@@ -353,67 +362,6 @@
             "CTA_title1": "Sustainable Designs",
             "CTA_url1": "shopify://collections/sustainable-furniture",
             "CTA_image1": "shopify://shop_images/Sustainable-Top-Nav_2.jpg",
-            "CTA_title2": "",
-            "CTA_url2": "",
-            "CTA_title3": "",
-            "CTA_url3": ""
-          }
-        },
-        "menu_8Q7wR6": {
-          "type": "menu",
-          "disabled": true,
-          "settings": {
-            "title": "Brands",
-            "use_shop_all": true,
-            "item_as_heading": "",
-            "menu_title1": "Column 1",
-            "hide_menu_title1": true,
-            "menu_list1": "navigation-brands-column-1",
-            "menu_title2": "Column 2",
-            "hide_menu_title2": true,
-            "menu_list2": "navigation-brands-column-2",
-            "menu_title3": "Column 3",
-            "hide_menu_title3": true,
-            "menu_list3": "navigation-brands-column-3",
-            "menu_title4": "Column 4",
-            "hide_menu_title4": true,
-            "menu_list4": "navigation-brands-column-4",
-            "menu_title5": "",
-            "hide_menu_title5": true,
-            "menu_list5": "",
-            "CTA_title1": "Shop All Brands",
-            "CTA_url1": "shopify://pages/brands",
-            "CTA_image1": "shopify://shop_images/11-14_Brands_Flyout.jpg",
-            "CTA_title2": "",
-            "CTA_url2": "",
-            "CTA_title3": "",
-            "CTA_url3": ""
-          }
-        },
-        "menu_MxtTiQ": {
-          "type": "menu",
-          "settings": {
-            "title": "Gifts",
-            "use_shop_all": false,
-            "item_as_heading": "",
-            "menu_title1": "Column 1",
-            "hide_menu_title1": true,
-            "menu_list1": "gifts",
-            "menu_title2": "",
-            "hide_menu_title2": true,
-            "menu_list2": "",
-            "menu_title3": "",
-            "hide_menu_title3": true,
-            "menu_list3": "",
-            "menu_title4": "",
-            "hide_menu_title4": true,
-            "menu_list4": "",
-            "menu_title5": "",
-            "hide_menu_title5": true,
-            "menu_list5": "",
-            "CTA_title1": "Modern Gift Guide",
-            "CTA_url1": "shopify://pages/modern-gift-guide",
-            "CTA_image1": "shopify://shop_images/11-14_Gifts_Flyout.jpg",
             "CTA_title2": "",
             "CTA_url2": "",
             "CTA_title3": "",
@@ -461,13 +409,7 @@
         "daff4795-916b-416e-a67c-5d36abdde1b6",
         "de16c789-5845-4359-8624-018e4f1b021a",
         "9dcc14ee-9c29-404e-89ec-e75eca79269b",
-        "menu_8Q7wR6",
-        "menu_MxtTiQ",
         "cbc3716c-6a66-456b-813a-75faf4a1aba3"
-      ],
-      "custom_css": [
-        "/* Target just Sale */li[data-handle=\"sale\"] a.main-navbar__link {color: #b30f0f;}",
-        " /* Target just Gifts */li[data-handle=\"gifts\"] a.main-navbar__link {color: black;}"
       ],
       "settings": {
         "color_scheme": "background-1",

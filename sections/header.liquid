@@ -477,3 +477,8 @@
     ]
   }
 {% endschema %}
+{% if customer.b2b %}
+  <script> window.isB2b = true; </script>
+{% else %}
+  <script> window.isB2b = false; </script>
+{% endif %}

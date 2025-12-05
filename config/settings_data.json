@@ -14,13 +14,12 @@
     "shopinfo_openhours": "6am - 4pm PST M-F",
     "b2b_login_link": true,
     "b2b_login_url": "https://accounts.2modern.com",
-    "home_preload": "shopify://shop_images/12-03_B2C_Hero_Desktop.jpg",
-    "home_preload_mobile": "shopify://shop_images/12-03_B2C_Hero_Mobile_c5f1bee8-8156-41a3-a35e-fc5772c8beb0.jpg",
+    "home_preload": "shopify://shop_images/04-28_Spring-Best-Sellers_Desktop.jpg",
+    "home_preload_mobile": "shopify://shop_images/04-28_Spring-Best-Sellers_Mobile.jpg",
     "card_style": "standard",
     "text_boxes_border_thickness": 0,
     "share_image": "shopify://shop_images/2modern_og_2024.jpg",
-    "share_twitter": false,
-    "social_twitter_link": "",
+    "social_twitter_link": "https://twitter.com/2modern",
     "social_facebook_link": "https://facebook.com/2modern",
     "social_pinterest_link": "https://www.pinterest.com/2Modern/",
     "social_instagram_link": "https://www.instagram.com/2modern",
@@ -2173,22 +2172,6 @@
         "type": "shopify://apps/elevar-conversion-tracking/blocks/dataLayerEmbed/bc30ab68-b15c-4311-811f-8ef485877ad6",
         "disabled": false,
         "settings": {}
-      },
-      "5946647744298494267": {
-        "type": "shopify://apps/wishlist-plus/blocks/wishlist-app-embed/80c3b1fc-3a8f-407e-8367-ffdeebb8b612",
-        "disabled": false,
-        "settings": {
-          "storefront_layout_enabled": false,
-          "storefront_layout_primary_bg_color": "#000000",
-          "storefront_layout_primary_text_color": "#ffffff",
-          "storefront_layout_secondary_bg_color": "#F4F8FE",
-          "storefront_layout_secondary_text_color": "#333333",
-          "storefront_layout_ui_border_radius": 6,
-          "storefront_layout_notification_position": "left",
-          "storefront_layout_action_popup_position": "left",
-          "storefront_layout_drawer_position": "left",
-          "storefront_layout_as_section_page": ""
-        }
       }
     },
     "color_schemes": {
@@ -2337,66 +2320,11 @@
       },
       "scheme-6248e4af-e66f-4a45-8291-677c7416bef2": {
         "settings": {
-          "background": "#eae2e0",
+          "background": "#faeeeb",
           "background_gradient": "",
           "text": "#121212",
           "button": "#6d5e68",
           "button_label": "#ffffff",
-          "secondary_button_label": "#121212",
-          "shadow": "#121212"
-        }
-      },
-      "scheme-6df9f7da-7c8d-4818-8323-5b19f16d114b": {
-        "settings": {
-          "background": "#8fafb3",
-          "background_gradient": "",
-          "text": "#ffffff",
-          "button": "#ffffff",
-          "button_label": "#121212",
-          "secondary_button_label": "#ffffff",
-          "shadow": "#ffffff"
-        }
-      },
-      "scheme-b6608544-17b3-444a-abdc-7bb9df0aec95": {
-        "settings": {
-          "background": "#ffffff",
-          "background_gradient": "",
-          "text": "#121212",
-          "button": "#6d5e68",
-          "button_label": "#ffffff",
-          "secondary_button_label": "#121212",
-          "shadow": "#121212"
-        }
-      },
-      "scheme-fc046092-a965-497f-b8e0-20e4c020cd15": {
-        "settings": {
-          "background": "#ffead6",
-          "background_gradient": "",
-          "text": "#262625",
-          "button": "#262625",
-          "button_label": "#ffffff",
-          "secondary_button_label": "#121212",
-          "shadow": "#121212"
-        }
-      },
-      "scheme-d02aea95-caba-407b-a16c-7101467d193c": {
-        "settings": {
-          "background": "#ffffff",
-          "background_gradient": "",
-          "text": "#ffffff",
-          "button": "#ffffff",
-          "button_label": "#121212",
-          "secondary_button_label": "#121212",
-          "shadow": "#121212"
-        }
-      },
-      "scheme-a40b49dc-166f-4283-8156-8f3f6e7622d9": {
-        "settings": {
-          "background": "#46432a",
-          "background_gradient": "",
-          "text": "#ffffff",
-          "button": "#ffffff",
-          "button_label": "#121212",
           "secondary_button_label": "#121212",
           "shadow": "#121212"
         }

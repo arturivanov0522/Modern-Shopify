@@ -6,8 +6,6 @@ This file can be re-written at any time.
 {% include 'shogun-content-handler' %}
 <html class="no-js supports-no-cookies" lang="{{ shop.locale }}">
   <head>
-{% render 'shogun-optimizer' %}
-
   <meta charset="utf-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -77,6 +75,8 @@ This file can be re-written at any time.
     endif
     
     include 'screen-reader-styles'
+    include 'polar-analytics'
+
   %}
 
 <style>

@@ -47,25 +47,34 @@
             
                   {% include 'shipping-day-logic', product: item.product %}
                   {% include 'backorder-date-logic' %}
-      
+
                   <div class="cart-item">
                     <div class="cart-item__image-wrapper">
-                      <a href="{{ item.url | within: collections.all }}">
-                        <div class="responsive-image__wrapper" style="padding-top:100%;">
-                          <img
-                            class="responsive-image__image lazyload"
-                            src="{{ item | img_url: '80x80' }}"
-                            data-src="{{ item | img_url: '240x240' }}"
-                            data-aspectratio="1"
-                            data-sizes="auto"
-                            alt="{{ item.title | escape }}"
-                          >
-                        </div>
-                      </a>
+                      {% unless item.product.title contains 'Mulberry' %}
+                        <a href="{{ item.url | within: collections.all }}">
+                      {% endunless %}
+                      <div class="responsive-image__wrapper" style="padding-top:100%;">
+                        <img class="responsive-image__image lazyload"
+                           src="{{ item | img_url: '80x80' }}"
+                           data-src="{{ item | img_url: '240x240' }}"
+                           data-aspectratio="1"
+                           data-sizes="auto"
+                           alt="{{ item.title | escape }}"
+                        />
+                      </div>
+                      {% unless item.product.title contains 'Mulberry' %}
+                        </a>
+                      {% endunless %}
                     </div>
                     <div class="cart-item__meta">
-                        <a href="{{ item.url | within: collections.all }}"
-                            class="cart-item__title">{{ item.product.title }}</a>
+                        {% if item.product.title contains 'Mulberry' %}
+                          <a href="#" class="cart-item__title">{{ item.product.title }}
+                          </a>
+                        {% else %}
+                          <a href="{{ item.url | within: collections.all }}"
+                             class="cart-item__title">{{ item.product.title }}
+                          </a>
+                        {% endif %}
                         {% if brand != blank %}
                             <p class="cart-item__brand">By {{ brand }}</p>
                         {% endif %}
@@ -77,6 +86,12 @@
                                                 class="cart-item__option-value">{{ option.value }}</span>
                                     </p>
                                 {% endfor %}
+                                {% if item.title contains 'Mulberry' %}
+                                  <p class="cart-item__option">
+                                    <span class="cart-item__option-name">Product:</span>
+                                    <span class="cart-item__option-value">{{ item.properties.Product }}</span>
+                                  </p>
+                                {% endif %}
                             </div>
                         {% endunless %}
                     </div>
@@ -224,6 +239,13 @@
   </span>
 </div>
                     </div>
+                  </div>
+
+                  <div class="cart-item cart-item--actions">
+                    <div></div>
+                    {% unless item.product.title contains 'Mulberry' %}
+                      <div class="cart_drawer_offers cart_lineitem_{{item.id}}" data-id="{{item.id}}" data-url="{{item.url}}"></div>
+                    {% endunless %}
                   </div>
                 {% endfor %}
               </div>
