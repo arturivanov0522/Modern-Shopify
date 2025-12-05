@@ -67,6 +67,7 @@ if (!customElements.get('product-form')) {
               publish(PUB_SUB_EVENTS.cartUpdate, { source: 'product-form', productVariantId: formData.get('id'), cartData: response });
               this.error = false;
               this.cart.renderContents(response);
+              onDrawerActive();
           })
           .catch((e) => {
             console.error(e);

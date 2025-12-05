@@ -30,25 +30,7 @@
         </div>
         <div class="grid__item grid-5 grid-md-12 grid-sm-12 buybox-main-container">
           <div class="pdp-product__buybox-container">
-            {% comment %} BEGIN LOGIC FOR % OFF AB TEST {% endcomment %}
-              {% comment %} Checks if Customer is B2B - if so just load the normal template {% endcomment %}
-              {% if customer.b2b? %}
-                {% render 'pdp-buybox', product: product, is_b2b: is_b2b %}
-                <script>console.log("V:None");</script>
-              {% comment %} If they are not B2B then continue to B2C logic {% endcomment %}
-              {% else %}
-
-                {% comment %} If template variation B (on-sale-test) loads then show the % OFF logic {% endcomment %}
-                {% if template.suffix == 'on-sale-test' %}
-                  {% render 'pdp-buybox-ab-test', product: product, is_b2b: is_b2b %}
-                  <script>console.log("V:B");</script>
-                {% comment %} Otherwise just load the normal situation {% endcomment %}
-                {% else %}
-                  {% render 'pdp-buybox', product: product, is_b2b: is_b2b %}
-                  <script>console.log("{% if template.suffix == 'on-sale-default' %}V:A{% else %}V:None{% endif %}");</script>
-                {% endif %}
-              {% endif %}
-            {% comment %} END LOGIC FOR AB TEST {% endcomment %}
+            {% render 'pdp-buybox', product: product, is_b2b: is_b2b %}
             {% render 'pdp-accordion-swatch-request' %}
             {% if gift_card %}
               {% if product.description != blank %}
@@ -184,8 +166,6 @@ document.getElementById('click_view_details').addEventListener('click', function
     });
 });
 </script>
-
-{% render 'pb-logic' %}
 
 {{ product.metafields.shogun.below }}
 

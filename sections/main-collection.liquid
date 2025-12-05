@@ -443,62 +443,6 @@
   {% endif %}
 </section>
 
-<script>
-  // check which template is being used
-  const onBvariant = {% if template.suffix == 'ab-test-red-sale-text' %}true{% else %}false{% endif %};
-
-  function processSaleBanners() {
-    // find all labels that havent been processed yet
-    const labels = document.querySelectorAll('.product-card__label .label:not(.processed)');
-
-    labels.forEach(label => {
-      const labelText = label.textContent.trim().toLowerCase();
-      // add class for text-swap
-      if (labelText === 'on sale') {
-        label.classList.add('change-sale-text');
-      }
-      // if variant template and sale label then add class for color swap
-      if (onBvariant && labelText.includes('sale')) {
-        label.classList.add('change-sale-red');
-      }
-      // mark label as processed
-      label.classList.add('processed');
-    });
-  }
-
-  // check for SearchSpring container
-  const plpContainer = document.querySelector('#searchspring-content');
-
-  // run logic
-  if (plpContainer) {
-    const observer = new MutationObserver(processSaleBanners);
-    observer.observe(plpContainer, { childList: true, subtree: true });
-    processSaleBanners();
-  }
-</script>
-
-{% style %}
-/* hides 'on sale' text from default label */
-#searchspring-content .change-sale-text {
-  font-size: 0 !important;
-}
-/* adds 'sale' text using pseudo class content */
-#searchspring-content .change-sale-text::before {
-  content: "SALE";
-  display: block;
-  font-family: 'Brandon Grotesque', sans-serif;
-  font-size: 8px;
-  font-weight: 700;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  color: #252525;
-}
-/* swaps label color to red for any applicable (determined by js) */
-#searchspring-content .change-sale-red, #searchspring-content .change-sale-red::before {
-  color: #c3423f !important;
-}
-{% endstyle %}
-
 {% schema %}
 {
   "name": "Main Collection",

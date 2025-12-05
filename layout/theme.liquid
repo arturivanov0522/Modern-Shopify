@@ -4,8 +4,6 @@
 <!doctype html>
 <html class="no-js supports-no-cookies" lang="{{ shop.locale }}">
 <head>
-{% render 'shogun-optimizer' %}
-
   <meta charset="utf-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -75,6 +73,8 @@
     endif
     
     include 'screen-reader-styles'
+    include 'polar-analytics'
+
   %}
 
 <style>
@@ -337,5 +337,7 @@
     include 'tab-indexing'
   %}
   {% render 'osano-shopify' %}
+  <script src="https://ottawa.getmulberry.com/app/adapter.js" defer></script>
+  <script src="{{ 'mulberry-integrations.js' | asset_url }}"></script>
 </body>
 </html>

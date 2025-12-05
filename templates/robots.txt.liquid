@@ -19,8 +19,6 @@
   {{ 'Disallow: /*&nosto' }}
   {{ '# Block atom feed' }}
   {{ 'Disallow: /*.atom$' }}
-  {{ '# Prevent weird phcursor query from being indexed' }}
-  {{ 'Disallow: /*?phcursor=' }}
 {%- endif -%}
 
   {%- if group.sitemap != blank -%}

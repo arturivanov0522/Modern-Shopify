@@ -1684,3 +1684,50 @@ textarea {
 [data-address-form] label.custom-checkbox .checkmark:focus-visible {
   outline: 1px solid black !important
 }
+
+.warranty-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #f5f5f5;
+  padding: 10px 5px;
+  border-radius: 4px;
+  font-size: 12px;
+  margin-top: 10px;
+  cursor: pointer;
+}
+
+.warranty-left {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.warranty-left img {
+  width: 18px;
+  height: 18px;
+}
+
+.warranty-left span {
+  text-decoration: underline;
+  color: #333;
+  font-weight: 500;
+}
+
+.warranty-right {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.warranty-right span {
+  color: #333;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.warranty-right img {
+  width: 16px;
+  height: 16px;
+}

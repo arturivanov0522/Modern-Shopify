@@ -452,7 +452,7 @@ wrapTable();
 initAccordion();
 toggleSidebarMenu();
 qtySelectors();
-//smoothSroll();
+smoothSroll();
 breadcrumbs();
 
 // Apply a specific class to the html element for browser support of cookies.

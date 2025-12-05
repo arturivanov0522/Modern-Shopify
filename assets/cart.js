@@ -87,7 +87,7 @@ class CartItems extends HTMLElement {
   updateQuantity(line, quantity, name) {
     this.enableLoading(line);
 
-    const body = JSON.stringify({
+    let body = JSON.stringify({
       line,
       quantity,
       sections: this.getSectionsToRender().map((section) => section.section),
@@ -95,11 +95,24 @@ class CartItems extends HTMLElement {
     });
 
     fetch(`${routes.cart_change_url}`, { ...fetchConfig(), ...{ body } })
-      .then((response) => {
+      .then(async (response) => {
+        await removeAndSyncWarranties();
         return response.text();
       })
-      .then((state) => {
-        const parsedState = JSON.parse(state);
+      .then(async (state) => {
+        let cartSummary = await fetch('/cart.json');
+        cartSummary = await cartSummary.json();
+        if(cartSummary.items.length) {
+          body = JSON.stringify({
+            id: cartSummary.items[0].key,
+            quantity: cartSummary.items[0].quantity,
+            sections: ['cart-drawer', 'cart-icon-bubble'],
+            sections_url: window.location.pathname,
+          });
+        }
+        let parsedState = await fetch(`${routes.cart_change_url}`, { ...fetchConfig(), ...{ body } })
+        parsedState = await parsedState.json();
+        
         const quantityElement =
           document.getElementById(`Quantity-${line}`) || document.getElementById(`Drawer-quantity-${line}`);
         const items = document.querySelectorAll('.cart-item');
@@ -148,6 +161,7 @@ class CartItems extends HTMLElement {
           trapFocus(cartDrawerWrapper, document.querySelector('.cart-item__name'));
         }
         publish(PUB_SUB_EVENTS.cartUpdate, { source: 'cart-items' });
+        onDrawerActive();
       })
       .catch(() => {
       })

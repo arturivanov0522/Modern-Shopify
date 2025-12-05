@@ -328,7 +328,8 @@ cart-drawer-items {
   padding-left: 1rem;
 }
 
-.cart-drawer .cart-item > td + td a {
+.cart-drawer .cart-item > td + td a,
+.cart-drawer .cart-item > td + td span {
   font-size: 18px;
   line-height: 21px;
   text-decoration: none;
