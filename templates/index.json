@@ -437,12 +437,12 @@
         "text_with_image_KixinJ": {
           "type": "text-with-image",
           "settings": {
-            "bg_color": "background-1",
+            "bg_color": "background-2",
             "image": "shopify://shop_images/12-03_B2C_Hero_Desktop.jpg",
             "image_mobile": "shopify://shop_images/12-03_B2C_Hero_Mobile_c5f1bee8-8156-41a3-a35e-fc5772c8beb0.jpg",
             "align_layout_text": "center",
             "align_text": "center",
-            "max_width": "850px",
+            "max_width": "63%",
             "margins_box_desktop": "20px 10px",
             "paddings_box_desktop": "38px 2px 38px",
             "max_width_mobile": "500px",
@@ -451,7 +451,7 @@
             "opacity": 90,
             "title": "New & Now",
             "subtitle": "",
-            "text": "<p>Discover our latest and greatest finds that’ll make you look twice—they’re well worth the double take.</p>",
+            "text": "<p>Discover our latest and greatest finds well worth the double take.</p>",
             "margins_header_desktop": "10px 20px 2px",
             "heading_font_size": "70",
             "margins_sub_header_desktop": "10px 30px 10px 30px",
