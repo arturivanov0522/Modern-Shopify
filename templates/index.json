@@ -486,7 +486,7 @@
       "settings": {
         "hero_type": "full",
         "slide_min_height": 526,
-        "slide_max_height": 1052,
+        "slide_max_height": 526,
         "text_container_overlay": false,
         "overhang": false,
         "margin_top": 0,
