@@ -1,0 +1,169 @@
+{%- assign current_variant = item.selected_or_first_available_variant -%}
+{% assign image = current_variant.featured_image | default: item.featured_image %}
+
+{% comment %} Line Item Properties Setup - matching PDP logic {% endcomment %}
+{% comment %} Check for coupon messaging {% endcomment %}
+{% if product.metafields.duoplane.coupon_message %}
+  {% capture coupon_message %}{{ product.metafields.duoplane.coupon_message }}{% endcapture %}
+{% endif %}
+{% capture private_promo_code %}{{ product.metafields.product_data.private_promo_code }}{% endcapture %}
+
+{% comment %} Set up list of promo codes to send to PO {% endcomment %}
+{% capture promo_codes %}{% unless customer.b2b? %}{{ coupon_message | append: ' ' }}{{ private_promo_code }}{% endunless %}{% endcapture %}
+
+{% comment %} Check for shipping method tags and pre-order {% endcomment %}
+{% for tag in product.tags %}
+  {% assign t = tag | downcase %}
+  {% if t == 'ship: idpr' %}{% assign ship_idpr = true %}{% endif %}
+  {% if t == 'ship: comp idpr' %}{% assign ship_comp_idpr = true %}{% endif %}
+  {% if t == 'ship: wgd' %}{% assign ship_wgd = true %}{% endif %}
+  {% if t == 'ship: comp wgd' %}{% assign ship_comp_wgd = true %}{% endif %}
+  {% if t == 'ship: wgd assembly' %}{% assign ship_wgd_assembly = true %}{% endif %}
+  {% if t == 'freight fee' %}{% assign freight_fee = true %}{% endif %}
+  {% if t == 'pre-order' %}{% assign pre_order = true %}{% endif %}
+{% endfor %}
+
+{% if ship_idpr or ship_comp_idpr or ship_wgd or ship_comp_wgd or ship_wgd_assembly %}
+  {% assign shipping_nonstandard = true %}
+{% endif %}
+
+{% comment %} Set up "2M Internal Tracking" Notes {% endcomment %}
+{% capture tracking_notes %}{% if shipping_nonstandard %}-IDPR {% endif %}{% if freight_fee %}-FF {% endif %}{% if ship_wgd_assembly %}-WGDA {% endif %}{% endcapture %}
+
+{% comment %} Set up vendor notes for current variant {% endcomment %}
+{% if current_variant.available %}
+  {% assign vendor_notes = current_variant.metafields.variant_data.vendor_notes %}
+{% else %}
+  {% assign vendor_notes = '' %}
+{% endif %}
+
+{% comment %} Set up promise date - dynamic based on variant availability {% endcomment %}
+{% if current_variant.available %}
+  {% capture promise_date %}In Stock. Usually ships within 1-2 business days.{% endcapture %}
+{% else %}
+  {% capture promise_date %}Out of Stock. Please check back later.{% endcapture %}
+{% endif %}
+
+<div class="product-item">
+  <a href="{{ item.url }}">
+    <div class="responsive-image__wrapper ">
+      {% if image %}
+        <picture>
+          <source srcset="{{ image | image_url: width: 300, format: 'webp' }}" type="image/webp">
+          <source srcset="{{ image | image_url: width: 300, format: 'jpg' }}" type="image/jpeg">
+          <img
+            class="responsive-image__image lazyload"
+            src="{{ image | image_url: width: 300, format: 'jpg' }}"
+            data-src="{{ image | image_url: width: 300, format: 'webp' }}"
+            data-aspectratio="1"
+            data-sizes="auto"
+            loading="lazy"
+            tabindex="-1"
+            width="100"
+            height="100"
+            alt="{{ item.title | escape }}"
+          >
+        </picture>
+      {% else %}                      
+        {{ 'product-1' | placeholder_svg_tag: 'product-item__image' }}
+      {% endif %}
+    
+    </div>
+  </a>
+
+  <div class="product-item__content">
+    <div class="product-item__vendor">
+      {% capture brand %}{{ item.metafields.duoplane.brand | strip }}{% endcapture %}
+      {% capture brand_url %}{{ brand | replace: '+','and' | replace: '.', '-' | replace: ' ','-' | replace:  '&', 'and' | replace: "'", "-" | replace: ':', '-' | downcase | strip }}{% endcapture %}
+      <a class="pdp-brand-name" href="{{ routes.collections_url }}/{{ brand_url }}">{{ brand }}</a>
+    </div>
+    <div class="product-item__title">
+      <a href="{{ item.url }}">
+        {{ item.title | escape }}
+      </a>
+    </div>
+
+    {% if item.has_only_default_variant or is_cart %}
+      <form class="recommended-product-form" action="{{ routes.cart_add_url }}" method="post">
+        <input type="hidden" value="1" name="quantity">
+        <input type="hidden" value="{{ current_variant.id }}" name="id">
+
+        {% comment %} Line Item Properties for simple product {% endcomment %}
+        <div id="atc-line-item-props" class="line-item-properties hide">
+          {% if promo_codes != '' and promo_codes != ' ' %}
+            <label for="line-item_vendor-promo-code">VENDOR Promo Code</label>
+            <input id="line-item_vendor-promo-code" name="properties[_VENDOR Promo Code]" value="{{ promo_codes }}">
+          {% endif %}
+          {% if vendor_notes != blank and vendor_notes != '' %}
+            <label for="line-item_vendor-notes">VENDOR Notes</label>
+            <input id="line-item_vendor-notes" name="properties[_VENDOR Notes]" value="{{ vendor_notes }}">
+          {% endif %}
+          <label for="line-item_promise-date">VENDOR Promise Date</label>
+          <input id="line-item_promise-date" name="properties[Shipping Time]" value="{{ promise_date }}">
+          {% if tracking_notes != '' and tracking_notes != ' ' %}
+            <label for="line-item_internal-tracking">2M Internal Tracking</label>
+            <input
+              id="line-item_internal-tracking"
+              name="properties[_2M Internal Tracking]"
+              value="{{ tracking_notes }}"
+            >
+          {% endif %}
+          {% if customer.b2b? %}
+            <label for="line-item_order-type">Order Type</label>
+            <input id="line-item_order-type" name="properties[_Order Type]" value="B2B">
+          {% endif %}
+        </div>
+      </form>
+    {% endif %}
+
+    {% if layout == 'grouped' %}
+      <div class="recommended-product-content">
+    {% endif %}
+    <div data-price-wrapper class="product-item__price">
+      {% comment %} Check if variants have different prices {% endcomment %}
+      {% assign min_price = item.price_min %}
+      {% assign max_price = item.price_max %}
+      {% assign has_different_prices = false %}
+      {% if min_price != max_price %}
+        {% assign has_different_prices = true %}
+      {% endif %}
+
+      <span>
+        {% if has_different_prices %}
+          <i>from</i>
+          {{ min_price | money }}
+        {% else %}
+          {{ current_variant.price | default: '1999' | money }}
+        {% endif %}
+      </span>
+
+      {% if item.compare_at_price_max > item.price %}
+        <span class="visually-hidden" data-compare-text>{{ 'products.product.regular_price' | t }}</span>
+        <s>
+          {% if current_variant.compare_at_price > current_variant.price %}
+            {{ current_variant.compare_at_price | money }}
+          {% endif %}
+        </s>
+      {% endif %}
+    </div>
+
+    {% if item.has_only_default_variant %}
+      <button
+        class="button"
+        data-add-to-cart
+        {% if is_cart %}
+          data-is-cart="1"
+        {% endif %}
+        data-product-id="{{ current_variant.id }}"
+      >
+        Add to cart
+      </button>
+    {% else %}
+      <button class="button" data-select-option data-product-id="{{ item.handle }}">Select option</button>
+    {% endif %}
+
+    {% if layout == 'grouped' %}
+      </div>
+    {% endif %}
+  </div>
+</div>
