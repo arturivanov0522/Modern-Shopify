@@ -4073,7 +4073,7 @@ body.filter-open:after {
   }
   .site-header.is-sticky ~ * .pdp-product .is-sticky,
   body:has(.site-header.is-sticky) .pdp-product .is-sticky {
-    top: var(--header-height, 0px);
+    top: calc(var(--header-height, 0px) + 15px);
     max-height: calc(100vh - var(--header-height, 0px));
   }
 }
