@@ -513,7 +513,10 @@
     },
     "92dd2fb1-81d7-4f1b-b048-112b49ed7ec9": {
       "type": "image-with-text",
-      "custom_css": [],
+      "custom_css": [
+        "@media only screen and (max-width: 767px) {.section__subtitle {font-size: 32px !important; }}",
+        "@media only screen and (max-width: 767px) {.image-with-text__text-inner p {font-size: 14px; }}"
+      ],
       "settings": {
         "enable_border_top": false,
         "color_scheme": "inverse",
@@ -535,8 +538,8 @@
       "type": "image-with-text",
       "disabled": true,
       "custom_css": [
-        "@media only screen and (max-width: 767px) {.section__subtitle {font-size: 30px !important; }}",
-        "@media only screen and (max-width: 767px) {.section__subtitle h2 {font-size: 14px !important; }}"
+        "@media only screen and (max-width: 767px) {.section__subtitle {font-size: 32px !important; }}",
+        "@media only screen and (max-width: 767px) {.image-with-text__text-inner p {font-size: 14px; }}"
       ],
       "name": "12/22 Feature 1",
       "settings": {
@@ -566,6 +569,10 @@
     },
     "f8f7d1e8-601b-4984-9356-d1350b91f640": {
       "type": "image-with-text",
+      "custom_css": [
+        "@media only screen and (max-width: 767px) {.section__subtitle {font-size: 32px !important; }}",
+        "@media only screen and (max-width: 767px) {.image-with-text__text-inner p {font-size: 14px; }}"
+      ],
       "settings": {
         "enable_border_top": false,
         "color_scheme": "inverse",
@@ -586,6 +593,10 @@
     "image_with_text_qWz6zm": {
       "type": "image-with-text",
       "disabled": true,
+      "custom_css": [
+        "@media only screen and (max-width: 767px) {.section__subtitle {font-size: 32px !important; }}",
+        "@media only screen and (max-width: 767px) {.image-with-text__text-inner p {font-size: 14px; }}"
+      ],
       "name": "12/22 Feature 2",
       "settings": {
         "enable_border_top": false,
@@ -653,6 +664,10 @@
     },
     "1637795202713469c3": {
       "type": "image-with-text",
+      "custom_css": [
+        "@media only screen and (max-width: 767px) {.section__subtitle {font-size: 32px !important; }}",
+        "@media only screen and (max-width: 767px) {.image-with-text__text-inner p {font-size: 14px; }}"
+      ],
       "settings": {
         "enable_border_top": false,
         "color_scheme": "inverse",
@@ -673,6 +688,10 @@
     "image_with_text_f8L3cR": {
       "type": "image-with-text",
       "disabled": true,
+      "custom_css": [
+        "@media only screen and (max-width: 767px) {.section__subtitle {font-size: 32px !important; }}",
+        "@media only screen and (max-width: 767px) {.image-with-text__text-inner p {font-size: 14px; }}"
+      ],
       "name": "12/22 Feature 3",
       "settings": {
         "enable_border_top": false,
