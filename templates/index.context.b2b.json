@@ -15,14 +15,14 @@
   "sections": {
     "hc_hero_8mk4t": {
       "type": "hc-hero",
-      "disabled": false,
+      "disabled": true,
       "settings": {
         "hero_type": "full",
         "slide_min_height": 526,
         "slide_max_height": 526,
         "text_container_overlay": true,
         "overhang": false,
-        "header-e70201d760b8f08ea32db47cedf45f3a": null,
+        "header-4556fbc6dac41ce5915fbc6d83d4f5a2": null,
         "margin_top": 0,
         "margin_bottom": 4
       },
@@ -36,42 +36,42 @@
             "image_mobile": "shopify://shop_images/12-03_B2B_Hero_Mobile_1.jpg",
             "align_layout_text": "center",
             "align_text": "center",
-            "header-059d635774c458e95ccf0c254eed8638": null,
+            "header-afd6acdbd67fcc81896c8bb41848328c": null,
             "max_width": "850px",
             "margins_box_desktop": "20px 10px",
             "paddings_box_desktop": "38px 2px 38px",
-            "header-1d9677cbcfbf0a18ddc7ebf43269a211": null,
+            "header-d7746ae5f0f656d253264eaf51fcc11b": null,
             "max_width_mobile": "500px",
             "margins_box_mobile": "10px 2px 10px 2px",
             "paddings_box_mobile": "21px 10px 0px 10px",
-            "header-875ac3a518054af65b7c0fe3c46354d3": null,
+            "header-ff599643a7b9927077669a0b66e07809": null,
             "opacity": 90,
             "title": "New & Now",
             "subtitle": "",
             "text": "<p>Discover our latest and greatest brands worth a double take—for you and your clients.</p>",
-            "header-1f090442e7717923300c33ac55ee7437": null,
+            "header-fda5b9e596f047c7f6e2abe7c87ba037": null,
             "margins_header_desktop": "10px 20px 2px",
             "heading_font_size": "70",
             "margins_sub_header_desktop": "10px 30px 10px 30px",
             "sub_heading_font_size": "22",
             "margins_content_desktop": "12px 90px 14px",
             "content_font_size": "18",
-            "header-962feea526cde39a9f2b9c11fe519c79": null,
+            "header-2004784d0651c3bfcd1034de478da6ea": null,
             "margins_header_mobile": "2px 10px 10px 10px",
             "heading_font_size_mobile": "33",
             "margins_sub_header_mobile": "2px 2px 8px 2px",
             "sub_heading_font_size_mobile": "14",
             "margins_content_mobile": "8px 6px 10px",
             "content_font_size_mobile": "",
-            "header-6ed3e77dd226331c6cd04deb7a26d6bb": null,
+            "header-b2e3af86e46e8c9eaba4d4462da76b5b": null,
             "button_label": "Shop New Arrivals",
             "button_link": "shopify://collections/new",
             "button_style": "solid",
-            "header-117a89af08611c9d8dbf7ba23c6ebb41": null,
+            "header-632c9396176bb7da47c93a2420243b51": null,
             "button_paddings": "11px 20px 11px 20px",
             "button_margins": "8px 10px 8px 10px",
             "button_font_size": "12",
-            "header-a9310a207ebb485fa922ffbb39268d2a": null,
+            "header-a8771569a4859df9a9eef77004ccc898": null,
             "button_paddings_mobile": "10px 20px 10px 20px",
             "button_margins_mobile": "11px 10px 30px 10px",
             "button_font_size_mobile": "12"
@@ -100,10 +100,10 @@
         "button_label": "View All Projects",
         "button_link": "shopify://blogs/projects",
         "color_scheme": "background-1",
-        "header-28f898e7f04757ea891277bfd529acdd": null,
+        "header-23b37307eb00fd69dbb8fe49647ea731": null,
         "columns_mobile": "1",
         "swipe_on_mobile": false,
-        "header-d9beb32a3997164afd132643a8d25ae3": null,
+        "header-2de3fb3871203ce21433e93b662c5d17": null,
         "padding_top": 36,
         "padding_bottom": 36
       },
@@ -112,22 +112,22 @@
           "type": "column",
           "disabled": false,
           "settings": {
-            "image": "shopify://shop_images/12-03_B2B_Project_1_Flos.jpg",
-            "title": "Flos | Casa Italia Paris",
-            "text": "<p>Near the Champs Élysées, Flos lighting creates visual hierarchy and warmth—illuminating Italian artistry in a historic Parisian venue.</p>",
+            "image": "shopify://shop_images/12-22_B2B_Feature-Project-1_Sunpan.jpg",
+            "title": "Sunpan | Trattoria Mercatto",
+            "text": "<p>Sunpan's sleek Clinton Chairs soften exposed concrete and graphic tilework at this Toronto eatery, balancing rustic Italian warmth with refined modernity.</p>",
             "link_label": "READ MORE",
-            "link": "https://www.2modern.com/blogs/projects/casa-italia-paris"
+            "link": "https://www.2modern.com/blogs/projects/trattoria-mercatto"
           }
         },
         "column_d9XXyq": {
           "type": "column",
           "disabled": false,
           "settings": {
-            "image": "shopify://shop_images/12-03_B2B_Project_2_RS_Barcelona.jpg",
-            "title": "RS Barcelona | 225 West Wacker",
-            "text": "<p>RS Barcelona’s Plec Collection brings sleek modernity to a Chicago landmark’s reimagined lobby—where biophilic design meets urban connectivity.</p>",
+            "image": "shopify://shop_images/12-22_B2B_Feature-Project-2_Heller.jpg",
+            "title": "Heller | The Bridge At Saugatuck",
+            "text": "<p>Award-winning Bellini seating and Limbo lounge chairs bring Heller's iconic design to Westport's waterfront dining, pairing casual sophistication with breathtaking views.</p>",
             "link_label": "READ MORE",
-            "link": "https://www.2modern.com/blogs/projects/225-west-wacker"
+            "link": "https://www.2modern.com/blogs/projects/bridge-at-saugatuck"
           }
         }
       },
@@ -150,11 +150,11 @@
           "type": "item",
           "disabled": false,
           "settings": {
-            "image": "shopify://shop_images/12-03_B2B_Brand_1_Four_Hands.jpg",
-            "url": "shopify://collections/four-hands",
+            "image": "shopify://shop_images/12-22_B2B-Trending-Brand-1_Blu-Dot.jpg",
+            "url": "shopify://collections/blu-dot",
             "color": "dark",
-            "title": "Four Hands",
-            "text": "Trend-forward pieces that span diverse design eras through luxury, livability, and unexpected materials.",
+            "title": "Blu Dot",
+            "text": "Considered craftsmanship and thoughtful design result in purposeful pieces that inspire creative living.",
             "link_text": "SHOP THE LOOK"
           }
         },
@@ -162,11 +162,11 @@
           "type": "item",
           "disabled": false,
           "settings": {
-            "image": "shopify://shop_images/12-03_B2B_Brand_2_Heller.jpg",
-            "url": "shopify://collections/heller",
+            "image": "shopify://shop_images/12-22_B2B-Trending-Brand-2_Ethnicraft.jpg",
+            "url": "shopify://collections/ethnicraft",
             "color": "dark",
-            "title": "Heller",
-            "text": "Founded in 1971, Heller democratizes design through playful, award-winning furniture by celebrated architects.",
+            "title": "Ethnicraft",
+            "text": "Heirloom-quality furniture rooted in sustainability, natural materials, and minimalist Nordic character.",
             "link_text": "SHOP THE LOOK"
           }
         },
@@ -174,11 +174,11 @@
           "type": "item",
           "disabled": false,
           "settings": {
-            "image": "shopify://shop_images/12-03_B2B_Brand_3_Gan_Rugs.jpg",
-            "url": "shopify://collections/gan-rugs",
+            "image": "shopify://shop_images/12-22_B2B-Trending-Brand-3_Ferm-Living.jpg",
+            "url": "shopify://collections/ferm-living",
             "color": "dark",
-            "title": "GAN Rugs",
-            "text": "Hand-woven in Valencia, GAN Rugs’ mesmerizing motifs and unusual colorways transform traditional craft into modern mastery.",
+            "title": "Ferm Living",
+            "text": "Trine Andersen’s composed aesthetic pairs restraint with imagination for designs full of texture and warmth.",
             "link_text": "Shop The Look"
           }
         }
@@ -348,12 +348,83 @@
       "disabled": true,
       "settings": {},
       "blocks": {}
+    },
+    "hc_hero_HXC9fn": {
+      "type": "hc-hero",
+      "disabled": false,
+      "settings": {
+        "hero_type": "full",
+        "slide_min_height": 526,
+        "slide_max_height": 526,
+        "text_container_overlay": false,
+        "overhang": false,
+        "header-2e48fa951d8186683d8eaafbb7621226": null,
+        "margin_top": 0,
+        "margin_bottom": 4
+      },
+      "blocks": {
+        "text_with_image_D3DNE": {
+          "type": "text-with-image",
+          "disabled": false,
+          "settings": {
+            "bg_color": "background-2",
+            "image": "shopify://shop_images/12-22_B2C-Hero_Desktop.jpg",
+            "image_mobile": "shopify://shop_images/12-22_B2C-Hero_Mobile.jpg",
+            "align_layout_text": "center",
+            "align_text": "center",
+            "header-562d46e2f18bcd3178156ab2dc390096": null,
+            "max_width": "56%",
+            "margins_box_desktop": "20px 10px",
+            "paddings_box_desktop": "38px 2px 38px",
+            "header-38c5cfcc590174a759079054b147c494": null,
+            "max_width_mobile": "500px",
+            "margins_box_mobile": "0px 0px 0px 0px",
+            "paddings_box_mobile": "10px 0px 0px 0px",
+            "header-559d812e51098baa0e2c7294c5cc58de": null,
+            "opacity": 80,
+            "title": "2026 Trend Report",
+            "subtitle": "",
+            "text": "<p>Discover the 9 trends poised to take over the new year.</p>",
+            "header-e23d084cbcb4c15d1c8b1e1217c2b9cf": null,
+            "margins_header_desktop": "10px 20px 2px",
+            "heading_font_size": "70",
+            "margins_sub_header_desktop": "10px 30px 10px 30px",
+            "sub_heading_font_size": "22",
+            "margins_content_desktop": "12px 90px 14px",
+            "content_font_size": "18",
+            "header-fb69a8c8173ad687d1c4e4efe9c9cfac": null,
+            "margins_header_mobile": "2px 10px 10px 10px",
+            "heading_font_size_mobile": "38",
+            "margins_sub_header_mobile": "2px 2px 8px 2px",
+            "sub_heading_font_size_mobile": "14",
+            "margins_content_mobile": "8px 6px 10px",
+            "content_font_size_mobile": "",
+            "header-32b51a485a39acfc9450968e99ee0ee7": null,
+            "button_label": "Read More",
+            "button_link": "https://www.2modern.com/blogs/trend-report/interior-design-trends-2026",
+            "button_style": "solid",
+            "header-69ab352c53f6e61678fe8ebb8256924c": null,
+            "button_paddings": "11px 20px 11px 20px",
+            "button_margins": "8px 10px 8px 10px",
+            "button_font_size": "12",
+            "header-01af8d9bec47924ee273b9f13a1a1077": null,
+            "button_paddings_mobile": "10px 20px 10px 20px",
+            "button_margins_mobile": "11px 10px 30px 10px",
+            "button_font_size_mobile": "12"
+          }
+        }
+      },
+      "block_order": [
+        "text_with_image_D3DNE"
+      ],
+      "name": "Hero_Full Width_12/22"
     }
   },
   "order": [
     "1b0a1951-c550-460c-b4d8-af01fde57fab",
     "1657299170d2af1a5d",
     "hc_hero_8mk4t",
+    "hc_hero_HXC9fn",
     "searchspring_recs_2_TJ3Pi3",
     "section_multicolumn_RanmEP",
     "hp_3up_Miqm6L",
