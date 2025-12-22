@@ -284,6 +284,7 @@
       "block_order": [
         "text_with_image_KixinJ"
       ],
+      "disabled": true,
       "custom_css": [
         "@media only screen and (max-width: 767px) {.hp-hero__text-text p {font-size: 13px !important; padding: 0 8%; max-width: 90%; margin: 0 auto; }}"
       ],
@@ -346,7 +347,6 @@
       "block_order": [
         "text_with_image_Qm4j7x"
       ],
-      "disabled": true,
       "custom_css": [
         "@media only screen and (max-width: 767px) {.hp-hero__text-title {font-size: 32px !important; padding: 0 0%; max-width: 90%; margin: 0 auto; }}",
         "@media only screen and (max-width: 767px) {.hp-hero__text-text p {font-size: 14px !important; padding: 0 8%; max-width: 90%; margin: 0 auto; }}"
@@ -513,6 +513,7 @@
     },
     "92dd2fb1-81d7-4f1b-b048-112b49ed7ec9": {
       "type": "image-with-text",
+      "disabled": true,
       "custom_css": [
         "@media only screen and (max-width: 767px) {.section__subtitle {font-size: 32px !important; }}",
         "@media only screen and (max-width: 767px) {.image-with-text__text-inner p {font-size: 14px; }}"
@@ -536,7 +537,6 @@
     },
     "image_with_text_W6gBNA": {
       "type": "image-with-text",
-      "disabled": true,
       "custom_css": [
         "@media only screen and (max-width: 767px) {.section__subtitle {font-size: 32px !important; }}",
         "@media only screen and (max-width: 767px) {.image-with-text__text-inner p {font-size: 14px; }}"
@@ -569,6 +569,7 @@
     },
     "f8f7d1e8-601b-4984-9356-d1350b91f640": {
       "type": "image-with-text",
+      "disabled": true,
       "custom_css": [
         "@media only screen and (max-width: 767px) {.section__subtitle {font-size: 32px !important; }}",
         "@media only screen and (max-width: 767px) {.image-with-text__text-inner p {font-size: 14px; }}"
@@ -592,7 +593,6 @@
     },
     "image_with_text_qWz6zm": {
       "type": "image-with-text",
-      "disabled": true,
       "custom_css": [
         "@media only screen and (max-width: 767px) {.section__subtitle {font-size: 32px !important; }}",
         "@media only screen and (max-width: 767px) {.image-with-text__text-inner p {font-size: 14px; }}"
@@ -664,6 +664,7 @@
     },
     "1637795202713469c3": {
       "type": "image-with-text",
+      "disabled": true,
       "custom_css": [
         "@media only screen and (max-width: 767px) {.section__subtitle {font-size: 32px !important; }}",
         "@media only screen and (max-width: 767px) {.image-with-text__text-inner p {font-size: 14px; }}"
@@ -687,7 +688,6 @@
     },
     "image_with_text_f8L3cR": {
       "type": "image-with-text",
-      "disabled": true,
       "custom_css": [
         "@media only screen and (max-width: 767px) {.section__subtitle {font-size: 32px !important; }}",
         "@media only screen and (max-width: 767px) {.image-with-text__text-inner p {font-size: 14px; }}"
