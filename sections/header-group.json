@@ -72,8 +72,8 @@
           "type": "promotion",
           "settings": {
             "enable": true,
-            "text": "<p>Discover Our New Arrivals</p>",
-            "link": "shopify://collections/new"
+            "text": "<p>This Just In: See Our 2026 Trend Report</p>",
+            "link": "https://www.2modern.com/blogs/trend-report/interior-design-trends-2026"
           }
         }
       },
