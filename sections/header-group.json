@@ -389,36 +389,6 @@
             "CTA_url3": ""
           }
         },
-        "menu_MxtTiQ": {
-          "type": "menu",
-          "settings": {
-            "title": "Gifts",
-            "use_shop_all": false,
-            "item_as_heading": "",
-            "menu_title1": "Column 1",
-            "hide_menu_title1": true,
-            "menu_list1": "gifts",
-            "menu_title2": "",
-            "hide_menu_title2": true,
-            "menu_list2": "",
-            "menu_title3": "",
-            "hide_menu_title3": true,
-            "menu_list3": "",
-            "menu_title4": "",
-            "hide_menu_title4": true,
-            "menu_list4": "",
-            "menu_title5": "",
-            "hide_menu_title5": true,
-            "menu_list5": "",
-            "CTA_title1": "Modern Gift Guide",
-            "CTA_url1": "shopify://pages/modern-gift-guide",
-            "CTA_image1": "shopify://shop_images/11-14_Gifts_Flyout.jpg",
-            "CTA_title2": "",
-            "CTA_url2": "",
-            "CTA_title3": "",
-            "CTA_url3": ""
-          }
-        },
         "cbc3716c-6a66-456b-813a-75faf4a1aba3": {
           "type": "menu",
           "settings": {
@@ -461,7 +431,6 @@
         "de16c789-5845-4359-8624-018e4f1b021a",
         "9dcc14ee-9c29-404e-89ec-e75eca79269b",
         "menu_8Q7wR6",
-        "menu_MxtTiQ",
         "cbc3716c-6a66-456b-813a-75faf4a1aba3"
       ],
       "custom_css": [
