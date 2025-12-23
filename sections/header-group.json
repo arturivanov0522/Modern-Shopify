@@ -434,8 +434,7 @@
         "cbc3716c-6a66-456b-813a-75faf4a1aba3"
       ],
       "custom_css": [
-        "/* Target just Sale */li[data-handle=\"sale\"] a.main-navbar__link {color: #b30f0f;}",
-        " /* Target just Gifts */li[data-handle=\"gifts\"] a.main-navbar__link {color: black;}"
+        "/* Target just Sale */li[data-handle=\"sale\"] a.main-navbar__link {color: #b30f0f;}"
       ],
       "settings": {
         "color_scheme": "background-1",
