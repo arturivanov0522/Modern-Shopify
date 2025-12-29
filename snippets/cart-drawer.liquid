@@ -846,14 +846,25 @@
                           {% endif %}
                         </div>
 
-                        <button
-                          class="button"
-                          data-upsell-add-to-cart
-                          data-product-id="{{ upsell_variant.id }}"
-                          aria-label="Add {{ upsell.title }} to cart"
-                        >
-                          Add to cart
-                        </button>
+                        {%- if upsell.variants.size > 1 -%}
+                          <button
+                            class="button cart-drawer__upsell-choose-option"
+                            data-upsell-choose-option
+                            data-product-handle="{{ upsell.handle }}"
+                            aria-label="Choose option for {{ upsell.title }}"
+                          >
+                            Choose Option
+                          </button>
+                        {%- else -%}
+                          <button
+                            class="button"
+                            data-upsell-add-to-cart
+                            data-product-id="{{ upsell_variant.id }}"
+                            aria-label="Add {{ upsell.title }} to cart"
+                          >
+                            Add to cart
+                          </button>
+                        {%- endif -%}
                       </div>
                     </cart-drawer-upsell-item>
                   {% endunless %}
