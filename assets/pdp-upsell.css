@@ -1,0 +1,186 @@
+.pdp-upsell {
+    margin: 32px 0;
+}
+
+.pdp-upsell__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+.pdp-upsell__heading {
+    font-size: 10px;
+    font-family: Brandon Grotesque, sans-serif;
+    line-height: 1.4;
+    letter-spacing: 0.245em;
+    font-weight: 500;
+    margin: 0;
+    text-transform: uppercase;
+}
+
+.pdp-upsell__count {
+    font-size: 10px;
+    font-family: Brandon Grotesque, sans-serif;
+    line-height: 1.4;
+    letter-spacing: 0.245em;
+    font-weight: 500;
+    text-transform: uppercase;
+}
+
+.pdp-upsell__wrapper {
+    position: relative;
+}
+
+.pdp-upsell__container {
+    overflow: hidden;
+}
+
+
+/* .pdp-upsell__container .swiper-wrapper {
+    padding: 0 20px;
+} */
+
+
+.pdp-upsell__wrapper .pdp-upsell__arrow {
+    position: absolute;    
+    top: 57.5px;
+    z-index: 2;
+    cursor: pointer;
+    height: 20px;
+    width: 20px;
+    background: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.pdp-upsell__wrapper .pdp-upsell__arrow svg {
+    width: 10px;
+}
+
+.pdp-upsell__wrapper .pdp-upsell__arrow-next {
+    right: 0;
+}
+
+.pdp-upsell__wrapper .pdp-upsell__arrow-prev {
+    left: 0;
+}
+
+.pdp-upsell__wrapper .pdp-upsell__arrow.slick-disabled {
+    cursor: auto;
+    opacity: 0.6;
+}
+
+.pdp-upsell__product {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 10px;
+    height: -webkit-fill-available;
+    cursor: pointer;
+}
+
+.pdp-upsell__product:hover {
+    box-shadow: 0px 2px 4px 0px #2525251A;
+}
+
+.pdp-upsell__product .pdp-upsell__product-title {
+    font-family: 'Open Sans';
+    font-size: 12px;
+    margin: 0;
+    letter-spacing: 0.02em;
+    font-weight: 400;
+    margin-top: 12px;
+    line-height: 16px;
+}
+
+.pdp-upsell__product .pdp-upsell__product-title a {
+    color: #252525;
+    text-decoration: none;
+}
+
+.pdp-upsell__product img {
+    padding-bottom: 6px;
+    border-bottom: 1px solid #ececec;
+}
+
+.pdp-upsell__product .responsive-image__wrapper:before {    
+    padding-bottom: 100%;
+}
+
+.pdp-upsell__product-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 26px;
+}
+
+.pdp-upsell__product-bottom i {
+  font-size: 16px;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.75;
+}
+
+.pdp-upsell__product-bottom .pdp-upsell__actions {
+    background-color: transparent;
+    border: none;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    cursor: pointer;
+    padding: 0;
+}
+
+.pdp-upsell__product-bottom .pdp-upsell__actions .pdp-upsell__icons {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    pointer-events: none;
+}
+
+.pdp-upsell__product-bottom .pdp-upsell__actions.selected {
+    /* Allow clicks for deselection */
+    cursor: pointer;
+}
+
+.pdp-upsell__product-bottom .pdp-upsell__icons svg:first-of-type {
+    display: block;
+}
+
+.pdp-upsell__product-bottom .pdp-upsell__icons svg:last-of-type {
+    display: none;
+}
+
+/* Icons are now inside the button, so use descendant selector */
+.pdp-upsell__product-bottom .pdp-upsell__actions.selected .pdp-upsell__icons svg:first-of-type {
+    display: none;
+}
+
+.pdp-upsell__product-bottom .pdp-upsell__actions.selected .pdp-upsell__icons svg:last-of-type {
+    display: block;
+}
+
+.pdp-upsell__product-bottom span {
+    font-size: 10px;
+    font-family: Brandon Grotesque, sans-serif;
+    line-height: 1;
+    letter-spacing: 0.15em;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+@media (min-width: 767px) {
+    .pdp-upsell {
+        margin: 48px 0;
+    }    
+}
+
+.pdp-upsell__container.left-align .slick-track {
+    margin-left: 0;
+}
