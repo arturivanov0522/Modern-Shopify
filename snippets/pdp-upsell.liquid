@@ -233,6 +233,20 @@
                         {% endif %}
                       </div>
 
+                    {%- if upsell.variants.size > 1 -%}
+                      {% comment %} Multi-variant product - show Choose Option button {% endcomment %}
+                      <button
+                        class="pdp-upsell__actions pdp-upsell__actions--multi-variant"
+                        data-select-option
+                        data-product-id="{{ upsell.handle }}"
+                      >                        
+                        <span class="pdp-upsell__icons">
+                          {% render 'icon-add-to-cart' %}
+                          {% render 'icon-checked' %}
+                        </span>
+                      </button>
+                    {%- else -%}
+                      {% comment %} Single variant product - show add to cart button {% endcomment %}
                       <button
                         class="pdp-upsell__actions"
                         data-upsell-single-variant
@@ -245,6 +259,7 @@
                           {% render 'icon-checked' %}
                         </span>
                       </button>
+                    {%- endif -%}
                     </div>
                   </div>
                 </div>
