@@ -225,18 +225,406 @@ class CartDrawerUpsellItem extends HTMLElement {
     // Support both old UI (icon button) and new cross-sell style UI (text button)
     this.button = this.querySelector('[data-upsell-add-to-cart]') || 
                   this.querySelector('.cart-drawer__upsell-add-btn:not(.cart-drawer__upsell-add-btn--select)');
+    this.chooseOptionBtn = this.querySelector('[data-upsell-choose-option]');
     this.isAdding = false;
+    this.modal = document.getElementById('quick-view-modal');
+    this.content = document.getElementById('quick-view-content');
   }
 
   connectedCallback() {
     if (this.button) {
       this.button.addEventListener('click', this.handleClick.bind(this));
     }
+    if (this.chooseOptionBtn) {
+      this.chooseOptionBtn.addEventListener('click', this.handleChooseOption.bind(this));
+    }
   }
 
   disconnectedCallback() {
     if (this.button) {
       this.button.removeEventListener('click', this.handleClick.bind(this));
+    }
+    if (this.chooseOptionBtn) {
+      this.chooseOptionBtn.removeEventListener('click', this.handleChooseOption.bind(this));
+    }
+  }
+
+  /**
+   * Handle "Choose Option" button click - opens quick view modal
+   */
+  async handleChooseOption(e) {
+    e.preventDefault();
+    
+    const productHandle = this.chooseOptionBtn.getAttribute('data-product-handle');
+    if (!productHandle) return;
+
+    this.chooseOptionBtn.classList.add('is-adding');
+    const originalText = this.chooseOptionBtn.textContent;
+    this.chooseOptionBtn.textContent = 'Loading...';
+
+    try {
+      const response = await fetch(`/products/${productHandle}?view=quick-view`);
+      const html = await response.text();
+
+      const newEl = document.createElement('div');
+      newEl.classList.add('quick-view-content');
+      newEl.innerHTML = html;
+
+      const quickViewSection = newEl.querySelector('#shopify-section-product-quick-view');
+      if (quickViewSection && this.content) {
+        this.content.innerHTML = quickViewSection.innerHTML;
+      } else if (this.content) {
+        this.content.innerHTML = newEl.innerHTML;
+      }
+
+      if (this.modal) {
+        this.modal.classList.remove('hidden');
+        document.body.classList.add('overflow-hidden');
+      }
+
+      // Initialize quick view logic with cart drawer upsell context
+      this.initQuickViewForCartUpsell();
+
+    } catch (err) {
+      console.error('Error loading quick view:', err);
+    } finally {
+      this.chooseOptionBtn.classList.remove('is-adding');
+      this.chooseOptionBtn.textContent = originalText;
+    }
+  }
+
+  /**
+   * Initialize quick view modal for cart drawer upsell context
+   */
+  initQuickViewForCartUpsell() {
+    const productInfoEl = document.querySelector('#quick-view-content #product-info');
+    const form = document.getElementById('quick-view-form');
+    
+    if (!productInfoEl) return;
+    
+    const product = JSON.parse(productInfoEl.innerHTML);
+    
+    // Image cleanup (since content is injected)
+    const mainImage = document.querySelector('#quick-view-image img');
+    const mainImageSources = document.querySelectorAll('#quick-view-image source');
+    for (const imageSource of mainImageSources) imageSource.remove();
+    if (mainImage) {
+      mainImage.removeAttribute('srcset');
+      mainImage.removeAttribute('data-srcset');
+      mainImage.removeAttribute('data-src');
+    }
+
+    // Get variants data for shipping info
+    let variantsData = {};
+    const variantsDataEl = document.querySelector('#quick-view-content [data-variants-data-json]');
+    if (variantsDataEl) {
+      try {
+        variantsData = JSON.parse(variantsDataEl.innerHTML);
+      } catch (e) {
+        console.error('Error parsing variants data:', e);
+      }
+    }
+
+    if (!form) {
+      // Simple product without variants
+      const simpleForm = document.querySelector('#quick-view-content .recommended-product-form');
+      if (simpleForm) {
+        const submitBtn = simpleForm.querySelector('button[type="submit"]');
+        if (submitBtn) {
+          submitBtn.textContent = 'Select Add On';
+          submitBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            this.handleQuickViewSubmit(product.variants[0], variantsData);
+          });
+        }
+      }
+      return;
+    }
+
+    // Quick add button behavior for variant products
+    const quickAddBtn = form.querySelector('[data-quick-add-btn]');
+    if (quickAddBtn) {
+      // Mark as cart upsell mode
+      quickAddBtn.dataset.cartUpsellMode = 'true';
+      
+      quickAddBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        const variantIdInput = document.getElementById('selected-variant-id');
+        const currentVariant = product.variants.find((v) => v.id == variantIdInput?.value);
+        if (currentVariant) {
+          this.handleQuickViewSubmit(currentVariant, variantsData);
+        }
+      });
+    }
+
+    // Setup variant option change handlers
+    this.attachOptionChangeHandlers(form, product);
+
+    // Setup modal close handlers
+    this.setupModalCloseHandlers();
+  }
+
+  /**
+   * Attach option change handlers for variant selection
+   */
+  attachOptionChangeHandlers(form, product) {
+    const optionInputs = form.querySelectorAll('.option-group input[type="radio"]');
+    const variantIdInput = document.getElementById('selected-variant-id');
+    const quickAddBtn = form.querySelector('[data-quick-add-btn]');
+    const unavailableMsg = document.getElementById('quick-view-unavailable-msg');
+    
+    const getSelections = () => {
+      const sel = [];
+      form.querySelectorAll('.option-group').forEach((group, idx) => {
+        const checked = group.querySelector('input[type="radio"]:checked');
+        sel[idx] = checked ? checked.value.trim().toLowerCase() : null;
+      });
+      return sel;
+    };
+
+    const findMatchingVariant = (selections) => {
+      return product.variants.find((v) => {
+        return v.options.every((opt, i) => {
+          return selections[i] === null || opt.trim().toLowerCase() === selections[i];
+        });
+      });
+    };
+
+    const updateUI = () => {
+      const selections = getSelections();
+      const allOptionsSelected = selections.every((sel) => sel !== null);
+      const matchedVariant = allOptionsSelected ? findMatchingVariant(selections) : null;
+      
+      // Update selected value displays
+      form.querySelectorAll('.option-group').forEach((group) => {
+        const checked = group.querySelector('input[type="radio"]:checked');
+        const selectedValueEl = group.querySelector('.selected-value');
+        if (selectedValueEl && checked) {
+          selectedValueEl.textContent = checked.value;
+        }
+      });
+
+      // Update variant labels (checked state)
+      optionInputs.forEach((input) => {
+        const label = input.closest('label');
+        if (label) {
+          if (input.checked) {
+            label.classList.add('is-selected');
+          } else {
+            label.classList.remove('is-selected');
+          }
+        }
+      });
+
+      const isCartUpsellMode = quickAddBtn?.dataset.cartUpsellMode === 'true';
+      
+      if (matchedVariant && matchedVariant.available) {
+        if (variantIdInput) variantIdInput.value = matchedVariant.id;
+        if (quickAddBtn) {
+          quickAddBtn.disabled = false;
+          quickAddBtn.textContent = isCartUpsellMode ? 'Select Add On' : 'Add to Cart';
+        }
+        if (unavailableMsg) unavailableMsg.classList.add('hide');
+
+        // Update price
+        this.updateQuickViewPrice(matchedVariant);
+        
+        // Update image
+        this.updateQuickViewImage(matchedVariant);
+        
+      } else if (matchedVariant && !matchedVariant.available) {
+        if (variantIdInput) variantIdInput.value = matchedVariant.id;
+        if (quickAddBtn) {
+          quickAddBtn.disabled = true;
+          quickAddBtn.textContent = 'Sold Out';
+        }
+        if (unavailableMsg) unavailableMsg.classList.remove('hide');
+      } else {
+        if (quickAddBtn) {
+          quickAddBtn.disabled = true;
+          quickAddBtn.textContent = 'Make a Selection';
+        }
+      }
+    };
+
+    optionInputs.forEach((input) => {
+      input.addEventListener('change', updateUI);
+    });
+
+    // Initial UI update
+    updateUI();
+  }
+
+  /**
+   * Update price display in quick view
+   */
+  updateQuickViewPrice(variant) {
+    const priceEl = document.querySelector('#quick-view-content [data-qv-product-price]');
+    const comparePriceEl = document.querySelector('#quick-view-content [data-qv-compare-price]');
+    
+    if (priceEl && variant.price) {
+      priceEl.textContent = '$' + (variant.price / 100).toFixed(2);
+    }
+    
+    if (comparePriceEl) {
+      if (variant.compare_at_price && variant.compare_at_price > variant.price) {
+        comparePriceEl.textContent = '$' + (variant.compare_at_price / 100).toFixed(2);
+        comparePriceEl.style.display = '';
+      } else {
+        comparePriceEl.textContent = '';
+        comparePriceEl.style.display = 'none';
+      }
+    }
+  }
+
+  /**
+   * Update image in quick view
+   */
+  updateQuickViewImage(variant) {
+    if (!variant.featured_image) return;
+    
+    const mainImage = document.querySelector('#quick-view-image img');
+    if (mainImage) {
+      mainImage.src = variant.featured_image.src;
+    }
+  }
+
+  /**
+   * Handle quick view form submission for cart upsell
+   */
+  async handleQuickViewSubmit(variant, variantsData) {
+    if (!variant) return;
+
+    // Get shipping data from variant metafields
+    const variantData = variantsData[variant.id] || {};
+    const shippingData = variantData.variant_shipping || {};
+    
+    const shipDateBegin = parseInt(shippingData.ship_date_begin) || 0;
+    const shipDateEnd = parseInt(shippingData.ship_date_end) || 0;
+    const backorderDate = shippingData.backorder_date || '';
+
+    // Close modal first
+    this.closeQuickView();
+
+    // Now add the upsell to cart using existing logic
+    this.isAdding = true;
+
+    const baseProduct = this.dataset.baseProduct;
+    const baseVariantId = this.dataset.baseVariantId;
+    const baseItemKey = this.dataset.baseItemKey;
+    const baseQuantity = parseInt(this.dataset.baseQuantity) || 1;
+
+    // Parse base item properties
+    let baseProperties = {};
+    try {
+      baseProperties = JSON.parse(this.dataset.baseProperties || '{}');
+    } catch (err) {
+      console.error('Error parsing base properties:', err);
+    }
+
+    // Generate a shared timestamp for the bundle
+    const timestamp = Math.floor(Date.now()).toString();
+
+    // Get base item shipping data
+    const baseShippingStart = parseInt(this.dataset.shippingStart) || 0;
+    const baseShippingEnd = parseInt(this.dataset.shippingEnd) || 0;
+    const baseBackorderDate = this.dataset.backorderDate || '';
+
+    // Use the later shipping dates
+    const finalShippingStart = Math.max(baseShippingStart, shipDateBegin);
+    const finalShippingEnd = Math.max(baseShippingEnd, shipDateEnd);
+    
+    // Compare backorder dates and use the later one
+    let finalBackorderDate = baseBackorderDate;
+    if (backorderDate) {
+      const baseBackorderSeconds = baseBackorderDate ? new Date(baseBackorderDate).getTime() : 0;
+      const upsellBackorderSeconds = new Date(backorderDate).getTime();
+      if (upsellBackorderSeconds > baseBackorderSeconds) {
+        finalBackorderDate = backorderDate;
+      }
+    }
+
+    try {
+      // Remove the original base item from cart
+      const removeResponse = await fetch('/cart/change.js', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id: baseItemKey, quantity: 0 })
+      });
+
+      if (!removeResponse.ok) {
+        throw new Error('Failed to remove base item from cart');
+      }
+
+      // Add both base product and upsell product with bundle properties
+      const baseItemProperties = {
+        ...baseProperties,
+        '_grouped_id': baseProduct,
+        '_type': 'base',
+        '_ts': timestamp,
+        'Shipping Time': formatShippingTime(finalShippingStart, finalShippingEnd, finalBackorderDate)
+      };
+
+      const formData = {
+        items: [
+          {
+            id: parseInt(baseVariantId),
+            quantity: baseQuantity,
+            properties: baseItemProperties
+          },
+          {
+            id: parseInt(variant.id),
+            quantity: 1,
+            properties: {
+              'Bundled With': baseProduct,
+              '_grouped_id': baseProduct,
+              '_type': 'bundle',
+              '_ts': timestamp,
+              'Shipping Time': formatShippingTime(finalShippingStart, finalShippingEnd, finalBackorderDate)
+            }
+          }
+        ]
+      };
+
+      const addResponse = await fetch('/cart/add.js', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData)
+      });
+
+      if (addResponse.ok) {
+        await this.refreshCartDrawer();
+      }
+    } catch (error) {
+      console.error('Error adding upsell to cart:', error);
+      await this.refreshCartDrawer();
+    } finally {
+      this.isAdding = false;
+    }
+  }
+
+  /**
+   * Setup modal close handlers
+   */
+  setupModalCloseHandlers() {
+    const closeBtn = document.getElementById('close-quick-view');
+    if (closeBtn) {
+      closeBtn.addEventListener('click', () => this.closeQuickView());
+    }
+
+    const overlay = document.querySelector('.modal-content__overlay');
+    if (overlay) {
+      overlay.addEventListener('click', () => this.closeQuickView());
+    }
+  }
+
+  /**
+   * Close the quick view modal
+   */
+  closeQuickView() {
+    if (this.modal) {
+      this.modal.classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
     }
   }
 
