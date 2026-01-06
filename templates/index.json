@@ -306,8 +306,8 @@
           "type": "text-with-image",
           "settings": {
             "bg_color": "background-2",
-            "image": "shopify://shop_images/12-22_B2C-Hero_Desktop.jpg",
-            "image_mobile": "shopify://shop_images/12-22_B2C-Hero_Mobile.jpg",
+            "image": "shopify://shop_images/1-6-26_B2C-Hero_Desktop.jpg",
+            "image_mobile": "shopify://shop_images/1-6-26_B2C-Hero_Mobile.jpg",
             "align_layout_text": "center",
             "align_text": "center",
             "max_width": "56%",
@@ -316,11 +316,11 @@
             "max_width_mobile": "500px",
             "margins_box_mobile": "0px 0px 0px 0px",
             "paddings_box_mobile": "10px 0px 0px 0px",
-            "opacity": 80,
-            "title": "2026 Trend Report",
+            "opacity": 90,
+            "title": "New Year, New Arrivals",
             "subtitle": "",
-            "text": "<p>Discover the 9 trends poised to take over the new year.</p>",
-            "margins_header_desktop": "10px 20px 2px",
+            "text": "<p>Meet the pieces sure to steal the style scene.</p>",
+            "margins_header_desktop": "10px 100px 2px",
             "heading_font_size": "70",
             "margins_sub_header_desktop": "10px 30px 10px 30px",
             "sub_heading_font_size": "22",
@@ -332,8 +332,8 @@
             "sub_heading_font_size_mobile": "14",
             "margins_content_mobile": "8px 6px 10px",
             "content_font_size_mobile": "",
-            "button_label": "Read More",
-            "button_link": "https://www.2modern.com/blogs/trend-report/interior-design-trends-2026",
+            "button_label": "Shop Now",
+            "button_link": "shopify://collections/new",
             "button_style": "solid",
             "button_paddings": "11px 20px 11px 20px",
             "button_margins": "8px 10px 8px 10px",
@@ -348,10 +348,10 @@
         "text_with_image_Qm4j7x"
       ],
       "custom_css": [
-        "@media only screen and (max-width: 767px) {.hp-hero__text-title {font-size: 32px !important; padding: 0 0%; max-width: 90%; margin: 0 auto; }}",
+        "@media only screen and (max-width: 767px) {.hp-hero__text-title {font-size: 32px !important; padding: 0 0%; max-width: 60%; margin: 0 auto; }}",
         "@media only screen and (max-width: 767px) {.hp-hero__text-text p {font-size: 14px !important; padding: 0 8%; max-width: 90%; margin: 0 auto; }}"
       ],
-      "name": "Hero_Full Width_12/22",
+      "name": "Hero_Full Width",
       "settings": {
         "hero_type": "full",
         "slide_min_height": 526,
@@ -376,25 +376,25 @@
         "14bf2146-b669-4865-9caf-e098e816dc46": {
           "type": "cta",
           "settings": {
-            "heading": "Holiday Entertaining",
-            "sub_heading": "Tabletop Essentials",
-            "link": "shopify://collections/modern-table-linens-textiles"
+            "heading": "Top 2026 Trend",
+            "sub_heading": "Ritual Restoration",
+            "link": "shopify://collections/wellness"
           }
         },
         "0d76f9e8-4a21-4371-a557-b06237cea272": {
           "type": "cta",
           "settings": {
-            "heading": "2Modern Gift Card",
-            "sub_heading": "The Gift of Choice",
-            "link": "shopify://products/gift-card"
+            "heading": "New Arrival",
+            "sub_heading": "Phase",
+            "link": "shopify://collections/phase"
           }
         },
         "cff7f64b-c574-420c-aa91-999ddc365b4a": {
           "type": "cta",
           "settings": {
-            "heading": "New Arrival",
-            "sub_heading": "Buster & Punch",
-            "link": "shopify://collections/buster-punch"
+            "heading": "Four Hands Favorites",
+            "sub_heading": "Modern Wall Art",
+            "link": "shopify://collections/four-hands-wall-art"
           }
         }
       },
