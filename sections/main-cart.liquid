@@ -7,9 +7,21 @@
     border-left: 3px solid #e0e0e0;
   }
 
+
+
   @media (min-width: 768px) {
-    .cart-item--bundle {
-      transform: translateX(40px);
+    .cart-item--bundle .cart-item__meta {
+      display: flex;
+      flex-direction: column;
+      padding-left: 40px;
+    }
+
+    .cart-item--bundle .cart-item__image-wrapper {
+      transform: translateX(30px);
+    }
+
+    .cart-item--actions.cart-item--bundle {
+      transform: translateX(30px);
     }
   }
   
@@ -41,11 +53,13 @@
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.5px;
-    color: #666;
-    background-color: rgba(0, 0, 0, 0.06);
+    color: #666;    
     padding: 2px 8px;
     border-radius: 3px;
     margin-bottom: 5px;
+    width: fit-content;
+    background: unset;
+    padding-left: 0;
   }
 </style>
 
