@@ -1,3 +1,54 @@
+<style>
+  /* Bundle/Upsell item styling for cart page */
+  .cart-item--bundle {    
+    margin-top: -10px !important;
+    position: relative;
+    background-color: #fafafa;
+    border-left: 3px solid #e0e0e0;
+  }
+
+  @media (min-width: 768px) {
+    .cart-item--bundle {
+      transform: translateX(40px);
+    }
+  }
+  
+  .cart-item--bundle .cart-item__image-wrapper {
+    padding-left: 10px;
+  }
+  
+  .cart-item--bundle .cart-item__image-wrapper img {
+    max-width: 80px;
+    height: auto;
+  }
+  
+  .cart-item--bundle .responsive-image__wrapper {
+    max-width: 80px;
+  }
+  
+  .cart-item--bundle + .cart-item--actions {
+    padding-left: 30px !important;
+    background-color: #fafafa;
+    border-left: 3px solid #e0e0e0;
+    margin-top: 0 !important;
+    padding-top: 10px !important;
+    padding-bottom: 10px !important;
+  }
+  
+  .cart-item__bundle-label {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #666;
+    background-color: rgba(0, 0, 0, 0.06);
+    padding: 2px 8px;
+    border-radius: 3px;
+    margin-bottom: 5px;
+  }
+</style>
+
 <section data-section-id="{{ section.id }}" data-section-type="cart">
   <div class="container">
     <div class="cart-wrapper{% if cart.item_count == 0 %} cart--empty center{% endif %}">
@@ -28,6 +79,11 @@
                 </div>
                 {% assign shipping_total = 0 %}
                 {% for item in cart.items %}
+                  {% comment %} Skip bundle items - they will be rendered under their base product {% endcomment %}
+                  {% if item.properties._type == 'bundle' and item.properties._ts %}
+                    {% continue %}
+                  {% endif %}
+                  
                   {% assign on_sale = false %}
                   {% if item.product.tags contains 'On Sale' %}
                     {% assign on_sale = true %}
@@ -225,6 +281,177 @@
 </div>
                     </div>
                   </div>
+
+                  {% comment %} Render bundle items under base product {% endcomment %}
+                  {% if item.properties._type == 'base' and item.properties._ts %}
+                    {% assign base_ts = item.properties._ts %}
+                    {%- for bundle_item in cart.items -%}
+                      {% if bundle_item.properties._type == 'bundle' and bundle_item.properties._ts == base_ts %}
+                        {% assign bundle_on_sale = false %}
+                        {% if bundle_item.product.tags contains 'On Sale' %}
+                          {% assign bundle_on_sale = true %}
+                        {% endif %}
+                        {% capture bundle_brand %}{{ bundle_item.product.metafields.duoplane.brand | strip }}{% endcapture %}
+                        {% capture bundle_brand_url %}{{ bundle_brand | replace: '+', 'and' | replace: '.', '-' | replace: ' ', '-' | replace: '&', 'and' | replace: "'", "-" | replace: ':', '-' | downcase | strip }}{% endcapture %}
+
+                        {% comment %} Bundle item shipping calculation {% endcomment %}
+                        {% capture bundle_shipping_price %}{{ bundle_item.product.metafields.duoplane.shipping_cost | times: 100 }}{% endcapture %}
+                        {% capture bundle_shipping_price %}{{ bundle_shipping_price | times: bundle_item.quantity }}{% endcapture %}
+                        {% capture shipping_total %}{{ shipping_total | plus: bundle_shipping_price }}{% endcapture %}
+
+                        <div class="cart-item cart-item--bundle">
+                          <div class="cart-item__image-wrapper">
+                            <a href="{{ bundle_item.url | within: collections.all }}">
+                              <div class="responsive-image__wrapper" style="padding-top:100%;">
+                                <img
+                                  class="responsive-image__image lazyload"
+                                  src="{{ bundle_item | img_url: '80x80' }}"
+                                  data-src="{{ bundle_item | img_url: '240x240' }}"
+                                  data-aspectratio="1"
+                                  data-sizes="auto"
+                                  alt="{{ bundle_item.title | escape }}"
+                                >
+                              </div>
+                            </a>
+                          </div>
+                          <div class="cart-item__meta">
+                            <span class="cart-item__bundle-label">Bundle Add-On</span>
+                            <a href="{{ bundle_item.url | within: collections.all }}" class="cart-item__title">{{ bundle_item.product.title }}</a>
+                            {% if bundle_brand != blank %}
+                              <p class="cart-item__brand">By {{ bundle_brand }}</p>
+                            {% endif %}
+                            {% unless bundle_item.product.has_only_default_variant %}
+                              <div class="cart-item-options-wrapper">
+                                {% for option in bundle_item.options_with_values %}
+                                  <p class="cart-item__option"><span class="cart-item__option-name">{{ option.name }}:</span><span class="cart-item__option-value">{{ option.value }}</span></p>
+                                {% endfor %}
+                              </div>
+                            {% endunless %}
+                          </div>
+                          <div class="cart-item__shipping">
+                            {% if bundle_shipping_price != "0" %}
+                              {{ bundle_shipping_price | money }}
+                            {% else %}
+                              Free
+                            {% endif %}
+                          </div>
+                          
+                          {% if section.settings.show_b2b_price %}
+                            {% assign bundle_b2b_price = bundle_item.price %}
+                            {% assign bundle_retail_price_string = bundle_item.variant.metafields.b2b_data.retail_price %}
+                            {% assign bundle_retail_compare_at_price_string = bundle_item.variant.metafields.b2b_data.retail_compare_at %}
+                            {% assign bundle_retail_price_split = bundle_retail_price_string | split: '.' %}
+                            {% assign bundle_retail_compare_at_price_split = bundle_retail_compare_at_price_string | split: '.' %}
+
+                            {% if bundle_retail_price_split[1].size == 1 %}
+                              {% assign bundle_retail_price = bundle_item.variant.metafields.b2b_data.retail_price | remove: '.' | append: '0' | times: 1 %}
+                            {% else %}
+                              {% assign bundle_retail_price = bundle_item.variant.metafields.b2b_data.retail_price | remove: '.' | times: 1 %}
+                            {% endif %}
+
+                            {% if bundle_retail_compare_at_price_split[1].size == 1 %}
+                              {% assign bundle_retail_compare_at_price = bundle_item.variant.metafields.b2b_data.retail_compare_at | remove: '.' | append: '0' | times: 1 %}
+                            {% else %}
+                              {% assign bundle_retail_compare_at_price = bundle_item.variant.metafields.b2b_data.retail_compare_at | remove: '.' | times: 1 %}
+                            {% endif %}
+                            
+                            <div class="cart-item__price{% if bundle_b2b_price < bundle_retail_price and bundle_on_sale or bundle_b2b_price < bundle_retail_compare_at_price and bundle_on_sale %} cart-item__price--sale{% elsif bundle_b2b_price == bundle_retail_price and bundle_retail_compare_at_price > bundle_b2b_price and bundle_on_sale %} cart-item__price--sale{% endif %} hidden-mobile">
+                              {% if bundle_item.price < bundle_retail_price %}
+                                {% if bundle_on_sale %}
+                                  {% if bundle_retail_compare_at_price and bundle_retail_compare_at_price > bundle_b2b_price %}
+                                    <span class="red">{{ bundle_item.price | money }}</span>
+                                    <s>{{ bundle_retail_compare_at_price | money }}</s>
+                                  {% else %}
+                                    {{ bundle_item.price | money }}
+                                    <s>{{ bundle_retail_price | money }}</s>
+                                  {% endif %}
+                                {% else %}
+                                  {{ bundle_item.price | money }}
+                                  <s>{{ bundle_retail_price | money }}</s>
+                                {% endif %}
+                              {% elsif bundle_item.price == bundle_retail_price %}
+                                {% if bundle_on_sale %}
+                                  {% if bundle_retail_compare_at_price and bundle_retail_compare_at_price > bundle_b2b_price %}
+                                    {{ bundle_item.price | money }}
+                                    <s>{{ bundle_retail_compare_at_price | money }}</s>
+                                  {% else %}
+                                    {{ bundle_item.price | money }}
+                                  {% endif %}
+                                {% else %}
+                                  {{ bundle_item.price | money }}
+                                {% endif %}
+                              {% elsif bundle_item.price > bundle_retail_price %}
+                                {% if bundle_on_sale %}
+                                  {% if bundle_retail_compare_at_price and bundle_retail_compare_at_price > bundle_item.price %}
+                                    <span class="red">{{ bundle_item.price | money }}</span>
+                                    <s>{{ bundle_retail_compare_at_price | money }}</s>
+                                  {% elsif bundle_retail_compare_at_price == bundle_item.price %}
+                                    {{ bundle_item.price | money }}
+                                  {% else %}
+                                    {{ bundle_item.price | money }}
+                                    <s>{{ bundle_retail_price | money }}</s>
+                                  {% endif %}
+                                {% else %}
+                                  {{ bundle_item.price | money }}
+                                {% endif %}
+                              {% else %}
+                                {{ bundle_item.price | money }}
+                              {% endif %}
+                            </div>
+                          {% else %}
+                            <div class="cart-item__price{% if bundle_item.original_price != bundle_item.price or bundle_item.price < bundle_item.variant.compare_at_price %} cart-item__price--sale{% endif %} hidden-mobile">
+                              {% if bundle_item.original_price != bundle_item.price or bundle_item.price < bundle_item.variant.compare_at_price %}
+                                <span class="visually-hidden">{{ 'cart.label.discounted_price' | t }}</span>
+                                {{ bundle_item.final_price | money }}
+                                <span class="visually-hidden">{{ 'cart.label.original_price' | t }}</span>
+                                {% if bundle_item.original_price != bundle_item.price %}
+                                  <s>{{ bundle_item.price | money }}</s>
+                                {% else %}
+                                  <s>{{ bundle_item.variant.compare_at_price | money }}</s>
+                                {% endif %}
+                              {% else %}
+                                {{ bundle_item.price | money }}
+                              {% endif %}
+                            </div>
+                          {% endif %}
+
+                          <div class="cart-item__action">
+                            <div class="cart-item__price{% if bundle_item.original_price != bundle_item.price %} cart-item__price--sale{% endif %} hidden-desktop">
+                              {% if bundle_item.original_price != bundle_item.price %}
+                                <span class="visually-hidden">{{ 'cart.label.discounted_price' | t }}</span>
+                                {{ bundle_item.price | money }}
+                                <span class="visually-hidden">{{ 'cart.label.original_price' | t }}</span>
+                                <s>{{ bundle_item.original_price | money }}</s>
+                              {% else %}
+                                {{ bundle_item.price | money }}
+                              {% endif %}
+                            </div>
+                          </div>
+                        </div>
+
+                        <div class="cart-item cart-item--actions cart-item--bundle">
+                          <div>
+                            {% comment %} Find the actual line index for this bundle item {% endcomment %}
+                            {% assign bundle_line_index = 0 %}
+                            {% for cart_item in cart.items %}
+                              {% assign bundle_line_index = bundle_line_index | plus: 1 %}
+                              {% if cart_item.key == bundle_item.key %}
+                                {% break %}
+                              {% endif %}
+                            {% endfor %}
+                            <a class="cart-item__remove" href="/cart/change?line={{ bundle_line_index }}&amp;quantity=0">{{ 'cart.general.remove' | t }}</a>
+                          </div>
+                          <div id="misc-notes-container">
+                            {% if bundle_item.product.tags contains "2M Warehouse: Open Box" %}
+                              <div class="cart-item__openbox">
+                                <b>All Open Box Sales are Final.</b>
+                              </div>
+                            {% endif %}
+                          </div>
+                        </div>
+                      {% endif %}
+                    {%- endfor -%}
+                  {% endif %}
                 {% endfor %}
               </div>
               {% include 'reviews-testimonials-widget' %}
@@ -325,6 +552,113 @@
     </div>
   </div>
 </section>
+
+<script>
+  /**
+   * Cart Page Bundle Synchronization
+   * When a base product is removed, all associated bundle items are also removed
+   */
+  (function() {
+    'use strict';
+
+    // Bundle relationships data from Liquid
+    var bundleRelationships = {
+      {% for item in cart.items %}
+        {% if item.properties._type == 'base' and item.properties._ts %}
+          "{{ item.key }}": {
+            ts: "{{ item.properties._ts }}",
+            lineIndex: {{ forloop.index }},
+            bundleItems: [
+              {% for bundle_item in cart.items %}
+                {% if bundle_item.properties._type == 'bundle' and bundle_item.properties._ts == item.properties._ts %}
+                  "{{ bundle_item.key }}"{% unless forloop.last %},{% endunless %}
+                {% endif %}
+              {% endfor %}
+            ]
+          }{% unless forloop.last %},{% endunless %}
+        {% endif %}
+      {% endfor %}
+    };
+
+    // Get line index for a given item key
+    function getLineIndexForKey(key) {
+      var lineIndex = 0;
+      {% for item in cart.items %}
+        lineIndex++;
+        if ("{{ item.key }}" === key) return lineIndex;
+      {% endfor %}
+      return -1;
+    }
+
+    // Update item quantity by key
+    async function updateItemByKey(key, quantity) {
+      return fetch('/cart/change.js', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id: key, quantity: quantity })
+      });
+    }
+
+    // Remove all bundle items with matching keys
+    async function removeBundleItems(bundleItemKeys) {
+      for (var i = 0; i < bundleItemKeys.length; i++) {
+        await updateItemByKey(bundleItemKeys[i], 0);
+      }
+    }
+
+    // Check if a remove link corresponds to a base product
+    function getBaseItemData(removeLink) {
+      var href = removeLink.href;
+      var lineMatch = href.match(/line=(\d+)/);
+      if (!lineMatch) return null;
+
+      var lineIndex = parseInt(lineMatch[1]);
+      
+      // Find if this line corresponds to a base item
+      for (var key in bundleRelationships) {
+        if (bundleRelationships[key].lineIndex === lineIndex) {
+          return {
+            key: key,
+            bundleItems: bundleRelationships[key].bundleItems,
+            ts: bundleRelationships[key].ts
+          };
+        }
+      }
+      return null;
+    }
+
+    // Intercept remove link clicks
+    document.addEventListener('click', async function(e) {
+      var removeLink = e.target.closest('.cart-item__remove');
+      if (!removeLink) return;
+
+      // Check if this is a base product with bundle items
+      var baseItemData = getBaseItemData(removeLink);
+      if (baseItemData && baseItemData.bundleItems.length > 0) {
+        e.preventDefault();
+
+        // Show loading state
+        var form = document.querySelector('.cart-form');
+        if (form) form.style.opacity = '0.5';
+
+        try {
+          // First remove all bundle items
+          await removeBundleItems(baseItemData.bundleItems);
+          
+          // Then remove the base product via Ajax API
+          await updateItemByKey(baseItemData.key, 0);
+          
+          // Refresh the cart page
+          window.location.reload();
+        } catch (error) {
+          console.error('Error removing bundle items:', error);
+          // Fall back to page reload
+          window.location.reload();
+        }
+      }
+    });
+  })();
+</script>
 
 {% schema %}
 {

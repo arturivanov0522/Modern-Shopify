@@ -134,6 +134,10 @@ class UpsellProducts extends HTMLElement {
   initQuickViewLogic() {
     const productInfoEl = document.querySelector("#quick-view-content #product-info");
     const form = document.getElementById("quick-view-form");
+    const viewDetailsLink = document.querySelector("#quick-view-content .view-details");
+    if (viewDetailsLink) {
+      viewDetailsLink.style.display = "none";
+    }
     
     if (!productInfoEl) return;
     
