@@ -3,24 +3,25 @@
   .cart-item--bundle {    
     margin-top: -10px !important;
     position: relative;
-    background-color: #fafafa;
+    background-color: #fff;
     border-left: 3px solid #e0e0e0;
   }
 
+  .cart-item--bundle .cart-item__meta {
+    display: flex;
+    flex-direction: column;
+    padding-left: 40px;
+  }
 
 
   @media (min-width: 768px) {
-    .cart-item--bundle .cart-item__meta {
-      display: flex;
-      flex-direction: column;
-      padding-left: 40px;
-    }
+   
 
     .cart-item--bundle .cart-item__image-wrapper {
       transform: translateX(30px);
     }
 
-    .cart-item--actions.cart-item--bundle {
+    .cart-item--actions.cart-item--bundle .cart-item-remove-wrapper {
       transform: translateX(30px);
     }
   }
@@ -40,7 +41,7 @@
   
   .cart-item--bundle + .cart-item--actions {
     padding-left: 30px !important;
-    background-color: #fafafa;
+    background-color: #fff;
     border-left: 3px solid #e0e0e0;
     margin-top: 0 !important;
     padding-top: 10px !important;
@@ -281,19 +282,22 @@
                           <b>All Open Box Sales are Final.</b>
                         </div>
                       {% endif %}
-<div class="cart-item__ship_notes">
-  <span class="cart-item__stock-notes">
-    {%- for property in item.properties -%}
-          {%- assign property_first_char = property.first | slice: 0 -%}
-          {%- if property.last != blank and property_first_char != '_' -%}
-            {%- if property.first contains 'VENDOR Promise Date' or property.first contains 'Shipping Time' -%}
-              {{ property.last }}
-            {%- endif -%}
-          {%- endif -%}
-    {%- endfor -%}
-  </span>
-</div>
+                        <div class="cart-item__ship_notes">
+                          <span class="cart-item__stock-notes">
+                            {%- for property in item.properties -%}
+                                  {%- assign property_first_char = property.first | slice: 0 -%}
+                                  {%- if property.last != blank and property_first_char != '_' -%}
+                                    {%- if property.first contains 'VENDOR Promise Date' or property.first contains 'Shipping Time' -%}
+                                      {{ property.last }}
+                                    {%- endif -%}
+                                  {%- endif -%}
+                            {%- endfor -%}
+                          </span>
+                        </div>
                     </div>
+                    <div></div>
+                    <div></div>
+                    <div></div>
                   </div>
 
                   {% comment %} Render bundle items under base product {% endcomment %}
@@ -444,7 +448,7 @@
                         </div>
 
                         <div class="cart-item cart-item--actions cart-item--bundle">
-                          <div>
+                          <div class="cart-item-remove-wrapper">
                             {% comment %} Find the actual line index for this bundle item {% endcomment %}
                             {% assign bundle_line_index = 0 %}
                             {% for cart_item in cart.items %}
@@ -516,6 +520,9 @@
                               </div>
                             {% endif %}
                           </div>
+                          <div></div>
+                          <div></div>
+                          <div></div>
                         </div>
                       {% endif %}
                     {%- endfor -%}
