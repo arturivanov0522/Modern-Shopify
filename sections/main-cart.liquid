@@ -453,7 +453,61 @@
                                 {% break %}
                               {% endif %}
                             {% endfor %}
-                            <a class="cart-item__remove" href="/cart/change?line={{ bundle_line_index }}&amp;quantity=0">{{ 'cart.general.remove' | t }}</a>
+
+                            {% comment %} Calculate shipping data excluding this bundle item {% endcomment %}
+                            {% assign recalc_shipping_begin = 0 %}
+                            {% assign recalc_shipping_end = 0 %}
+                            {% assign recalc_backorder_date = '' %}
+                            {% assign recalc_backorder_seconds = 0 %}
+                            {% assign other_bundle_count = 0 %}
+
+                            {% for other_item in cart.items %}
+                              {% if other_item.properties._ts == base_ts and other_item.variant.id != bundle_item.variant.id %}
+                                {% assign begin_date = other_item.variant.metafields.variant_shipping.ship_date_begin | plus: 0 %}
+                                {% assign end_date = other_item.variant.metafields.variant_shipping.ship_date_end | plus: 0 %}
+                                {% assign other_backorder = other_item.variant.metafields.variant_shipping.backorder_date %}
+                                
+                                {% if begin_date > recalc_shipping_begin %}
+                                  {% assign recalc_shipping_begin = begin_date %}
+                                {% endif %}
+                                {% if end_date > recalc_shipping_end %}
+                                  {% assign recalc_shipping_end = end_date %}
+                                {% endif %}
+
+                                {% comment %} Parse backorder date for comparison {% endcomment %}
+                                {% if other_backorder != blank %}
+                                  {% assign bo_parts = other_backorder | split: '/' %}
+                                  {% if bo_parts.size == 3 %}
+                                    {% assign bo_iso = bo_parts[2] | append: '-' | append: bo_parts[0] | append: '-' | append: bo_parts[1] %}
+                                    {% assign bo_seconds = bo_iso | date: '%s' | plus: 0 %}
+                                  {% else %}
+                                    {% assign bo_seconds = other_backorder | date: '%s' | plus: 0 %}
+                                  {% endif %}
+                                  
+                                  {% if recalc_backorder_date == '' %}
+                                    {% assign recalc_backorder_date = other_backorder %}
+                                    {% assign recalc_backorder_seconds = bo_seconds %}
+                                  {% elsif bo_seconds > recalc_backorder_seconds %}
+                                    {% assign recalc_backorder_date = other_backorder %}
+                                    {% assign recalc_backorder_seconds = bo_seconds %}
+                                  {% endif %}
+                                {% endif %}
+
+                                {% if other_item.properties._type == 'bundle' %}
+                                  {% assign other_bundle_count = other_bundle_count | plus: 1 %}
+                                {% endif %}
+                              {% endif %}
+                            {% endfor %}
+
+                            <a class="cart-item__remove cart-item__remove--bundle-item" 
+                               href="/cart/change?line={{ bundle_line_index }}&amp;quantity=0"
+                               data-bundle-item-key="{{ bundle_item.key }}"
+                               data-base-item-key="{{ item.key }}"
+                               data-bundle-ts="{{ base_ts }}"
+                               data-shipping-begin="{{ recalc_shipping_begin }}"
+                               data-shipping-end="{{ recalc_shipping_end }}"
+                               data-backorder-date="{{ recalc_backorder_date }}"
+                               {% if other_bundle_count > 0 %}data-has-other-bundles="true"{% endif %}>{{ 'cart.general.remove' | t }}</a>
                           </div>
                           <div id="misc-notes-container">
                             {% if bundle_item.product.tags contains "2M Warehouse: Open Box" %}
@@ -571,9 +625,31 @@
   /**
    * Cart Page Bundle Synchronization
    * When a base product is removed, all associated bundle items are also removed
+   * When a bundle item is removed, recalculate the base product's Shipping Time
    */
   (function() {
     'use strict';
+
+    /**
+     * Format shipping time - converts to weeks if start is more than 7 days
+     */
+    function formatShippingTime(shippingStart, shippingEnd, backorderDate) {
+      if (backorderDate && backorderDate !== '' && backorderDate !== 'false' && backorderDate !== '12/31/1969' && backorderDate !== '01/01/1970') {
+        return 'Backordered. Scheduled to ship ' + backorderDate + '.';
+      }
+      if (shippingStart >= 7) {
+        var weeksStart = Math.ceil(shippingStart / 7);
+        var weeksEnd = Math.ceil(shippingEnd / 7);
+        if (weeksStart === weeksEnd) {
+          return 'Ships in ' + weeksStart + ' weeks.';
+        }
+        return 'Ships in ' + weeksStart + '-' + weeksEnd + ' weeks.';
+      }
+      if (shippingStart === shippingEnd) {
+        return 'Ships in ' + shippingStart + ' business days.';
+      }
+      return 'Ships in ' + shippingStart + '-' + shippingEnd + ' business days.';
+    }
 
     // Bundle relationships data from Liquid
     var bundleRelationships = {
@@ -594,22 +670,21 @@
       {% endfor %}
     };
 
-    // Get line index for a given item key
-    function getLineIndexForKey(key) {
-      var lineIndex = 0;
-      {% for item in cart.items %}
-        lineIndex++;
-        if ("{{ item.key }}" === key) return lineIndex;
-      {% endfor %}
-      return -1;
-    }
-
     // Update item quantity by key
     async function updateItemByKey(key, quantity) {
       return fetch('/cart/change.js', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ id: key, quantity: quantity })
+      });
+    }
+
+    // Update item properties
+    async function updateItemProperties(key, properties) {
+      return fetch('/cart/change.js', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id: key, properties: properties })
       });
     }
 
@@ -645,6 +720,49 @@
     document.addEventListener('click', async function(e) {
       var removeLink = e.target.closest('.cart-item__remove');
       if (!removeLink) return;
+
+      // Check if this is a bundle item removal (not base product)
+      if (removeLink.classList.contains('cart-item__remove--bundle-item')) {
+        e.preventDefault();
+
+        var bundleItemKey = removeLink.dataset.bundleItemKey;
+        var baseItemKey = removeLink.dataset.baseItemKey;
+        var bundleTs = removeLink.dataset.bundleTs;
+        var shippingBegin = parseInt(removeLink.dataset.shippingBegin) || 0;
+        var shippingEnd = parseInt(removeLink.dataset.shippingEnd) || 0;
+        var backorderDate = removeLink.dataset.backorderDate || '';
+        var hasOtherBundles = removeLink.dataset.hasOtherBundles === 'true';
+
+        // Show loading state
+        var form = document.querySelector('.cart-form');
+        if (form) form.style.opacity = '0.5';
+
+        try {
+          // Calculate new shipping time for base product
+          var newShippingTime = formatShippingTime(shippingBegin, shippingEnd, backorderDate);
+
+          // Update base product's Shipping Time property
+          // If there are no other bundles remaining, set _ts to null to unmark it as a bundle base
+          if (baseItemKey) {
+            var newProperties = {
+              'Shipping Time': newShippingTime,
+              '_ts': hasOtherBundles ? bundleTs : null,
+              '_type': hasOtherBundles ? 'base' : null
+            };
+            await updateItemProperties(baseItemKey, newProperties);
+          }
+
+          // Remove the bundle item
+          await updateItemByKey(bundleItemKey, 0);
+
+          // Refresh the cart page
+          window.location.reload();
+        } catch (error) {
+          console.error('Error removing bundle item:', error);
+          window.location.reload();
+        }
+        return;
+      }
 
       // Check if this is a base product with bundle items
       var baseItemData = getBaseItemData(removeLink);
