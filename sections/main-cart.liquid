@@ -695,6 +695,29 @@
       }
     }
 
+    // Sync bundle items quantity to match base product
+    async function syncBundleQuantity(bundleItemKeys, newQuantity) {
+      for (var i = 0; i < bundleItemKeys.length; i++) {
+        await updateItemByKey(bundleItemKeys[i], newQuantity);
+      }
+    }
+
+    // Get base item data from quantity input
+    function getBaseItemDataFromInput(input) {
+      var inputId = input.id;
+      // Input id format: updates_{{ item.key }}
+      var itemKey = inputId.replace('updates_', '');
+      
+      if (bundleRelationships[itemKey]) {
+        return {
+          key: itemKey,
+          bundleItems: bundleRelationships[itemKey].bundleItems,
+          ts: bundleRelationships[itemKey].ts
+        };
+      }
+      return null;
+    }
+
     // Check if a remove link corresponds to a base product
     function getBaseItemData(removeLink) {
       var href = removeLink.href;
@@ -789,6 +812,138 @@
         }
       }
     });
+
+    // Track if we're currently processing a quantity change
+    var isProcessingQtyChange = false;
+
+    // Intercept quantity adjuster button clicks
+    // Use capture phase to run BEFORE the global handler
+    document.addEventListener('click', async function(e) {
+      var adjusterBtn = e.target.closest('.js--qty-adjuster');
+      if (!adjusterBtn || isProcessingQtyChange) return;
+
+      // Find the associated quantity input
+      var wrapper = adjusterBtn.closest('.quantity__input-wrapper');
+      if (!wrapper) return;
+      
+      var input = wrapper.querySelector('.js--qty-num');
+      if (!input) return;
+
+      // Check if this is a base product with bundle items
+      var baseItemData = getBaseItemDataFromInput(input);
+      if (!baseItemData || baseItemData.bundleItems.length === 0) {
+        // Not a base product with bundles, let the default handler run
+        return;
+      }
+
+      // Stop other click handlers from triggering change events
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      isProcessingQtyChange = true;
+
+        // Calculate new quantity
+        var currentQty = parseInt(input.value) || 1;
+        var newQty = currentQty;
+        
+        if (adjusterBtn.classList.contains('js--add')) {
+          newQty = currentQty + 1;
+        } else if (adjusterBtn.classList.contains('js--minus')) {
+          newQty = Math.max(0, currentQty - 1);
+        }
+
+        // If quantity is 0, handle as removal
+        if (newQty === 0) {
+          var form = document.querySelector('.cart-form');
+          if (form) form.style.opacity = '0.5';
+
+          try {
+            await removeBundleItems(baseItemData.bundleItems);
+            await updateItemByKey(baseItemData.key, 0);
+            window.location.reload();
+          } catch (error) {
+            console.error('Error removing items:', error);
+            window.location.reload();
+          }
+          return;
+        }
+
+        // Show loading state
+        var form = document.querySelector('.cart-form');
+        if (form) form.style.opacity = '0.5';
+
+        try {
+          // Update base product quantity
+          await updateItemByKey(baseItemData.key, newQty);
+          
+          // Sync bundle items to same quantity
+          await syncBundleQuantity(baseItemData.bundleItems, newQty);
+          
+          // Refresh the cart page
+          window.location.reload();
+        } catch (error) {
+          console.error('Error syncing bundle quantities:', error);
+          window.location.reload();
+        }
+    }, true); // 'true' enables capture phase
+
+    // Intercept direct quantity input changes
+    // Use capture phase to run BEFORE the global handler in lib.global-helpers.js
+    document.addEventListener('change', async function(e) {
+      var input = e.target.closest('.js--qty-num');
+      if (!input || isProcessingQtyChange) return;
+
+      // Check if this is a base product with bundle items
+      var baseItemData = getBaseItemDataFromInput(input);
+      if (!baseItemData || baseItemData.bundleItems.length === 0) {
+        // Not a base product with bundles, let the default handler run
+        console.log("not a base product with bundles, let the default handler run");
+        return;
+      }
+
+      // Stop other change handlers (including the global one that submits the form)
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      isProcessingQtyChange = true;
+
+      console.log("baseItemData >>> ", baseItemData);
+      
+
+      var newQty = parseInt(input.value) || 0;
+
+      // If quantity is 0, handle as removal
+      if (newQty === 0) {
+        var form = document.querySelector('.cart-form');
+        if (form) form.style.opacity = '0.5';
+
+        try {
+          await removeBundleItems(baseItemData.bundleItems);
+          await updateItemByKey(baseItemData.key, 0);
+          window.location.reload();
+        } catch (error) {
+          console.error('Error removing items:', error);
+          window.location.reload();
+        }
+        return;
+      }
+
+      // Show loading state
+      var form = document.querySelector('.cart-form');
+      if (form) form.style.opacity = '0.5';
+
+      try {
+        // Update base product quantity
+        await updateItemByKey(baseItemData.key, newQty);
+        
+        // Sync bundle items to same quantity
+        await syncBundleQuantity(baseItemData.bundleItems, newQty);
+        
+        // Refresh the cart page
+        window.location.reload();
+      } catch (error) {
+        console.error('Error syncing bundle quantities:', error);
+        window.location.reload();
+      }
+    }, true); // 'true' enables capture phase - runs BEFORE bubbling phase handlers
   })();
 </script>
 
