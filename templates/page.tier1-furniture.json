@@ -102,6 +102,15 @@
             "slide_title": "GAME ROOM",
             "slide_url": "shopify://collections/game-room-furniture"
           }
+        },
+        "column_item_cE4kXN": {
+          "type": "column-item",
+          "settings": {
+            "image_url": "shopify://shop_images/four-hands-toulouse-single-vanity-view-add07.jpg",
+            "image_small_url": "shopify://shop_images/four-hands-toulouse-single-vanity-view-add02.jpg",
+            "slide_title": "Bath",
+            "slide_url": "shopify://collections/bathroom-furniture"
+          }
         }
       },
       "block_order": [
@@ -109,7 +118,8 @@
         "af7e68e1-ef4f-41ec-b00e-99acef9853fc",
         "5406e12c-6b96-4b31-a84c-9ef14d14a50b",
         "b8297785-679d-49d3-9d00-349ea7b875ce",
-        "2f2555b6-5dd6-41ea-bf8c-62fc6f210dc4"
+        "2f2555b6-5dd6-41ea-bf8c-62fc6f210dc4",
+        "column_item_cE4kXN"
       ],
       "settings": {
         "header": "Shop by Room"
