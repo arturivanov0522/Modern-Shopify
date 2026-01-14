@@ -107,7 +107,7 @@
           "type": "column-item",
           "settings": {
             "image_url": "shopify://shop_images/four-hands-toulouse-single-vanity-view-add07.jpg",
-            "image_small_url": "shopify://shop_images/four-hands-toulouse-single-vanity-view-add02.jpg",
+            "image_small_url": "shopify://shop_images/plp_vanity.png",
             "slide_title": "Bath",
             "slide_url": "shopify://collections/bathroom-furniture"
           }
