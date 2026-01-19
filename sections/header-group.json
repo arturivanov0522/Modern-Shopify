@@ -72,7 +72,7 @@
           "type": "promotion",
           "settings": {
             "enable": true,
-            "text": "<p>Shop Up To 20% Off At Our Winter Sale</p>",
+            "text": "<p>Last Call: Winter Sale Ends Tomorrow</p>",
             "link": "shopify://collections/on-sale"
           }
         }
