@@ -278,6 +278,9 @@ class UpsellProducts extends HTMLElement {
       this.currentSelectBtn.dataset.selectedShipDateBegin = shipDateBegin;
       this.currentSelectBtn.dataset.selectedShipDateEnd = shipDateEnd;
       this.currentSelectBtn.dataset.selectedBackorderDate = backorderDate;
+      
+      // Update the upsell item image to match the selected variant
+      this.updateUpsellItemImage(variant);
     }
 
     // Close the modal
@@ -356,8 +359,11 @@ class UpsellProducts extends HTMLElement {
         // Update price
         this.updateQuickViewPrice(matchedVariant, product);
         
-        // Update image
+        // Update quick view modal image
         this.updateQuickViewImage(matchedVariant);
+        
+        // Also update the upsell item image on the PDP in real-time
+        this.updateUpsellItemImage(matchedVariant);
         
       } else if (matchedVariant && !matchedVariant.available) {
         // Variant exists but is unavailable
@@ -417,6 +423,68 @@ class UpsellProducts extends HTMLElement {
     if (mainImage) {
       mainImage.src = variant.featured_image.src;
     }
+  }
+
+  /**
+   * Update the upsell item image on the PDP when variant is selected
+   */
+  updateUpsellItemImage(variant) {
+    if (!variant.featured_image || !this.currentSelectBtn) return;
+    
+    // Find the parent upsell product container
+    const upsellProduct = this.currentSelectBtn.closest(".pdp-upsell__product");
+    if (!upsellProduct) return;
+    
+    // Find the image element within the upsell product
+    const imageWrapper = upsellProduct.querySelector(".responsive-image__wrapper");
+    if (!imageWrapper) return;
+    
+    const img = imageWrapper.querySelector("img");
+    const sources = imageWrapper.querySelectorAll("source");
+    
+    // Get the variant image URL and create Shopify CDN URLs with proper parameters
+    const variantImageSrc = variant.featured_image.src;
+    const jpgUrl = this.getSizedImageUrl(variantImageSrc, 300, 'jpg');
+    const webpUrl = this.getSizedImageUrl(variantImageSrc, 300, 'webp');
+    
+    // Update image sources
+    if (img) {
+      img.src = jpgUrl;
+      img.dataset.src = webpUrl;
+      
+      // Remove srcset to prevent conflicts
+      img.removeAttribute("srcset");
+      img.removeAttribute("data-srcset");
+    }
+    
+    // Update picture source elements
+    sources.forEach((source) => {
+      const type = source.getAttribute("type");
+      if (type === "image/webp") {
+        source.srcset = webpUrl;
+      } else {
+        source.srcset = jpgUrl;
+      }
+    });
+  }
+
+  /**
+   * Get a sized Shopify CDN image URL with format
+   */
+  getSizedImageUrl(src, width, format) {
+    if (!src) return '';
+    
+    // Remove any existing size/format parameters from the URL
+    let url = src.split('?')[0];
+    
+    // Build the query string with Shopify CDN parameters
+    const params = new URLSearchParams();
+    params.set('width', width);
+    if (format) {
+      params.set('format', format);
+    }
+    
+    return url + '?' + params.toString();
   }
 
   /**
