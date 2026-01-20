@@ -969,20 +969,31 @@ register('product', {
       submitButton.disabled = false;
       submitButtonText.innerText = theme.strings.addToCart;
       submitButton.classList.remove(classesProduct.unavailable);
-      klaviyo_bis_trigger.classList.add('hide');
+      if(klaviyo_bis_trigger) {
+        klaviyo_bis_trigger.classList.add('hide');
+        klaviyo_bis_trigger.style.display = 'none';
+      }
       submitButton.classList.remove('hide');
+      submitButton.style.display = 'block';
     } else {
-      if((Bis_enable===true || Bis_enable=='true')&&klaviyo_bis_trigger) {
-        submitButton.disabled = false;
+      // Variant is not available (out of stock)
+      if((Bis_enable===true || Bis_enable=='true') && klaviyo_bis_trigger) {
+        // Show Klaviyo back-in-stock button
         if(viewportWidth()>768) {
           klaviyo_bis_trigger.innerText = theme.strings.notify;
         } else {
           klaviyo_bis_trigger.innerText = theme.strings.notify_mobile;
         }
         klaviyo_bis_trigger.classList.remove('hide');
+        klaviyo_bis_trigger.style.display = 'block';
         submitButton.classList.add('hide');
+        submitButton.style.display = 'none';
         stockText.classList.add('hide');
         this.container.querySelector('.pdp-addtocart-container').classList.add('bis-show');
+      } else {
+        // No BIS enabled, show disabled sold out button
+        submitButton.classList.remove('hide');
+        submitButton.style.display = 'block';
       }
       submitButton.disabled = true;
       submitButtonText.innerText = theme.strings.soldOut;

@@ -696,13 +696,24 @@ NOTE: See if we should 'handleize' brand_url instead of using replace
                   <span>Out of Stock</span>
               </button>
             {% else %}
+              {% comment %} Determine if we should show ATC or BIS button on initial load {% endcomment %}
+              {% assign show_bis_on_load = false %}
+              {% if BIS_enable %}
+                {% if selected_variant != nil and selected_variant.available == false %}
+                  {% assign show_bis_on_load = true %}
+                {% elsif selected_variant == nil and current_variant.available == false %}
+                  {% assign show_bis_on_load = true %}
+                {% elsif product.available == false %}
+                  {% assign show_bis_on_load = true %}
+                {% endif %}
+              {% endif %}
               <button
                 id = "ProductSubmitButton-{{ section_id }}"
                 type="submit"
                 name="add"
-                class="btn btn--addtocart btn--primary{% unless current_variant.available %} is-unavailable{% endunless %} product-form__submit button button--full-width {% if show_dynamic_checkout %}button--secondary{% else %}button--primary{% endif %}"
+                class="btn btn--addtocart btn--primary{% unless current_variant.available %} is-unavailable{% endunless %} product-form__submit button button--full-width {% if show_dynamic_checkout %}button--secondary{% else %}button--primary{% endif %}{% if show_bis_on_load %} hide{% endif %}"
                 data-submit-button
-                {% if BIS_enable and current_variant.available == false %} style="display: none;"{% endif %}
+                {% if show_bis_on_load %} style="display: none;"{% endif %}
                 {% if selected_variant == nil or current_variant.available == false %}disabled="disabled"{% endif %}>
                   <span data-submit-button-text>
                     {% if selected_variant == nil %}
@@ -717,7 +728,7 @@ NOTE: See if we should 'handleize' brand_url instead of using replace
                   </span>
               </button>
               {% if BIS_enable %} 
-                <a class="btn btn--addtocart btn--primary klaviyo-bis-trigger {% if current_variant.available %}hide{% endif %}" href="#" style="width: 100%;">
+                <a class="btn btn--addtocart btn--primary klaviyo-bis-trigger{% unless show_bis_on_load %} hide{% endunless %}" href="#" {% if show_bis_on_load %}style="display: block; width: 100%;"{% else %}style="display: none; width: 100%;"{% endif %}>
                   {{ 'products.product.notify_html' | t }}
                 </a>
               {% endif %}
