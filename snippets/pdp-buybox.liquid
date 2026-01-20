@@ -418,7 +418,7 @@ NOTE: See if we should 'handleize' brand_url instead of using replace
 
 {% assign low_stock_alert = settings.product_low_stock_alert | default: 0 | times: 1 %}
 
-<product-form data-section-id="{{ section.id }}" {% if remove_addtocart %}class="remove-button"{% endif %}>
+<product-form data-section-id="{{ section.id }}" {% if remove_addtocart %}class="remove-button"{% endif %} {% if section.settings.enable_product_upsells %}data-accept-upsell="true"{% endif %} {% if product.has_only_default_variant %}data-has-only-default-variant="true"{% endif %}>
   {% form 'product', product, data-product-form: '', data-product-handle: product.handle, data-low-stock: low_stock_alert, data-bis-enable: BIS_enable, class: 'pdp-product-form product-single-form', data-enable-history-state: "true" %}
     {% unless product.has_only_default_variant %}
       <variant-radios
@@ -643,7 +643,10 @@ NOTE: See if we should 'handleize' brand_url instead of using replace
 
       {% capture data_cartItems_json %}{%- for item in cart.items -%}{%- unless item.variant.inventory_management == blank or item.variant.inventory_policy == 'continue' -%},"{{item.id}}":"{{ item.quantity }}"{%- endunless -%}{%- endfor -%}{% endcapture %}
       <script type="application/json" data-cartItems-json>{ {{ data_cartItems_json | remove_first: ',' }} }</script>
-      <div class="pdp-addtocart-container {% unless current_variant.available %} {% if BIS_enable %} bis-show {% endif %} {% endunless %}" >
+      {%- if section.settings.enable_product_upsells and section.settings.product_upsells_location == 'above_atc' -%}
+        {% render 'pdp-upsell', section: section %}        
+      {%- endif -%}
+      <div class="pdp-addtocart-container {% unless current_variant.available %} {% if BIS_enable %} bis-show {% endif %} {% endunless %}" data-variant-id="{{ selected_variant.id }}">
         
         <span class="message-soldout">THIS ITEM IS OUT OF STOCK</span>
       
@@ -700,7 +703,7 @@ NOTE: See if we should 'handleize' brand_url instead of using replace
                 class="btn btn--addtocart btn--primary{% unless current_variant.available %} is-unavailable{% endunless %} product-form__submit button button--full-width {% if show_dynamic_checkout %}button--secondary{% else %}button--primary{% endif %}"
                 data-submit-button
                 {% if BIS_enable and current_variant.available == false %} style="display: none;"{% endif %}
-                {% unless current_variant.available %}disabled="disabled"{% endunless %}>
+                {% if selected_variant == nil or current_variant.available == false %}disabled="disabled"{% endif %}>
                   <span data-submit-button-text>
                     {% if selected_variant == nil %}
                       Make a Selection
@@ -722,6 +725,10 @@ NOTE: See if we should 'handleize' brand_url instead of using replace
           </div>
         </div> 
       </div>
+
+    {%- if section.settings.enable_product_upsells and section.settings.product_upsells_location != 'above_atc' -%}
+      {% render 'pdp-upsell', section: section %}
+    {%- endif -%}
 
     {%- if show_dynamic_checkout -%}
       <div class="dynamic-buttons">
@@ -753,7 +760,12 @@ NOTE: See if we should 'handleize' brand_url instead of using replace
     {% capture tracking_notes %}{% if shipping_nonstandard %}-IDPR {% endif %}{% if freight_fee %}-FF {% endif %}{% if ship_wgd_assembly %}-WGDA {% endif %}{% endcapture %}
     {%- capture variants_data -%}
     { {%- for variant in product.variants -%}
-      "{{variant.id}}": {"vendor_notes": {{ variant.metafields.variant_data.vendor_notes | json }}}{%- unless forloop.last -%},{%- endunless -%}
+      "{{variant.id}}": {
+        "vendor_notes": {{ variant.metafields.variant_data.vendor_notes | json }},
+        "ship_date_begin": {{ variant.metafields.variant_shipping.ship_date_begin | default: 0 | json }},
+        "ship_date_end": {{ variant.metafields.variant_shipping.ship_date_end | default: 0 | json }},
+        "backorder_date": {{ variant.metafields.variant_shipping.backorder_date | default: '' | json }}
+      }{%- unless forloop.last -%},{%- endunless -%}
     {%- endfor -%} }
     {%- endcapture -%}
     <script type="application/json" data-variants-data-json>{{ variants_data }}</script>
@@ -907,7 +919,7 @@ NOTE: See if we should 'handleize' brand_url instead of using replace
         <input id="line-item_vendor-notes" name="properties[_VENDOR Notes]" value="{{ vendor_notes }}" />
       {% endif %}
       <label for="line-item_promise-date">VENDOR Promise Date</label>
-      <input id="line-item_promise-date" name="properties[Shipping Time]" value="{{ promise_date }}" />
+      <input id="line-item_promise-date" name="properties[Shipping Time]" value="{{ promise_date }}" data-ship-date-end="{{ ship_date_end }}" />
       {% if tracking_notes != '' and tracking_notes != ' ' %}
         <label for="line-item_internal-tracking">2M Internal Tracking</label>
         <input id="line-item_internal-tracking" name="properties[_2M Internal Tracking]" value="{{ tracking_notes }}" />
@@ -917,6 +929,11 @@ NOTE: See if we should 'handleize' brand_url instead of using replace
         <input id="line-item_order-type" name="properties[_Order Type]" value="B2B" />
       {% endif %}
     </div>
+
+     {%- if section.settings.enable_product_upsells and product.metafields.bundles_data.up_sell_products.value.count > 0 -%}      
+      <input type="hidden" name="properties[_grouped_id]" value="{{ product.handle }}">
+      <input type="hidden" name="properties[_type]" value="base">
+    {%- endif -%}
 
   {% endform %}
 </product-form>
@@ -1021,7 +1038,7 @@ NOTE: See if we should 'handleize' brand_url instead of using replace
     <li class="pdp-shipping-info">
     {% if selected_variant != nil %}
       <div class="{{ shipping_div_classes }} variant-shipping-time" id="variant-shipping-{{ selected_variant.id }}" data-promise-date="{{ promise_date }}">
-        {% render 'icon-clock' %} <strong>Shipping Time:</strong> <span>{% unless warehouse_stock %}{% if backorder_date %}<span class="backorder-date">{% if pre_order %}Available for pre-order{% else %}Backordered{% endif %}. Scheduled to ship {{ backorder_date }}.</span>{% elsif stock_notes %}<span class="stock-note">{{ stock_notes }}</span>{% endif %}{% endunless %} {% if warehouse_stock %}<span class="pdp-in-stock">In Stock.</span> {% endif %}{% unless ship_date_text contains 'Usually' %}{{ ship_date_text }} {% unless single_ship_value %}{{ date_beginning }}-{% endunless %}{{ date_ending }} {{ range_type }}.{% endunless %}</span>
+        {% render 'icon-clock' %} <strong>Shipping Time:</strong> <span class="variant-shipping-lead-time">{% unless warehouse_stock %}{% if backorder_date %}<span class="backorder-date">{% if pre_order %}Available for pre-order{% else %}Backordered{% endif %}. Scheduled to ship {{ backorder_date }}.</span>{% elsif stock_notes %}<span class="stock-note">{{ stock_notes }}</span>{% endif %}{% endunless %} {% if warehouse_stock %}<span class="pdp-in-stock">In Stock.</span> {% endif %}{% unless ship_date_text contains 'Usually' %}{{ ship_date_text }} {% unless single_ship_value %}{{ date_beginning }}-{% endunless %}{{ date_ending }} {{ range_type }}.{% endunless %}</span>
       </div>
     {% else %}
       <div class="shipping-must-select">

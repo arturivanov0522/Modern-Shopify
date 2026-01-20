@@ -1,0 +1,275 @@
+{% liquid
+  assign redirect_to_main_products = product.metafields.bundles_data.redirect_to_main_product.value
+  assign upsells_products = product.metafields.bundles_data.up_sell_products.value
+  assign heading = section.settings.heading
+  assign upsells_count = section.settings.product_upsells_count
+
+  if upsells_products.count > upsells_count
+    assign upsells_count = upsells_products.count
+  endif
+%}
+
+{%- if redirect_to_main_products -%}
+  <script>
+    window.location.href = '/products/{{ redirect_to_main_products.handle }}';
+  </script>
+{%- endif -%}
+
+{{ 'pdp-upsell.css' | asset_url | stylesheet_tag: preload: true }}
+
+{%- if upsells_products.count > 0 -%}
+  <upsell-products data-base-product="{{ product.handle }}">
+    <div class="pdp-upsell">
+      <div class="pdp-upsell__top">
+        {%- if heading != blank -%}
+          <h2 class="pdp-upsell__heading">{{ heading }}</h2>
+        {%- endif -%}
+
+        {% comment %} <span class="pdp-upsell__count">{{ upsells_count }} items</span> {% endcomment %}
+      </div>
+      <div class="pdp-upsell__wrapper">
+        {% assign upsell_item_count = 0 %}
+        {%- for upsell in upsells_products -%}
+          {%- assign upsell_unavailable = false -%}
+          {%- if upsell.tags contains 'No Cart Button' or upsell.available == false -%}
+            {%- assign upsell_unavailable = true -%}
+          {%- endif -%}
+
+          {%- unless upsell_unavailable -%}
+            {% assign upsell_item_count = upsell_item_count | plus: 1 %}
+          {%- endunless -%}
+        {%- endfor -%}
+        <div class="pdp-upsell__container {% if upsell_item_count < 3 %}left-align{% endif %}" id="upsell-products-slider" data-count="{{  upsells_count }}">
+          {%- for upsell in upsells_products -%}
+            {%- assign upsell_unavailable = false -%}
+            {%- if upsell.tags contains 'No Cart Button' or upsell.available == false -%}
+              {%- assign upsell_unavailable = true -%}
+            {%- endif -%}
+
+            {%- unless upsell_unavailable -%}
+              <div class="pdp-upsell__product">
+                {%- assign image = upsell.media[0].src -%}
+                {%- assign title = upsell.title -%}
+                {%- assign price = upsell.price -%}
+
+                {%- if image != blank -%}
+                  <div class="responsive-image__wrapper ">
+                    <picture>
+                      <source srcset="{{ image | image_url: width: 300, format: 'webp' }}" type="image/webp">
+                      <source srcset="{{ image | image_url: width: 300, format: 'jpg' }}" type="image/jpeg">
+                      <img
+                        class="responsive-image__image lazyload"
+                        src="{{ image | image_url: width: 300, format: 'jpg' }}"
+                        data-src="{{ image | image_url: width: 300, format: 'webp' }}"
+                        data-aspectratio="1"
+                        data-sizes="auto"
+                        loading="lazy"
+                        tabindex="-1"
+                        width="100"
+                        height="100"
+                        alt="{{ item.title | escape }}"
+                      >
+                    </picture>
+                  </div>
+                {%- endif -%}
+
+                <div class="pdp-upsell__content">
+                  <h3 class="pdp-upsell__product-title">
+                    {{ title | escape }}
+                  </h3>
+                  <div class="pdp-upsell__product-bottom">
+                    <span>{{ price | money | prepend: '+' }}</span>
+
+                    
+                    <div class="upsell-single-product-form">
+                      <input type="hidden" value="1" name="quantity">
+                      <input type="hidden" value="{{ upsell.first_available_variant.id }}" name="variant_id">
+
+                      {% comment %} Calculate promise_date for upsell item using same logic as pdp-buybox {% endcomment %}
+                      {%- assign upsell_variant = upsell.first_available_variant -%}
+                      {%- assign upsell_backorder_date = upsell_variant.metafields.variant_shipping.backorder_date -%}
+                      {%- assign upsell_stock_notes = upsell_variant.metafields.variant_shipping.stock_notes -%}
+                      {%- assign upsell_ship_date_begin = upsell_variant.metafields.variant_shipping.ship_date_begin
+                        | plus: 0
+                      -%}
+                      {%- assign upsell_ship_date_end = upsell_variant.metafields.variant_shipping.ship_date_end
+                        | plus: 0
+                      -%}
+                      {%- assign upsell_warehouse_florida = false -%}
+                      {%- assign upsell_warehouse_utah = false -%}
+                      {%- assign upsell_warehouse_newyork = false -%}
+                      {%- assign upsell_warehouse_stock = false -%}
+                      {%- assign upsell_single_ship_value = false -%}
+                      {%- assign upsell_pre_order = false -%}
+
+                      {%- for tag in upsell.tags -%}
+                        {%- assign upsell_tag = tag | downcase -%}
+                        {%- if upsell_tag == 'pre-order' -%}
+                          {%- assign upsell_pre_order = true -%}
+                        {%- endif -%}
+                      {%- endfor -%}
+
+                      {% comment %} Set up Stock Notes language {% endcomment %}
+                      {%- if upsell_stock_notes or upsell_backorder_date -%}
+                        {%- assign upsell_ship_date_text = 'Usually ships in' -%}
+                      {%- else -%}
+                        {%- assign upsell_ship_date_text = 'Ships in' -%}
+                      {%- endif -%}
+
+                      {% comment %} Calculate date range display {% endcomment %}
+                      {%- if upsell_ship_date_begin >= 7 and upsell_ship_date_end >= 14 -%}
+                        {%- assign upsell_date_beginning = upsell_ship_date_begin | divided_by: 7 -%}
+                        {%- assign upsell_date_ending = upsell_ship_date_end | divided_by: 7 -%}
+                        {%- if upsell_date_beginning == upsell_date_ending -%}
+                          {%- assign upsell_single_ship_value = true -%}
+                        {%- endif -%}
+                        {%- assign upsell_range_type = 'weeks' -%}
+                      {%- else -%}
+                        {%- assign upsell_date_beginning = upsell_ship_date_begin -%}
+                        {%- assign upsell_date_ending = upsell_ship_date_end -%}
+                        {%- if upsell_date_beginning == upsell_date_ending -%}
+                          {%- assign upsell_single_ship_value = true -%}
+                        {%- endif -%}
+                        {%- assign upsell_range_type = 'business days' -%}
+                        {%- if upsell_date_ending == 1 -%}
+                          {%- assign upsell_range_type = 'business day' -%}
+                        {%- endif -%}
+                      {%- endif -%}
+
+                      {% comment %} Check Backorder Date contents {% endcomment %}
+                      {%- if upsell_backorder_date == '-' -%}
+                        {%- unless upsell_stock_notes -%}
+                          {%- assign upsell_backorder_date = false -%}
+                          {%- assign upsell_ship_date_text = 'Ships in' -%}
+                        {%- endunless -%}
+                      {%- endif -%}
+
+                      {% comment %} Check if the backorder date is a timestamp and fix it {% endcomment %}
+                      {%- if upsell_backorder_date.size > 6 -%}
+                        {%- if upsell_backorder_date contains '-' -%}
+                          {%- assign upsell_backorder_date = upsell_backorder_date | replace: '-', '/' -%}
+                        {%- endif -%}
+                        {%- assign upsell_check_dates = upsell_backorder_date | split: '/' -%}
+                        {%- if upsell_check_dates[0].size > 2 -%}
+                          {%- capture upsell_backorder_date -%}{{ upsell_backorder_date | date: '%m/%d/%Y' }}{%- endcapture -%}
+                        {%- endif -%}
+                      {%- else -%}
+                        {%- assign upsell_backorder_date = false -%}
+                      {%- endif -%}
+
+                      {% comment %} Check warehouse stock {% endcomment %}
+                      {%- capture upsell_warehouse_ny_check -%}{{ upsell_variant.metafields.variant_data.in_stock_newyork }}{%- endcapture -%}
+                      {%- capture upsell_warehouse_fl_check -%}{{ upsell_variant.metafields.variant_data.in_stock_florida }}{%- endcapture -%}
+                      {%- capture upsell_warehouse_ut_check -%}{{ upsell_variant.metafields.variant_data.in_stock_utah }}{%- endcapture -%}
+
+                      {%- if upsell_warehouse_ny_check == 'true' -%}
+                        {%- assign upsell_warehouse_newyork = true -%}
+                        {%- assign upsell_warehouse_stock = true -%}
+                        {%- assign upsell_date_beginning = 5 -%}
+                        {%- assign upsell_date_ending = 7 -%}
+                        {%- assign upsell_range_type = 'business days' -%}
+                        {%- assign upsell_ship_date_text = 'Ships in ' -%}
+                        {%- assign upsell_single_ship_value = false -%}
+                      {%- endif -%}
+
+                      {%- unless upsell_warehouse_newyork -%}
+                        {%- if upsell_warehouse_fl_check == 'true' -%}
+                          {%- assign upsell_warehouse_florida = true -%}
+                          {%- assign upsell_warehouse_stock = true -%}
+                          {%- assign upsell_date_beginning = 5 -%}
+                          {%- assign upsell_date_ending = 7 -%}
+                          {%- assign upsell_range_type = 'business days' -%}
+                          {%- assign upsell_ship_date_text = 'Ships in ' -%}
+                          {%- assign upsell_single_ship_value = false -%}
+                        {%- endif -%}
+
+                        {%- if upsell_warehouse_ut_check == 'true' -%}
+                          {%- assign upsell_warehouse_utah = true -%}
+                          {%- assign upsell_warehouse_stock = true -%}
+                          {%- assign upsell_date_beginning = 5 -%}
+                          {%- assign upsell_date_ending = 7 -%}
+                          {%- assign upsell_range_type = 'business days' -%}
+                          {%- assign upsell_ship_date_text = 'Ships in ' -%}
+                          {%- assign upsell_single_ship_value = false -%}
+                        {%- endif -%}
+                      {%- endunless -%}
+
+                      {% comment %} Build the Promise Date text for upsell item {% endcomment %}
+                      {%- capture upsell_promise_date -%}{%- unless upsell_warehouse_stock -%}{%- if upsell_backorder_date -%}{%- if upsell_pre_order -%}Pre-Order{%- else -%}Backordered{%- endif -%}. Scheduled to ship by {{ upsell_backorder_date }}.{%- elsif upsell_stock_notes -%}{{ upsell_stock_notes }}{%- endif -%}{%- endunless -%} {%- if upsell_warehouse_stock -%}In Stock. {%- endif -%}{%- unless upsell_ship_date_text contains 'Usually' -%}{{ upsell_ship_date_text }} {%- unless upsell_single_ship_value -%}{{ upsell_date_beginning }}-{%- endunless -%}{{ upsell_date_ending }} {{ upsell_range_type }}.{%- endunless -%}{%- endcapture -%}
+
+                      {% comment %} Get upsell variant vendor notes {% endcomment %}
+                      {%- assign upsell_vendor_notes = upsell_variant.metafields.variant_data.vendor_notes -%}
+
+                      {% comment %} Line Item Properties for simple product {% endcomment %}
+                      <div id="atc-line-item-props" class="line-item-properties hide">
+                        {% if promo_codes != '' and promo_codes != ' ' %}
+                          <label for="line-item_vendor-promo-code">VENDOR Promo Code</label>
+                          <input
+                            id="line-item_vendor-promo-code"
+                            name="properties[_VENDOR Promo Code]"
+                            value="{{ promo_codes }}"
+                          >
+                        {% endif %}
+                        {% if upsell_vendor_notes != blank and upsell_vendor_notes != '' %}
+                          <label for="line-item_vendor-notes">VENDOR Notes</label>
+                          <input
+                            id="line-item_vendor-notes"
+                            name="properties[_VENDOR Notes]"
+                            value="{{ upsell_vendor_notes }}"
+                          >
+                        {% endif %}
+
+                        {% if tracking_notes != '' and tracking_notes != ' ' %}
+                          <label for="line-item_internal-tracking">2M Internal Tracking</label>
+                          <input
+                            id="line-item_internal-tracking"
+                            name="properties[_2M Internal Tracking]"
+                            value="{{ tracking_notes }}"
+                          >
+                        {% endif %}
+                        {% if customer.b2b? %}
+                          <label for="line-item_order-type">Order Type</label>
+                          <input id="line-item_order-type" name="properties[_Order Type]" value="B2B">
+                        {% endif %}
+                      </div>
+
+                    {%- if upsell.variants.size > 1 -%}
+                      {% comment %} Multi-variant product - show Choose Option button {% endcomment %}
+                      <button
+                        class="pdp-upsell__actions pdp-upsell__actions--multi-variant"
+                        data-select-option
+                        data-product-id="{{ upsell.handle }}"
+                      >                        
+                        <span class="pdp-upsell__icons">
+                          {% render 'icon-add-to-cart' %}
+                          {% render 'icon-checked' %}
+                        </span>
+                      </button>
+                    {%- else -%}
+                      {% comment %} Single variant product - show add to cart button {% endcomment %}
+                      <button
+                        class="pdp-upsell__actions"
+                        data-upsell-single-variant
+                        data-backorder-date="{{ upsell_backorder_date }}"
+                        data-ship-date-begin="{{ upsell_ship_date_begin }}"
+                        data-ship-date-end="{{ upsell_ship_date_end }}"
+                      >
+                        <span class="pdp-upsell__icons">
+                          {% render 'icon-add-to-cart' %}
+                          {% render 'icon-checked' %}
+                        </span>
+                      </button>
+                    {%- endif -%}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            {%- endunless -%}
+          {%- endfor -%}
+        </div>
+      </div>
+    </div>
+  </upsell-products>
+{%- endif -%}
+
+<script src="{{ 'pdp-upsell.js' |  asset_url }}" defer></script>

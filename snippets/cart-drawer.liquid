@@ -6,10 +6,71 @@
 {% endcomment %}
 
 <script src="{{ 'cart.js' | asset_url }}" defer="defer"></script>
+{{ 'cart-drawer-crosssell.css' | asset_url | stylesheet_tag }}
 
 <style>
   .drawer {
     visibility: hidden;
+  }
+  
+  /* Bundle/Upsell item styling */
+  .cart-item--bundle {
+    padding-left: 30px !important;
+    margin-top: -20px !important;
+    position: relative;
+  }
+  
+
+  .cart-item--bundle > td {
+    padding-left: 20px;
+  }
+  
+  .cart-item--bundle .cart-item__media {
+    padding-left: 25px;
+  }
+  
+  .cart-item--bundle .cart-item__media--bundle {
+    padding-left: 30px;
+  }
+  
+  .cart-item--bundle .cart-item__image {
+    max-width: 80px;
+    height: auto;
+  }
+  
+  .cart-item__bundle-label {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #666;
+    background-color: rgba(0, 0, 0, 0.06);
+    padding: 2px 8px;
+    border-radius: 3px;
+    margin-bottom: 5px;
+  }
+
+  /* Upsell section uses same styling as cross-sell */
+  .cart-drawer__upsells-section {
+    padding: 2rem !important;
+    padding-bottom: 0 !important;
+  }
+  
+  .cart-drawer__upsells-section .product-item button.is-adding {
+    pointer-events: none;
+    opacity: 0.6;
+  }
+  
+  /* Ensure cart-drawer-upsell-item displays as product-item */
+  cart-drawer-upsell-item.product-item {
+    background-color: #fff;
+    display: flex;
+    flex-direction: row;
+    gap: 18px;
+    padding: 24px 0;
+    position: relative;
+    border-bottom: 1px solid #ECEDED;
   }
 </style>
 
@@ -115,6 +176,11 @@
 
                   <tbody role="rowgroup">
                     {%- for item in cart.items -%}
+                      {% comment %} Skip bundle items - they will be rendered under their base product {% endcomment %}
+                      {% if item.properties._type == 'bundle' and item.properties._ts %}
+                        {% continue %}
+                      {% endif %}
+                     
 
                       {% assign on_sale = false %}
                       {% if item.product.tags contains 'On Sale' %}
@@ -159,7 +225,7 @@
                         {%- endif -%}
                       {% endcapture %}
 
-                      <tr id="CartDrawer-Item-{{ item.index | plus: 1 }}" class="cart-item" role="row">
+                      <tr id="CartDrawer-Item-{{ item.index | plus: 1 }}" class="cart-item" role="row"{% if item.properties._grouped_id %} data-group-id="{{ item.properties._grouped_id }}" data-group-type="{{ item.properties._type }}"{% endif %}{% if item.properties._ts %} data-bundle-ts="{{ item.properties._ts }}"{% endif %} {% if item.properties._type == 'bundle' and item.properties._ts %}style="display: none;"{% endif %}>
                         <td class="cart-item__media" role="cell" headers="CartDrawer-ColumnProductImage">
                           {% if item.image %}
                             {% comment %} Leave empty space due to a:empty CSS display: none rule {% endcomment %}
@@ -174,7 +240,7 @@
                                 width="150"
                                 height="{{ 150 | divided_by: item.image.aspect_ratio | ceil }}"
                               >
-                            </picture
+                            </picture>
                           {% endif %}
                         </td>
 
@@ -302,9 +368,11 @@
                               {%- for property in item.properties -%}
                                 {%- assign property_first_char = property.first | slice: 0 -%}
                                 {%- if property.last != blank and property_first_char != '_' -%}
-                                  {%- if property.first contains 'VENDOR Promise Date' or property.first contains 'Shipping' -%}
-                                    <div class="product-property {% if property.first contains 'Shipping' %}flex first-order{% endif %}">
+                                  {%- if property.first contains 'VENDOR Promise Date' or property.first contains 'Shipping' or property.first contains 'Bundled' -%}
+                                    <div class="product-property {% if property.first contains 'Shipping' or property.first contains 'Bundled' %}flex first-order{% endif %}">
                                       {%- if property.first contains 'Shipping' -%}
+                                        <dt>{{ property.first }}:</dt>
+                                      {%- elsif property.first contains 'Bundled' -%}
                                         <dt>{{ property.first }}:</dt>
                                       {%- endif -%}
                                       <dd>
@@ -373,6 +441,7 @@
                                 aria-label="{{ item.product.title }}"
                                 id="Drawer-quantity-{{ item.index | plus: 1 }}"
                                 data-index="{{ item.index | plus: 1 }}"
+                                oninput="this.value = Math.max(1, parseInt(this.value||'1',10));"
                               >
                               <button class="quantity__button no-js-hidden decrease-qty" name="plus" type="button">
                                 <span class="visually-hidden">
@@ -381,6 +450,8 @@
                                 {% render 'icon-chevron-up' %}
                               </button>
                             </quantity-input>
+
+                                                      
 
                             <cart-remove-button
                               id="CartDrawer-Remove-{{ item.index | plus: 1 }}"
@@ -417,10 +488,171 @@
                           </div>
                         </td>
                       </tr>
+
+
+                      
+                      {% comment %} Render bundle items under base product {% endcomment %}
+                      {% if item.properties._type == 'base' and item.properties._ts %}
+                        {% assign base_ts = item.properties._ts %}                        
+                        {%- for bundle_item in cart.items -%}
+                          {% if bundle_item.properties._type == 'bundle' and bundle_item.properties._ts == base_ts %}
+                            {% assign bundle_on_sale = false %}
+                            {% if bundle_item.product.tags contains 'On Sale' %}
+                              {% assign bundle_on_sale = true %}
+                            {% endif %}
+
+                            {% capture bundle_item_price %}
+                              {%- if bundle_item.original_line_price != bundle_item.final_line_price -%}
+                                <div class="cart-item__discounted-prices">
+                                  <span class="visually-hidden">Regular price</span>
+                                  <s class="cart-item__old-price price price--end">{{ bundle_item.original_line_price | money }}</s>
+                                  <span class="visually-hidden">Sale Price</span>
+                                  <span class="price price--end">{{ bundle_item.final_line_price | money }}</span>
+                                </div>
+                              {%- else -%}
+                                <span class="price price--end">{{ bundle_item.original_line_price | money }}</span>
+                              {%- endif -%}
+
+                              {%- if bundle_item.variant.available and bundle_item.unit_price_measurement -%}
+                                <div class="unit-price caption">
+                                  <span class="visually-hidden">Price</span>
+                                  {{ bundle_item.variant.unit_price | money }}
+                                  <span aria-hidden="true">/</span>
+                                  <span class="visually-hidden">&nbsp;,&nbsp;</span>
+                                  {%- if bundle_item.variant.unit_price_measurement.reference_value != 1 -%}
+                                    {{- bundle_item.variant.unit_price_measurement.reference_value -}}
+                                  {%- endif -%}
+                                  {{ bundle_item.variant.unit_price_measurement.reference_unit }}
+                                </div>
+                              {%- endif -%}
+                            {% endcapture %}
+
+                            <tr id="CartDrawer-Item-{{ bundle_item.index | plus: 1 }}" class="cart-item cart-item--bundle" role="row" data-group-id="{{ bundle_item.properties._grouped_id }}" data-group-type="{{ bundle_item.properties._type }}" data-bundle-ts="{{ bundle_item.properties._ts }}">
+                              <td class="cart-item__media cart-item__media--bundle" role="cell" headers="CartDrawer-ColumnProductImage">
+                                {% if bundle_item.image %}
+                                  <a href="{{ bundle_item.url }}" class="cart-item__link" tabindex="-1" aria-hidden="true"> </a>
+                                  <picture>
+                                    <source srcset="{{ bundle_item.image | image_url: width: 300, format: 'webp' }}" type="image/webp">
+                                    <img
+                                      class="cart-item__image"
+                                      src="{{ bundle_item.image | image_url: width: 300 }}"
+                                      alt="{{ bundle_item.image.alt | escape }}"
+                                      loading="lazy"
+                                      width="150"
+                                      height="{{ 150 | divided_by: bundle_item.image.aspect_ratio | ceil }}"
+                                    >
+                                  </picture>
+                                {% endif %}
+                              </td>
+
+                              <td class="cart-item__details" role="cell" headers="CartDrawer-ColumnProduct">                                
+                                <a href="{{ bundle_item.url }}" class="cart-item__name h4 break">
+                                  {{- bundle_item.product.title | escape -}}
+                                </a>
+                                {% assign bundle_brand = bundle_item.product.metafields.duoplane.brand | strip %}                                
+
+                                <div class="cart-item__price{% if bundle_item.original_price != bundle_item.price or bundle_item.price < bundle_item.variant.compare_at_price %} cart-item__price--sale{% endif %}">
+                                  {% if bundle_item.original_price != bundle_item.price or bundle_item.price < bundle_item.variant.compare_at_price %}
+                                    <span class="visually-hidden">{{ 'cart.label.original_price' | t }}</span>
+                                    {% if bundle_item.original_price != bundle_item.price %}
+                                      <s>{{ bundle_item.price | money }}</s>
+                                    {% else %}
+                                      <s>{{ bundle_item.variant.compare_at_price | money }}</s>
+                                    {% endif %}
+                                    <span class="visually-hidden">{{ 'cart.label.discounted_price' | t }}</span>
+                                    {{ bundle_item.final_price | money }}
+                                  {% else %}
+                                    {{ bundle_item.price | money }}
+                                  {% endif %}
+                                </div>
+
+                                
+
+                                
+                              </td>
+
+                              <td class="cart-item__quantity" role="cell" headers="CartDrawer-ColumnQuantity">
+                                <div class="cart-item__quantity-wrapper">
+
+                                  {% assign shipping_begin = 0 %}
+                                  {% assign shipping_end = 0 %}
+                                  {% assign base_item_index = '' %}
+                                  {% assign child_count = 0 %}
+                                  {% assign selected_backorder_date = '' %}
+                                  {% assign selected_backorder_seconds = 0 %}
+
+                                  {% if bundle_item.properties._type == 'bundle' and bundle_item.properties._ts %}
+                                    {% for item in cart.items %}
+                                      {% if item.properties._ts == bundle_item.properties._ts and bundle_item.variant.id != item.variant.id %}                                        
+                                        {% if item.properties._type == 'base' %}
+                                          {% assign base_item_index = item.key %}
+                                        {% else %}
+                                          {% assign child_count = child_count | plus: 1 %}
+                                        {% endif %}
+                                        {% assign begin_date = item.variant.metafields.variant_shipping.ship_date_begin | plus: 0 %}
+                                        {% assign end_date = item.variant.metafields.variant_shipping.ship_date_end | plus: 0 %}
+                                        {% assign backorder_date = item.variant.metafields.variant_shipping.backorder_date %}
+                                        {% if begin_date > shipping_begin %}
+                                          {% assign shipping_begin = begin_date %}
+                                        {% endif %}
+                                        {% if end_date > shipping_end %}
+                                          {% assign shipping_end = end_date %}
+                                        {% endif %}
+                                        
+                                        {% comment %} Parse backorder date from mm/dd/yyyy format for proper comparison {% endcomment %}
+                                        {% if backorder_date != blank %}
+                                          {% assign backorder_date_parts = backorder_date | split: '/' %}
+                                          {% if backorder_date_parts.size == 3 %}
+                                            {% assign backorder_iso = backorder_date_parts[2] | append: '-' | append: backorder_date_parts[0] | append: '-' | append: backorder_date_parts[1] %}
+                                            {% assign backorder_seconds = backorder_iso | date: '%s' | plus: 0 %}
+                                          {% else %}
+                                            {% assign backorder_seconds = backorder_date | date: '%s' | plus: 0 %}
+                                          {% endif %}
+                                          
+                                          {% if selected_backorder_date == '' %}
+                                            {% assign selected_backorder_date = backorder_date %}
+                                            {% assign selected_backorder_seconds = backorder_seconds %}
+                                          {% elsif backorder_seconds > selected_backorder_seconds %}
+                                            {% assign selected_backorder_date = backorder_date %}
+                                            {% assign selected_backorder_seconds = backorder_seconds %}
+                                          {% endif %}
+                                        {% endif %}
+                                                              
+                                      {% endif %}
+                                    {% endfor %}
+                                  {% endif %}
+                                  
+                                  <cart-remove-button id="CartDrawer-Remove-{{ bundle_item.index | plus: 1 }}" data-index="{{ bundle_item.index | plus: 1 }}" data-base-item-key="{{ base_item_index }}" data-shipping-begin="{{ shipping_begin }}" data-shipping-end="{{ shipping_end }}" data-backorder-date="{{ selected_backorder_date }}"
+                                    {% if child_count > 0 %}
+                                      data-ts="{{ bundle_item.properties._ts }}"                                    
+                                    {% endif %}
+                                  >
+                                    <button type="button" class="button button--tertiary cart-remove-button" aria-label="Remove {{ bundle_item.title }}">
+                                      Remove
+                                    </button>
+                                  </cart-remove-button>
+                                </div>
+
+                                <div id="CartDrawer-LineItemError-{{ bundle_item.index | plus: 1 }}" class="cart-item__error" role="alert">
+                                  <small class="cart-item__error-text"></small>
+                                  <svg aria-hidden="true" focusable="false" class="icon icon-error" viewBox="0 0 13 13">
+                                    <circle cx="6.5" cy="6.50049" r="5.5" stroke="white" stroke-width="2"/>
+                                    <circle cx="6.5" cy="6.5" r="5.5" fill="#EB001B" stroke="#EB001B" stroke-width="0.7"/>
+                                    <path d="M5.87413 3.52832L5.97439 7.57216H7.02713L7.12739 3.52832H5.87413ZM6.50076 9.66091C6.88091 9.66091 7.18169 9.37267 7.18169 9.00504C7.18169 8.63742 6.88091 8.34917 6.50076 8.34917C6.12061 8.34917 5.81982 8.63742 5.81982 9.00504C5.81982 9.37267 6.12061 9.66091 6.50076 9.66091Z" fill="white"/>
+                                    <path d="M5.87413 3.17832H5.51535L5.52424 3.537L5.6245 7.58083L5.63296 7.92216H5.97439H7.02713H7.36856L7.37702 7.58083L7.47728 3.537L7.48617 3.17832H7.12739H5.87413ZM6.50076 10.0109C7.06121 10.0109 7.5317 9.57872 7.5317 9.00504C7.5317 8.43137 7.06121 7.99918 6.50076 7.99918C5.94031 7.99918 5.46982 8.43137 5.46982 9.00504C5.46982 9.57872 5.94031 10.0109 6.50076 10.0109Z" fill="white" stroke="#EB001B" stroke-width="0.7"/>
+                                  </svg>
+                                </div>
+                              </td>
+                            </tr>
+                          {% endif %}
+                        {%- endfor -%}
+                      {% endif %}
                     {%- endfor -%}
                   </tbody>
                 </table>
               </div>
+
+              
             {%- endif -%}
             <p id="CartDrawer-LiveRegionText" class="visually-hidden" role="status"></p>
             <p id="CartDrawer-LineItemStatus" class="visually-hidden" aria-hidden="true" role="status">
@@ -430,6 +662,219 @@
           <div id="CartDrawer-CartErrors" role="alert"></div>
         </form>
       </cart-drawer-items>
+      {% comment %} Show upsell products for the first line item that has upsells but was added without them {% endcomment %}
+      {% assign show_cart_upsells = false %}
+      {% assign cart_upsell_product = null %}
+      {% assign cart_upsell_item = null %}
+
+      {% assign item = cart.items.first %}
+      
+      {% unless item.properties._type == 'bundle' %}
+        {% unless item.properties._type == 'base' and item.properties._ts %}
+          {% comment %} Check if this product has upsell products available {% endcomment %}
+          {% assign item_upsells = item.product.metafields.bundles_data.up_sell_products.value %}
+          {% if item_upsells and item_upsells.count > 0 %}
+            {% assign show_cart_upsells = true %}
+            {% assign cart_upsell_product = item.product %}
+            {% assign cart_upsell_item = item %}
+          {% endif %}
+        {% endunless %}
+      {% endunless %}
+
+      {% if show_cart_upsells and cart_upsell_product %}
+        {% assign cart_upsells_products = cart_upsell_product.metafields.bundles_data.up_sell_products.value %}
+        <up-sell-cart-products>
+          <div class="pdp-buybox__cross-sell cart-drawer__cross-sell cart-drawer__upsells-section">
+            <div class="cart-drawer__cross-sell__tab active" data-title="Optional Add-Ons">
+              <h3 class="heading">Optional Add-Ons</h3>
+              <svg width="14" height="7" viewBox="0 0 14 7" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M13.4375 0.657878L7.4375 5.99121L1.4375 0.657879" stroke="#252525" stroke-linecap="round"/>
+              </svg>
+            </div>
+            
+            <div class="cart-drawer__cross-sell__content active" data-title="Optional Add-Ons">
+              <div class="product-list">
+                {% assign item_count = 0 %}
+                {% for upsell in cart_upsells_products %}
+                  {% if item_count >= 3 %}
+                    {% break %}
+                  {% endif %}
+                  
+                  {% assign upsell_unavailable = false %}
+                  {% if upsell.tags contains 'No Cart Button' or upsell.available == false %}
+                    {% assign upsell_unavailable = true %}
+                  {% endif %}
+
+                  {% unless upsell_unavailable %}
+                    {% assign item_count = item_count | plus: 1 %}
+                    {% comment %} Capture base item properties for re-adding {% endcomment %}
+                    {% capture base_item_properties_json %}
+                    {
+                      {% for property in cart_upsell_item.properties %}                            
+                        "{{ property.first | escape }}": "{{ property.last | escape }}"{% unless forloop.last %},{% endunless %}
+                      {% endfor %}
+                    }
+                    {% endcapture %}
+
+                    {% assign item_shiping_start = cart_upsell_item.variant.metafields.variant_shipping.ship_date_begin | plus: 0 %}
+                    {% assign item_shiping_end = cart_upsell_item.variant.metafields.variant_shipping.ship_date_end | plus: 0 %}
+                    {% assign item_backorder_date = cart_upsell_item.variant.metafields.variant_shipping.backorder_date %}
+                    {% assign cart_item_shiping_start = upsell.first_available_variant.metafields.variant_shipping.ship_date_begin | plus: 0 %}
+                    {% assign cart_item_shiping_end = upsell.first_available_variant.metafields.variant_shipping.ship_date_end | plus: 0 %}
+                    {% assign cart_item_backorder_date = blank %}
+                    {% assign cart_item_backorder_date = upsell.first_available_variant.metafields.variant_shipping.backorder_date %}
+                    {% if item_shiping_start > cart_item_shiping_start %}
+                      {% assign cart_item_shiping_start = item_shiping_start %}
+                    {% endif %}
+                    {% if item_shiping_end > cart_item_shiping_end %}
+                      {% assign cart_item_shiping_end = item_shiping_end %}
+                    {% endif %}
+                    
+                    {% comment %} Parse backorder dates from mm/dd/yyyy format to ISO for correct comparison {% endcomment %}
+                    {% assign item_backorder_seconds = 0 %}
+                    {% if item_backorder_date != blank %}
+                      {% assign item_date_parts = item_backorder_date | split: '/' %}
+                      {% if item_date_parts.size == 3 %}
+                        {% comment %} Convert mm/dd/yyyy to yyyy-mm-dd for proper parsing {% endcomment %}
+                        {% assign item_backorder_iso = item_date_parts[2] | append: '-' | append: item_date_parts[0] | append: '-' | append: item_date_parts[1] %}
+                        {% assign item_backorder_seconds = item_backorder_iso | date: '%s' | plus: 0 %}
+                      {% else %}
+                        {% assign item_backorder_seconds = item_backorder_date | date: '%s' | plus: 0 %}
+                      {% endif %}
+                    {% endif %}
+                    
+                    {% assign cart_item_backorder_seconds = 0 %}
+                    {% if cart_item_backorder_date != blank %}
+                      {% assign cart_date_parts = cart_item_backorder_date | split: '/' %}
+                      {% if cart_date_parts.size == 3 %}
+                        {% comment %} Convert mm/dd/yyyy to yyyy-mm-dd for proper parsing {% endcomment %}
+                        {% assign cart_item_backorder_iso = cart_date_parts[2] | append: '-' | append: cart_date_parts[0] | append: '-' | append: cart_date_parts[1] %}
+                        {% assign cart_item_backorder_seconds = cart_item_backorder_iso | date: '%s' | plus: 0 %}
+                      {% else %}
+                        {% assign cart_item_backorder_seconds = cart_item_backorder_date | date: '%s' | plus: 0 %}
+                      {% endif %}
+                    {% endif %}
+                    
+                    {% unless cart_item_backorder_date != blank %}
+                      {% assign cart_item_backorder_date = item_backorder_date %}
+                      {% assign cart_item_backorder_seconds = item_backorder_seconds %}
+                    {% else %}
+                      {% if item_backorder_seconds > cart_item_backorder_seconds %}
+                        {% assign cart_item_backorder_date = item_backorder_date %}
+                        {% assign cart_item_backorder_seconds = item_backorder_seconds %}
+                      {% endif %}
+                    {% endunless %}
+
+                    {%- assign upsell_variant = upsell.selected_or_first_available_variant -%}
+                    {% assign upsell_image = upsell_variant.featured_image | default: upsell.featured_image %}
+                    {% capture brand %}{{ upsell.metafields.duoplane.brand | strip }}{% endcapture %}
+                    {% capture brand_url %}{{ brand | replace: '+','and' | replace: '.', '-' | replace: ' ','-' | replace:  '&', 'and' | replace: "'", "-" | replace: ':', '-' | downcase | strip }}{% endcapture %}
+                    
+                    <cart-drawer-upsell-item
+                      class="product-item"
+                      data-upsell-variant-id="{{ upsell_variant.id }}"
+                      data-base-product="{{ cart_upsell_product.handle }}"
+                      data-base-variant-id="{{ cart_upsell_item.variant.id }}"
+                      data-base-item-key="{{ cart_upsell_item.key }}"
+                      data-base-quantity="{{ cart_upsell_item.quantity }}"
+                      data-base-properties='{{ base_item_properties_json | strip_newlines }}'
+                      data-has-variants="{{ upsell.has_only_default_variant | default: true }}"
+                      data-upsell-url="{{ upsell.url }}"
+                      data-shipping-start="{{ cart_item_shiping_start }}"
+                      data-shipping-end="{{ cart_item_shiping_end }}"
+                      data-backorder-date="{{ cart_item_backorder_seconds | date: '%m/%d/%Y' }}"
+                    >
+                      <a href="{{ upsell.url }}">
+                        <div class="responsive-image__wrapper">
+                          {% if upsell_image %}
+                            <picture>
+                              <source srcset="{{ upsell_image | image_url: width: 300, format: 'webp' }}" type="image/webp">
+                              <source srcset="{{ upsell_image | image_url: width: 300, format: 'jpg' }}" type="image/jpeg">
+                              <img
+                                class="responsive-image__image lazyload"
+                                src="{{ upsell_image | image_url: width: 300, format: 'jpg' }}"
+                                data-src="{{ upsell_image | image_url: width: 300, format: 'webp' }}"
+                                data-aspectratio="1"
+                                data-sizes="auto"
+                                loading="lazy"
+                                tabindex="-1"
+                                width="100"
+                                height="100"
+                                alt="{{ upsell.title | escape }}"
+                              >
+                            </picture>
+                          {% else %}                      
+                            {{ 'product-1' | placeholder_svg_tag: 'product-item__image' }}
+                          {% endif %}
+                        </div>
+                      </a>
+
+                      <div class="product-item__content">
+                        <div class="product-item__vendor">
+                          <a class="pdp-brand-name" href="{{ routes.collections_url }}/{{ brand_url }}">{{ brand }}</a>
+                        </div>
+                        <div class="product-item__title">
+                          <a href="{{ upsell.url }}">
+                            {{ upsell.title | escape }}
+                          </a>
+                        </div>
+
+                        <div data-price-wrapper class="product-item__price">
+                          {% assign min_price = upsell.price_min %}
+                          {% assign max_price = upsell.price_max %}
+                          {% assign has_different_prices = false %}
+                          {% if min_price != max_price %}
+                            {% assign has_different_prices = true %}
+                          {% endif %}
+
+                          <span>
+                            {% if has_different_prices %}
+                              <i>from</i>
+                              {{ min_price | money }}
+                            {% else %}
+                              {{ upsell_variant.price | default: '1999' | money }}
+                            {% endif %}
+                          </span>
+
+                          {% if upsell.compare_at_price_max > upsell.price %}
+                            <span class="visually-hidden" data-compare-text>{{ 'products.product.regular_price' | t }}</span>
+                            <s>
+                              {% if upsell_variant.compare_at_price > upsell_variant.price %}
+                                {{ upsell_variant.compare_at_price | money }}
+                              {% endif %}
+                            </s>
+                          {% endif %}
+                        </div>
+
+                        {%- if upsell.variants.size > 1 -%}
+                          <button
+                            class="button cart-drawer__upsell-choose-option"
+                            data-upsell-choose-option
+                            data-product-handle="{{ upsell.handle }}"
+                            aria-label="Choose option for {{ upsell.title }}"
+                          >
+                            Choose Option
+                          </button>
+                        {%- else -%}
+                          <button
+                            class="button"
+                            data-upsell-add-to-cart
+                            data-product-id="{{ upsell_variant.id }}"
+                            aria-label="Add {{ upsell.title }} to cart"
+                          >
+                            Add to cart
+                          </button>
+                        {%- endif -%}
+                      </div>
+                    </cart-drawer-upsell-item>
+                  {% endunless %}
+                {% endfor %}
+              </div>
+            </div>
+          </div>
+        </up-sell-cart-products>
+
+      {% endif %}
       <cross-sell-cart-products{% if show_cart_upsells %} style="display: none;"{% endif %}>
         {% render 'cart-drawer-recommend', cart: cart %}
       </cross-sell-cart-products>

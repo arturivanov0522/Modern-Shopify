@@ -220,6 +220,30 @@ register('product', {
         }
       })
     })
+
+    // Listen for upsell select/deselect events to update shipping info
+    const self = this;
+    const getSelectedVariant = () => {
+      // Select from main product form specifically, not from upsell forms
+      
+      const variantId = document.querySelector('.pdp-addtocart-container').dataset.variantId; 
+      if (variantId && self.product && self.product.variants) {        
+        return self.product.variants.find(v => v.id == variantId) || false;
+      }
+      return false;
+    };
+
+    document.addEventListener('upsell:formdata', (e) => {
+      const variant = getSelectedVariant();
+      self.disableAddToCartButton();
+      self.updateShippingInfo(variant);
+    });
+
+    document.addEventListener('upsell:deselect', (e) => {
+      const variant = getSelectedVariant();
+      self.disableAddToCartButton();
+      self.updateShippingInfo(variant);
+    });
   },
   
   onUnload() {
@@ -530,44 +554,119 @@ register('product', {
   },
   
   async updateShippingInfo(variant) {
-    const productFormElement = document.querySelector(selectorsProduct.productForm);
-    const shipping_info = await this.getProductShippingInfo(
-      productFormElement.dataset.productHandle,
-    );
-    let variant_shipping = null;
-    this.container.querySelector('.pdp-shipping-info').innerHTML = shipping_info;
-    let promise_date_input = this.container.querySelector('#line-item_promise-date');
-    if(variant) {
-      variant_shipping = this.container.querySelector('.pdp-shipping-info #variant-shipping-'+variant.id);
-    } else {
-      variant_shipping = this.container.querySelector('.pdp-shipping-info .shipping-must-select');
-    }
-    if(variant_shipping) {
-      const getSiblings = function(elem) {
-        return [...elem.parentNode.children].filter(item => item!==elem);
+    document.querySelector('.pdp-addtocart-container').setAttribute('data-variant-id', variant.id);
+        
+    setTimeout(async () => {
+      // Get variants data JSON for base product shipping info
+      let variantsData = {};
+      if (this.container.querySelector('[data-variants-data-json]')) {
+        variantsData = JSON.parse(
+          this.container.querySelector('[data-variants-data-json]').innerHTML
+        );
       }
-      variant_shipping.style.display='block';
-      let siblings = getSiblings(variant_shipping);
-      siblings.forEach(sidbling => {
-        variant_shipping.parentNode.removeChild(sidbling);
-      })
-      if(variant_shipping.getAttribute('data-promise-date')!='' && variant_shipping.getAttribute('data-promise-date')!=null) {
+
+      let baseShipDateBegin = 0;
+      let baseShipDateEnd = 0;
+      let baseBackorderDate = '';
+      if (variant && variantsData[variant.id]) {
+        baseShipDateBegin = parseInt(variantsData[variant.id].ship_date_begin, 10) || 0;
+        baseShipDateEnd = parseInt(variantsData[variant.id].ship_date_end, 10) || 0;
+        baseBackorderDate = variantsData[variant.id].backorder_date || '01/01/1970';
+      }
+
+      console.log("variants data", variantsData);
+
+      console.log("baseBackorderDate", baseBackorderDate);
+      
+      // Collect selected upsell products' shipping data
+      const selectedUpsells = document.querySelectorAll('.pdp-upsell__actions.selected');
+      const upsellShipDates = [];
+      const upsellDetails = [];
+      
+      if (selectedUpsells.length > 0) {
+        selectedUpsells.forEach((upsell) => {
+          const shipDateBegin = parseInt(upsell.dataset.selectedShipDateBegin, 10) || parseInt(upsell.dataset.shipDateBegin, 10) || 0;
+          const shipDateEnd = parseInt(upsell.dataset.selectedShipDateEnd, 10) || parseInt(upsell.dataset.shipDateEnd, 10) || 0;
+          let backorderDate = upsell.dataset.selectedBackorderDate || upsell.dataset.backorderDate || '01/01/1970';
+          
+          console.log('upsell backorderDate', backorderDate);
+          console.log('upsell baseBackorderDate', new Date(backorderDate));
+          console.log('base baseBackorderDate', new Date(baseBackorderDate));
+          upsellShipDates.push(shipDateEnd);
+          if(shipDateEnd > baseShipDateEnd) {
+            baseShipDateEnd = shipDateEnd;
+          }
+          if(shipDateBegin > baseShipDateBegin) {
+            baseShipDateBegin = shipDateBegin;
+          }
+          if(baseBackorderDate && baseBackorderDate != '') {
+            if(backorderDate && new Date(backorderDate) > new Date(baseBackorderDate)) {
+              baseBackorderDate = backorderDate;
+            }            
+          } else if(backorderDate && backorderDate != '') {
+            baseBackorderDate = backorderDate;
+          }
+          
+          upsellDetails.push({
+            variantId: upsell.dataset.selectedVariantId,
+            price: upsell.dataset.selectedPrice,
+            shipDateBegin: shipDateBegin,
+            shipDateEnd: shipDateEnd,
+            backorderDate: backorderDate
+          });
+        });
+        
+      } else {
+        
+      }
+      
+      const productFormElement = document.querySelector(selectorsProduct.productForm);
+
+      const shipping_info = await this.getProductShippingInfo(
+        productFormElement.dataset.productHandle,
+      );
+      let variant_shipping = null;
+      this.container.querySelector('.pdp-shipping-info').innerHTML = shipping_info;
+      const promiseDate = formatShippingTime(baseShipDateBegin, baseShipDateEnd, baseBackorderDate);
+      console.log("baseBackorderDate 2", baseBackorderDate);
+
+      console.log("promiseDate >>> ", promiseDate);
+      
+      let promise_date_input = this.container.querySelector('#line-item_promise-date');
+      if(variant) {
+        variant_shipping = this.container.querySelector('.pdp-shipping-info #variant-shipping-'+variant.id);
+      } else {
+        variant_shipping = this.container.querySelector('.pdp-shipping-info .shipping-must-select');
+      }
+
+      if(variant_shipping) {
+        const getSiblings = function(elem) {
+          return [...elem.parentNode.children].filter(item => item!==elem);
+        }
+        variant_shipping.style.display='block';
+        let siblings = getSiblings(variant_shipping);
+        siblings.forEach(sidbling => {
+          variant_shipping.parentNode.removeChild(sidbling);
+        })
         if(!promise_date_input) {
           let parent_line_properties = this.container.querySelector('#atc-line-item-props');
           promise_date_input = document.createElement('input');
           promise_date_input.id='line-item_promise-date';
-          promise_date_input.value = variant_shipping.getAttribute('data-promise-date');
+          promise_date_input.value = promiseDate;
           promise_date_input.name='properties[Shipping Time]';
           parent_line_properties.appendChild(promise_date_input)
         }
-        promise_date_input.value = variant_shipping.getAttribute('data-promise-date');
-        promise_date_input.setAttribute('value', variant_shipping.getAttribute('data-promise-date'));
 
-      } else {
-        promise_date_input? promise_date_input.parentNode.removeChild(promise_date_input):!1;
+        promise_date_input.value = promiseDate;
+        promise_date_input.setAttribute('value', promiseDate);
       }
-    }
+      document.querySelector('.variant-shipping-lead-time').innerHTML = promiseDate;
+      // Re-enable add to cart button after shipping info is updated
+      this.enableAddToCartButton(variant);
+    }, 100);
   },
+  
+  
   
   updateSoldoutOptions(element) {
     const $container = this.container;
@@ -722,6 +821,7 @@ register('product', {
     this.renderComparePrice(variant);
     this.renderSubmitButton(variant);
     this.updateMaxQty(variant);
+    this.disableAddToCartButton();
     this.updateShippingInfo(variant);
     this.updateSelectedOption(variant);
 
@@ -784,6 +884,25 @@ register('product', {
     forceFocus(visibleFeaturedImageWrapper);
   },
 
+  disableAddToCartButton() {
+    const submitButton = this.container.querySelector(selectorsProduct.submitButton);
+    if (submitButton) {
+      submitButton.disabled = true;
+      submitButton.setAttribute('aria-disabled', 'true');
+    }
+  },
+
+  enableAddToCartButton(variant) {
+    const submitButton = this.container.querySelector(selectorsProduct.submitButton);
+    if (!submitButton) return;
+    
+    // Only enable if variant is available
+    if (variant && variant.available) {
+      submitButton.disabled = false;
+      submitButton.setAttribute('aria-disabled', 'false');
+    }
+  },
+
   renderSubmitButton(variant) {
     let selected_all = true;
     const options_container = this.container.querySelectorAll('.pdp-option-wrapper');
@@ -792,8 +911,6 @@ register('product', {
         selected_all = false;
       }
     });
-    
-    if(!selected_all) { return; }
 
     const submitButton = this.container.querySelector(selectorsProduct.submitButton);
     const submitButtonText = this.container.querySelector(
@@ -801,6 +918,14 @@ register('product', {
     );
   
     if(!submitButton) { return; }
+    
+    // Disable button if not all options are selected
+    if(!selected_all) {
+      submitButton.disabled = true;
+      submitButton.setAttribute('aria-disabled', 'true');
+      submitButtonText.innerText = theme.strings.selection || 'Make a Selection';
+      return;
+    }
 
     const klaviyo_bis_trigger = this.container.querySelector(selectorsProduct.klaviyo_bis_trigger);
     const unavailableText = this.container.querySelector(selectorsProduct.productUnavailableText);
@@ -1114,12 +1239,23 @@ register('product', {
         affirmElement.setAttribute('data-amount', variant.price);
         affirm.ui.ready(function() {
           affirm.ui.refresh();
-        });
+      });
       }
       const priceElement1 = this.container.querySelector('.pdp-addtocart-container '+selectorsProduct.productPrice);
       if(priceElement1) {
         priceElement1.innerText = formatMoney(variant.price, theme.moneyFormat);
       }
+      
+      // Update the product-form base price for upsell total calculation
+      const productForm = this.container.querySelector('product-form[data-accept-upsell="true"]');
+      if (productForm && typeof productForm.updateBasePrice === 'function') {
+        productForm.updateBasePrice(variant.price);
+      }
+      
+      // Dispatch variant changed event for price tracking
+      document.dispatchEvent(new CustomEvent('variant:changed', {
+        detail: { price: variant.price, variantId: variant.id }
+      }));
     }
   },
 

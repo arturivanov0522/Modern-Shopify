@@ -97,8 +97,7 @@
 
 .pdp-option-with-image label {
   min-width: 40px;
-  min-height: 40px;
-  background-color: gray;
+  min-height: 40px;  
 }
 
 #quick-view-form .option-group .pdp-option-no-image {
