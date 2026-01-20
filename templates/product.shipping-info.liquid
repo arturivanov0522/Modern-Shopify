@@ -147,7 +147,7 @@
         style="display: none;"
         data-promise-date="{{ promise_date }}"
       >
-              {% render 'icon-clock' %} <strong>Shipping Time:</strong> <span>{% unless warehouse_stock %}{% if backorder_date %}<span class="backorder-date">{% if pre_order %}Available for pre-order{% else %}Backordered{% endif %}. Scheduled to ship {{ backorder_date }}.</span>{% elsif stock_notes %}<span class="stock-note">{{ stock_notes }}</span>{% endif %}{% endunless %} {% if warehouse_stock %}<span class="pdp-in-stock">In Stock.</span> {% endif %}{% unless ship_date_text contains 'Usually' %}{{ ship_date_text }} {% unless single_ship_value %}{{ date_beginning }}-{% endunless %}{{ date_ending }} {{ range_type }}.{% endunless %}</span>
+              {% render 'icon-clock' %} <strong>Shipping Time:</strong> <span class="variant-shipping-lead-time">{% unless warehouse_stock %}{% if backorder_date %}<span class="backorder-date">{% if pre_order %}Available for pre-order{% else %}Backordered{% endif %}. Scheduled to ship {{ backorder_date }}.</span>{% elsif stock_notes %}<span class="stock-note">{{ stock_notes }}</span>{% endif %}{% endunless %} {% if warehouse_stock %}<span class="pdp-in-stock">In Stock.</span> {% endif %}{% unless ship_date_text contains 'Usually' %}{{ ship_date_text }} {% unless single_ship_value %}{{ date_beginning }}-{% endunless %}{{ date_ending }} {{ range_type }}.{% endunless %}</span>
       </div>
     {% endfor %}
 
