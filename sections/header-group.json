@@ -72,8 +72,8 @@
           "type": "promotion",
           "settings": {
             "enable": true,
-            "text": "<p>Last Call: Winter Sale Ends Tomorrow</p>",
-            "link": "shopify://collections/on-sale"
+            "text": "<p>Media Darlings: As Seen In </p>",
+            "link": "shopify://collections/media-room-furniture"
           }
         }
       },
