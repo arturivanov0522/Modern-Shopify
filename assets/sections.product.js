@@ -38,6 +38,44 @@ const selectorsProduct = {
   productStockText: '.pdp-stock-message',
   metaCompare: '.b2b_sale-price'
 };
+
+/**
+ * Process backorder date from raw format to MM/DD/YYYY
+ * Handles formats like "2026-01-31 00:00:00 -0800" or "2026-01-31"
+ */
+function processBackorderDate(backorderDate) {
+  if (!backorderDate || backorderDate === '' || backorderDate === '-') {
+    return '';
+  }
+
+  if (backorderDate.length <= 6) {
+    return '';
+  }
+
+  // Extract just the date part if it's a full timestamp (e.g., "2026-01-31 00:00:00 -0800")
+  let dateOnly = backorderDate.split(' ')[0];
+
+  if (dateOnly.includes('-')) {
+    dateOnly = dateOnly.replace(/-/g, '/');
+  }
+
+  const checkDates = dateOnly.split('/');
+  // Check if year is first (YYYY/MM/DD format) and convert to MM/DD/YYYY
+  if (checkDates[0] && checkDates[0].length > 2) {
+    const date = new Date(dateOnly);
+    if (!isNaN(date.getTime())) {
+      return (
+        (date.getMonth() + 1).toString().padStart(2, '0') +
+        '/' +
+        date.getDate().toString().padStart(2, '0') +
+        '/' +
+        date.getFullYear()
+      );
+    }
+  }
+
+  return dateOnly;
+}
 // Production steps of ECMA-262, Edition 6, 22.1.2.1
 if(!Array.from) {
   Array.from=(function() {
@@ -571,7 +609,7 @@ register('product', {
       if (variant && variantsData[variant.id]) {
         baseShipDateBegin = parseInt(variantsData[variant.id].ship_date_begin, 10) || 0;
         baseShipDateEnd = parseInt(variantsData[variant.id].ship_date_end, 10) || 0;
-        baseBackorderDate = variantsData[variant.id].backorder_date || '01/01/1970';
+        baseBackorderDate = processBackorderDate(variantsData[variant.id].backorder_date) || '';
       }
 
       console.log("variants data", variantsData);
@@ -587,7 +625,7 @@ register('product', {
         selectedUpsells.forEach((upsell) => {
           const shipDateBegin = parseInt(upsell.dataset.selectedShipDateBegin, 10) || parseInt(upsell.dataset.shipDateBegin, 10) || 0;
           const shipDateEnd = parseInt(upsell.dataset.selectedShipDateEnd, 10) || parseInt(upsell.dataset.shipDateEnd, 10) || 0;
-          let backorderDate = upsell.dataset.selectedBackorderDate || upsell.dataset.backorderDate || '01/01/1970';
+          let backorderDate = processBackorderDate(upsell.dataset.selectedBackorderDate || upsell.dataset.backorderDate) || '';
           
           console.log('upsell backorderDate', backorderDate);
           console.log('upsell baseBackorderDate', new Date(backorderDate));
