@@ -166,7 +166,7 @@ if (!customElements.get('product-form')) {
       
       _formatMoney(cents) {
         const moneyFormat = window.theme?.moneyFormat || '${{amount}}';
-        const amount = (cents / 100).toFixed(2);
+        const amount = (cents / 100).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
         return moneyFormat.replace('{{amount}}', amount).replace('{{amount_no_decimals}}', Math.round(cents / 100));
       }
       
