@@ -452,12 +452,12 @@
             "url": "shopify://collections/modern-lighting-on-sale"
           }
         },
-        "54b76b48-2458-42cb-add3-95d15c4c4b16": {
+        "item_Rd4KNz": {
           "type": "item",
           "settings": {
-            "image": "shopify://shop_images/02-06_B2C_Category_Kids_Baby_Furniture.jpg",
-            "text": "Kids & Baby",
-            "url": "shopify://collections/kids-baby-sale"
+            "image": "shopify://shop_images/11-14_Category_Rugs.jpg",
+            "text": "Rugs",
+            "url": "shopify://collections/modern-rugs-on-sale"
           }
         },
         "38f0083c-eb30-4330-8e3c-64632d521dbc": {
@@ -497,7 +497,7 @@
         "a3a6909e-f8a6-4a62-9f44-4e200557357b",
         "fbdde56a-691e-4ab6-bfb5-535d2a568986",
         "663e47ef-9682-4ef5-86f6-dcb4d20e1d1d",
-        "54b76b48-2458-42cb-add3-95d15c4c4b16",
+        "item_Rd4KNz",
         "38f0083c-eb30-4330-8e3c-64632d521dbc",
         "992663f5-61a5-4b3a-901a-6ba638da7274",
         "d36ac1da-902a-4384-9dfa-def928766b0f",
