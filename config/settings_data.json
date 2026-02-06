@@ -2411,6 +2411,17 @@
           "secondary_button_label": "#121212",
           "shadow": "#121212"
         }
+      },
+      "scheme-38ff33d4-b9cc-4fe2-95b4-5f6208ee9727": {
+        "settings": {
+          "background": "#022e4c",
+          "background_gradient": "",
+          "text": "#fff",
+          "button": "#ffffff",
+          "button_label": "#121212",
+          "secondary_button_label": "#121212",
+          "shadow": "#121212"
+        }
       }
     }
   },
