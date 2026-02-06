@@ -334,9 +334,9 @@
         "text_with_image_dienRd": {
           "type": "text-with-image",
           "settings": {
-            "bg_color": "accent-1",
-            "image": "shopify://shop_images/Hero_b06b611e-6cf0-48ca-892b-21c3566538bb.jpg",
-            "image_mobile": "shopify://shop_images/Mobile_11_25_Update.jpg",
+            "bg_color": "scheme-38ff33d4-b9cc-4fe2-95b4-5f6208ee9727",
+            "image": "shopify://shop_images/02-06_B2C_Hero_Desktop.jpg",
+            "image_mobile": "shopify://shop_images/02-06_B2C_Hero_Mobile.jpg",
             "align_layout_text": "center",
             "align_text": "center",
             "max_width": "850px",
@@ -345,10 +345,10 @@
             "max_width_mobile": "500px",
             "margins_box_mobile": "10px 2px 10px 2px",
             "paddings_box_mobile": "21px 10px 0px 10px",
-            "opacity": 0,
-            "title": "Final Hours",
-            "subtitle": "Up to 30% Off",
-            "text": "<p>The clock is ticking on our Black Friday event—time to score your most coveted pieces, all on sale.</p>",
+            "opacity": 96,
+            "title": "Presidents’ Day Sale",
+            "subtitle": "Up to 20% Off",
+            "text": "<p>Be the first to shop our most sought-after styles, all on sale.<br/><br/></p>",
             "margins_header_desktop": "10px 20px 2px",
             "heading_font_size": "70",
             "margins_sub_header_desktop": "10px 30px 10px 30px",
@@ -361,11 +361,11 @@
             "sub_heading_font_size_mobile": "12",
             "margins_content_mobile": "8px 6px 10px",
             "content_font_size_mobile": "",
-            "button_label": "Shop all sale",
+            "button_label": "Shop early access",
             "button_link": "shopify://collections/on-sale",
             "button_style": "solid",
             "button_paddings": "11px 20px 11px 20px",
-            "button_margins": "8px 10px 8px 10px",
+            "button_margins": "0px 0px 0px 0px",
             "button_font_size": "12",
             "button_paddings_mobile": "10px 20px 10px 20px",
             "button_margins_mobile": "11px 10px 30px 10px",
@@ -395,6 +395,7 @@
     },
     "1637795202713469c3": {
       "type": "image-with-text",
+      "disabled": true,
       "custom_css": [
         "{margin-bottom: 30px;}"
       ],
@@ -420,9 +421,9 @@
       "type": "ss-recommendations",
       "custom_css": [],
       "settings": {
-        "ss_profile_id": "black-friday-editor-s-picks",
+        "ss_profile_id": "24-home-custom-1",
         "ss_collection_id": "",
-        "ss_alternate_title": "Black Friday Editor’s Picks"
+        "ss_alternate_title": "Designs On Sale Now"
       }
     },
     "c9726c6f-f795-4ca7-a12f-64c01460db3f": {
@@ -431,31 +432,23 @@
         "a3a6909e-f8a6-4a62-9f44-4e200557357b": {
           "type": "item",
           "settings": {
-            "image": "shopify://shop_images/11-14_Category_Living-Room.jpg",
-            "text": "Living Room Furniture",
-            "url": "shopify://collections/modern-living-room-furniture-on-sale"
+            "image": "shopify://shop_images/02-06_B2C_Category_Outdoor_Furniture.jpg",
+            "text": "Outdoor",
+            "url": "shopify://collections/outdoor-on-sale"
           }
         },
         "fbdde56a-691e-4ab6-bfb5-535d2a568986": {
           "type": "item",
           "settings": {
-            "image": "shopify://shop_images/11-14_Category_Dining-Room.jpg",
-            "text": "Dining Room Furniture",
-            "url": "shopify://collections/modern-dining-room-furniture-on-sale"
-          }
-        },
-        "e48ac208-d501-452a-9b4a-b5da60bdbf78": {
-          "type": "item",
-          "settings": {
-            "image": "shopify://shop_images/11-14_Category_Bedroom.jpg",
-            "text": "Bedroom Furniture",
-            "url": "shopify://collections/modern-bedroom-furniture-on-sale"
+            "image": "shopify://shop_images/02-06_B2C_Category_Living_Room_Furniture.jpg",
+            "text": "Living Room",
+            "url": "shopify://collections/modern-living-room-furniture-on-sale"
           }
         },
         "663e47ef-9682-4ef5-86f6-dcb4d20e1d1d": {
           "type": "item",
           "settings": {
-            "image": "shopify://shop_images/11-14_Category_Lighting.jpg",
+            "image": "shopify://shop_images/02-06_B2C_Category_Lighting.jpg",
             "text": "Lighting",
             "url": "shopify://collections/modern-lighting-on-sale"
           }
@@ -463,45 +456,53 @@
         "54b76b48-2458-42cb-add3-95d15c4c4b16": {
           "type": "item",
           "settings": {
-            "image": "shopify://shop_images/11-14_Category_Kitchen-Table.jpg",
-            "text": "Kitchen & Table",
-            "url": "shopify://collections/modern-tabletop-on-sale"
-          }
-        },
-        "d36ac1da-902a-4384-9dfa-def928766b0f": {
-          "type": "item",
-          "settings": {
-            "image": "shopify://shop_images/11-14_Category_Rugs.jpg",
-            "text": "Rugs",
-            "url": "shopify://collections/modern-rugs-on-sale"
-          }
-        },
-        "992663f5-61a5-4b3a-901a-6ba638da7274": {
-          "type": "item",
-          "settings": {
-            "image": "shopify://shop_images/11-14_Category_Decor.jpg",
-            "text": "Decor",
-            "url": "shopify://collections/modern-decor-on-sale"
+            "image": "shopify://shop_images/02-06_B2C_Category_Kids_Baby_Furniture.jpg",
+            "text": "Kids & Baby",
+            "url": "shopify://collections/kids-baby-sale"
           }
         },
         "38f0083c-eb30-4330-8e3c-64632d521dbc": {
           "type": "item",
           "settings": {
-            "image": "shopify://shop_images/11-14_Category_Outdoor.jpg",
-            "text": "Outdoor",
-            "url": "shopify://collections/outdoor-on-sale"
+            "image": "shopify://shop_images/02-06_B2C_Category_Dining_Room_Furniture.jpg",
+            "text": "Dining Room",
+            "url": "shopify://collections/modern-dining-room-furniture-on-sale"
+          }
+        },
+        "992663f5-61a5-4b3a-901a-6ba638da7274": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/02-06_B2C_Category_Decor.jpg",
+            "text": "Decor",
+            "url": "shopify://collections/modern-decor-on-sale"
+          }
+        },
+        "d36ac1da-902a-4384-9dfa-def928766b0f": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/02-06_B2C_Category_Office_Furniture.jpg",
+            "text": "Office",
+            "url": "shopify://collections/modern-office-on-sale"
+          }
+        },
+        "e48ac208-d501-452a-9b4a-b5da60bdbf78": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/02-06_B2C_Category_Bedroom_Furniture.jpg",
+            "text": "Bedroom Furniture",
+            "url": "shopify://collections/modern-bedroom-furniture-on-sale"
           }
         }
       },
       "block_order": [
         "a3a6909e-f8a6-4a62-9f44-4e200557357b",
         "fbdde56a-691e-4ab6-bfb5-535d2a568986",
-        "e48ac208-d501-452a-9b4a-b5da60bdbf78",
         "663e47ef-9682-4ef5-86f6-dcb4d20e1d1d",
         "54b76b48-2458-42cb-add3-95d15c4c4b16",
-        "d36ac1da-902a-4384-9dfa-def928766b0f",
+        "38f0083c-eb30-4330-8e3c-64632d521dbc",
         "992663f5-61a5-4b3a-901a-6ba638da7274",
-        "38f0083c-eb30-4330-8e3c-64632d521dbc"
+        "d36ac1da-902a-4384-9dfa-def928766b0f",
+        "e48ac208-d501-452a-9b4a-b5da60bdbf78"
       ],
       "custom_css": [
         "{text-align: center;}",
@@ -521,33 +522,33 @@
         "ca669149-be29-47a1-aca0-d995dd93b08d": {
           "type": "item",
           "settings": {
-            "image": "shopify://shop_images/11-22_Brand_Four-Hands.jpg",
-            "url": "shopify://collections/four-hands",
+            "image": "shopify://shop_images/02-06_B2C_Brand_1_Vondom.jpg",
+            "url": "shopify://collections/vondom",
             "color": "dark",
-            "title": "Four Hands",
-            "text": "Trend-forward pieces that span diverse design eras through luxury, livability, and unexpected materials.",
+            "title": "Vondom",
+            "text": "High-performance outdoor furniture featuring sculptural silhouettes and a vanguard spirit.",
             "link_text": "SHOP NOW"
           }
         },
         "a81926e3-4008-451a-9a7f-330c06946e54": {
           "type": "item",
           "settings": {
-            "image": "shopify://shop_images/11-22_Brand_Ethnicraft.jpg",
-            "url": "shopify://collections/ethnicraft",
+            "image": "shopify://shop_images/02-06_B2C_Brand_2_BDI.jpg",
+            "url": "shopify://collections/bdi",
             "color": "dark",
-            "title": "Ethnicraft",
-            "text": "Heirloom-quality furniture rooted in sustainability, natural materials, and minimalist Nordic character.",
+            "title": "BDI",
+            "text": "Refined pieces meet discreet innovations for smart styles that work, from form to function.",
             "link_text": "SHOP NOW"
           }
         },
         "dc7270d6-6e9f-49b0-8e4c-2ecfd803148e": {
           "type": "item",
           "settings": {
-            "image": "shopify://shop_images/11-22_Brand_Louis-Poulsen.jpg",
-            "url": "shopify://collections/louis-poulsen",
+            "image": "shopify://shop_images/02-06_B2C_Brand_3_Sunpan.jpg",
+            "url": "shopify://collections/sunpan",
             "color": "dark",
-            "title": "Louis Poulsen",
-            "text": "Danish heritage meets iconic mid-century designs to define over a century of lighting excellence.",
+            "title": "Sunpan",
+            "text": "Classic furnishings designed with beauty, comfort, and a modern sensibility for the whole home.",
             "link_text": "SHOP NOW"
           }
         }
@@ -608,6 +609,7 @@
         "item_iHRynm",
         "item_taTWiL"
       ],
+      "disabled": true,
       "custom_css": [
         "{margin-top: 0px; margin-bottom: 15px; padding: 0px;}",
         "section {padding-top: 0px !important;}"
