@@ -64,8 +64,8 @@
           "disabled": true,
           "settings": {
             "enable": true,
-            "text": "<p>Discover Our New Arrivals</p>",
-            "link": "shopify://collections/new"
+            "text": "<p>Early Access: Shop Presidents’ Day Sale</p>",
+            "link": "shopify://pages/presidents-day-sale"
           }
         },
         "2255a452-b3c7-4c11-a560-53f37453dea5": {
