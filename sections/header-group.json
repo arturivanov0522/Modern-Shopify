@@ -72,8 +72,8 @@
           "type": "promotion",
           "settings": {
             "enable": true,
-            "text": "<p>Just Launched: Shop Our Outdoor Preview</p>",
-            "link": "shopify://pages/outdoor"
+            "text": "<p>Early Access: Shop Presidents’ Day Sale</p>",
+            "link": "shopify://pages/presidents-day-sale"
           }
         }
       },
