@@ -72,7 +72,7 @@
           "type": "promotion",
           "settings": {
             "enable": true,
-            "text": "<p>It’s On: Shop Presidents’ Day Sale</p>",
+            "text": "<p>Last Chance: Shop Presidents’ Day Sale</p>",
             "link": "shopify://pages/presidents-day-sale"
           }
         }
