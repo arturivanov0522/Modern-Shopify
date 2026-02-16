@@ -59,27 +59,26 @@
     "promotions": {
       "type": "promotions",
       "blocks": {
-        "promotion_HJABTh": {
-          "type": "promotion",
-          "disabled": true,
-          "settings": {
-            "enable": true,
-            "text": "<p>Early Access: Shop Presidents’ Day Sale</p>",
-            "link": "shopify://pages/presidents-day-sale"
-          }
-        },
         "2255a452-b3c7-4c11-a560-53f37453dea5": {
           "type": "promotion",
           "settings": {
             "enable": true,
-            "text": "<p>Last Chance: Shop Presidents’ Day Sale</p>",
+            "text": "<p>Last Call: Presidents' Day</p>",
             "link": "shopify://pages/presidents-day-sale"
+          }
+        },
+        "promotion_HJABTh": {
+          "type": "promotion",
+          "settings": {
+            "enable": true,
+            "text": "<p>Four Hands Sale</p>",
+            "link": "shopify://collections/four-hands"
           }
         }
       },
       "block_order": [
-        "promotion_HJABTh",
-        "2255a452-b3c7-4c11-a560-53f37453dea5"
+        "2255a452-b3c7-4c11-a560-53f37453dea5",
+        "promotion_HJABTh"
       ],
       "settings": {
         "home_page_only": false,
