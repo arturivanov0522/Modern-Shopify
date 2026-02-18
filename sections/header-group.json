@@ -63,8 +63,8 @@
           "type": "promotion",
           "settings": {
             "enable": true,
-            "text": "<p>Last Call: Presidents' Day</p>",
-            "link": "shopify://pages/presidents-day-sale"
+            "text": "<p>Shop Our Outdoor Preview</p>",
+            "link": "shopify://pages/outdoor"
           }
         },
         "promotion_HJABTh": {
