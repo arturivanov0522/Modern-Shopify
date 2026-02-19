@@ -69,6 +69,7 @@
         },
         "promotion_HJABTh": {
           "type": "promotion",
+          "disabled": true,
           "settings": {
             "enable": false,
             "text": "<p>Four Hands Sale</p>",
