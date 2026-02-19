@@ -301,8 +301,8 @@
           "type": "text-with-image",
           "settings": {
             "bg_color": "background-2",
-            "image": "shopify://shop_images/2-02-26_B2C-Hero_Desktop.jpg",
-            "image_mobile": "shopify://shop_images/2-02-26_B2C-Hero_Mobile.jpg",
+            "image": "shopify://shop_images/2-02-26_B2B-Hero_Desktop.jpg",
+            "image_mobile": "shopify://shop_images/2-02-26_B2B-Hero_Mobile.jpg",
             "align_layout_text": "center",
             "align_text": "center",
             "max_width": "50%",
