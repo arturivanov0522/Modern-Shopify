@@ -70,7 +70,7 @@
         "promotion_HJABTh": {
           "type": "promotion",
           "settings": {
-            "enable": true,
+            "enable": false,
             "text": "<p>Four Hands Sale</p>",
             "link": "shopify://collections/four-hands"
           }
