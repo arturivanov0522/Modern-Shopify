@@ -1,0 +1,135 @@
+<style>
+  .main-navbar .mega-menu__item-text {
+    color: #545454;
+    display: block;
+    font-size: 14px;
+    text-decoration: none;
+  }
+</style>
+
+<nav id="main-navbar" class="main-navbar">
+  <ul class="main-navbar__list">
+
+    {% for link in linklists['testing-menu'].links %}
+
+      {% comment %} Check if this Tier 1 item has children (mega menu) {% endcomment %}
+      {% assign has_children = false %}
+      {% if link.links.size > 0 %}
+        {% assign has_children = true %}
+      {% endif %}
+
+      <li
+        class="main-navbar__item mega-menu {% if has_children %}has-child level-1{% endif %}"
+        data-handle="{{ link.title | handleize }}"
+      >
+        <a class="main-navbar__link" href="{{ link.url }}">
+          {{ link.title }}
+        </a>
+
+        {% comment %} Render flyout container if item has children {% endcomment %}
+        {% if has_children %}
+          <div class="mega-menu-block">
+            <div class="mega-menu-block__inner">
+              <ul class="mega-menu-inner level-2">
+
+                {% comment %} Loop through columns 1-6 {% endcomment %}
+                {% for col_num in (1..6) %}
+                  {% assign col_str = ':: ' | append: col_num %}
+                  {% assign column_has_items = false %}
+
+                  {% comment %} Check if any child belongs to this column {% endcomment %}
+                  {% for child in link.links %}
+                    {% if child.title contains col_str %}
+                      {% assign column_has_items = true %}
+                      {% break %}
+                    {% endif %}
+                  {% endfor %}
+
+                  {% if column_has_items %}
+
+                    {% comment %} Detect if this column is an image {% endcomment %}
+                    {% assign is_image_column = false %}
+                    {% assign meta_handle = '' %}
+                    {% for child in link.links %}
+                      {% if child.title contains col_str %}
+                        {% assign first_part = child.title | split: '::' | first | strip | downcase %}
+                        {% if first_part == '[image]' %}
+                          {% assign is_image_column = true %}
+                          {% assign meta_handle = child.title | split: '::' | last | strip %}
+                          {% break %}
+                        {% endif %}
+                      {% endif %}
+                    {% endfor %}
+
+                    {% if is_image_column %}
+                      {% comment %} Render image column from metaobject {% endcomment %}
+                      {% assign nav_image = shop.metaobjects.header_navigation_images[meta_handle] %}
+                      {% if nav_image %}
+                        {% assign image_url = nav_image.link.value.url | default: '#' %}
+                        <li class="mega-menu__column mega-menu__column--image mega-nav-parent">
+                          <div class="grand-child mega-menu-image">
+                            <a href="{{ image_url }}">
+                              <picture>
+                                <source srcset="{{ nav_image.image_file.value | image_url: width: 280, format: 'webp' }}" type="image/webp">
+                                <img class="mega-menu__image lazyload" src="{{ nav_image.image_file.value | img_url: '280x', format: 'pjpg' }}" alt="{{ nav_image.display_text.value }}"/>
+                              </picture>
+                            </a>
+                            <a class="mega-menu-image__title" href="{{ image_url }}">{{ nav_image.display_text.value }}</a>
+                          </div>
+                        </li>
+                      {% endif %}
+
+                    {% else %}
+                      {% comment %} Render text column {% endcomment %}
+                      <li class="mega-menu__column mega-nav-parent">
+                        <ul class="mega-menu__list">
+
+                          {% for child in link.links %}
+                            {% if child.title contains col_str %}
+
+                              {% comment %} Clean title: remove ":: #" {% endcomment %}
+                              {% assign clean_title = child.title | split: '::' | first | strip %}
+
+                              {% comment %} Render heading: text-only if url is "#", link otherwise {% endcomment %}
+                              <li class="mega-menu__item">
+                                {% if child.url == '#' %}
+                                  <span class="mega-menu__title">{{ clean_title }}</span>
+                                {% else %}
+                                  <span class="mega-menu__title"><a href="{{ child.url }}">{{ clean_title }}</a></span>
+                                {% endif %}
+                              </li>
+
+                              {% comment %} Render child links under this heading {% endcomment %}
+                              {% for grandchild in child.links %}
+                                <li class="mega-menu__item">
+                                  {% if grandchild.url == '#' %}
+                                    <span class="mega-menu__item-text">{{ grandchild.title }}</span>
+                                  {% else %}
+                                    <a class="mega-menu__item-link" href="{{ grandchild.url }}">
+                                      {{ grandchild.title }}
+                                    </a>
+                                  {% endif %}
+                                </li>
+                              {% endfor %}
+
+                            {% endif %}
+                          {% endfor %}
+
+                        </ul>
+                      </li>
+                    {% endif %}
+
+                  {% endif %}
+
+                {% endfor %}
+
+              </ul>
+            </div>
+          </div>
+        {% endif %}
+
+      </li>
+    {% endfor %}
+
+  </ul>
+</nav>
