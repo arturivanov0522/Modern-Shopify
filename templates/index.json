@@ -222,7 +222,9 @@
       "custom_css": [
         ".section__title--small {color: #b17651;}",
         "@media only screen and (max-width: 767px) {.hp-hero__text-title {font-size: 32px !important; }}",
-        "@media only screen and (max-width: 767px) {.hp-hero__text-text p {font-size: 14px !important; max-width: 90%; margin: 0 auto; }}"
+        "@media only screen and (max-width: 767px) {.hp-hero__text-text p {font-size: 14px !important; max-width: 90%; margin: 0 auto; }}",
+        "#template--19400475803693__hc_hero_P4Vfnm .text-with-image {display: flex; align-items: center;}",
+        "#template--19400475803693__hc_hero_P4Vfnm__text_with_image_ndXm8i {display: flex; align-items: center; justify-content: center;}"
       ],
       "name": "Hero_Split_Light background",
       "settings": {
