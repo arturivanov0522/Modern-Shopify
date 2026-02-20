@@ -63,8 +63,8 @@
           "type": "promotion",
           "settings": {
             "enable": true,
-            "text": "<p>Shop Our Outdoor Preview</p>",
-            "link": "shopify://pages/outdoor"
+            "text": "<p>Shop Spring Design Sale</p>",
+            "link": "shopify://collections/on-sale"
           }
         },
         "promotion_HJABTh": {
