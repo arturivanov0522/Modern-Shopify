@@ -161,7 +161,7 @@
       {% include 'search-suggest-drawer' %}
     {% endunless %}
     <div class="site-navigation-wrapper">
-        {% render 'header-navigation-v2' %}
+        {% render 'header-navigation-v2', menu_handle: section.settings.menu %}
     </div>
     <div id="header-search" class="site-header-search">
       <div class="site-header-search__inner">
@@ -200,7 +200,7 @@
       </div>
     </div>
     <div class="mobile-navigation-wrapper">
-      {% render 'header-navigation-mobile-v2' %}
+      {% render 'header-navigation-mobile-v2', menu_handle: section.settings.menu %}
     </div>
   </header>
 </section>
