@@ -10,7 +10,7 @@
 <nav id="main-navbar" class="main-navbar">
   <ul class="main-navbar__list">
 
-    {% for link in linklists['testing-menu'].links %}
+    {% for link in linklists[menu_handle].links %}
 
       {% comment %} Check if this Tier 1 item has children (mega menu) {% endcomment %}
       {% assign has_children = false %}
