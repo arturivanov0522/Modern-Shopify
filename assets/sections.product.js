@@ -48,7 +48,7 @@ function processBackorderDate(backorderDate) {
     return '';
   }
 
-  if (backorderDate.length <= 6) {
+  if (backorderDate.length <= 5) {
     return '';
   }
 
@@ -606,10 +606,14 @@ register('product', {
       let baseShipDateBegin = 0;
       let baseShipDateEnd = 0;
       let baseBackorderDate = '';
+      let baseStockNotes = '';
+      let isPreOrder = false;
       if (variant && variantsData[variant.id]) {
         baseShipDateBegin = parseInt(variantsData[variant.id].ship_date_begin, 10) || 0;
         baseShipDateEnd = parseInt(variantsData[variant.id].ship_date_end, 10) || 0;
         baseBackorderDate = processBackorderDate(variantsData[variant.id].backorder_date) || '';
+        baseStockNotes = variantsData[variant.id].stock_notes || '';
+        isPreOrder = variantsData[variant.id].pre_order || false;
       }
 
       console.log("variants data", variantsData);
@@ -665,10 +669,32 @@ register('product', {
       );
       let variant_shipping = null;
       this.container.querySelector('.pdp-shipping-info').innerHTML = shipping_info;
-      const promiseDate = formatShippingTime(baseShipDateBegin, baseShipDateEnd, baseBackorderDate);
+
+      let promiseDateHTML = '';
+      let promiseDateText = '';
+
+      if (baseBackorderDate) {
+        let statusText = isPreOrder ? 'Available for pre-order' : 'Backordered';
+        // HTML with spans for display
+        promiseDateHTML = `<span class="backorder-date">${statusText}. Scheduled to ship ${baseBackorderDate}.</span>`;
+        // Plain text for input property
+        let statusTextPlain = isPreOrder ? 'available for pre-order' : 'currently backordered';
+        promiseDateText = `This option is ${statusTextPlain}. Scheduled to ship by ${baseBackorderDate}.`;
+      } else if (baseStockNotes) {
+        // HTML for display with span class stock-note
+        promiseDateHTML = `<span class="stock-note">${baseStockNotes}</span>`;
+        // Plain text for input
+        promiseDateText = baseStockNotes;
+      } else {
+        const formatted = formatShippingTime(baseShipDateBegin, baseShipDateEnd, baseBackorderDate);
+        promiseDateHTML = formatted;
+        promiseDateText = formatted;
+      }
+
       console.log("baseBackorderDate 2", baseBackorderDate);
 
-      console.log("promiseDate >>> ", promiseDate);
+      // Use promiseDateText for input value
+      // Use promiseDateHTML for innerHTML display
       
       let promise_date_input = this.container.querySelector('#line-item_promise-date');
       if(variant) {
@@ -690,15 +716,14 @@ register('product', {
           let parent_line_properties = this.container.querySelector('#atc-line-item-props');
           promise_date_input = document.createElement('input');
           promise_date_input.id='line-item_promise-date';
-          promise_date_input.value = promiseDate;
           promise_date_input.name='properties[Shipping Time]';
           parent_line_properties.appendChild(promise_date_input)
         }
 
-        promise_date_input.value = promiseDate;
-        promise_date_input.setAttribute('value', promiseDate);
+        promise_date_input.value = promiseDateText;
+        promise_date_input.setAttribute('value', promiseDateText);
       }
-      document.querySelector('.variant-shipping-lead-time').innerHTML = promiseDate;
+      document.querySelector('.variant-shipping-lead-time').innerHTML = promiseDateHTML;
       // Re-enable add to cart button after shipping info is updated
       this.enableAddToCartButton(variant);
     }, 100);

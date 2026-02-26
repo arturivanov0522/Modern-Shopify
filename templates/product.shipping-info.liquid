@@ -85,7 +85,7 @@
       {% endif %}
       {% comment %}end shipping day logic{% endcomment %}
       {% comment %} Check if the backorder date is a timestamp and fix it {% endcomment %}
-      {% if backorder_date.size > 6 %}
+      {% if backorder_date.size > 5 %}
 
         {% if backorder_date contains '-' %}
             {% assign backorder_date = backorder_date | replace: '-','/' %}
@@ -219,7 +219,7 @@
         {% endif %}
         {% comment %}end shipping day logic{% endcomment %}
         {% comment %} Check if the backorder date is a timestamp and fix it {% endcomment %}
-        {% if backorder_date.size > 6 %}
+        {% if backorder_date.size > 5 %}
 
           {% if backorder_date contains '-' %}
               {% assign backorder_date = backorder_date | replace: '-','/' %}
@@ -357,7 +357,7 @@
   {% endif %}
   {% comment %}end shipping day logic{% endcomment %}
   {% comment %} Check if the backorder date is a timestamp and fix it {% endcomment %}
-  {% if backorder_date.size > 6 %}
+  {% if backorder_date.size > 5 %}
 
     {% if backorder_date contains '-' %}
         {% assign backorder_date = backorder_date | replace: '-','/' %}

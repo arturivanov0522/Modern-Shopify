@@ -773,6 +773,8 @@ NOTE: See if we should 'handleize' brand_url instead of using replace
     { {%- for variant in product.variants -%}
       "{{variant.id}}": {
         "vendor_notes": {{ variant.metafields.variant_data.vendor_notes | json }},
+        "stock_notes": {{ variant.metafields.variant_shipping.stock_notes | default: '' | json }},
+        "pre_order": {{ pre_order | default: false | json }},
         "ship_date_begin": {{ variant.metafields.variant_shipping.ship_date_begin | default: 0 | json }},
         "ship_date_end": {{ variant.metafields.variant_shipping.ship_date_end | default: 0 | json }},
         "backorder_date": {{ variant.metafields.variant_shipping.backorder_date | default: '' | json }}
@@ -864,7 +866,7 @@ NOTE: See if we should 'handleize' brand_url instead of using replace
       {% endif %}
       {% comment %}end shipping day logic{% endcomment %}
       {% comment %} Check if the backorder date is a timestamp and fix it {% endcomment %}
-      {% if backorder_date.size > 6 %}
+      {% if backorder_date.size > 5 %}
 
         {% if backorder_date contains '-' %}
             {% assign backorder_date = backorder_date | replace: '-','/' %}
