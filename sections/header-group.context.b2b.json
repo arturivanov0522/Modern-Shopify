@@ -1,1 +1,64 @@
-{"parent":"header-group.json","context":{"b2b":true},"sections":{"cart-drawer":{"settings":{"show_b2b_price":true},"blocks":{}},"announcement":{"disabled":true,"settings":{},"blocks":{"7e10c67c-724e-4eb0-b739-863571f7d5fc":{"disabled":true,"settings":{}},"announcement_CpyHTb":{"disabled":false,"settings":{"text":"<p>Sign Up for 2MTrade Texts<\/p>"}}}},"promotions":{"custom_css":["#section-promotion .promotionBar .promotionBar__Wrapper :is(a, p) {text-decoration: none;}","@media (max-width: 767px) {strong {display: none; } .promotionBar {background: #eae2e0; } #section-promotion .promotionBar .promotionBar__Wrapper :is(a, p) {letter-spacing: 1px; }}"],"settings":{"background_color":"scheme-6248e4af-e66f-4a45-8291-677c7416bef2"},"blocks":{"2255a452-b3c7-4c11-a560-53f37453dea5":{"settings":{"text":"<p><strong>Welcome to<\/strong> 2Modern Trade Program<\/p>","link":""}}}},"header":{"settings":{"menu":"b2b-header","show_tradeprogram":false,"show_wishlist":false},"blocks":{"cbc3716c-6a66-456b-813a-75faf4a1aba3":{"disabled":true,"settings":{"title":"Sale"}}}}}}
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "parent": "header-group.json",
+  "context": {
+    "b2b": true
+  },
+  "sections": {
+    "cart-drawer": {
+      "settings": {
+        "show_b2b_price": true
+      },
+      "blocks": {}
+    },
+    "announcement": {
+      "disabled": true,
+      "settings": {},
+      "blocks": {
+        "7e10c67c-724e-4eb0-b739-863571f7d5fc": {
+          "disabled": true,
+          "settings": {}
+        },
+        "announcement_CpyHTb": {
+          "disabled": false,
+          "settings": {
+            "text": "<p>Sign Up for 2MTrade Texts</p>"
+          }
+        }
+      }
+    },
+    "promotions": {
+      "custom_css": [
+        "#section-promotion .promotionBar .promotionBar__Wrapper :is(a, p) {text-decoration: none;}",
+        "@media (max-width: 767px) {strong {display: none; } .promotionBar {background: #eae2e0; } #section-promotion .promotionBar .promotionBar__Wrapper :is(a, p) {letter-spacing: 1px; }}"
+      ],
+      "settings": {
+        "background_color": "scheme-6248e4af-e66f-4a45-8291-677c7416bef2"
+      },
+      "blocks": {
+        "2255a452-b3c7-4c11-a560-53f37453dea5": {
+          "settings": {
+            "text": "<p><strong>Welcome to</strong> 2Modern Trade Program</p>",
+            "link": ""
+          }
+        }
+      }
+    },
+    "header": {
+      "settings": {
+        "menu": "b2b-header",
+        "show_tradeprogram": false,
+        "show_wishlist": false
+      },
+      "blocks": {}
+    }
+  }
+}
