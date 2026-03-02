@@ -219,6 +219,7 @@
       "block_order": [
         "text_with_image_ndXm8i"
       ],
+      "disabled": true,
       "custom_css": [
         ".section__title--small {color: #b17651;}",
         "@media only screen and (max-width: 767px) {.hp-hero__text-title {font-size: 32px !important; }}",
@@ -307,8 +308,8 @@
           "type": "text-with-image",
           "settings": {
             "bg_color": "background-2",
-            "image": "shopify://shop_images/2-02-26_B2B-Hero_Desktop.jpg",
-            "image_mobile": "shopify://shop_images/2-02-26_B2B-Hero_Mobile.jpg",
+            "image": "shopify://shop_images/3-02-26_B2C-Hero_Desktop.jpg",
+            "image_mobile": "shopify://shop_images/3-02-26_B2C-Hero_Mobile.jpg",
             "align_layout_text": "center",
             "align_text": "center",
             "max_width": "50%",
@@ -320,7 +321,7 @@
             "opacity": 86,
             "title": "Take It Outside",
             "subtitle": "",
-            "text": "<p>Prep for sunny days in modern style.<br/></p>",
+            "text": "<p>Explore our outdoor inspiration for sunny days ahead.</p>",
             "margins_header_desktop": "10px 10px 2px",
             "heading_font_size": "70",
             "margins_sub_header_desktop": "10px 10px 10px 10px",
@@ -333,7 +334,7 @@
             "sub_heading_font_size_mobile": "14",
             "margins_content_mobile": "8px 6px 10px",
             "content_font_size_mobile": "",
-            "button_label": "Shop Now",
+            "button_label": "Shop Outdoor",
             "button_link": "shopify://pages/outdoor",
             "button_style": "solid",
             "button_paddings": "11px 20px 11px 20px",
@@ -348,7 +349,6 @@
       "block_order": [
         "text_with_image_Qm4j7x"
       ],
-      "disabled": true,
       "custom_css": [
         "@media only screen and (max-width: 767px) {.hp-hero__text-title {font-size: 32px !important; }}",
         "@media only screen and (max-width: 767px) {.hp-hero__text-text p {font-size: 14px !important; max-width: 90%; margin: 0 auto; }}"
@@ -443,25 +443,25 @@
         "14bf2146-b669-4865-9caf-e098e816dc46": {
           "type": "cta",
           "settings": {
-            "heading": "Statement Makers",
-            "sub_heading": "Rugs, Lighting, & Art",
-            "link": "shopify://collections/statement-making-modern-classics"
+            "heading": "Wonder Wall",
+            "sub_heading": "Mirrors, Art, & Wallpaper",
+            "link": "https://www.2modern.com/collections/modern-wallpaper-wall-decor"
           }
         },
         "cff7f64b-c574-420c-aa91-999ddc365b4a": {
           "type": "cta",
           "settings": {
             "heading": "Top 2026 Trend",
-            "sub_heading": "Scanditalia",
-            "link": "shopify://collections/scanditalia"
+            "sub_heading": "New Romantics",
+            "link": "shopify://collections/the-new-romantics-trend-toile-florals-chinoiserie"
           }
         },
         "0d76f9e8-4a21-4371-a557-b06237cea272": {
           "type": "cta",
           "settings": {
             "heading": "New Arrival",
-            "sub_heading": "Koinor",
-            "link": "shopify://collections/koinor"
+            "sub_heading": "Exquisite Rugs",
+            "link": "shopify://collections/exquisite-rugs"
           }
         }
       },
@@ -477,6 +477,14 @@
     "c9726c6f-f795-4ca7-a12f-64c01460db3f": {
       "type": "section-categories",
       "blocks": {
+        "f441b60c-4c9e-4a3d-8726-09cd971d31bb": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/11-13_SBC_Outdoor.jpg",
+            "text": "Outdoor",
+            "url": "https://www.2modern.com/pages/outdoor"
+          }
+        },
         "a3a6909e-f8a6-4a62-9f44-4e200557357b": {
           "type": "item",
           "settings": {
@@ -541,14 +549,6 @@
             "url": "https://www.2modern.com/pages/lighting"
           }
         },
-        "f441b60c-4c9e-4a3d-8726-09cd971d31bb": {
-          "type": "item",
-          "settings": {
-            "image": "shopify://shop_images/11-13_SBC_Outdoor.jpg",
-            "text": "Outdoor",
-            "url": "https://www.2modern.com/pages/outdoor"
-          }
-        },
         "6220bd40-eeee-4b2b-a4cd-d15c0931bbe2": {
           "type": "item",
           "settings": {
@@ -559,6 +559,7 @@
         }
       },
       "block_order": [
+        "f441b60c-4c9e-4a3d-8726-09cd971d31bb",
         "a3a6909e-f8a6-4a62-9f44-4e200557357b",
         "fbdde56a-691e-4ab6-bfb5-535d2a568986",
         "e48ac208-d501-452a-9b4a-b5da60bdbf78",
@@ -567,7 +568,6 @@
         "d36ac1da-902a-4384-9dfa-def928766b0f",
         "992663f5-61a5-4b3a-901a-6ba638da7274",
         "38f0083c-eb30-4330-8e3c-64632d521dbc",
-        "f441b60c-4c9e-4a3d-8726-09cd971d31bb",
         "6220bd40-eeee-4b2b-a4cd-d15c0931bbe2"
       ],
       "settings": {
@@ -613,17 +613,17 @@
         "enable_border_top": false,
         "color_scheme": "inverse",
         "paddings_box": "",
-        "image": "shopify://shop_images/2-2_B2C_Feature-Mashup.jpg",
+        "image": "shopify://shop_images/3-02_B2C_Feature-Mashup-Female-Visionaries.gif",
         "video": "",
         "image_width": "larger",
         "layout": "right",
         "text_align": "left",
-        "title": "",
+        "title": "In Celebration Of",
         "title_size": "",
-        "subtitle": "Sunshine Daydream",
-        "text": "<p>Outdoor lounging, dining, and decor for the season ahead. </p>",
-        "button_label": "Shop Now",
-        "button_link": "shopify://pages/outdoor"
+        "subtitle": "Female Visionaries",
+        "text": "<p>Meet six powerhouse women paving the way forward from design to innovation.</p>",
+        "button_label": "Shop Their Designs",
+        "button_link": "shopify://collections/women-designers"
       }
     },
     "1654546481fe6f1812": {
@@ -669,17 +669,17 @@
         "enable_border_top": false,
         "color_scheme": "inverse",
         "paddings_box": "",
-        "image": "shopify://shop_images/2-2_B2C_Feature-1_Gantri.jpg",
+        "image": "shopify://shop_images/3-02_B2C_Feature-1_Loll-Designs.jpg",
         "video": "",
         "image_width": "larger",
         "layout": "left",
         "text_align": "left",
         "title": "",
         "title_size": "",
-        "subtitle": "Gantri",
-        "text": "<p>From materials to manufacturing, Gantri’s sustainable lighting is designed with intention—not excess.</p>",
+        "subtitle": "Loll Designs",
+        "text": "<p>Perennial outdoor dining and lounging favorites repurposed from milk jugs and bottles.</p>",
         "button_label": "Shop Now",
-        "button_link": "shopify://collections/gantri"
+        "button_link": "shopify://collections/loll-designs"
       }
     },
     "381585dc-e6c2-49c3-be6c-23d2900145c2": {
@@ -764,17 +764,17 @@
         "enable_border_top": false,
         "color_scheme": "inverse",
         "paddings_box": "",
-        "image": "shopify://shop_images/12-22_B2C_Feature-2_Brokis.jpg",
+        "image": "shopify://shop_images/3-03_B2C_Feature-2_Fritz-Hansen.jpg",
         "video": "",
         "image_width": "larger",
         "layout": "right",
         "text_align": "left",
         "title": "",
         "title_size": "",
-        "subtitle": "Brokis",
-        "text": "<p>Exquisite design, superior quality, and master artisanship result in lighting designs with international acclaim.</p>",
+        "subtitle": "Fritz Hansen",
+        "text": "<p>Classic silhouettes reimagined for modern living with contemporary lines and considered details.</p>",
         "button_label": "Shop Now",
-        "button_link": "shopify://collections/brokis"
+        "button_link": "shopify://collections/fritz-hansen"
       }
     },
     "1654546405180948cc": {
