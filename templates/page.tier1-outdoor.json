@@ -43,9 +43,17 @@
         "880e272a-06a8-4db8-af53-0b8e39eda8d9": {
           "type": "sidebar-menu",
           "settings": {
-            "menu_title": "Featured Furniture & Decor Categories",
+            "menu_title": "Featured Furniture Categories",
             "menu_title_url": "",
             "menu": "tier1-outdoor-menu-2"
+          }
+        },
+        "sidebar_menu_rzrG6r": {
+          "type": "sidebar-menu",
+          "settings": {
+            "menu_title": "Featured Decor Categories",
+            "menu_title_url": "",
+            "menu": "tier-1-outdoor-sidebar-menu-4-ehouse"
           }
         },
         "dc01f2ca-87aa-4eaf-b0bf-43654fdf172d": {
@@ -60,6 +68,7 @@
       "block_order": [
         "b356664a-273a-4c0b-9f02-98fe244972a7",
         "880e272a-06a8-4db8-af53-0b8e39eda8d9",
+        "sidebar_menu_rzrG6r",
         "dc01f2ca-87aa-4eaf-b0bf-43654fdf172d"
       ],
       "settings": {}
