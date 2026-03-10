@@ -20,6 +20,7 @@
         "intro_content": "",
         "hero-type": "full",
         "hero-image": "shopify://shop_images/Hero_Banner_outdoor_category_page.jpg",
+        "hero-image-mobile": "shopify://shop_images/Hero-Banner-Mobile.jpg",
         "hero-text-vertical-align": "top",
         "hero-text-title": "",
         "hero-text-content": "",
