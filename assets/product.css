@@ -1270,11 +1270,14 @@
   }
 }
 
-.hc-thumbnail-slider .hc-thumbnail-wrap img,
+.hc-thumbnail-slider .hc-thumbnail-wrap img {
+  object-fit: cover;
+}
+
 .pdp-vp img,
 .main-product-images img {
-  height: auto;
   width: auto;
+  object-fit: contain;
 }
 
 .pdp-vp img {
