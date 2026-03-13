@@ -63,7 +63,7 @@
           "type": "promotion",
           "settings": {
             "enable": true,
-            "text": "<p>Final Week: Shop Spring Design Sale</p>",
+            "text": "<p>Final Week: Spring Design Sale</p>",
             "link": "shopify://collections/on-sale"
           }
         },
