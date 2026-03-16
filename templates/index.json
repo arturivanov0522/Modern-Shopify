@@ -219,6 +219,7 @@
       "block_order": [
         "text_with_image_ndXm8i"
       ],
+      "disabled": true,
       "custom_css": [
         ".section__title--small {color: #b17651;}",
         "@media only screen and (max-width: 767px) {.hp-hero__text-title {font-size: 32px !important; }}",
@@ -372,9 +373,9 @@
         "text_with_image_D3mQhQ": {
           "type": "text-with-image",
           "settings": {
-            "bg_color": "scheme-38ff33d4-b9cc-4fe2-95b4-5f6208ee9727",
-            "image": "shopify://shop_images/02-06_B2C_Hero_Desktop.jpg",
-            "image_mobile": "shopify://shop_images/02-06_B2C_Hero_Mobile.jpg",
+            "bg_color": "background-1",
+            "image": "shopify://shop_images/2-20-26_B2C-Hero_Desktop_v2.jpg",
+            "image_mobile": "shopify://shop_images/2-20-26_B2C-Hero_Mobile_v2.jpg",
             "align_layout_text": "center",
             "align_text": "center",
             "max_width": "750px",
@@ -386,7 +387,7 @@
             "opacity": 96,
             "title": "Last Call",
             "subtitle": "Up to 20% Off",
-            "text": "<p>Our Presidents’ Day sale is almost up—don’t miss these sought-after styles. </p>",
+            "text": "<p>Our Spring Design Sale is almost up—don’t miss the season’s best.</p>",
             "margins_header_desktop": "10px 20px 2px",
             "heading_font_size": "70",
             "margins_sub_header_desktop": "10px 30px 10px 30px",
@@ -414,9 +415,8 @@
       "block_order": [
         "text_with_image_D3mQhQ"
       ],
-      "disabled": true,
       "custom_css": [
-        ".section__title--small {color: #ffffff;}",
+        ".section__title--small {color: #b17651;}",
         "@media only screen and (max-width: 767px) {.hp-hero__text-text p {font-size: 14px !important; padding: 0 8%; max-width: 90%; margin: 0 auto; }}",
         "@media only screen and (max-width: 767px) {section .hp-hero__text--overlay {background: none; }}"
       ],
