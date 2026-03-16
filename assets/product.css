@@ -531,6 +531,7 @@
   .main-product-images video {
     max-height: 517px;
   }
+  
   .main-product-images video {
     object-fit: contain;
   }
@@ -1268,6 +1269,12 @@
     right: 0;
     width: calc(100% - 43px);
   }
+  
+  .pdp-vp img,
+  .main-product-images img {
+    width: auto;
+    object-fit: contain;
+  }  
 }
 
 .hc-thumbnail-slider .hc-thumbnail-wrap img {
@@ -1276,8 +1283,7 @@
 
 .pdp-vp img,
 .main-product-images img {
-  width: auto;
-  object-fit: contain;
+  object-fit: cover;
 }
 
 .pdp-vp img {
