@@ -96,7 +96,7 @@
         "logo_color_invert": false,
         "logo": "shopify://shop_images/2Modern_logo_black-400px.png",
         "logo_max_width": 250,
-        "menu": "main-navigation-ehs",
+        "menu": "new-navigation-test",
         "show_tradeprogram": true,
         "show_wishlist": true
       }
