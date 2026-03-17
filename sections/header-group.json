@@ -63,8 +63,8 @@
           "type": "promotion",
           "settings": {
             "enable": true,
-            "text": "<p>Shop Spring Design Sale</p>",
-            "link": "shopify://collections/on-sale"
+            "text": "<p>Shop Spring’s Newest Arrivals</p>",
+            "link": "shopify://collections/new"
           }
         },
         "promotion_HJABTh": {
