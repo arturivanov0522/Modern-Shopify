@@ -63,7 +63,7 @@
           "type": "promotion",
           "settings": {
             "enable": true,
-            "text": "<p>Shop Spring’s Newest Arrivals</p>",
+            "text": "<p>Just In: New Arrivals for Spring</p>",
             "link": "shopify://collections/new"
           }
         },
