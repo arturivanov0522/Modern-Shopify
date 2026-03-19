@@ -11,8 +11,22 @@
         alt="{% if media.alt != blank %}{{ media.alt | escape }}{% else %}{ product.title }} Additional Image {{ i }}{% endif %}"
       />
     </picture>
-    <div class="product-single__media hide" data-media="{{ media.id }}">
-      <img data-lazy="{{ media | img_url: '580x'}}" width="517" height="{{ 517 | divided_by: media.preview_image.aspect_ratio | ceil }}" alt="{{ media.alt | escape }}">
+    <div class="product-single__media hide" data-media="{{ media.id }}" data-image="{{ media | img_url: '580x' }}">
+      <picture>
+        <source srcset="{{ media | image_url: width: 1024, format: 'webp' }}" type="image/webp">
+        <img 
+          alt="{{ media.alt | escape}}" 
+          src="{{ media | img_url: '580x' }}"      
+          srcset="
+            {{ media | img_url: '480x' }} 480w,
+            {{ media | img_url: '768x' }} 768w,
+            {{ media | img_url: '800x' }} 1024w,
+            {{ media | img_url: '1000x' }} 1280w"
+          sizes="(max-width: 768px) 100vw, 50vw"
+          width="580"
+          height="580"
+        >        
+      </picture>
     </div>
   {% when 'external_video' %}
     <!-- HC adding play icon on thumbs images 30 Sep '22 -->

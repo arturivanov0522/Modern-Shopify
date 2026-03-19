@@ -13,9 +13,10 @@
   <link rel="canonical" href="{{ canonical_url }}">
 
   {% liquid
-    include 'consent-layer'
-    include 'osano'
-    include 'gtm-head'
+    render 'consent-layer'
+    render 'osano'
+    render 'stape'
+    render 'gtm-head'
   %}
   
   {%- if settings.favicon != blank -%}

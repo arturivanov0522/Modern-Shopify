@@ -390,7 +390,9 @@ select {
 label.form-label {
   color: #252525;
   display: block;
-  font-family: Brandon Grotesque, sans-serif;
+  font-family:
+    Brandon Grotesque,
+    sans-serif;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 2px;
@@ -750,7 +752,9 @@ picture {
   background-color: #f6f6f6;
   border-top: 4px solid #368090;
   color: #252525;
-  font-family: Brandon Grotesque, sans-serif;
+  font-family:
+    Brandon Grotesque,
+    sans-serif;
   font-size: 12px;
   font-weight: 500;
   letter-spacing: 2px;
@@ -816,7 +820,9 @@ html {
 }
 body {
   color: #545454;
-  font-family: Open Sans, sans-serif;
+  font-family:
+    Open Sans,
+    sans-serif;
   font-size: 16px;
   font-style: normal;
   font-weight: 400;
@@ -929,7 +935,9 @@ blockquote:before {
 }
 blockquote h5 {
   color: #252525;
-  font-family: Brandon Grotesque, sans-serif;
+  font-family:
+    Brandon Grotesque,
+    sans-serif;
   font-size: 14px;
   font-weight: 700;
   letter-spacing: 2px;
@@ -973,7 +981,9 @@ textarea {
   -moz-text-size-adjust: 100%;
   text-size-adjust: 100%;
   color: #545454;
-  font-family: Open Sans, sans-serif;
+  font-family:
+    Open Sans,
+    sans-serif;
 }
 a {
   color: #252525;
@@ -1065,7 +1075,9 @@ a:hover {
 .tns-gallery > .tns-item {
   left: -100%;
   position: absolute;
-  transition: transform 0s, opacity 0s;
+  transition:
+    transform 0s,
+    opacity 0s;
 }
 .tns-gallery > .tns-slide-active {
   left: auto !important;
@@ -1453,7 +1465,9 @@ figure.mz-figure {
 }
 .mz-zoom-window.mz-activating,
 .mz-zoom-window.mz-deactivating {
-  transition: opacity 0.3s cubic-bezier(0.25, 0.5, 0.5, 0.9), transform 0.3s cubic-bezier(0.25, 0.5, 0.5, 0.9);
+  transition:
+    opacity 0.3s cubic-bezier(0.25, 0.5, 0.5, 0.9),
+    transform 0.3s cubic-bezier(0.25, 0.5, 0.5, 0.9);
 }
 .mz-zoom-window.mz-deactivating {
   transition-duration: 0.25s, 0.25s, 0.25s;
@@ -1510,7 +1524,14 @@ figure.mz-figure {
   color: #eee;
   direction: ltr;
   display: inline-block;
-  font: normal 12px/1.2em Lucida Grande, Lucida Sans Unicode, Verdana, Helvetica Neue, Arial, Helvetica, sans-serif;
+  font:
+    normal 12px/1.2em Lucida Grande,
+    Lucida Sans Unicode,
+    Verdana,
+    Helvetica Neue,
+    Arial,
+    Helvetica,
+    sans-serif;
   margin: 0;
   pointer-events: none;
   position: absolute;
@@ -1525,7 +1546,9 @@ figure.mz-figure {
   left: 0;
   padding: 0 10%;
   right: 0;
-  transition: opacity 0.25s ease, z-index 0.25s ease;
+  transition:
+    opacity 0.25s ease,
+    z-index 0.25s ease;
 }
 .mz-hint-message {
   background: rgba(49, 51, 61, 0.7);
@@ -1810,7 +1833,14 @@ figure.mz-figure {
 }
 .mz-expand .mz-caption {
   color: #fff;
-  font: normal 10pt/1em Lucida Grande, Lucida Sans Unicode, Verdana, Helvetica Neue, Arial, Helvetica, sans-serif;
+  font:
+    normal 10pt/1em Lucida Grande,
+    Lucida Sans Unicode,
+    Verdana,
+    Helvetica Neue,
+    Arial,
+    Helvetica,
+    sans-serif;
   left: 0;
   opacity: 0;
   padding: 10px 4px;
@@ -1919,7 +1949,10 @@ button.mz-button.mz-button-close {
 :root:not(.mobile-magic) button.mz-button {
   color: hsla(0, 0%, 71%, 0.75) !important;
   transform: scale(0.85) !important;
-  transition: color 0.25s, border-color 0.25s, transform 0.25s !important;
+  transition:
+    color 0.25s,
+    border-color 0.25s,
+    transform 0.25s !important;
 }
 :root:not(.mobile-magic) button.mz-button:hover {
   border-color: hsla(0, 0%, 71%, 0.6) !important;
@@ -2199,7 +2232,9 @@ a[data-zoom-id] img {
 :root:not(.mobile-magic) .magic-thumbs button.magic-thumbs-button {
   color: hsla(0, 0%, 71%, 0.75) !important;
   transform: scale(0.85) !important;
-  transition: color 0.25s, transform 0.25s !important;
+  transition:
+    color 0.25s,
+    transform 0.25s !important;
 }
 :root:not(.mobile-magic) .magic-thumbs button.magic-thumbs-button:hover {
   color: #b4b4b4 !important;
@@ -2291,7 +2326,9 @@ a[data-zoom-id] img {
 }
 .btn {
   border: none;
-  font-family: Brandon Grotesque, sans-serif;
+  font-family:
+    Brandon Grotesque,
+    sans-serif;
   font-size: 14px;
   font-weight: 700;
   letter-spacing: 2px;
@@ -2538,7 +2575,9 @@ symbol.icon:not(.icon--full-color) rect {
 .main-navbar__link {
   color: #252525;
   display: inline-block;
-  font-family: Brandon Grotesque, sans-serif;
+  font-family:
+    Brandon Grotesque,
+    sans-serif;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 2px;
@@ -2610,7 +2649,9 @@ symbol.icon:not(.icon--full-color) rect {
 .main-navbar .mega-menu-image__title {
   color: #252525;
   display: block;
-  font-family: Brandon Grotesque, sans-serif;
+  font-family:
+    Brandon Grotesque,
+    sans-serif;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 2px;
@@ -2626,7 +2667,9 @@ symbol.icon:not(.icon--full-color) rect {
 .main-navbar .mega-menu__title {
   color: #252525;
   display: block;
-  font-family: Brandon Grotesque, sans-serif;
+  font-family:
+    Brandon Grotesque,
+    sans-serif;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 2px;
@@ -2753,7 +2796,9 @@ symbol.icon:not(.icon--full-color) rect {
 }
 .mobile-nav__item--header {
   color: #252525;
-  font-family: Brandon Grotesque, sans-serif;
+  font-family:
+    Brandon Grotesque,
+    sans-serif;
   font-size: 14px;
   font-weight: 700;
   letter-spacing: 2px;
@@ -2837,7 +2882,9 @@ symbol.icon:not(.icon--full-color) rect {
 .mobile-nav__link {
   border-bottom: 1px solid #eaeaea;
   color: #252525;
-  font-family: Brandon Grotesque, sans-serif;
+  font-family:
+    Brandon Grotesque,
+    sans-serif;
   font-size: 14px;
   font-weight: 700;
   letter-spacing: 2px;
@@ -2879,7 +2926,9 @@ symbol.icon:not(.icon--full-color) rect {
   background-color: #f6f6f6;
   color: #252525;
   display: block;
-  font-family: Brandon Grotesque, sans-serif;
+  font-family:
+    Brandon Grotesque,
+    sans-serif;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 2px;
@@ -2944,7 +2993,9 @@ symbol.icon:not(.icon--full-color) rect {
   overflow: hidden;
   padding-bottom: 0;
   padding-right: 36px;
-  transition: height 0.2s ease, padding 0.2s ease;
+  transition:
+    height 0.2s ease,
+    padding 0.2s ease;
 }
 .accordion__content:after {
   content: "";
@@ -3115,7 +3166,9 @@ symbol.icon:not(.icon--full-color) rect {
 .quantity__input-label {
   color: #252525;
   display: block;
-  font-family: Brandon Grotesque, sans-serif;
+  font-family:
+    Brandon Grotesque,
+    sans-serif;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 2px;
@@ -3290,7 +3343,9 @@ body.filter-open:after {
 }
 .plp-facet__title {
   cursor: pointer;
-  font-family: Brandon Grotesque, sans-serif;
+  font-family:
+    Brandon Grotesque,
+    sans-serif;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 2px;
@@ -3327,7 +3382,9 @@ body.filter-open:after {
 .plp-facet__reset {
   color: #545454;
   display: none;
-  font-family: Brandon Grotesque, sans-serif;
+  font-family:
+    Brandon Grotesque,
+    sans-serif;
   font-size: 10px;
   font-weight: 500;
   letter-spacing: 2px;
@@ -3341,7 +3398,9 @@ body.filter-open:after {
 .plp-facet__reset-all {
   color: #545454;
   display: none;
-  font-family: Brandon Grotesque, sans-serif;
+  font-family:
+    Brandon Grotesque,
+    sans-serif;
   font-size: 10px;
   font-weight: 500;
   letter-spacing: 2px;
@@ -3594,7 +3653,9 @@ body.filter-open:after {
   border: none;
   color: #252525;
   display: none;
-  font-family: Brandon Grotesque, sans-serif;
+  font-family:
+    Brandon Grotesque,
+    sans-serif;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 2px;
@@ -3627,7 +3688,9 @@ body.filter-open:after {
 }
 .plp-toolbar__count {
   color: #252525;
-  font-family: Brandon Grotesque, sans-serif;
+  font-family:
+    Brandon Grotesque,
+    sans-serif;
   font-size: 14px;
   font-weight: 700;
   letter-spacing: 2px;
@@ -3749,7 +3812,9 @@ body.filter-open:after {
   background-color: #f6f6f6;
   color: #252525;
   display: block;
-  font-family: Brandon Grotesque, sans-serif;
+  font-family:
+    Brandon Grotesque,
+    sans-serif;
   font-size: 8px;
   font-weight: 700;
   letter-spacing: 2px;
@@ -3872,7 +3937,9 @@ body.filter-open:after {
 }
 .product-card__brand {
   color: #252525;
-  font-family: Brandon Grotesque, sans-serif;
+  font-family:
+    Brandon Grotesque,
+    sans-serif;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 2px;
@@ -3882,7 +3949,9 @@ body.filter-open:after {
 }
 .product-card__title {
   color: #545454;
-  font-family: Open Sans, sans-serif;
+  font-family:
+    Open Sans,
+    sans-serif;
   font-size: 14px;
   letter-spacing: 0;
   line-height: 1.5;
@@ -3905,7 +3974,9 @@ body.filter-open:after {
   text-transform: uppercase;
 }
 .product-card__price {
-  font-family: Brandon Grotesque, sans-serif;
+  font-family:
+    Brandon Grotesque,
+    sans-serif;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 2px;
@@ -3964,7 +4035,9 @@ body.filter-open:after {
     url(data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTYiIGhlaWdodD0iMTYiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHBhdGggZD0ibTExLjEwNyA1LjU0Ny0zLjA0Mi0uOTIyYS4yMjQuMjI0IDAgMCAwLS4xMyAwbC0zLjA0My45MjJhLjIyNS4yMjUgMCAwIDAtLjE2LjIxNWMwIDEuNzg0LjA0NyAzLjM1LjYxNiA0LjQ1Ni41NiAxLjA4OCAxLjQ4OSAxLjQzNCAyLjMwNyAxLjczOWwuMjY0LjFhLjIyNS4yMjUgMCAwIDAgLjE2MSAwbC4yNjQtLjFjLjgxOC0uMzA1IDEuNzQ2LS42NSAyLjMwNy0xLjc0LjU3LTEuMTA1LjYxNi0yLjY3MS42MTYtNC40NTUgMC0uMS0uMDY1LS4xODctLjE2LS4yMTV6bS0uODU2IDQuNDY1Yy0uNDguOTM0LTEuMjg2IDEuMjM0LTIuMDY0IDEuNTI0bC0uMTg3LjA3YTM4LjAzNSAzOC4wMzUgMCAwIDAtLjE4OC0uMDdjLS43NzgtLjI5LTEuNTgzLS41OS0yLjA2NC0xLjUyNC0uNTA2LS45ODMtLjU2My0yLjQyOS0uNTY2LTQuMDgzTDggNS4wNzVsMi44MTguODU0Yy0uMDA0IDEuNjU0LS4wNiAzLjEtLjU2NyA0LjA4M3ptLS4wMTMtNy41OEE2LjAwNCA2LjAwNCAwIDAgMCAyIDhjMCAzLjMwOCAyLjY5MiA2IDYgNnM2LTIuNjkxIDYtNmE1Ljk3NSA1Ljk3NSAwIDAgMC0zLjc2Mi01LjU2OXpNOCAxMy41NWE1LjU1NiA1LjU1NiAwIDAgMS01LjUwOC02LjI0IDUuNTU0IDUuNTU0IDAgMCAxIDcuNTc5LTQuNDYxQTUuNTI4IDUuNTI4IDAgMCAxIDEzLjU1IDhjMCAzLjA2LTIuNDkgNS41NS01LjU1MSA1LjU1eiIgZmlsbD0iIzI1MjUyNSIgc3Ryb2tlPSIjMjUyNTI1IiBzdHJva2Utd2lkdGg9Ii4yNSIvPjwvc3ZnPg==)
     no-repeat 10px 8px;
   color: #252525;
-  font-family: Brandon Grotesque, sans-serif;
+  font-family:
+    Brandon Grotesque,
+    sans-serif;
   font-size: 8px;
   font-weight: 700;
   letter-spacing: 1.5px;
@@ -4122,7 +4195,9 @@ body.filter-open:after {
   background-color: #f6f6f6;
   color: #252525;
   display: inline-block;
-  font-family: Brandon Grotesque, sans-serif;
+  font-family:
+    Brandon Grotesque,
+    sans-serif;
   font-size: 8px;
   font-weight: 700;
   letter-spacing: 2px;
@@ -4133,7 +4208,9 @@ body.filter-open:after {
 }
 .pdp-price-container .pdp-label__text {
   background-color: transparent;
-  font-family: Open Sans, sans-serif;
+  font-family:
+    Open Sans,
+    sans-serif;
   font-size: 12px;
   font-weight: 400;
   letter-spacing: 0;
@@ -4143,7 +4220,9 @@ body.filter-open:after {
 .pdp-brand-name {
   color: #252525;
   display: inline-block;
-  font-family: Brandon Grotesque, sans-serif;
+  font-family:
+    Brandon Grotesque,
+    sans-serif;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 2px;
@@ -4160,7 +4239,9 @@ body.filter-open:after {
 }
 .pdp-tagline {
   color: #545454;
-  font-family: Brandon Grotesque, sans-serif;
+  font-family:
+    Brandon Grotesque,
+    sans-serif;
   font-size: 16px;
   font-style: italic;
   letter-spacing: 0;
@@ -4176,7 +4257,9 @@ body.filter-open:after {
 }
 .pdp-price {
   color: #252525;
-  font-family: Brandon Grotesque, sans-serif;
+  font-family:
+    Brandon Grotesque,
+    sans-serif;
   font-size: 14px;
   font-weight: 700;
   letter-spacing: 2px;
@@ -4244,7 +4327,9 @@ body.filter-open:after {
 .pdp-option-label {
   color: #252525;
   display: block;
-  font-family: Brandon Grotesque, sans-serif;
+  font-family:
+    Brandon Grotesque,
+    sans-serif;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 2px;
@@ -4260,7 +4345,9 @@ body.filter-open:after {
 }
 .pdp-option-oos,
 .pdp-option-selected {
-  font-family: Open Sans, sans-serif;
+  font-family:
+    Open Sans,
+    sans-serif;
   font-size: 12px;
   font-weight: 400;
   letter-spacing: 0;
@@ -4339,7 +4426,9 @@ body.filter-open:after {
 .pdp-option-no-image label {
   -webkit-tap-highlight-color: transparent;
   color: #545454;
-  font-family: Open Sans, sans-serif;
+  font-family:
+    Open Sans,
+    sans-serif;
   font-size: 12px;
   font-weight: 400;
   letter-spacing: 0;
@@ -4421,7 +4510,9 @@ body.filter-open:after {
 }
 .pdp-custom-order__title {
   color: #252525;
-  font-family: Brandon Grotesque, sans-serif;
+  font-family:
+    Brandon Grotesque,
+    sans-serif;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 2px;
@@ -4475,7 +4566,9 @@ body.filter-open:after {
   background-color: #f6f6f6;
   color: #252525;
   display: inline-block;
-  font-family: Brandon Grotesque, sans-serif;
+  font-family:
+    Brandon Grotesque,
+    sans-serif;
   font-size: 8px;
   font-weight: 700;
   letter-spacing: 2px;
@@ -4544,7 +4637,9 @@ body.filter-open:after {
   color: #252525;
   cursor: pointer;
   display: inline-block;
-  font-family: Brandon Grotesque, sans-serif;
+  font-family:
+    Brandon Grotesque,
+    sans-serif;
   font-size: 10px;
   font-weight: 500;
   letter-spacing: 2px;
@@ -4583,7 +4678,9 @@ body.filter-open:after {
 .pdp-buybox__content li,
 .pdp-buybox__content p {
   color: #545454;
-  font-family: Open Sans, sans-serif;
+  font-family:
+    Open Sans,
+    sans-serif;
   font-size: 12px;
   font-weight: 400;
   letter-spacing: 0;
@@ -4719,7 +4816,8 @@ html.dt-tablet .pdp-expert-advice__action #tcw_open_messenger {
   color: #368090;
   text-decoration: none;
 }
-.pdp-shipping-wrapper li .stock-note {
+.pdp-shipping-wrapper li .stock-note,
+.pdp-shipping-wrapper li .backorder-date {
   font-weight: 700;
 }
 .pdp-similar-products {
@@ -4735,7 +4833,9 @@ html.dt-tablet .pdp-expert-advice__action #tcw_open_messenger {
 }
 .pdp-similar-products .category-listing li {
   color: #545454;
-  font-family: Open Sans, sans-serif;
+  font-family:
+    Open Sans,
+    sans-serif;
   font-size: 12px;
   font-weight: 400;
   letter-spacing: 0;
@@ -4815,7 +4915,9 @@ html.dt-tablet .pdp-expert-advice__action #tcw_open_messenger {
 .pdp-option-label--container {
   color: #252525;
   display: block;
-  font-family: Brandon Grotesque, sans-serif;
+  font-family:
+    Brandon Grotesque,
+    sans-serif;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 2px;
@@ -4829,7 +4931,9 @@ html.dt-tablet .pdp-expert-advice__action #tcw_open_messenger {
 .pdp-option-label .pdp-option-selected {
   color: #545454;
   flex-grow: 1;
-  font-family: Open Sans, sans-serif;
+  font-family:
+    Open Sans,
+    sans-serif;
   font-size: 12px;
   font-weight: 400;
   letter-spacing: 0;
@@ -5314,7 +5418,9 @@ body.suggest--open .site-navigation-wrapper {
 }
 .columns__section .columns__three--header {
   color: #252525;
-  font-family: Brandon Grotesque, sans-serif;
+  font-family:
+    Brandon Grotesque,
+    sans-serif;
   font-size: 14px;
   font-weight: 700;
   letter-spacing: 2px;
@@ -5331,7 +5437,9 @@ body.suggest--open .site-navigation-wrapper {
 }
 .columns__section .columns__three--learn-more {
   color: #252525;
-  font-family: Brandon Grotesque, sans-serif;
+  font-family:
+    Brandon Grotesque,
+    sans-serif;
   font-size: 12px;
   font-weight: 500;
   letter-spacing: 2px;
@@ -5359,7 +5467,9 @@ body.suggest--open .site-navigation-wrapper {
 }
 .logo__row--header {
   color: #252525;
-  font-family: Brandon Grotesque, sans-serif;
+  font-family:
+    Brandon Grotesque,
+    sans-serif;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 2px;
@@ -5441,7 +5551,9 @@ body.suggest--open .site-navigation-wrapper {
 .block__heading--block-heading {
   background-color: #6d5e68;
   color: #fff;
-  font-family: Brandon Grotesque, sans-serif;
+  font-family:
+    Brandon Grotesque,
+    sans-serif;
   font-size: 14px;
   line-height: 28px;
   padding: 10px 22.5px;
@@ -5555,7 +5667,9 @@ body.suggest--open .site-navigation-wrapper {
   padding-bottom: 100%;
 }
 .article-card__blog {
-  font-family: Brandon Grotesque, sans-serif;
+  font-family:
+    Brandon Grotesque,
+    sans-serif;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 2px;
@@ -5694,7 +5808,9 @@ body.suggest--open .site-navigation-wrapper {
 }
 .shopthelook-product__title {
   color: #252525;
-  font-family: Brandon Grotesque, sans-serif;
+  font-family:
+    Brandon Grotesque,
+    sans-serif;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 2px;
@@ -5810,7 +5926,9 @@ body.suggest--open .site-navigation-wrapper {
 }
 .tooltip__container--box .tooltip-title {
   color: #252525;
-  font-family: Brandon Grotesque, sans-serif;
+  font-family:
+    Brandon Grotesque,
+    sans-serif;
   font-size: 10px;
   font-weight: 600;
   letter-spacing: 2px;
@@ -5819,7 +5937,9 @@ body.suggest--open .site-navigation-wrapper {
 }
 .tooltip__container--box .tooltip-message {
   color: #545454;
-  font-family: Open Sans, sans-serif;
+  font-family:
+    Open Sans,
+    sans-serif;
   font-size: 12px;
   letter-spacing: 0;
   line-height: 24px;
@@ -5883,7 +6003,9 @@ body.suggest--open .site-navigation-wrapper {
 .breadcrumbs li {
   color: #545454;
   display: inline;
-  font-family: Brandon Grotesque, sans-serif;
+  font-family:
+    Brandon Grotesque,
+    sans-serif;
   font-weight: 700;
   letter-spacing: 2px;
   text-transform: uppercase;
@@ -5998,7 +6120,9 @@ body.suggest--open .site-navigation-wrapper {
 }
 .swym-inject .swym-ui-component .swym-add-wishlist-modal .swym-modal-content .swym-wishlist-items-title {
   color: #252525;
-  font-family: Brandon Grotesque, sans-serif;
+  font-family:
+    Brandon Grotesque,
+    sans-serif;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 2px;
@@ -6011,7 +6135,9 @@ body.suggest--open .site-navigation-wrapper {
 }
 .swym-inject .swym-ui-component .swym-add-wishlist-modal .swym-modal-content .swym-wishlist-item .swym-wishlist-name {
   color: #252525;
-  font-family: Open Sans, sans-serif;
+  font-family:
+    Open Sans,
+    sans-serif;
   font-size: 12px;
   font-weight: 400;
   letter-spacing: 0;
@@ -6031,7 +6157,9 @@ body.suggest--open .site-navigation-wrapper {
 .swym-inject .swym-ui-component .swym-add-wishlist-modal .swym-modal-content .swym-new-wishlist-btn {
   border-color: #6d5e68;
   color: #6d5e68;
-  font-family: Brandon Grotesque, sans-serif;
+  font-family:
+    Brandon Grotesque,
+    sans-serif;
   font-size: 14px;
   font-weight: 700;
   height: 48px;
@@ -6043,7 +6171,9 @@ body.suggest--open .site-navigation-wrapper {
 }
 .swym-inject .swym-ui-component .swym-add-wishlist-modal .swym-modal-content .swym-add-to-list-btn {
   background-color: #6d5e68;
-  font-family: Brandon Grotesque, sans-serif;
+  font-family:
+    Brandon Grotesque,
+    sans-serif;
   font-size: 14px;
   font-weight: 700;
   height: 48px;
@@ -6143,7 +6273,9 @@ body.suggest--open .site-navigation-wrapper {
 .site-header .header-shopinfo__title {
   color: #252525;
   display: block;
-  font-family: Brandon Grotesque, sans-serif;
+  font-family:
+    Brandon Grotesque,
+    sans-serif;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 2px;
@@ -6228,7 +6360,9 @@ body.suggest--open .site-navigation-wrapper {
 }
 .site-header .header-actions .Link {
   color: #252525;
-  font-family: Brandon Grotesque, sans-serif;
+  font-family:
+    Brandon Grotesque,
+    sans-serif;
   font-size: 10px;
   font-weight: 500;
   letter-spacing: 2px;
@@ -6302,7 +6436,10 @@ body.suggest--open .site-navigation-wrapper {
     position: absolute;
     top: 100%;
     transform: translateY(-25px);
-    transition: transform 0.15s ease-in-out, opacity 0.15s ease-in-out, visibility 0.15s ease-in-out;
+    transition:
+      transform 0.15s ease-in-out,
+      opacity 0.15s ease-in-out,
+      visibility 0.15s ease-in-out;
     visibility: hidden;
     z-index: -1;
   }
@@ -6470,7 +6607,9 @@ body.suggest--open .site-navigation-wrapper {
 }
 .section__title--small {
   color: #252525;
-  font-family: Brandon Grotesque, sans-serif;
+  font-family:
+    Brandon Grotesque,
+    sans-serif;
   font-size: 14px;
   font-weight: 700;
   letter-spacing: 2px;
@@ -6913,7 +7052,9 @@ body.suggest--open .site-navigation-wrapper {
 }
 .hp-sbc__title {
   color: #252525;
-  font-family: Brandon Grotesque, sans-serif;
+  font-family:
+    Brandon Grotesque,
+    sans-serif;
   font-size: 14px;
   font-weight: 700;
   letter-spacing: 2px;
@@ -6981,7 +7122,9 @@ body.suggest--open .site-navigation-wrapper {
 }
 .hp-dept__name {
   color: #252525;
-  font-family: Brandon Grotesque, sans-serif;
+  font-family:
+    Brandon Grotesque,
+    sans-serif;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 2px;
@@ -7047,7 +7190,9 @@ body.suggest--open .site-navigation-wrapper {
 }
 .hp-item__name {
   color: #252525;
-  font-family: Brandon Grotesque, sans-serif;
+  font-family:
+    Brandon Grotesque,
+    sans-serif;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 2px;
@@ -7224,7 +7369,9 @@ body.overlay-bg:after {
   margin-bottom: 16px;
 }
 [data-section-type="hp-3up"] .hp-section--3up__title {
-  font-family: Brandon Grotesque, sans-serif;
+  font-family:
+    Brandon Grotesque,
+    sans-serif;
   font-size: 14px;
   font-weight: 500;
   letter-spacing: 2px;
@@ -7234,7 +7381,9 @@ body.overlay-bg:after {
   text-transform: uppercase;
 }
 [data-section-type="hp-3up"] .hp-section--3up__text {
-  font-family: Open Sans, sans-serif;
+  font-family:
+    Open Sans,
+    sans-serif;
   font-size: 14px;
   letter-spacing: normal;
   line-height: 21px;
@@ -7489,7 +7638,9 @@ body.overlay-bg:after {
 }
 .hp-section--feature-slider .hp-feature-row__subtext-subtitle {
   color: #252525;
-  font-family: Brandon Grotesque, sans-serif;
+  font-family:
+    Brandon Grotesque,
+    sans-serif;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 2px;
@@ -7636,7 +7787,9 @@ body.overlay-bg:after {
   background: none;
   border: none;
   color: #252525;
-  font-family: Brandon Grotesque, sans-serif;
+  font-family:
+    Brandon Grotesque,
+    sans-serif;
   font-size: 12px;
   font-weight: 500;
   letter-spacing: 2px;
@@ -7685,7 +7838,9 @@ body.overlay-bg:after {
 }
 .menu-sidebar__title {
   color: #252525;
-  font-family: Brandon Grotesque, sans-serif;
+  font-family:
+    Brandon Grotesque,
+    sans-serif;
   font-size: 14px;
   font-weight: 700;
   letter-spacing: 2px;
@@ -7715,7 +7870,9 @@ body.overlay-bg:after {
 .menu-sidebar__item {
   border-top: 1px solid #eaeaea;
   color: #252525;
-  font-family: Brandon Grotesque, sans-serif;
+  font-family:
+    Brandon Grotesque,
+    sans-serif;
   font-size: 12px;
   font-weight: 500;
   letter-spacing: 2px;
@@ -8041,7 +8198,9 @@ body.overlay-bg:after {
 }
 .wrapper-menu-nav .footer-menu-title {
   color: #252525;
-  font-family: Brandon Grotesque, sans-serif;
+  font-family:
+    Brandon Grotesque,
+    sans-serif;
   font-size: 14px;
   font-weight: 700;
   letter-spacing: 2px;
@@ -8074,7 +8233,9 @@ body.overlay-bg:after {
 .wrapper-menu-nav .footer-menu-item {
   color: #252525;
   display: block;
-  font-family: Brandon Grotesque, sans-serif;
+  font-family:
+    Brandon Grotesque,
+    sans-serif;
   font-size: 10px;
   font-weight: 500;
   letter-spacing: 2px;
@@ -8180,7 +8341,9 @@ body.overlay-bg:after {
 }
 .klaviyo_styling .klaviyo_messages .error_message,
 .klaviyo_styling .klaviyo_messages .success_message {
-  font-family: Open Sans, sans-serif;
+  font-family:
+    Open Sans,
+    sans-serif;
   padding: 16px 0;
 }
 .klaviyo_styling .klaviyo_messages .success_message {
@@ -8218,7 +8381,9 @@ body.overlay-bg:after {
 .subscribe-form-container .klaviyo_messages {
   bottom: 100%;
   color: green;
-  font-family: Open Sans, sans-serif;
+  font-family:
+    Open Sans,
+    sans-serif;
   font-size: 14px;
   left: 0;
   padding: 0 8px;
@@ -8227,7 +8392,9 @@ body.overlay-bg:after {
 .subscribe-form-container .klaviyo_messages .js_klaviyo_error.active,
 .subscribe-form-container .klaviyo_messages .js_klaviyo_success.active {
   display: block;
-  font-family: Open Sans, sans-serif;
+  font-family:
+    Open Sans,
+    sans-serif;
 }
 .custom_footer_input {
   font-family: Open Sans;
@@ -8293,7 +8460,9 @@ body.overlay-bg:after {
 .AnnouncementBar__Wrapper > p {
   color: #252525;
   display: block;
-  font-family: Brandon Grotesque, sans-serif;
+  font-family:
+    Brandon Grotesque,
+    sans-serif;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 2px;
@@ -8510,7 +8679,9 @@ body.overlay-bg:after {
 }
 .page-body {
   color: #545454;
-  font-family: Open Sans, sans-serif;
+  font-family:
+    Open Sans,
+    sans-serif;
   font-size: 14px;
   letter-spacing: 0;
   line-height: 21px;
@@ -8526,7 +8697,9 @@ body.overlay-bg:after {
 .reveal-content,
 .reveal-content-seo {
   color: #545454;
-  font-family: Open Sans, sans-serif;
+  font-family:
+    Open Sans,
+    sans-serif;
   font-size: 14px;
   letter-spacing: 0;
   line-height: 21px;
@@ -8596,7 +8769,9 @@ body.overlay-bg:after {
 .reveal-content-seo .read-more-btn-seo {
   bottom: 0;
   color: #252525;
-  font-family: Brandon Grotesque, sans-serif;
+  font-family:
+    Brandon Grotesque,
+    sans-serif;
   font-size: 12px;
   font-weight: 500;
   letter-spacing: 2px;
@@ -8628,7 +8803,9 @@ body.overlay-bg:after {
 .reveal-content .pdp-read-more-btn,
 .reveal-content-seo .pdp-read-more-btn {
   display: block;
-  font-family: Brandon Grotesque, sans-serif;
+  font-family:
+    Brandon Grotesque,
+    sans-serif;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 2px;
@@ -8653,7 +8830,9 @@ body.overlay-bg:after {
   }
 }
 .reveal-content-seo--pdp .assembly-instructions a {
-  font-family: Brandon Grotesque, sans-serif;
+  font-family:
+    Brandon Grotesque,
+    sans-serif;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 2px;
@@ -8689,7 +8868,9 @@ body.overlay-bg:after {
 }
 .slider-init .wrapper-item .item-title {
   color: #252525;
-  font-family: Brandon Grotesque, sans-serif;
+  font-family:
+    Brandon Grotesque,
+    sans-serif;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 2px;
@@ -8717,7 +8898,9 @@ body.overlay-bg:after {
 }
 .breadcrumb-placehold {
   color: #545454;
-  font-family: Brandon Grotesque, sans-serif;
+  font-family:
+    Brandon Grotesque,
+    sans-serif;
   font-size: 8px;
   font-weight: 700;
   letter-spacing: 2px;
@@ -8771,7 +8954,9 @@ body.overlay-bg:after {
 }
 .shop-feature-row .feature-row-item .feature-item-title {
   color: #252525;
-  font-family: Brandon Grotesque, sans-serif;
+  font-family:
+    Brandon Grotesque,
+    sans-serif;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 2px;
@@ -8942,7 +9127,9 @@ body.overlay-bg:after {
   margin-top: 0;
 }
 .lp-menu__title {
-  font-family: Brandon Grotesque, sans-serif;
+  font-family:
+    Brandon Grotesque,
+    sans-serif;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 2px;
@@ -9096,7 +9283,9 @@ body.overlay-bg:after {
 }
 .pbl-category__title {
   color: #6d5e68;
-  font-family: Brandon Grotesque, sans-serif;
+  font-family:
+    Brandon Grotesque,
+    sans-serif;
   font-size: 14px;
   font-weight: 700;
   height: 100%;
@@ -9158,7 +9347,9 @@ body.overlay-bg:after {
   }
 }
 .pbl-article__blog {
-  font-family: Brandon Grotesque, sans-serif;
+  font-family:
+    Brandon Grotesque,
+    sans-serif;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 2px;
@@ -9348,7 +9539,9 @@ body.overlay-bg:after {
 }
 .product__details-features .features-col .features-title {
   color: #252525;
-  font-family: Open Sans, sans-serif;
+  font-family:
+    Open Sans,
+    sans-serif;
   font-size: 10px;
   font-weight: 600;
   letter-spacing: 2px;
@@ -9427,7 +9620,9 @@ body.overlay-bg:after {
 }
 .details-accordion-row .details-title {
   color: #252525;
-  font-family: Open Sans, sans-serif;
+  font-family:
+    Open Sans,
+    sans-serif;
   font-size: 14px;
   font-weight: 700;
   letter-spacing: 2px;
@@ -9451,7 +9646,9 @@ body.overlay-bg:after {
 }
 .details-accordion-row .details-container {
   color: #545454;
-  font-family: Open Sans, sans-serif;
+  font-family:
+    Open Sans,
+    sans-serif;
   font-size: 14px;
   letter-spacing: 0;
   line-height: 21px;
@@ -9470,7 +9667,9 @@ body.overlay-bg:after {
 }
 .details-accordion-row .details-container .details-header {
   color: #252525;
-  font-family: Open Sans, sans-serif;
+  font-family:
+    Open Sans,
+    sans-serif;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 2px;
@@ -9500,7 +9699,9 @@ body.overlay-bg:after {
 }
 @media only screen and (max-width: 767px) {
   .details-accordion-row .details-container .details-content ul li {
-    font-family: Open Sans, sans-serif;
+    font-family:
+      Open Sans,
+      sans-serif;
     letter-spacing: 0;
     line-height: 21px;
     margin: 0 0 4px;
@@ -9563,7 +9764,9 @@ body.overlay-bg:after {
 }
 .details-accordion .pdp-details__content .accordion__panel .accordion__title .pdp-details__title {
   color: #252525;
-  font-family: Brandon Grotesque, sans-serif;
+  font-family:
+    Brandon Grotesque,
+    sans-serif;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 2px;
@@ -9621,7 +9824,9 @@ body.overlay-bg:after {
 }
 .details-content li.wallpaper-content,
 .details-content p.wallpaper-content {
-  font-family: Open Sans, sans-serif;
+  font-family:
+    Open Sans,
+    sans-serif;
 }
 .details-content > :last-child {
   margin-bottom: 0;
@@ -9648,7 +9853,9 @@ body.overlay-bg:after {
 }
 @media only screen and (max-width: 767px) {
   .details-content ul li {
-    font-family: Open Sans, sans-serif;
+    font-family:
+      Open Sans,
+      sans-serif;
     font-size: inherit;
     letter-spacing: 0;
     line-height: 21px;
@@ -9703,7 +9910,9 @@ body.overlay-bg:after {
 }
 .details-content .details-title {
   color: #252525;
-  font-family: Brandon Grotesque, sans-serif;
+  font-family:
+    Brandon Grotesque,
+    sans-serif;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 2px;
@@ -9732,7 +9941,9 @@ body.overlay-bg:after {
 }
 .details-header {
   color: #252525;
-  font-family: Open Sans, sans-serif;
+  font-family:
+    Open Sans,
+    sans-serif;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 2px;
@@ -9862,7 +10073,9 @@ body.overlay-bg:after {
 .wallpaper__calc-quantity__label {
   color: #252525;
   display: block;
-  font-family: Brandon Grotesque, sans-serif;
+  font-family:
+    Brandon Grotesque,
+    sans-serif;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 2px;
@@ -9957,7 +10170,9 @@ body.overlay-bg:after {
 }
 .swatch_form_copy {
   color: #545454;
-  font-family: Open Sans, sans-serif;
+  font-family:
+    Open Sans,
+    sans-serif;
   font-size: 14px;
   letter-spacing: 0;
   line-height: 21px;
@@ -10151,7 +10366,9 @@ body.overlay-bg:after {
 .swatch__scroll-to {
   color: #252525;
   display: inline-block;
-  font-family: Brandon Grotesque, sans-serif;
+  font-family:
+    Brandon Grotesque,
+    sans-serif;
   font-size: 10px;
   font-weight: 600;
   letter-spacing: 2px;
@@ -10300,7 +10517,9 @@ body.overlay-bg:after {
 .recommendations-slider .collection-slide .col-slide-inner .slide-description .variant-swatches .variant-swatch.more-swatch {
   background: none;
   color: #545454;
-  font-family: Open Sans, sans-serif;
+  font-family:
+    Open Sans,
+    sans-serif;
   font-size: 16px;
   letter-spacing: 0;
   line-height: 34px;
@@ -10318,7 +10537,9 @@ body.overlay-bg:after {
 .collection-slider .collection-slide .col-slide-inner .slide-description .slide-product-brand,
 .recommendations-slider .collection-slide .col-slide-inner .slide-description .slide-product-brand {
   color: #252525;
-  font-family: Brandon Grotesque, sans-serif;
+  font-family:
+    Brandon Grotesque,
+    sans-serif;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 2px;
@@ -10345,7 +10566,9 @@ body.overlay-bg:after {
 .collection-slider .collection-slide .col-slide-inner .slide-description .slide-priced-from,
 .recommendations-slider .collection-slide .col-slide-inner .slide-description .slide-priced-from {
   color: #252525;
-  font-family: Brandon Grotesque, sans-serif;
+  font-family:
+    Brandon Grotesque,
+    sans-serif;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 2px;
@@ -10581,7 +10804,9 @@ div[id^="searchpage-nosto-"] {
 }
 .nosto-module .nosto_element .product-item .product-info .brand {
   color: #252525;
-  font-family: Brandon Grotesque, sans-serif;
+  font-family:
+    Brandon Grotesque,
+    sans-serif;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 2px;
@@ -10684,7 +10909,9 @@ div[id^="searchpage-nosto-"] {
 }
 .help__faqs .read-more-btn.faqs-read-more-btn {
   color: #252525;
-  font-family: Brandon Grotesque, sans-serif;
+  font-family:
+    Brandon Grotesque,
+    sans-serif;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 2px;
@@ -10727,7 +10954,9 @@ div[id^="searchpage-nosto-"] {
 }
 .p-contact__block-title {
   color: #252525;
-  font-family: Brandon Grotesque, sans-serif;
+  font-family:
+    Brandon Grotesque,
+    sans-serif;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 2px;
@@ -10766,7 +10995,9 @@ div[id^="searchpage-nosto-"] {
 .p-contact-email a,
 .p-contact-phone a {
   color: #252525;
-  font-family: Brandon Grotesque, sans-serif;
+  font-family:
+    Brandon Grotesque,
+    sans-serif;
   font-size: 12px;
   font-weight: 500;
   letter-spacing: 2px;
@@ -10799,7 +11030,9 @@ div[id^="searchpage-nosto-"] {
 .p-contact form label {
   color: #252525;
   display: block;
-  font-family: Brandon Grotesque, sans-serif;
+  font-family:
+    Brandon Grotesque,
+    sans-serif;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 2px;
@@ -11100,7 +11333,9 @@ div[id^="searchpage-nosto-"] {
   width: 360px;
 }
 .giftcard-value {
-  font-family: Open Sans, sans-serif;
+  font-family:
+    Open Sans,
+    sans-serif;
   font-weight: 400;
   margin: 32px 0 0;
 }
@@ -11108,7 +11343,9 @@ div[id^="searchpage-nosto-"] {
   background-color: #fff;
   border: 1px solid #eaeaea;
   display: inline-block;
-  font-family: Brandon Grotesque, sans-serif;
+  font-family:
+    Brandon Grotesque,
+    sans-serif;
   font-weight: 700;
   letter-spacing: 2px;
   margin: 24px 0 16px;
@@ -11351,14 +11588,18 @@ div[id^="searchpage-nosto-"] {
 }
 .template-page .page-hero__title {
   color: #fff;
-  font-family: Brandon Grotesque, sans-serif;
+  font-family:
+    Brandon Grotesque,
+    sans-serif;
   font-size: 16px;
   font-weight: 500;
   letter-spacing: 2px;
   margin: 0;
   padding: 20px;
   position: relative;
-  text-shadow: 0 0 1px #fff, 1px 1px 2px #000;
+  text-shadow:
+    0 0 1px #fff,
+    1px 1px 2px #000;
   text-transform: uppercase;
   z-index: 1;
 }
@@ -11468,7 +11709,9 @@ div[id^="searchpage-nosto-"] {
 }
 .swym-ui-component .swym-wishlist-list-card .swym-wishlist-name {
   color: #252525 !important;
-  font-family: Brandon Grotesque, sans-serif !important;
+  font-family:
+    Brandon Grotesque,
+    sans-serif !important;
   font-size: 12px !important;
   letter-spacing: 2px !important;
   margin-bottom: 8px !important;
@@ -11477,7 +11720,10 @@ div[id^="searchpage-nosto-"] {
 }
 .swym-ui-component .swym-wishlist-list-card .swym-wishlist-product-count {
   color: #545454 !important;
-  font-family: open sans, helvetica neue, helvetica !important;
+  font-family:
+    open sans,
+    helvetica neue,
+    helvetica !important;
   font-size: 14px !important;
   letter-spacing: 0 !important;
   margin-bottom: 8px !important;
@@ -11498,7 +11744,10 @@ div[id^="searchpage-nosto-"] {
 }
 .swym-ui-component .swym-wishlist-selector-dropdown .swym-selected-wishlist-container .swym-selected-wishlist-label {
   color: #545454 !important;
-  font-family: open sans, helvetica neue, helvetica !important;
+  font-family:
+    open sans,
+    helvetica neue,
+    helvetica !important;
   font-size: 14px !important;
 }
 .swym-ui-component .swym-wishlist-selector-dropdown .swym-selected-wishlist-container .swym-selected-wishlist-name {
@@ -11538,7 +11787,10 @@ div[id^="searchpage-nosto-"] {
 }
 .swym-ui-component .swym-wishlist-grid .swym-wishlist-item .swym-variant-title {
   color: #545454 !important;
-  font-family: open sans, helvetica neue, helvetica !important;
+  font-family:
+    open sans,
+    helvetica neue,
+    helvetica !important;
   font-size: 14px !important;
 }
 .swym-ui-component .swym-wishlist-grid .swym-wishlist-item .swym-product-price {
@@ -11580,7 +11832,9 @@ div[id^="searchpage-nosto-"] {
   }
 }
 .swym-ui-component .swym-empty-wishlist-container .swym-empty-wishlist-title {
-  font-family: Brandon Grotesque, sans-serif !important;
+  font-family:
+    Brandon Grotesque,
+    sans-serif !important;
   font-size: 12px !important;
   letter-spacing: 2px !important;
   margin: 0 0 24px !important;
@@ -11589,7 +11843,9 @@ div[id^="searchpage-nosto-"] {
 .swym-ui-component .swym-empty-wishlist-container .swym-empty-wishlist-text,
 .swym-ui-component .swym-wishlist-list-card .swym-empty-wishlist-list {
   color: #545454 !important;
-  font-family: Open Sans, sans-serif !important;
+  font-family:
+    Open Sans,
+    sans-serif !important;
   font-size: 14px !important;
   font-weight: 300 !important;
   letter-spacing: 0 !important;
@@ -11699,7 +11955,9 @@ div[id^="searchpage-nosto-"] {
 }
 .ptp-section .ptp-phone__title {
   color: #252525;
-  font-family: Brandon Grotesque, sans-serif;
+  font-family:
+    Brandon Grotesque,
+    sans-serif;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 2px;
@@ -11843,7 +12101,9 @@ div[id^="searchpage-nosto-"] {
 }
 .ptp-icon-with-text__text {
   color: #252525;
-  font-family: Brandon Grotesque, sans-serif;
+  font-family:
+    Brandon Grotesque,
+    sans-serif;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 2px;
@@ -11950,7 +12210,9 @@ div[id^="searchpage-nosto-"] {
 }
 .ptp-section--feature-slider .feature-row__subtext-title {
   color: #252525;
-  font-family: Brandon Grotesque, sans-serif;
+  font-family:
+    Brandon Grotesque,
+    sans-serif;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 2px;
@@ -12019,7 +12281,9 @@ div[id^="searchpage-nosto-"] {
 }
 .ptp-brand__name {
   color: #252525;
-  font-family: Brandon Grotesque, sans-serif;
+  font-family:
+    Brandon Grotesque,
+    sans-serif;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 2px;
@@ -12076,7 +12340,9 @@ div[id^="searchpage-nosto-"] {
 }
 .ptp-member__name {
   color: #252525;
-  font-family: Brandon Grotesque, sans-serif;
+  font-family:
+    Brandon Grotesque,
+    sans-serif;
   font-size: 14px;
   font-weight: 700;
   letter-spacing: 2px;
@@ -12164,7 +12430,9 @@ div[id^="searchpage-nosto-"] {
   }
 }
 .apply-form-container .trade-form-privacy {
-  font-family: Brandon Grotesque, sans-serif;
+  font-family:
+    Brandon Grotesque,
+    sans-serif;
   font-size: 14px;
   margin-top: 16px;
   text-align: center;
@@ -12407,7 +12675,9 @@ div[id^="searchpage-nosto-"] {
 }
 .plp-sbc__category-title {
   color: #252525;
-  font-family: Brandon Grotesque, sans-serif;
+  font-family:
+    Brandon Grotesque,
+    sans-serif;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 2px;
@@ -12446,7 +12716,9 @@ div[id^="searchpage-nosto-"] {
 }
 .plp-tiles-wrapper a > span {
   color: #252525;
-  font-family: Brandon Grotesque, sans-serif;
+  font-family:
+    Brandon Grotesque,
+    sans-serif;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 2px;
@@ -12518,7 +12790,9 @@ div[id^="searchpage-nosto-"] {
 .plp-shop-popular__item h3,
 .plp-shop-popular__item h4 {
   color: #252525;
-  font-family: Brandon Grotesque, sans-serif;
+  font-family:
+    Brandon Grotesque,
+    sans-serif;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 2px;
@@ -12570,7 +12844,9 @@ div[id^="searchpage-nosto-"] {
 .plp-cta__text h3,
 .plp-cta__text h4 {
   color: #252525;
-  font-family: Brandon Grotesque, sans-serif;
+  font-family:
+    Brandon Grotesque,
+    sans-serif;
   font-size: 14px;
   font-weight: 700;
   letter-spacing: 2px;
@@ -12603,7 +12879,9 @@ div[id^="searchpage-nosto-"] {
 }
 .plp-promotions .plp-promotion {
   color: #252525;
-  font-family: Brandon Grotesque, sans-serif;
+  font-family:
+    Brandon Grotesque,
+    sans-serif;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 2px;
@@ -12715,7 +12993,9 @@ div[id^="searchpage-nosto-"] {
 }
 .search-results--none .suggest-title {
   color: #545454;
-  font-family: Open Sans, sans-serif;
+  font-family:
+    Open Sans,
+    sans-serif;
   font-size: 14px;
   font-weight: 700;
   letter-spacing: 0;
@@ -12737,7 +13017,9 @@ div[id^="searchpage-nosto-"] {
 }
 .search-results--none ul li {
   color: #545454;
-  font-family: Open Sans, sans-serif;
+  font-family:
+    Open Sans,
+    sans-serif;
   font-size: 14px;
   font-weight: 400;
   letter-spacing: 0;
@@ -12843,7 +13125,9 @@ div[id^="searchpage-nosto-"] {
   border-bottom: 1px solid #eaeaea;
   color: #252525;
   display: table-cell;
-  font-family: Brandon Grotesque, sans-serif;
+  font-family:
+    Brandon Grotesque,
+    sans-serif;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 2px;
@@ -12868,7 +13152,9 @@ div[id^="searchpage-nosto-"] {
 .cart__notes label {
   color: #252525;
   display: block;
-  font-family: Brandon Grotesque, sans-serif;
+  font-family:
+    Brandon Grotesque,
+    sans-serif;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 2px;
@@ -12909,29 +13195,29 @@ div[id^="searchpage-nosto-"] {
   font-size: 12px;
   line-height: 2;
 }
-@media only screen and (min-width:768px) {
-    .cart-item--actions>div {
-        /* border-bottom: 1px solid #eaeaea; */
-        padding-bottom: 32px;
-        padding-top: 16px;
-        vertical-align: middle
-    }
-
-    .cart-item--actions {
-        position: relative;
-    }
-
-    .cart-item--actions::after {
-        position: absolute;
-        left: 0;
-        width: 100%;
-        height: 1px;
-        background-color: #eaeaea;
-        content: '';
-        bottom: 0;
-        z-index: 1;
-    }
+@media only screen and (min-width: 768px) {
+  .cart-item--actions > div {
+    /* border-bottom: 1px solid #eaeaea; */
+    padding-bottom: 32px;
+    padding-top: 16px;
+    vertical-align: middle;
   }
+
+  .cart-item--actions {
+    position: relative;
+  }
+
+  .cart-item--actions::after {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background-color: #eaeaea;
+    content: "";
+    bottom: 0;
+    z-index: 1;
+  }
+}
 @media only screen and (min-width: 768px) {
   .cart-item--actions > div {
     border-bottom: 1px solid #eaeaea;
@@ -12967,7 +13253,9 @@ div[id^="searchpage-nosto-"] {
 }
 .cart-item__shipping {
   color: #252525;
-  font-family: Brandon Grotesque, sans-serif;
+  font-family:
+    Brandon Grotesque,
+    sans-serif;
   font-size: 14px;
   font-weight: 700;
   letter-spacing: 2px;
@@ -12991,7 +13279,9 @@ div[id^="searchpage-nosto-"] {
 }
 .cart-item__option-name {
   color: #252525;
-  font-family: Brandon Grotesque, sans-serif;
+  font-family:
+    Brandon Grotesque,
+    sans-serif;
   font-size: 8px;
   font-weight: 700;
   letter-spacing: 2px;
@@ -13021,7 +13311,9 @@ div[id^="searchpage-nosto-"] {
 }
 .cart-item__price {
   color: #252525;
-  font-family: Brandon Grotesque, sans-serif;
+  font-family:
+    Brandon Grotesque,
+    sans-serif;
   font-size: 14px;
   font-weight: 700;
   letter-spacing: 2px;
@@ -13045,7 +13337,9 @@ div[id^="searchpage-nosto-"] {
 }
 .cart-item__remove {
   color: #252525;
-  font-family: Brandon Grotesque, sans-serif;
+  font-family:
+    Brandon Grotesque,
+    sans-serif;
   font-size: 10px;
   font-weight: 500;
   letter-spacing: 2px;
@@ -13064,7 +13358,9 @@ div[id^="searchpage-nosto-"] {
   z-index: 0;
 }
 .cart__disclaimer {
-  font-family: Open Sans, sans-serif;
+  font-family:
+    Open Sans,
+    sans-serif;
   font-size: 12px;
   letter-spacing: 0;
   line-height: 2;
@@ -13073,12 +13369,16 @@ div[id^="searchpage-nosto-"] {
 }
 .cart-summary {
   background-color: #fafafa;
-  font-family: Brandon Grotesque, sans-serif;
+  font-family:
+    Brandon Grotesque,
+    sans-serif;
   padding: 24px;
 }
 .cart-summary__title {
   border-bottom: 1px solid #eaeaea;
-  font-family: Brandon Grotesque, sans-serif;
+  font-family:
+    Brandon Grotesque,
+    sans-serif;
   font-size: 14px;
   margin: 0;
   padding: 0 0 8px;
@@ -13118,7 +13418,9 @@ div[id^="searchpage-nosto-"] {
   }
 }
 .cart-summary .affirm-as-low-as {
-  font-family: Open Sans, sans-serif;
+  font-family:
+    Open Sans,
+    sans-serif;
   font-size: 12px;
   letter-spacing: 0;
   line-height: 2;
@@ -13468,7 +13770,9 @@ div[id^="searchpage-nosto-"] {
 }
 .article__cta a:last-child {
   display: inline-block;
-  font-family: Brandon Grotesque, sans-serif;
+  font-family:
+    Brandon Grotesque,
+    sans-serif;
   font-size: 12px;
   font-weight: 500;
   letter-spacing: 2px;
@@ -13592,7 +13896,10 @@ div[id^="searchpage-nosto-"] {
 }
 .accounts-subheader {
   color: #545454;
-  font-family: open sans, helvetica neue, helvetica;
+  font-family:
+    open sans,
+    helvetica neue,
+    helvetica;
   font-size: 14px;
   line-height: 21px;
 }
@@ -13622,7 +13929,9 @@ div[id^="searchpage-nosto-"] {
 }
 .accounts-form-info-wrap .errors li {
   color: #252525;
-  font-family: Brandon Grotesque, sans-serif;
+  font-family:
+    Brandon Grotesque,
+    sans-serif;
   font-size: 14px;
   font-weight: 700;
   letter-spacing: 2px;
@@ -13653,7 +13962,10 @@ div[id^="searchpage-nosto-"] {
   -webkit-box-shadow: inset 0 0 0 1px #eaeaea;
   -moz-box-shadow: inset 0 0 0 1px #eaeaea;
   color: #545454;
-  font-family: open sans, helvetica neue, helvetica;
+  font-family:
+    open sans,
+    helvetica neue,
+    helvetica;
   font-size: 12px;
   letter-spacing: 0;
   line-height: 24px;
@@ -13664,7 +13976,10 @@ div[id^="searchpage-nosto-"] {
 }
 .accounts-form-field :-ms-input-placeholder {
   color: #545454;
-  font-family: open sans, helvetica neue, helvetica;
+  font-family:
+    open sans,
+    helvetica neue,
+    helvetica;
   font-size: 12px;
   letter-spacing: 0;
   line-height: 24px;
@@ -13673,7 +13988,10 @@ div[id^="searchpage-nosto-"] {
 .accounts-form-field ::-ms-input-placeholder,
 .accounts-form-field ::placeholder {
   color: #545454;
-  font-family: open sans, helvetica neue, helvetica;
+  font-family:
+    open sans,
+    helvetica neue,
+    helvetica;
   font-size: 12px;
   letter-spacing: 0;
   line-height: 24px;
@@ -13718,7 +14036,9 @@ input[type="submit"] {
 }
 .errors ul li {
   color: red;
-  font-family: Open Sans, sans-serif;
+  font-family:
+    Open Sans,
+    sans-serif;
   font-size: 14px;
   font-weight: 400;
   letter-spacing: 0;
@@ -13751,7 +14071,9 @@ input[type="submit"] {
 }
 .has-danger.form-group .pristine-error.text-help,
 .reset-form-success-message {
-  font-family: Open Sans, sans-serif;
+  font-family:
+    Open Sans,
+    sans-serif;
   font-size: 14px;
   font-weight: 400;
   letter-spacing: 0;
@@ -13765,7 +14087,9 @@ input[type="submit"] {
 }
 .default-form-error-styling {
   color: red;
-  font-family: Open Sans, sans-serif;
+  font-family:
+    Open Sans,
+    sans-serif;
   font-size: 14px;
   font-weight: 400;
   letter-spacing: 0;
@@ -13818,7 +14142,9 @@ ul.account-nav {
 ul.account-nav a,
 ul.account-nav li {
   color: #252525;
-  font-family: Brandon Grotesque, sans-serif;
+  font-family:
+    Brandon Grotesque,
+    sans-serif;
   font-size: 12px;
   font-weight: 500;
   letter-spacing: 2px;
@@ -13914,7 +14240,9 @@ ul.account-nav a:hover {
 }
 .account-contact__title {
   color: #252525;
-  font-family: Brandon Grotesque, sans-serif;
+  font-family:
+    Brandon Grotesque,
+    sans-serif;
   font-size: 14px;
   font-weight: 700;
   letter-spacing: 2px;
@@ -13947,7 +14275,9 @@ ul.account-nav a:hover {
 }
 .order-histories table.order-table th {
   color: #252525;
-  font-family: Brandon Grotesque, sans-serif;
+  font-family:
+    Brandon Grotesque,
+    sans-serif;
   font-size: 12px;
   letter-spacing: 2px;
   line-height: 24px;
@@ -13957,7 +14287,10 @@ ul.account-nav a:hover {
 }
 .order-histories table.order-table td {
   color: #545454;
-  font-family: open sans, helvetica neue, helvetica;
+  font-family:
+    open sans,
+    helvetica neue,
+    helvetica;
   font-size: 14px;
   line-height: 21px;
   padding: 16px 24px;
@@ -13998,7 +14331,10 @@ ul.account-nav a:hover {
 }
 .order-histories .order-information {
   color: #545454;
-  font-family: open sans, helvetica neue, helvetica;
+  font-family:
+    open sans,
+    helvetica neue,
+    helvetica;
   font-size: 14px;
   letter-spacing: normal;
   line-height: 21px;
@@ -14106,7 +14442,10 @@ ul.account-nav a:hover {
   align-items: baseline;
   color: #545454;
   display: flex;
-  font-family: open sans, helvetica neue, helvetica;
+  font-family:
+    open sans,
+    helvetica neue,
+    helvetica;
   font-size: 12px;
   font-weight: 400;
   letter-spacing: 0;
@@ -14263,7 +14602,10 @@ ul.account-nav a:hover {
 .addresses-list .addresses-table [data-address] {
   border: 1px solid #eaeaea;
   color: #545454;
-  font-family: open sans, helvetica neue, helvetica;
+  font-family:
+    open sans,
+    helvetica neue,
+    helvetica;
   font-size: 14px;
   line-height: 21px;
   padding: 24px;
@@ -14396,7 +14738,10 @@ ul.account-nav a:hover {
   color: #545454;
   cursor: pointer;
   display: flex;
-  font-family: open sans, helvetica neue, helvetica;
+  font-family:
+    open sans,
+    helvetica neue,
+    helvetica;
   font-size: 14px;
   font-weight: 400;
   letter-spacing: normal;
