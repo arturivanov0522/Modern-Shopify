@@ -72,7 +72,7 @@
 }
 
 .pdp-option-label--container {
-  font-family: Brandon Grotesque;
+  font-family: var(--font-heading);
   font-size: 10px;
   line-height: 20px;
 }
@@ -495,7 +495,7 @@
 }
 
 .product__details-tabs button {
-  font-family: "Brandon Grotesque";
+  font-family: var(--font-heading);
   font-size: 13px;
   font-weight: 450;
   line-height: 20px;
@@ -618,7 +618,7 @@
   letter-spacing: 2px;
   line-height: 36px;
   margin-bottom: 5px;
-  font-family: Brandon Grotesque;
+  font-family: var(--font-heading);
 }
 
 .pdp-similar-products .category-listing a {
@@ -655,7 +655,7 @@
 
 .product__details-features .features-col .features-title {
   color: #545454;
-  font-family: "Brandon Grotesque";
+  font-family: var(--font-heading);
   font-size: 12px;
   font-style: normal;
   font-weight: 550;
@@ -687,7 +687,7 @@
   padding-left: 0;
   font-size: 22px;
   padding-top: 0;
-  font-family: miller-banner;
+  font-family: var(--font-accent);
 }
 
 .product__details-features .features-wrap {
@@ -744,7 +744,7 @@
 .pdp-vp-brand span,
 .pdp-vp-experts span,
 .pdp-vp-whyshop span {
-  font-family: Brandon Grotesque;
+  font-family: var(--font-heading);
   text-transform: uppercase;
   font-weight: 600;
   letter-spacing: 1px;
@@ -890,7 +890,7 @@
   text-transform: uppercase;
   text-align: left;
   padding: 4px;
-  font-family: Brandon Grotesque;
+  font-family: var(--font-heading);
   font-weight: 500;
   color: #b30f0f;
   display: flex;
@@ -910,7 +910,7 @@
 
 .pdp-tagline {
   color: #545454;
-  font-family: "Open Sans";
+  font-family: var(--font-body);
   font-style: italic;
   letter-spacing: 0;
   font-size: 13px;
@@ -982,7 +982,7 @@
   font-weight: 400;
   margin-bottom: 12px;
   text-transform: capitalize;
-  font-family: miller-banner;
+  font-family: var(--font-accent);
   margin-bottom: 15px;
   letter-spacing: 0;
 }
@@ -1006,7 +1006,7 @@
   margin: 0;
   padding: 0;
   color: #252525;
-  font-family: Inter;
+  font-family: var(--font-body);
   font-size: 9px;
   font-weight: 600;
   letter-spacing: 2px;
@@ -1077,7 +1077,7 @@
 .pdp-stock-message,
 .pdp-addtocart-container.bis-show .message-soldout {
   color: #b54b44;
-  font-family: Brandon Grotesque;
+  font-family: var(--font-heading);
   font-size: 12px;
   font-style: normal;
   font-weight: 450;
@@ -1101,7 +1101,7 @@
   padding-bottom: 0;
   margin-bottom: 8px;
   border: none;
-  font-family: Brandon Grotesque;
+  font-family: var(--font-heading);
   font-size: 12px;
   line-height: 17px;
   color: #b54b44;
@@ -1144,7 +1144,7 @@
   text-decoration: underline;
   column-gap: 12px;
   color: #545454;
-  font-family: Inter;
+  font-family: var(--font-body);
   font-size: 13px;
 }
 
@@ -1466,8 +1466,6 @@
   position: relative;
   top: -2px;
   text-transform: uppercase;
-  font-family:
-    Brandon Grotesque,
-    sans-serif;
+  font-family: var(--font-heading);
   letter-spacing: 0.5px;
 }

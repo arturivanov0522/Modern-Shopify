@@ -5,7 +5,7 @@
 
 .hp-section--feature-slider .hp-feature-row__subtext p {
   font-size: 26px;
-  font-family: miller-banner;
+  font-family: var(--font-accent);
   line-height: 38px;
 }
 
@@ -25,7 +25,7 @@
 
 .hp-section--feature-slider .hp-feature-row__subtext p {
   font-size: 26px;
-  font-family: miller-banner;
+  font-family: var(--font-accent);
   line-height: 38px;
 }
 

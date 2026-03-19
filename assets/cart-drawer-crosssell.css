@@ -16,7 +16,7 @@
 
 .cart-drawer__cross-sell__tab .heading {
   font-size: 13px;
-  font-family: Brandon Grotesque;
+  font-family: var(--font-heading);
   font-weight: 500;
   line-height: 160%;
   letter-spacing: 0.15em;
@@ -59,7 +59,7 @@
 }
 
 .pdp-buybox__cross-sell .product-item__vendor {
-  font-family: Brandon Grotesque, sans-serif;
+  font-family: var(--font-heading);
   font-size: 10px;
   line-height: 1.6;
   letter-spacing: 0.15em;
@@ -78,7 +78,7 @@
 
 .pdp-buybox__cross-sell-heading {
   margin: 0;
-  font-family: Brandon Grotesque, sans-serif;
+  font-family: var(--font-heading);
   font-size: 14px;
   line-height: 160%;
   letter-spacing: 0.15em;
@@ -128,7 +128,7 @@
 }
 
 .pdp-buybox__cross-sell .product-list .product-item .product-item__title {
-  font-family: miller-banner;
+  font-family: var(--font-accent);
   font-size: 20px;
   line-height: 1;
   letter-spacing: 0;
@@ -148,7 +148,7 @@
 }
 
 .pdp-buybox__cross-sell .product-list .product-item .product-item__price {
-  font-family: Brandon Grotesque, sans-serif;
+  font-family: var(--font-heading);
   font-size: 14px;
   line-height: 100%;
   letter-spacing: 0.15em;
@@ -177,7 +177,7 @@
   cursor: pointer;
   background: transparent;
   color: #252525;
-  font-family: Brandon Grotesque, sans-serif;
+  font-family: var(--font-heading);
   font-size: 10px;
   letter-spacing: 0.13em;
   width: 109px;
@@ -250,7 +250,7 @@
 }
 
 .pdp-buybox__cross-sell-wrapper.carousel_grouped .product-tabs .product-tab__heading {
-  font-family: Brandon Grotesque, sans-serif;
+  font-family: var(--font-heading);
   font-size: 10px;
   text-transform: uppercase;
   font-weight: 500;

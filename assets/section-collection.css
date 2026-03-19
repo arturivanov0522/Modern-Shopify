@@ -22,7 +22,7 @@
 
 .collection-title {
   color: #252525;
-  font-family: miller-banner;
+  font-family: var(--font-accent);
   font-size: 24px;
   line-height: 34px;
   font-style: normal;
@@ -67,7 +67,7 @@
   text-transform: uppercase;
   font-size: 12px;
   letter-spacing: 2px;
-  font-family: Brandon Grotesque, sans-serif;
+  font-family: var(--font-heading);
   display: inline-block;
   font-weight: 500;
 }
@@ -90,7 +90,7 @@
 
 .collection-desc__text .read-more__link{
   text-decoration: underline;
-  font-family:'Open Sans',sans-serif;
+  font-family: var(--font-body);
   display: inline;
   font-weight: 500;
   color: #545454;
@@ -126,7 +126,7 @@
 
 .template-collection .half-page-ads .item-content a {
   color: #252525;
-  font-family: "Brandon Grotesque";
+  font-family: var(--font-heading);
   font-size: 14px;
   font-weight: 550;
   line-height: 12px; /* 100% */
@@ -168,7 +168,7 @@
   .template-collection .half-page-ads .half-page-item .page-header {
     font-size: 16px;
     line-height: 24px;
-    font-family: miller-banner;
+    font-family: var(--font-accent);
   }
   .template-collection .half-page-ads .half-page-item .item-content {
     padding-top: 0;
@@ -188,7 +188,7 @@
 }
 
 .plp-facet__title, .plp-toolbar__count{
-  font-family: 'Inter';
+  font-family: var(--font-body);
 }
 
 .collection-content .product-card__image{

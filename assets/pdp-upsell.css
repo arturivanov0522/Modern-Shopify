@@ -11,7 +11,7 @@
 
 .pdp-upsell__heading {
     font-size: 10px;
-    font-family: Brandon Grotesque, sans-serif;
+    font-family: var(--font-heading);
     line-height: 1.4;
     letter-spacing: 0.245em;
     font-weight: 500;
@@ -21,7 +21,7 @@
 
 .pdp-upsell__count {
     font-size: 10px;
-    font-family: Brandon Grotesque, sans-serif;
+    font-family: var(--font-heading);
     line-height: 1.4;
     letter-spacing: 0.245em;
     font-weight: 500;
@@ -85,7 +85,7 @@
 }
 
 .pdp-upsell__product .pdp-upsell__product-title {
-    font-family: 'Open Sans';
+    font-family: var(--font-body);
     font-size: 12px;
     margin: 0;
     letter-spacing: 0.02em;
@@ -167,7 +167,7 @@
 
 .pdp-upsell__product-bottom span {
     font-size: 10px;
-    font-family: Brandon Grotesque, sans-serif;
+    font-family: var(--font-heading);
     line-height: 1;
     letter-spacing: 0.15em;
     font-weight: bold;

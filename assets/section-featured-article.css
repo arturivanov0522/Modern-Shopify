@@ -33,7 +33,7 @@
 
 .half-page-ads .item-content a {
   color: inherit;
-  font-family: Brandon Grotesque;
+  font-family: var(--font-heading);
   font-size: 12px;
   font-weight: 420;
   line-height: 12px;

@@ -1,13 +1,13 @@
 .wrapper-menu-nav .footer-menu-item {
   font-size: 9px;
   color: rgb(var(--color-foreground));
-  font-family: "Brandon Grotesque";
+  font-family: var(--font-heading);
 } 
 
 .wrapper-menu-nav .footer-menu-title {
   font-size: 13px;
   color: rgb(var(--color-foreground));
-  font-family: "Brandon Grotesque";
+  font-family: var(--font-heading);
 }
 
 .footer_menu-nav .wrapper-menu-nav {

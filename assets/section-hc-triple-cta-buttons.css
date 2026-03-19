@@ -32,7 +32,7 @@
   	text-align:left;
 }
 .align-left .content-wrapper .h4{
-	font-family: Brandon Grotesque,sans-serif;
+	font-family: var(--font-heading);
   	font-size:16px;
   	font-weight:400;
 }
@@ -45,7 +45,7 @@
     line-height: 1.5;
 }
 .content-wrapper :is(.h4, p) {
-  font-family: Brandon Grotesque,sans-serif;
+  font-family: var(--font-heading);
 }
 
 .content-wrapper :is(.h4, p, span) {

@@ -274,7 +274,7 @@ div .ss__theme.ss__recommendation--carousel .ss__recommendation .swiper-paginati
 
 .header-search-form .ss__autocomplete--target .ss__autocomplete .ss__autocomplete__content__results .ss__autocomplete__title h3{
   color: #000;
-  font-family: 'miller-banner';
+  font-family: var(--font-accent);
   font-size: 20px;
   font-weight: 500;
   line-height: 30px; /* 150% */
@@ -288,7 +288,7 @@ div .ss__theme.ss__recommendation--carousel .ss__recommendation .swiper-paginati
 
 .header-search-form .ss__autocomplete--target .ss__autocomplete .ss__autocomplete__content__info a{
   color: #252525;
-  font-family: 'Brandon Grotesque';
+  font-family: var(--font-heading);
   font-size: 12px !important;
   font-style: normal;
   line-height: normal;
@@ -349,7 +349,7 @@ div .ss__theme.ss__recommendation--carousel .ss__recommendation .swiper-paginati
 .site-header-search__inner .ss__autocomplete--target .ss__autocomplete .ss__autocomplete__content__results .ss__results .ss__result .ss__result__details .ss__result__brand,
 .site-header-search__inner .ss__autocomplete--target .ss__autocomplete .ss__autocomplete__content__results .ss__results .ss__result .ss__result__details .product-card__price{
   color: #252525;
-  font-family: 'Brandon Grotesque';
+  font-family: var(--font-heading);
   font-size: 9px;
   font-weight: bolder;
   line-height: 20px; /* 222.222% */
@@ -369,7 +369,7 @@ div .ss__theme.ss__recommendation--carousel .ss__recommendation .swiper-paginati
 
 .header-search-form .ss__autocomplete--target .ss__autocomplete .ss__autocomplete__content__no-results p{
   color: #252525;
-  font-family: 'miller-banner';
+  font-family: var(--font-accent);
   font-size: 24px;
   font-weight: 500;
   line-height: 39px; /* 162.5% */
@@ -391,7 +391,7 @@ div .ss__theme.ss__recommendation--carousel .ss__recommendation .swiper-paginati
 
 .site-header-search__inner .ss__autocomplete--target .ss__autocomplete__content .ss__autocomplete__content__no-results p{
   color: #252525;
-  font-family: 'miller-banner';
+  font-family: var(--font-accent);
   font-size: 20px;
   font-weight: 500;
   line-height: 30px; /* 150% */
@@ -410,7 +410,7 @@ div .ss__theme.ss__recommendation--carousel .ss__recommendation .swiper-paginati
 
 #searchspring-content .ss__content.ss__theme .ss__no-results .ss__no-results__container .ss__title{
   color: #252525;
-  font-family: 'Brandon Grotesque';
+  font-family: var(--font-heading);
   font-size: 12px;
   letter-spacing: 2px;
   font-weight: bold;
@@ -420,7 +420,7 @@ div .ss__theme.ss__recommendation--carousel .ss__recommendation .swiper-paginati
 #searchspring-content .ss__content.ss__theme .ss__no-results .ss__no-results__message,
 #searchspring-content .ss__content.ss__theme .ss__no-results .ss__contact--row{
   color: #000;
-  font-family: 'Open Sans';
+  font-family: var(--font-body);
   font-size: 14px;
   font-weight: 400;
   line-height: 21px; /* 150% */
@@ -518,7 +518,7 @@ div .ss__theme.ss__recommendation--carousel .ss__recommendation .swiper-paginati
     padding-top: 55px;
   }
   #header-search .ss__autocomplete__title.ss__autocomplete__title--content h3 {
-    font-family: 'miller-banner';
+    font-family: var(--font-accent);
     font-weight: normal;
     text-transform: none;
     font-size: 1.8rem;
