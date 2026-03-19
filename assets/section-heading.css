@@ -10,7 +10,7 @@
 .block__heading .block__heading--copy{
     color: inherit;
     text-align: center;
-    font-family: miller-banner;
+    font-family: var(--font-accent);
     font-size: 20px;
     font-weight: 400;
     line-height: 30px; /* 150% */

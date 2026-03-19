@@ -89,7 +89,7 @@ cart-drawer:not(.is-empty) .cart-drawer__collection {
   margin: 0;
   font-size: 22px;
   line-height: normal;
-  font-family: miller-banner;
+  font-family: var(--font-accent);
   display: flex;
   align-items: center;
 }
@@ -100,7 +100,7 @@ cart-drawer:not(.is-empty) .cart-drawer__collection {
   letter-spacing: 2px;
   font-weight: 700;
   color: #545454;
-  font-family: "Brandon Grotesque";
+  font-family: var(--font-heading);
   margin-left: 15px;
   display: inline-block;
   text-transform: uppercase;
@@ -350,7 +350,7 @@ cart-drawer-items {
 }
 
 .cart-item__details .product-option dt {
-  font-family: "Brandon Grotesque";
+  font-family: var(--font-heading);
 }
 
 .cart-item__details .product-option:last-child {
@@ -358,7 +358,7 @@ cart-drawer-items {
 }
 
 .cart-item__details .product-property {
-  font-family: Open Sans, sans-serif;
+  font-family: var(--font-body);
   font-style: italic;
   font-size: 12px;
   line-height: 18px;
@@ -407,7 +407,7 @@ cart-drawer-items {
   font-size: 13px;
   line-height: 21px;
   line-height: normal;
-  font-family: "Brandon Grotesque";
+  font-family: var(--font-heading);
   font-weight: 550;
   letter-spacing: 1px;
   margin-top: 8px;
@@ -507,7 +507,7 @@ cart-drawer-items {
 
 .cart-drawer .totals {
   justify-content: space-between;
-  font-family: "Brandon Grotesque";
+  font-family: var(--font-heading);
   text-transform: uppercase;
   font-size: 13px;
   letter-spacing: 2px;

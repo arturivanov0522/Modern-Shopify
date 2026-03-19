@@ -158,7 +158,7 @@ body {
 .product-card__sale-treatment--eco-friendly {
   /* color: #368090; */
   color: #295e6a;
-  font-family: Brandon Grotesque, sans-serif;
+  font-family: var(--font-heading);
   font-size: 9px;
   font-weight: 550;
   letter-spacing: 1px;
@@ -166,7 +166,7 @@ body {
 /* April 2022 */
 .designed_by_title {
   color: #252525;
-  font-family: Open Sans, sans-serif;
+  font-family: var(--font-body);
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 2px;
@@ -177,7 +177,7 @@ body {
 }
 /* Sub Header text on Homepage */
 #sub_header_value_text {
-  font-family: "Open Sans";
+  font-family: var(--font-body);
   margin: 0 auto;
 }
 #sub_header_value_text h2 {
@@ -203,7 +203,7 @@ body {
   text-transform: uppercase;
   line-height: 12px;
   letter-spacing: 2px;
-  font-family: "Brandon Grotesque";
+  font-family: var(--font-heading);
   padding: 0 0 27px;
   text-align: center;
   display: flex;
@@ -452,7 +452,7 @@ a.footer-badge img {
 
 /* PDP Last Call */
 .pdp_lastcall {
-  font-family: Brandon Grotesque, sans-serif;
+  font-family: var(--font-heading);
   font-size: 11px;
   font-weight: 700;
   text-transform: uppercase;
@@ -712,14 +712,14 @@ a.footer-badge img {
 /* .section__title, .section__subtitle, .content-box .heading-2, .content-box h2, .heading-2, .h1, .h2, .h3, .h4, .h5, .h6, h1, h2, h3, h4, h5, h6, 
 .pdp__image-text .image__text-row .image__text-col--text-well .text-well-wrap .well-header, 
 .product__details-features .features-header, .collection-title, .cart-item__title, #sub_header_value_text h2, .page-header {
-    font-family: miller-banner, sans-serif; 
+    font-family: var(--font-accent); 
 } */
 .breadcrumbs li,
 .breadcrumbs ol,
 .breadcrumbs li a,
 .breadcrumbs ol a,
 .hp-section--feature-slider .hp-feature-row__subtext p {
-  font-family: 'Open Sans';
+  font-family: var(--font-body);
 }
 
 .breadcrumbs li,

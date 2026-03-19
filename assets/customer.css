@@ -55,7 +55,7 @@
 
 .account-section .section__title,
 .swym-ui-component.swym-wishlist-page .swym-wishlist-container-title-bar .swym-wishlist-main-title {
-  font-family: Brandon Grotesque,sans-serif;
+  font-family: var(--font-heading);
   font-size: 14px;
   text-transform: uppercase;
   font-weight: 550;
@@ -138,7 +138,7 @@
   align-items: center;
   font-weight: 550;
   letter-spacing: 2px;
-  font-family: Brandon Grotesque;
+  font-family: var(--font-heading);
   text-transform: uppercase;
 }
 
@@ -298,7 +298,7 @@
 .order-histories table.ordered-items .ordered-item__property>span, 
 .order-histories table.ordered-items .ordered-item__shipping>span {
   text-transform: unset;
-  font-family: "Open Sans";
+  font-family: var(--font-body);
   font-size: 12px;
   letter-spacing: 0;
   line-height: 20px;
@@ -306,7 +306,7 @@
 }
 
 .order-histories table.ordered-items td {
-  font-family: "Open Sans";
+  font-family: var(--font-body);
   font-weight: 400;
   letter-spacing: 0;
   font-size: 12px;
@@ -461,12 +461,12 @@
     width: 50%;
     font-weight: 400;
     color: #545454;
-    font-family: "Open Sans";
+    font-family: var(--font-body);
     font-size: 14px;
   }
   .ordered-item--foot .order-history-item__title {
     font-weight: 420;
-    font-family: Brandon Grotesque;
+    font-family: var(--font-heading);
     color: #252525;
     text-transform: uppercase;
     font-size: 11px;
@@ -542,7 +542,7 @@
 [data-address-form] .grid__item label {
   text-transform: unset;
   color: #545454;
-  font-family: "Open Sans";
+  font-family: var(--font-body);
   font-size: 14px;
   font-style: normal;
   font-weight: 400;
@@ -639,7 +639,7 @@
 }
 
 .swym-ui-component.swym-wishlist-page .swym-wishlist-container-title-bar .swym-wishlist-main-title {
-  font-family: Brandon Grotesque,sans-serif !important;
+  font-family: var(--font-heading) !important;
   font-size: 14px !important;
   color: #000;
   font-weight: 450 !important;

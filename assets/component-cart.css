@@ -219,7 +219,7 @@ cart-items {
   font-size: 13px;
   line-height: 24px;
   font-weight: 700;
-  font-family: "Brandon Grotesque";   
+  font-family: var(--font-heading);   
   background: #6D5E68;
   color: #fff;
   height: 48px;
@@ -235,7 +235,7 @@ cart-items {
   font-size: 13px;
   line-height: 24px;
   font-weight: 700;
-  font-family: "Brandon Grotesque";   
+  font-family: var(--font-heading);   
   background: #fff;
   border: 1px solid #6D5E68;
   color: #252525;

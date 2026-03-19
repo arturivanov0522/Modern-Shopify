@@ -10,7 +10,7 @@
 }
 
 .totals > h2 {
-  font-family: "Brandon Grotesque";
+  font-family: var(--font-heading);
   text-transform: uppercase;
   font-size: 13px;  
   font-weight: 550;
@@ -26,7 +26,7 @@
 }
 
 .totals__subtotal-value {
-  font-family: "Brandon Grotesque";
+  font-family: var(--font-heading);
   text-transform: uppercase;
   font-size: 13px;   
   font-weight: 550;

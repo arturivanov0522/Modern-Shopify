@@ -80,7 +80,7 @@ html {
 }
 .main__header-contact {
     color: #545454;
-    font-family: Open Sans;
+    font-family: var(--font-body);
     font-size: 12px;
     letter-spacing: 0;
     line-height: 2;
@@ -116,7 +116,7 @@ html {
 }
 .breadcrumb__item {
     color: #252525;
-    font-family: Brandon Grotesque;
+    font-family: var(--font-heading);
     font-size: 8px;
     font-weight: 700;
     letter-spacing: 2px;
@@ -146,7 +146,7 @@ html {
     background: #fff;
     color: #252525;
     display: inline-block;
-    font-family: Brandon Grotesque;
+    font-family: var(--font-heading);
     font-size: 14px;
     font-weight: 700;
     letter-spacing: 2px;
@@ -169,7 +169,7 @@ html {
 }
 .alternative-payment-separator {
     color: #252525;
-    font-family: Brandon Grotesque;
+    font-family: var(--font-heading);
     font-size: 10px;
     font-weight: 700;
     letter-spacing: 2px;
@@ -200,7 +200,7 @@ html {
     border: none;
     border-radius: 0;
     color: #fff;
-    font-family: Brandon Grotesque;
+    font-family: var(--font-heading);
     font-size: 14px;
     font-weight: 500;
     letter-spacing: 2px;
@@ -226,7 +226,7 @@ html {
     border: 1px solid var(--color-checkout-button);
     border-radius: 0;
     color: var(--color-checkout-button);
-    font-family: Brandon Grotesque, sans-serif;
+    font-family: var(--font-heading);
     letter-spacing: 2px;
     line-height: 2;
     padding: 10px;
@@ -302,7 +302,7 @@ form .fieldset--inline .btn[type="submit"] {
 .product__description__variant,
 .product__price .order-summary__emphasis {
     color: #252525;
-    font-family: Brandon Grotesque;
+    font-family: var(--font-heading);
     font-size: 14px;
     font-weight: 500;
     letter-spacing: 0;
@@ -365,7 +365,7 @@ form .fieldset--inline .btn[type="submit"] {
 .floating-labels .sidebar .edit_checkout .field__label,
 .step__sections .field__label {
     color: #252525;
-    font-family: Brandon Grotesque;
+    font-family: var(--font-heading);
     font-size: 10px;
     font-weight: 700;
     letter-spacing: 2px;
@@ -388,7 +388,7 @@ form .fieldset--inline .btn[type="submit"] {
     background-color: var(--color-checkout-button);
     border-radius: 0;
     color: #fff;
-    font-family: Brandon Grotesque;
+    font-family: var(--font-heading);
     font-size: 14px;
     font-weight: 500;
     height: 48px;
@@ -405,7 +405,7 @@ form .fieldset--inline .btn[type="submit"] {
 }
 .total-line-table {
     color: #252525;
-    font-family: Brandon Grotesque;
+    font-family: var(--font-heading);
     font-size: 10px;
     font-weight: 700;
     letter-spacing: 2px;
@@ -461,7 +461,7 @@ form .fieldset--inline .btn[type="submit"] {
 .sidebar .payment-due__currency,
 body {
     color: #545454;
-    font-family: Open Sans;
+    font-family: var(--font-body);
     font-size: 14px;
     font-weight: 400;
 }
@@ -500,7 +500,7 @@ textarea {
     border-radius: 0;
     box-shadow: inset 0 0 0 1px #eaeaea;
     color: #545454;
-    font-family: Open Sans;
+    font-family: var(--font-body);
     font-size: 12px;
     letter-spacing: 0;
     line-height: 2;
@@ -515,7 +515,7 @@ textarea {
 .heading-2,
 h2 {
     color: #252525;
-    font-family: "miller-banner";
+    font-family: var(--font-accent);
     font-size: 24px;
     font-weight: 400;
     letter-spacing: 0;
@@ -525,7 +525,7 @@ h2 {
 .content-box .heading-3,
 .content-box h3 {
     color: #252525;
-    font-family: Brandon Grotesque;
+    font-family: var(--font-heading);
     font-size: 10px;
     font-weight: 700;
     letter-spacing: 2px;
@@ -544,7 +544,7 @@ h2 {
 .section--contact-information a,
 .step__footer__info a[data-contact-us-link],
 .step__footer__previous-link {
-    font-family: Brandon Grotesque;
+    font-family: var(--font-heading);
     font-size: 12px;
     font-weight: 500;
     letter-spacing: 2px;
@@ -566,7 +566,7 @@ h2 {
     border-left: none;
     border-right: none;
     color: #252525;
-    font-family: Brandon Grotesque;
+    font-family: var(--font-heading);
     font-size: 8px;
     font-weight: 700;
     letter-spacing: 2px;
@@ -658,7 +658,7 @@ h2 {
 .order-summary-toggle:hover .order-summary-toggle__text,
 .order-summary-toggle__text {
     color: #545454;
-    font-family: Open Sans;
+    font-family: var(--font-body);
     font-size: 14px;
     letter-spacing: 0;
     line-height: 1.5;

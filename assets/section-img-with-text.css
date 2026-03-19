@@ -23,7 +23,7 @@
 }
 
 .section-img-with-text .image-with-text .image-with-text__text-inner p {
-  font-family: "Open Sans";
+  font-family: var(--font-body);
   font-size: 16px;
   font-style: normal; 
   font-weight: 400;

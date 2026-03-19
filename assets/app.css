@@ -975,7 +975,7 @@ deferred-media {
   margin-left: 4px;
   color: rgb(var(--color-foreground));
   text-align: right;
-  font-family: "Inter";
+  font-family: var(--font-body);
   font-size: 10px;
   font-weight: 500;
   line-height: 10px; /* 100% */
@@ -1028,7 +1028,7 @@ deferred-media {
 
 .mobile-nav__item--header__label {
   color: #252525;
-  font-family: "Inter";
+  font-family: var(--font-body);
   font-size: 16px;
   font-weight: 700;
   line-height: 28px; /* 175% */
@@ -1038,7 +1038,7 @@ deferred-media {
 
 .mobile-nav__link {
   color: #252525;
-  font-family: "Brandon Grotesque";
+  font-family: var(--font-heading);
   font-size: 13px;
   line-height: 28px; /* 215.385% */
   letter-spacing: 2px;
@@ -1105,7 +1105,7 @@ deferred-media {
 
 .nav-level-3 .mobile-nav__item .mobile-nav__link {
   color: #252525;
-  font-family: "Open Sans";
+  font-family: var(--font-body);
   font-size: 15px;
   font-weight: 400;
   line-height: 42px; /* 280% */
@@ -1453,7 +1453,7 @@ deferred-media {
 .page-header,
 .article-card__title,
 .h1, .h2, .h3, .h4, .h5, .h6, h1, h2, h3, h4, h5, h6 {
-  font-family: 'miller-banner';
+  font-family: var(--font-accent);
 }
 
 .mobile-nav__label{
@@ -1505,7 +1505,7 @@ deferred-media {
 }
 
 .section__title {
-  font-family: miller-banner;
+  font-family: var(--font-accent);
 }
 
 /* Sidebar template */

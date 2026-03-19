@@ -149,7 +149,7 @@
 }
 
 #quick-view-form .option-group .option-group__title {
-  font-family: Brandon Grotesque;
+  font-family: var(--font-heading);
   font-size: 10px;
   line-height: 20px;
 }
@@ -165,7 +165,7 @@
 #quick-view-form .option-group .selected-value {
   color: #545454;
   flex-grow: 1;
-  font-family: Open Sans, sans-serif;
+  font-family: var(--font-body);
   font-size: 12px;
   font-weight: 400;
   letter-spacing: 0;
@@ -225,7 +225,7 @@
 
 .quick-view__price * {
   color: #252525;
-  font-family: Brandon Grotesque, sans-serif;
+  font-family: var(--font-heading);
   font-size: 14px;
   font-weight: 700;
   letter-spacing: 2px;

@@ -58,7 +58,7 @@
 }
 #klaviyo-bis-modal .modal-title{
 	color: #252525;
-  font-family: "miller-banner", sans-serif;;
+  font-family: var(--font-accent);;
   font-size: 24px;
   letter-spacing: 0;
   line-height: 32px;
@@ -83,7 +83,7 @@
   display: block;
   content: 'Email Address:';
   color: #252525;
-  font-family: "Brandon Grotesque";
+  font-family: var(--font-heading);
   font-size: 10px;
   font-weight: bold;
   letter-spacing: 2px;
@@ -100,7 +100,7 @@
   background-color: #FFFFFF;
   box-shadow: none;
   color: #545454;
-  font-family: "Open Sans", sans-serif;
+  font-family: var(--font-body);
   font-size: 12px;
   letter-spacing: 0;
   height: 48px;
@@ -111,7 +111,7 @@
 }
 #klaviyo-bis-modal form button{
 	color: #FFFFFF;
-  font-family: "Brandon Grotesque", sans-serif;
+  font-family: var(--font-heading);
   font-size: 14px;
   font-weight: bold;
   letter-spacing: 2px;
