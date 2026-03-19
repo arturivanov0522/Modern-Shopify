@@ -145,7 +145,7 @@
                       {%- endif -%}
 
                       {% comment %} Check if the backorder date is a timestamp and fix it {% endcomment %}
-                      {%- if upsell_backorder_date.size > 6 -%}
+                      {%- if upsell_backorder_date.size > 5 -%}
                         {%- if upsell_backorder_date contains '-' -%}
                           {%- assign upsell_backorder_date = upsell_backorder_date | replace: '-', '/' -%}
                         {%- endif -%}

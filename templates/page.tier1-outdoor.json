@@ -19,8 +19,8 @@
         "intro_header": "Modern Outdoor Living",
         "intro_content": "",
         "hero-type": "full",
-        "hero-image": "shopify://shop_images/tier1_banner_outdoor_desktop.jpg",
-        "hero-image-mobile": "shopify://shop_images/tier1_banner_60101_mobile.jpg",
+        "hero-image": "shopify://shop_images/Hero_Banner_outdoor_category_page.jpg",
+        "hero-image-mobile": "shopify://shop_images/Hero-Banner-Mobile.jpg",
         "hero-text-vertical-align": "top",
         "hero-text-title": "",
         "hero-text-content": "",
@@ -43,9 +43,17 @@
         "880e272a-06a8-4db8-af53-0b8e39eda8d9": {
           "type": "sidebar-menu",
           "settings": {
-            "menu_title": "Featured Furniture & Decor Categories",
+            "menu_title": "Featured Furniture Categories",
             "menu_title_url": "",
             "menu": "tier1-outdoor-menu-2"
+          }
+        },
+        "sidebar_menu_rzrG6r": {
+          "type": "sidebar-menu",
+          "settings": {
+            "menu_title": "Featured Decor Categories",
+            "menu_title_url": "",
+            "menu": "tier-1-outdoor-sidebar-menu-4-ehouse"
           }
         },
         "dc01f2ca-87aa-4eaf-b0bf-43654fdf172d": {
@@ -60,6 +68,7 @@
       "block_order": [
         "b356664a-273a-4c0b-9f02-98fe244972a7",
         "880e272a-06a8-4db8-af53-0b8e39eda8d9",
+        "sidebar_menu_rzrG6r",
         "dc01f2ca-87aa-4eaf-b0bf-43654fdf172d"
       ],
       "settings": {}
@@ -70,7 +79,7 @@
         "0c079806-ec2d-46a5-a4f3-38b8cad1d3d9": {
           "type": "column-item",
           "settings": {
-            "image_url": "shopify://shop_images/tier1_tile_outdoor_furniture_desktop_f92c8ba8-6191-4751-815c-a8c8e4039491.jpg",
+            "image_url": "shopify://shop_images/Outdoor-Furniture_bf7a07c6-871c-4630-8023-7c5df361e43d.jpg",
             "image_small_url": "shopify://shop_images/tier1_button_outdoor_furniture_469d5ce4-4925-4f63-bb6f-17d5452b7e7c.png",
             "slide_title": "Outdoor Furniture",
             "slide_url": "shopify://collections/outdoor-furniture"
@@ -79,7 +88,7 @@
         "8f584ab7-0a5d-4942-b794-e691e35e8af2": {
           "type": "column-item",
           "settings": {
-            "image_url": "shopify://shop_images/tier1_tile_outdoor_lighting_desktop_36c1e30d-ff01-4bf8-92b8-d75213b9ca57.jpg",
+            "image_url": "shopify://shop_images/Outdoor-Lighting.jpg",
             "image_small_url": "shopify://shop_images/tier1_button_outdoor_lighting_a44e054c-ed39-4562-ada7-106eba517640.png",
             "slide_title": "Outdoor Lighting",
             "slide_url": "shopify://collections/outdoor-lighting"
@@ -88,7 +97,7 @@
         "f5c12104-69c1-4009-a609-483936384c70": {
           "type": "column-item",
           "settings": {
-            "image_url": "shopify://shop_images/tier1_tile_outdoor_decor_desktop_c4548c18-910a-41d6-a553-c87f8acb820a.jpg",
+            "image_url": "shopify://shop_images/Outdoor-Decor.jpg",
             "image_small_url": "shopify://shop_images/tier1_button_outdoor_decor.png",
             "slide_title": "Outdoor Decor",
             "slide_url": "shopify://collections/outdoor-accessories"
@@ -100,6 +109,7 @@
         "8f584ab7-0a5d-4942-b794-e691e35e8af2",
         "f5c12104-69c1-4009-a609-483936384c70"
       ],
+      "disabled": true,
       "settings": {
         "header": "Shop By Category"
       }
@@ -110,109 +120,28 @@
         "e5d5bc58-9231-4a13-bee4-10b7f98d1900": {
           "type": "feature-item",
           "settings": {
-            "image_url": "shopify://shop_images/tier1_tile_outdoor_lounge_chairs_desktop_2518e67d-482e-4483-96a4-d4373d50f4a1.jpg",
-            "image_small_url": "shopify://shop_images/plp_outdoor_lounge_chairs_8d66b61f-efd8-454a-891c-8cd72be41f95.png",
-            "slide_title": "Outdoor Lounge Chairs",
-            "slide_url": "shopify://collections/outdoor-lounge-chairs"
+            "image_url": "shopify://shop_images/Outdoor-Furniture_bf7a07c6-871c-4630-8023-7c5df361e43d.jpg",
+            "image_small_url": "shopify://shop_images/tier1_button_outdoor_furniture_469d5ce4-4925-4f63-bb6f-17d5452b7e7c.png",
+            "slide_title": "Outdoor Furniture",
+            "slide_url": "shopify://collections/outdoor-furniture"
           }
         },
         "9bb3a1fe-e9e4-4096-a79c-0f6a957a62b5": {
           "type": "feature-item",
           "settings": {
-            "image_url": "shopify://shop_images/tier1_tile_outdoor_sofas_desktop_8fd63230-8c51-4120-9117-d45e91a2bfb9.jpg",
-            "image_small_url": "shopify://shop_images/plp_outdoor_sofas_e2e663d2-193a-4234-9148-4887fbcac779.png",
-            "slide_title": "Outdoor Sofas",
-            "slide_url": "shopify://collections/outdoor-sofas"
+            "image_url": "shopify://shop_images/Outdoor-Lighting.jpg",
+            "image_small_url": "shopify://shop_images/tier1_button_outdoor_lighting_a44e054c-ed39-4562-ada7-106eba517640.png",
+            "slide_title": "Outdoor Lighting",
+            "slide_url": "shopify://collections/outdoor-lighting"
           }
         },
         "10c62bdc-402f-4909-975b-d10fdff54651": {
           "type": "feature-item",
           "settings": {
-            "image_url": "shopify://shop_images/tier1_tile_outdoor_chaises_desktop.jpg",
-            "image_small_url": "shopify://shop_images/plp_outdoor_chaise_lounges_cf789ec2-ece9-4e48-96a6-ba774c52cad4.png",
-            "slide_title": "Outdoor Chaises",
-            "slide_url": "shopify://collections/modern-outdoor-chaise-lounges"
-          }
-        },
-        "701a910f-d8a9-45a5-a9ce-0f9e6dd20e92": {
-          "type": "feature-item",
-          "settings": {
-            "image_url": "shopify://shop_images/tier1_tile_outdoor_coffee_tables_desktop.jpg",
-            "image_small_url": "shopify://shop_images/plp_outdoor_coffee_tables_12466880-a79d-46b3-a689-3923210af651.png",
-            "slide_title": "Outdoor Coffee Tables",
-            "slide_url": "shopify://collections/modern-outdoor-coffee-tables"
-          }
-        },
-        "e8eb570b-81f0-4548-99aa-74de567446d1": {
-          "type": "feature-item",
-          "settings": {
-            "image_url": "shopify://shop_images/tier1_tile_outdoor_dining_tables_desktop.jpg",
-            "image_small_url": "shopify://shop_images/plp_outdoor_dining_tables_272e0deb-3512-45ea-bdf7-2a111d728bc6.png",
-            "slide_title": "Outdoor Dining Tables",
-            "slide_url": "shopify://collections/modern-outdoor-dining-tables"
-          }
-        },
-        "c3f65471-f633-4bbb-a441-b440df59e778": {
-          "type": "feature-item",
-          "settings": {
-            "image_url": "shopify://shop_images/tier1_tile_outdoor_dining_chairs_desktop_1b876645-a5cd-48ef-9622-75c365fda25f.jpg",
-            "image_small_url": "shopify://shop_images/plp_outdoor_dining_chairs_ea77ce13-60d6-45e1-b76a-236ea4ad53fc.png",
-            "slide_title": "Outdoor Dining Chairs",
-            "slide_url": "shopify://collections/modern-outdoor-dining-chairs"
-          }
-        },
-        "49dce8be-ff6d-4323-abc9-6e21a021faf2": {
-          "type": "feature-item",
-          "settings": {
-            "image_url": "shopify://shop_images/tier1_tile_outdoor_bar___counter_stools_desktop.jpg",
-            "image_small_url": "shopify://shop_images/tier1_button_outdoor_stools.png",
-            "slide_title": "Outdoor Stools",
-            "slide_url": "shopify://collections/modern-outdoor-stools"
-          }
-        },
-        "602cd3dc-dff5-4a5c-b674-28512f362d2f": {
-          "type": "feature-item",
-          "settings": {
-            "image_url": "shopify://shop_images/tier1_tile_outdoor_benches_desktop.jpg",
-            "image_small_url": "shopify://shop_images/plp_outdoor_benches_0bb6e027-d545-4d18-a14e-753dea3b53b2.png",
-            "slide_title": "Outdoor Benches",
-            "slide_url": "shopify://collections/outdoor-benches"
-          }
-        },
-        "c88213a5-1c7d-468e-99de-00f9a57359cf": {
-          "type": "feature-item",
-          "settings": {
-            "image_url": "shopify://shop_images/tier1_tile_outdoor_planters_desktop.jpg",
-            "image_small_url": "shopify://shop_images/tier1_button_outdoor_planters.png",
-            "slide_title": "Outdoor Planters",
-            "slide_url": "shopify://collections/outdoor-planters"
-          }
-        },
-        "cd46cf84-faae-41e2-8b82-71e30a87c942": {
-          "type": "feature-item",
-          "settings": {
-            "image_url": "shopify://shop_images/tier1_tile_outdoor_rugs_desktop.jpg",
-            "image_small_url": "shopify://shop_images/tier1_button_outdoor_rugs.png",
-            "slide_title": "Outdoor Rugs",
-            "slide_url": "shopify://collections/modern-outdoor-rugs-mats"
-          }
-        },
-        "a971f585-685b-44a1-8e13-0ec4504e9bbf": {
-          "type": "feature-item",
-          "settings": {
-            "image_url": "shopify://shop_images/tier1_tile_outdoor_umbrellas_desktop.jpg",
-            "image_small_url": "shopify://shop_images/tier1_button_outdoor_umbrellas.png",
-            "slide_title": "Outdoor Umbrellas",
-            "slide_url": "shopify://collections/modern-outdoor-umbrellas"
-          }
-        },
-        "5e331d0a-f55c-4156-90ed-4ba31cc6a8d4": {
-          "type": "feature-item",
-          "settings": {
-            "image_url": "shopify://shop_images/tier1_tile_outdoor_fireplaces___pits_desktop_7584f150-13c5-440d-899a-ba3bcd1acdf3.jpg",
-            "image_small_url": "shopify://shop_images/tier1_button_outdoor_fireplaces_and_pits.png",
-            "slide_title": "Outdoor Fireplaces & Pits",
-            "slide_url": "shopify://collections/outdoor-fireplaces-pits"
+            "image_url": "shopify://shop_images/Outdoor-Decor.jpg",
+            "image_small_url": "shopify://shop_images/tier1_button_outdoor_decor.png",
+            "slide_title": "Outdoor Decor",
+            "slide_url": "shopify://collections/outdoor-accessories"
           }
         },
         "99cf73b9-4a66-412d-9612-6ffd8dca767e": {
@@ -229,19 +158,182 @@
         "e5d5bc58-9231-4a13-bee4-10b7f98d1900",
         "9bb3a1fe-e9e4-4096-a79c-0f6a957a62b5",
         "10c62bdc-402f-4909-975b-d10fdff54651",
-        "701a910f-d8a9-45a5-a9ce-0f9e6dd20e92",
-        "e8eb570b-81f0-4548-99aa-74de567446d1",
-        "c3f65471-f633-4bbb-a441-b440df59e778",
-        "49dce8be-ff6d-4323-abc9-6e21a021faf2",
-        "602cd3dc-dff5-4a5c-b674-28512f362d2f",
-        "c88213a5-1c7d-468e-99de-00f9a57359cf",
-        "cd46cf84-faae-41e2-8b82-71e30a87c942",
-        "a971f585-685b-44a1-8e13-0ec4504e9bbf",
-        "5e331d0a-f55c-4156-90ed-4ba31cc6a8d4",
         "99cf73b9-4a66-412d-9612-6ffd8dca767e"
       ],
       "settings": {
-        "header": "Featured Furniture & Decor Categories",
+        "header": "Featured Furniture Categories",
+        "format_select": "four"
+      }
+    },
+    "lp_shop_by_feature_ygaqBQ": {
+      "type": "lp-shop-by-feature",
+      "blocks": {
+        "feature_item_6xWWWk": {
+          "type": "feature-item",
+          "settings": {
+            "image_url": "shopify://shop_images/Outdoor-Lounge-Chairs.jpg",
+            "image_small_url": "shopify://shop_images/plp_outdoor_lounge_chairs_8d66b61f-efd8-454a-891c-8cd72be41f95.png",
+            "slide_title": "Outdoor Lounge Chairs",
+            "slide_url": "shopify://collections/outdoor-lounge-chairs"
+          }
+        },
+        "feature_item_BQmCGU": {
+          "type": "feature-item",
+          "settings": {
+            "image_url": "shopify://shop_images/Outdoor-Sofas_d56fba59-d758-4853-bd8f-e386ad958536.jpg",
+            "image_small_url": "shopify://shop_images/plp_outdoor_sofas_e2e663d2-193a-4234-9148-4887fbcac779.png",
+            "slide_title": "Outdoor Sofas",
+            "slide_url": "shopify://collections/outdoor-sofas"
+          }
+        },
+        "feature_item_LkaDVD": {
+          "type": "feature-item",
+          "settings": {
+            "image_url": "shopify://shop_images/Outdoor-Chaises.jpg",
+            "image_small_url": "shopify://shop_images/plp_outdoor_chaise_lounges_cf789ec2-ece9-4e48-96a6-ba774c52cad4.png",
+            "slide_title": "Outdoor Chaises",
+            "slide_url": "shopify://collections/modern-outdoor-chaise-lounges"
+          }
+        },
+        "feature_item_TFPtDC": {
+          "type": "feature-item",
+          "settings": {
+            "image_url": "shopify://shop_images/Outdoor-Coffee-Tables.jpg",
+            "image_small_url": "shopify://shop_images/plp_outdoor_coffee_tables_12466880-a79d-46b3-a689-3923210af651.png",
+            "slide_title": "Outdoor Coffee Tables",
+            "slide_url": "shopify://collections/modern-outdoor-coffee-tables"
+          }
+        },
+        "feature_item_K7XC4F": {
+          "type": "feature-item",
+          "settings": {
+            "image_url": "shopify://shop_images/Outdoor-Dining-Tables.jpg",
+            "image_small_url": "shopify://shop_images/plp_outdoor_dining_tables_272e0deb-3512-45ea-bdf7-2a111d728bc6.png",
+            "slide_title": "Outdoor Dining Tables",
+            "slide_url": "shopify://collections/modern-outdoor-dining-tables"
+          }
+        },
+        "feature_item_Xhpawa": {
+          "type": "feature-item",
+          "settings": {
+            "image_url": "shopify://shop_images/Outdoor-Dining-Chairs.jpg",
+            "image_small_url": "shopify://shop_images/plp_outdoor_dining_chairs_ea77ce13-60d6-45e1-b76a-236ea4ad53fc.png",
+            "slide_title": "Outdoor Dining Chairs",
+            "slide_url": "shopify://collections/modern-outdoor-dining-chairs"
+          }
+        },
+        "feature_item_J6Exk3": {
+          "type": "feature-item",
+          "settings": {
+            "image_url": "shopify://shop_images/Outdoor-Stools.jpg",
+            "image_small_url": "shopify://shop_images/tier1_button_outdoor_stools.png",
+            "slide_title": "Outdoor Stools",
+            "slide_url": "shopify://collections/modern-outdoor-stools"
+          }
+        },
+        "feature_item_JxeQLw": {
+          "type": "feature-item",
+          "settings": {
+            "image_url": "shopify://shop_images/Outdoor-Benches.jpg",
+            "image_small_url": "shopify://shop_images/plp_outdoor_benches_0bb6e027-d545-4d18-a14e-753dea3b53b2.png",
+            "slide_title": "Outdoor Benches",
+            "slide_url": "shopify://collections/outdoor-benches"
+          }
+        },
+        "feature_item_86kBVM": {
+          "type": "feature-item",
+          "settings": {
+            "image_url": "shopify://shop_images/tier1_tile_lighting_on_sale_desktop.jpg",
+            "image_small_url": "shopify://shop_images/tier1_button_lighting_on_sale_mobile.png",
+            "slide_title": "Outdoor Furniture on SALE",
+            "slide_url": "shopify://collections/modern-outdoor-furniture-on-sale"
+          }
+        }
+      },
+      "block_order": [
+        "feature_item_6xWWWk",
+        "feature_item_BQmCGU",
+        "feature_item_LkaDVD",
+        "feature_item_TFPtDC",
+        "feature_item_K7XC4F",
+        "feature_item_Xhpawa",
+        "feature_item_J6Exk3",
+        "feature_item_JxeQLw",
+        "feature_item_86kBVM"
+      ],
+      "settings": {
+        "header": "Featured Furniture Categories",
+        "format_select": "four"
+      }
+    },
+    "lp_shop_by_feature_8j4J4e": {
+      "type": "lp-shop-by-feature",
+      "blocks": {
+        "feature_item_hiYVcU": {
+          "type": "feature-item",
+          "settings": {
+            "image_url": "shopify://shop_images/Outdoor-Planters.jpg",
+            "image_small_url": "shopify://shop_images/tier1_button_outdoor_planters.png",
+            "slide_title": "Outdoor Planters",
+            "slide_url": "shopify://collections/outdoor-planters"
+          }
+        },
+        "feature_item_EMLPfP": {
+          "type": "feature-item",
+          "settings": {
+            "image_url": "shopify://shop_images/Outdoor-rugs.jpg",
+            "image_small_url": "shopify://shop_images/tier1_button_outdoor_rugs.png",
+            "slide_title": "Outdoor Rugs",
+            "slide_url": "shopify://collections/modern-outdoor-rugs-mats"
+          }
+        },
+        "feature_item_jUqLmJ": {
+          "type": "feature-item",
+          "settings": {
+            "image_url": "shopify://shop_images/Outdoor-Umbrellas.jpg",
+            "image_small_url": "shopify://shop_images/tier1_button_outdoor_umbrellas.png",
+            "slide_title": "Outdoor Umbrellas",
+            "slide_url": "shopify://collections/modern-outdoor-umbrellas"
+          }
+        },
+        "feature_item_DdwkcQ": {
+          "type": "feature-item",
+          "settings": {
+            "image_url": "shopify://shop_images/Outdoor-Fireplaces-_-Pits.jpg",
+            "image_small_url": "shopify://shop_images/tier1_button_outdoor_fireplaces_and_pits.png",
+            "slide_title": "Outdoor Fireplaces & Pits",
+            "slide_url": "shopify://collections/outdoor-fireplaces-pits"
+          }
+        },
+        "feature_item_4J7Y7A": {
+          "type": "feature-item",
+          "settings": {
+            "image_url": "shopify://shop_images/ferm-living-strand-outdoor-cushion-view-add03.jpg",
+            "image_small_url": "shopify://shop_images/vincent-sheppard--indira-deco-outdoor-throw-pillow-color-fez-green.jpg",
+            "slide_title": "Outdoor Pillows",
+            "slide_url": "shopify://collections/outdoor-cushions-pillows"
+          }
+        },
+        "feature_item_Rm3kb8": {
+          "type": "feature-item",
+          "settings": {
+            "image_url": "shopify://shop_images/tier1_tile_lighting_on_sale_desktop.jpg",
+            "image_small_url": "shopify://shop_images/tier1_button_lighting_on_sale_mobile.png",
+            "slide_title": "Outdoor Decor on SALE",
+            "slide_url": "shopify://collections/outdoor-decor-on-sale-1"
+          }
+        }
+      },
+      "block_order": [
+        "feature_item_hiYVcU",
+        "feature_item_EMLPfP",
+        "feature_item_jUqLmJ",
+        "feature_item_DdwkcQ",
+        "feature_item_4J7Y7A",
+        "feature_item_Rm3kb8"
+      ],
+      "settings": {
+        "header": "Featured Decor Categories",
         "format_select": "four"
       }
     },
@@ -251,7 +343,7 @@
         "3e29d0af-8b97-4fc5-9ec7-784201814bac": {
           "type": "feature-item",
           "settings": {
-            "image_url": "shopify://shop_images/tier1_tile_outdoor_ceiling_lights_desktop_1df29dfe-177e-4f6e-8051-6099624ce744.jpg",
+            "image_url": "shopify://shop_images/Outdoor-Ceiling-Lights.jpg",
             "image_small_url": "shopify://shop_images/plp_outdoor_flush_mounts_a58d122c-51d6-4884-b767-42690b9f62c8.png",
             "slide_title": "Outdoor Ceiling Lights",
             "slide_url": "shopify://collections/lighting-outdoor-ceiling-lights"
@@ -260,7 +352,7 @@
         "13aeee26-222f-4e9b-bc29-d70e1de133e8": {
           "type": "feature-item",
           "settings": {
-            "image_url": "shopify://shop_images/tier1_tile_outdoor_wall_lights_desktop_60d28ec6-eb92-485c-bc1c-561de54d4812.jpg",
+            "image_url": "shopify://shop_images/Outdoor-Wall-Lights.jpg",
             "image_small_url": "shopify://shop_images/plp_outdoor_wall_lights_b913d73e-f6cc-4ee0-bc25-e17e55f84db8.png",
             "slide_title": "Outdoor Wall Lights",
             "slide_url": "shopify://collections/lighting-outdoor-wall-lights"
@@ -269,7 +361,7 @@
         "a0dd4d3a-415c-4015-82d9-f2ca6d1c8439": {
           "type": "feature-item",
           "settings": {
-            "image_url": "shopify://shop_images/tier1_tile_outdoor_table_lamps_desktop_ed743a29-0ffc-4c92-8b4d-1eb0d5db5cfb.jpg",
+            "image_url": "shopify://shop_images/Outdoor-Table-Lamps.jpg",
             "image_small_url": "shopify://shop_images/plp_outdoor_table_lamps_65c636c4-c616-44c3-9407-5fffbc64ceb5.png",
             "slide_title": "Outdoor Table Lamps",
             "slide_url": "shopify://collections/outdoor-table-lamps"
@@ -278,7 +370,7 @@
         "1787e59a-ffcf-4bc1-b4b5-ef171860e82b": {
           "type": "feature-item",
           "settings": {
-            "image_url": "shopify://shop_images/tier1_tile_outdoor_floor_lamps_desktop_aa595948-7247-4ff2-bf31-1111f3865466.jpg",
+            "image_url": "shopify://shop_images/Outdoor-Floor-Lamps.jpg",
             "image_small_url": "shopify://shop_images/tier1_button_outdoor_floor_lamps_1a864987-034a-4225-bb38-72e795d0b001.png",
             "slide_title": "Outdoor Floor Lamps",
             "slide_url": "shopify://collections/lighting-outdoor-floor-lamps"
@@ -287,7 +379,7 @@
         "d29306d9-ca7c-47db-9fab-0e14b5ae2ed2": {
           "type": "feature-item",
           "settings": {
-            "image_url": "shopify://shop_images/tier1_tile_landscape_lighting_desktop.jpg",
+            "image_url": "shopify://shop_images/Landscape_Lighting.jpg",
             "image_small_url": "shopify://shop_images/plp_landscape_lighting_1c168e41-6ef5-4028-b622-f51a2a6ce1f4.png",
             "slide_title": "Landscape Lighting",
             "slide_url": "shopify://collections/landscape-lighting"
@@ -296,7 +388,7 @@
         "86d452b0-07fb-48a2-b6f6-4402ba9bf3ab": {
           "type": "feature-item",
           "settings": {
-            "image_url": "shopify://shop_images/tier1_tile_outdoor_fans_desktop.jpg",
+            "image_url": "shopify://shop_images/Outdoor-Fans.jpg",
             "image_small_url": "shopify://shop_images/plp_outdoor_fans_with_lights_31c8e504-1f42-47c4-9512-4f13ed398a67.png",
             "slide_title": "Outdoor Fans",
             "slide_url": "shopify://collections/outdoor-fans"
@@ -532,6 +624,8 @@
     "lp-sidebar",
     "lp-shop-by-room",
     "lp-shop-by-feature",
+    "lp_shop_by_feature_ygaqBQ",
+    "lp_shop_by_feature_8j4J4e",
     "1638548638a185c28f",
     "homepage_value_prop_87C3wT",
     "1654552729e95e076f",

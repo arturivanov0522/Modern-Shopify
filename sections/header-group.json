@@ -63,8 +63,8 @@
           "type": "promotion",
           "settings": {
             "enable": true,
-            "text": "<p>Shop Our Outdoor Preview</p>",
-            "link": "shopify://pages/outdoor"
+            "text": "<p>Just In: New Arrivals for Spring</p>",
+            "link": "shopify://collections/new"
           }
         },
         "promotion_HJABTh": {

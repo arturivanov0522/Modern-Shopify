@@ -13,149 +13,84 @@
     "b2b": true
   },
   "sections": {
-    "hc_hero_8mk4t": {
+    "hc_hero_kd63Ee": {
       "type": "hc-hero",
       "disabled": true,
-      "settings": {
-        "hero_type": "full",
-        "slide_min_height": 526,
-        "slide_max_height": 526,
-        "text_container_overlay": true,
-        "overhang": false,
-        "header-164073e4034f8ae01f3bfe2325cf7422": null,
-        "margin_top": 0,
-        "margin_bottom": 4
-      },
-      "blocks": {
-        "text_with_image_cfTit": {
-          "type": "text-with-image",
-          "disabled": false,
-          "settings": {
-            "bg_color": "background-1",
-            "image": "shopify://shop_images/12-03_B2B_Hero_Desktop.jpg",
-            "image_mobile": "shopify://shop_images/12-03_B2B_Hero_Mobile_1.jpg",
-            "align_layout_text": "center",
-            "align_text": "center",
-            "header-c7120523102df7773554a6d8a9559925": null,
-            "max_width": "850px",
-            "margins_box_desktop": "20px 10px",
-            "paddings_box_desktop": "38px 2px 38px",
-            "header-90aa0886804f90512b077fa8fca007d1": null,
-            "max_width_mobile": "500px",
-            "margins_box_mobile": "10px 2px 10px 2px",
-            "paddings_box_mobile": "21px 10px 0px 10px",
-            "header-1221b0a1e3333457ebceca922c8d91fc": null,
-            "opacity": 90,
-            "title": "New & Now",
-            "subtitle": "",
-            "text": "<p>Discover our latest and greatest brands worth a double take—for you and your clients.</p>",
-            "header-a6a7088c3061ea2f0ca054e1e8437f67": null,
-            "margins_header_desktop": "10px 20px 2px",
-            "heading_font_size": "70",
-            "margins_sub_header_desktop": "10px 30px 10px 30px",
-            "sub_heading_font_size": "22",
-            "margins_content_desktop": "12px 90px 14px",
-            "content_font_size": "18",
-            "header-e1fdd99adc89bdc2ad27b1f7aa1717d6": null,
-            "margins_header_mobile": "2px 10px 10px 10px",
-            "heading_font_size_mobile": "33",
-            "margins_sub_header_mobile": "2px 2px 8px 2px",
-            "sub_heading_font_size_mobile": "14",
-            "margins_content_mobile": "8px 6px 10px",
-            "content_font_size_mobile": "",
-            "header-184e297c818a88cb292b0f56821d9073": null,
-            "button_label": "Shop New Arrivals",
-            "button_link": "shopify://collections/new",
-            "button_style": "solid",
-            "header-73bdc03780a736d4bdfb5b30b830e91e": null,
-            "button_paddings": "11px 20px 11px 20px",
-            "button_margins": "8px 10px 8px 10px",
-            "button_font_size": "12",
-            "header-cbb72accd8ce966ae0eadc9d209ec900": null,
-            "button_paddings_mobile": "10px 20px 10px 20px",
-            "button_margins_mobile": "11px 10px 30px 10px",
-            "button_font_size_mobile": "12"
-          }
-        }
-      },
-      "block_order": [
-        "text_with_image_cfTit"
+      "custom_css": [
+        ".section__title--small {color: #b17651;}",
+        "@media only screen and (max-width: 767px) {.hp-hero__text-text p {font-size: 14px !important; padding: 0 8%; max-width: 90%; margin: 0 auto; }}",
+        "@media only screen and (max-width: 767px) {section .hp-hero__text--overlay {background: none; }}"
       ],
-      "name": "Hero_Full Width"
-    },
-    "hc_hero_HXC9fn": {
-      "type": "hc-hero",
-      "disabled": true,
       "settings": {
-        "hero_type": "full",
+        "hero_type": "grid",
         "slide_min_height": 526,
-        "slide_max_height": 526,
+        "slide_max_height": 800,
         "text_container_overlay": false,
         "overhang": false,
-        "header-e422d99bd8a53b8dd108584d690c664d": null,
+        "header-70367127bc3461848aa0926376aa1062": null,
         "margin_top": 0,
         "margin_bottom": 4
       },
       "blocks": {
-        "text_with_image_D3DNE": {
+        "text_with_image_fwk6QK": {
           "type": "text-with-image",
           "disabled": false,
           "settings": {
-            "bg_color": "background-2",
-            "image": "shopify://shop_images/12-22_B2C-Hero_Desktop.jpg",
-            "image_mobile": "shopify://shop_images/12-22_B2C-Hero_Mobile.jpg",
+            "bg_color": "scheme-39dcba06-059f-496a-9dc2-2518a8b4ca4b",
+            "image": "shopify://shop_images/2-20_B2C-Hero_Desktop.jpg",
+            "image_mobile": "shopify://shop_images/2-20_B2C-Hero_Mobile.jpg",
             "align_layout_text": "center",
             "align_text": "center",
-            "header-84d1b10bc18f16bf9589c9eb3f940a81": null,
-            "max_width": "56%",
+            "header-db4b1b34473953dbcc3d521684416a5c": null,
+            "max_width": "660px",
             "margins_box_desktop": "20px 10px",
             "paddings_box_desktop": "38px 2px 38px",
-            "header-8bf177097ab2c9b447c19dea8147b992": null,
+            "header-9e70a1ffc7624efa5996a1e89a818127": null,
             "max_width_mobile": "500px",
-            "margins_box_mobile": "0px 0px 0px 0px",
-            "paddings_box_mobile": "10px 0px 0px 0px",
-            "header-9caed9120d5782ba3b6d9586b76ecfc1": null,
-            "opacity": 80,
-            "title": "2026 Trend Report",
-            "subtitle": "",
-            "text": "<p>Discover the 9 trends poised to take over the new year.</p>",
-            "header-d8ab21040442a7ca99ff82dd56a1f878": null,
-            "margins_header_desktop": "10px 20px 2px",
+            "margins_box_mobile": "0px 2px 0px 2px",
+            "paddings_box_mobile": "21px 10px 0px 10px",
+            "header-ce6ba6e9c1bb815506ef11059d6124fe": null,
+            "opacity": 96,
+            "title": "Spring Design Sale",
+            "subtitle": "Up to 20% Off",
+            "text": "<p>Bring home spring’s most wanted.<br/><br/></p>",
+            "header-384d568411be4bd821a976a7bffd7809": null,
+            "margins_header_desktop": "10px 10px 20px",
             "heading_font_size": "70",
             "margins_sub_header_desktop": "10px 30px 10px 30px",
-            "sub_heading_font_size": "22",
-            "margins_content_desktop": "12px 90px 14px",
+            "sub_heading_font_size": "16",
+            "margins_content_desktop": "px 90px 12px",
             "content_font_size": "18",
-            "header-143c22e984e117844fb57c8aeb0975c6": null,
-            "margins_header_mobile": "2px 10px 10px 10px",
-            "heading_font_size_mobile": "38",
+            "header-6ffb6e63803ecbaf4c1b2b92567d85f0": null,
+            "margins_header_mobile": "2px 1px 10px 1px",
+            "heading_font_size_mobile": "50",
             "margins_sub_header_mobile": "2px 2px 8px 2px",
             "sub_heading_font_size_mobile": "14",
-            "margins_content_mobile": "8px 6px 10px",
-            "content_font_size_mobile": "",
-            "header-3135a68d6ed6a9a9641f8aa9e9c45f87": null,
-            "button_label": "Read More",
-            "button_link": "https://www.2modern.com/blogs/trend-report/interior-design-trends-2026",
+            "margins_content_mobile": "10px 6px 0px",
+            "content_font_size_mobile": "12",
+            "header-ae9c8d1d6edde0eda76ba96f44f8f671": null,
+            "button_label": "shop the sale",
+            "button_link": "shopify://collections/on-sale",
             "button_style": "solid",
-            "header-3f9d0918bf00af3513db8ae23183368c": null,
+            "header-010d2eb9b94b892d3815bbb349e229d2": null,
             "button_paddings": "11px 20px 11px 20px",
             "button_margins": "8px 10px 8px 10px",
             "button_font_size": "12",
-            "header-6c3e2ca2f80104a8e3352ff93abb18f4": null,
+            "header-cee2231c166044b590d34663f5eead78": null,
             "button_paddings_mobile": "10px 20px 10px 20px",
-            "button_margins_mobile": "11px 10px 30px 10px",
+            "button_margins_mobile": "0px 10px 30px 10px",
             "button_font_size_mobile": "12"
           }
         }
       },
       "block_order": [
-        "text_with_image_D3DNE"
+        "text_with_image_fwk6QK"
       ],
-      "name": "Hero_Full Width_12/22"
+      "name": "Hero_Split_Light background"
     },
     "hc_hero_zHUR6g": {
       "type": "hc-hero",
-      "disabled": false,
+      "disabled": true,
       "custom_css": [
         "@media only screen and (max-width: 767px) {.hp-hero__text-title {font-size: 32px !important; }}",
         "@media only screen and (max-width: 767px) {.hp-hero__text-text p {font-size: 14px !important; max-width: 90%; margin: 0 auto; }}"
@@ -166,7 +101,7 @@
         "slide_max_height": 526,
         "text_container_overlay": false,
         "overhang": false,
-        "header-f96f79449ed7288e5e5cc8b5666860a6": null,
+        "header-d7b2ed181563bda6874546ebfb3b1e3d": null,
         "margin_top": 0,
         "margin_bottom": 4
       },
@@ -176,46 +111,46 @@
           "disabled": false,
           "settings": {
             "bg_color": "background-2",
-            "image": "shopify://shop_images/2-02-26_B2B-Hero_Desktop.jpg",
-            "image_mobile": "shopify://shop_images/2-02-26_B2B-Hero_Mobile.jpg",
+            "image": "shopify://shop_images/3-02-26_B2B-Hero_Desktop.jpg",
+            "image_mobile": "shopify://shop_images/2-02-26_B2B-Hero_Mobile_1.jpg",
             "align_layout_text": "center",
             "align_text": "center",
-            "header-1bfc6eafd7066db60c31e3fe9d9cac0c": null,
+            "header-57121b9bf261874717c782ecdf34a88b": null,
             "max_width": "50%",
             "margins_box_desktop": "20px 10px",
             "paddings_box_desktop": "38px 2px 38px",
-            "header-40dee5b6dd48b134200e9f3f8305870a": null,
+            "header-cc4230bef3007efd8494b2f669d3545a": null,
             "max_width_mobile": "500px",
             "margins_box_mobile": "0px 0px 0px 0px",
             "paddings_box_mobile": "10px 0px 0px 0px",
-            "header-cbdda35edde29d6c3248c383a01d944e": null,
+            "header-a16975a4cdedaafaeeca07366574348e": null,
             "opacity": 86,
             "title": "Take It Outside",
             "subtitle": "",
-            "text": "<p>Prep for sunny days in modern style.</p>",
-            "header-a3dbe9f2c12a25dc98c9a8df0336d65d": null,
+            "text": "<p>Explore our outdoor inspiration for sunny days ahead.</p>",
+            "header-5f7c6aadeeb113b299952c028bdb33c2": null,
             "margins_header_desktop": "10px 10px 2px",
             "heading_font_size": "70",
             "margins_sub_header_desktop": "10px 10px 10px 10px",
             "sub_heading_font_size": "22",
             "margins_content_desktop": "12px 90px 14px",
             "content_font_size": "18",
-            "header-2b451f31e0b798085e3304a3c445c897": null,
+            "header-bf86d5545406fcc5016fdfb4ae2d5091": null,
             "margins_header_mobile": "2px 10px 10px 10px",
             "heading_font_size_mobile": "38",
             "margins_sub_header_mobile": "2px 2px 8px 2px",
             "sub_heading_font_size_mobile": "14",
             "margins_content_mobile": "8px 6px 10px",
             "content_font_size_mobile": "",
-            "header-4015a797af5aca41247dcf8ccdc53a09": null,
-            "button_label": "Shop Now",
+            "header-423355d72321980493c34e5a69abb8a5": null,
+            "button_label": "shop outdoor",
             "button_link": "shopify://pages/outdoor",
             "button_style": "solid",
-            "header-f0c9e82bf2260c285f9ec52b3ca3c4f5": null,
+            "header-54ae0a5e57466c607b335f225bd3cdbf": null,
             "button_paddings": "11px 20px 11px 20px",
             "button_margins": "8px 10px 8px 10px",
             "button_font_size": "12",
-            "header-e8dc8dfe0d71dcdc9e83dcbba3a514aa": null,
+            "header-aadd067ab57e4d0a69c9179372815599": null,
             "button_paddings_mobile": "10px 20px 10px 20px",
             "button_margins_mobile": "11px 10px 30px 10px",
             "button_font_size_mobile": "12"
@@ -227,11 +162,11 @@
       ],
       "name": "Hero_Full Width"
     },
-    "hc_hero_yVFUx6": {
+    "hc_hero_Dka4TF": {
       "type": "hc-hero",
       "disabled": true,
       "custom_css": [
-        ".section__title--small {color: #ffffff;}",
+        ".section__title--small {color: #b17651;}",
         "@media only screen and (max-width: 767px) {.hp-hero__text-text p {font-size: 14px !important; padding: 0 8%; max-width: 90%; margin: 0 auto; }}",
         "@media only screen and (max-width: 767px) {section .hp-hero__text--overlay {background: none; }}"
       ],
@@ -241,56 +176,56 @@
         "slide_max_height": 526,
         "text_container_overlay": true,
         "overhang": false,
-        "header-7508c82363a2f60c176bd3f5aa225c42": null,
+        "header-6913737ca79fdbfea87bcc67baf1e309": null,
         "margin_top": 0,
         "margin_bottom": 0
       },
       "blocks": {
-        "text_with_image_EdrdG": {
+        "text_with_image_wte9U": {
           "type": "text-with-image",
           "disabled": false,
           "settings": {
-            "bg_color": "scheme-38ff33d4-b9cc-4fe2-95b4-5f6208ee9727",
-            "image": "shopify://shop_images/02-06_B2C_Hero_Desktop.jpg",
-            "image_mobile": "shopify://shop_images/02-06_B2C_Hero_Mobile.jpg",
+            "bg_color": "background-1",
+            "image": "shopify://shop_images/2-20-26_B2C-Hero_Desktop_v2.jpg",
+            "image_mobile": "shopify://shop_images/2-20-26_B2C-Hero_Mobile_v2.jpg",
             "align_layout_text": "center",
             "align_text": "center",
-            "header-8827df41047a0395be850494105c8b87": null,
+            "header-5a1fddc9528c01ed2bade8dff988f3a7": null,
             "max_width": "750px",
             "margins_box_desktop": "20px 10px 20px 10px",
             "paddings_box_desktop": "38px 0px 38px 0px",
-            "header-549e0558ca7f466f6cf010c8fc6dfe10": null,
+            "header-21e2fc635afdbf2290edc287d9e2633e": null,
             "max_width_mobile": "500px",
             "margins_box_mobile": "10px 2px 10px 2px",
             "paddings_box_mobile": "21px 10px 0px 10px",
-            "header-3372091cadf29c505991e89907c100a0": null,
+            "header-3f92a2acbf32a08eeac45d6e6f71b11a": null,
             "opacity": 96,
-            "title": "Presidents’ Day Sale",
+            "title": "Last Call",
             "subtitle": "Up to 20% Off",
-            "text": "<p>Be the first to shop our most sought-after styles, all on sale.<br/><br/></p>",
-            "header-5e80b4af83294e6b0d36a4832c3ef65a": null,
+            "text": "<p>Our Spring Design Sale is almost up—don’t miss the season’s best.</p>",
+            "header-74fecdda3f3541687c8becfd59ecbcd1": null,
             "margins_header_desktop": "10px 20px 2px",
             "heading_font_size": "70",
             "margins_sub_header_desktop": "10px 30px 10px 30px",
             "sub_heading_font_size": "22",
-            "margins_content_desktop": "5px 90px 0px 90px",
+            "margins_content_desktop": "5px 90px 15px 90px",
             "content_font_size": "18",
-            "header-a0b9bff37eaf01968315cd62e9f3e525": null,
+            "header-ff0559ed06bfbbdd5a24c268044d651f": null,
             "margins_header_mobile": "2px 1px 10px 1px",
             "heading_font_size_mobile": "30",
             "margins_sub_header_mobile": "2px 2px 8px 2px",
             "sub_heading_font_size_mobile": "12",
-            "margins_content_mobile": "0px 0px 0px 0px",
+            "margins_content_mobile": "0px 0px 10px 0px",
             "content_font_size_mobile": "",
-            "header-0f241026f30dd8a3b52f2d951c69def8": null,
-            "button_label": "Shop early access",
-            "button_link": "shopify://pages/presidents-day-sale",
+            "header-389e25bcb3ebc538c23484f5805ed314": null,
+            "button_label": "Shop Now",
+            "button_link": "shopify://collections/on-sale",
             "button_style": "solid",
-            "header-2904a852b548117eb22f75011df303d6": null,
+            "header-0ab548e458ab36d328e4a4353b80efec": null,
             "button_paddings": "11px 20px 11px 20px",
             "button_margins": "0px 0px 0px 0px",
             "button_font_size": "12",
-            "header-de6a587200cbbaeb50fa81664a22a40d": null,
+            "header-51cc424de603d48d32f50d18e64c9dc8": null,
             "button_paddings_mobile": "10px 10px 10px 10px",
             "button_margins_mobile": "0px 10px 30px 10px",
             "button_font_size_mobile": "10"
@@ -298,7 +233,81 @@
         }
       },
       "block_order": [
-        "text_with_image_EdrdG"
+        "text_with_image_wte9U"
+      ],
+      "name": "Hero_Full Width_PDS"
+    },
+    "hc_hero_QjN6Di": {
+      "type": "hc-hero",
+      "disabled": false,
+      "custom_css": [
+        "@media only screen and (max-width: 767px) {.hp-hero__text-text p {font-size: 14px !important; padding: 0 8%; max-width: 90%; margin: 0 auto; }}",
+        "@media only screen and (max-width: 767px) {section .hp-hero__text--overlay {background: none; }}"
+      ],
+      "settings": {
+        "hero_type": "full",
+        "slide_min_height": 526,
+        "slide_max_height": 526,
+        "text_container_overlay": false,
+        "overhang": false,
+        "header-46f5cabf2c019560415d6119985faf46": null,
+        "margin_top": 0,
+        "margin_bottom": 0
+      },
+      "blocks": {
+        "text_with_image_mJrt7": {
+          "type": "text-with-image",
+          "disabled": false,
+          "settings": {
+            "bg_color": "background-1",
+            "image": "shopify://shop_images/3-17-26_B2C-Hero_Desktop.jpg",
+            "image_mobile": "shopify://shop_images/3-17_26_B2C_Feature-Outdoor.jpg",
+            "align_layout_text": "center",
+            "align_text": "center",
+            "header-8cab4896ef4ce5c96baee3a9111355aa": null,
+            "max_width": "750px",
+            "margins_box_desktop": "20px 10px 20px 10px",
+            "paddings_box_desktop": "38px 0px 38px 0px",
+            "header-70b28d0f46f35c3b524c8c99e820ba97": null,
+            "max_width_mobile": "500px",
+            "margins_box_mobile": "10px 2px 10px 2px",
+            "paddings_box_mobile": "21px 10px 0px 10px",
+            "header-5613ed6fe91075b22b68e47b5da8568a": null,
+            "opacity": 96,
+            "title": "New & Now",
+            "subtitle": "",
+            "text": "<p>Introducing spring’s signature designs shaping what’s now and next</p>",
+            "header-2f7798c67b9f7b04d41c807a12b8e6bc": null,
+            "margins_header_desktop": "10px 20px 2px",
+            "heading_font_size": "70",
+            "margins_sub_header_desktop": "10px 30px 10px 30px",
+            "sub_heading_font_size": "22",
+            "margins_content_desktop": "5px 90px 15px 90px",
+            "content_font_size": "18",
+            "header-2686d5f8be580ea10a5a75e1fd804bae": null,
+            "margins_header_mobile": "2px 1px 10px 1px",
+            "heading_font_size_mobile": "30",
+            "margins_sub_header_mobile": "2px 2px 8px 2px",
+            "sub_heading_font_size_mobile": "12",
+            "margins_content_mobile": "0px 0px 10px 0px",
+            "content_font_size_mobile": "",
+            "header-22bec59121cd5d4603bdd377bdcb6cfb": null,
+            "button_label": "Shop New Arrivals",
+            "button_link": "shopify://collections/new",
+            "button_style": "solid",
+            "header-5efdfd62771c3f3639e10495a2c64577": null,
+            "button_paddings": "11px 20px 11px 20px",
+            "button_margins": "0px 0px 0px 0px",
+            "button_font_size": "12",
+            "header-c8f792a7afa6c3b73063a8249254d025": null,
+            "button_paddings_mobile": "10px 10px 10px 10px",
+            "button_margins_mobile": "0px 10px 30px 10px",
+            "button_font_size_mobile": "10"
+          }
+        }
+      },
+      "block_order": [
+        "text_with_image_mJrt7"
       ],
       "name": "Hero_Full Width_PDS"
     },
@@ -319,10 +328,10 @@
         "button_label": "View All Projects",
         "button_link": "shopify://blogs/projects",
         "color_scheme": "background-1",
-        "header-17d9a18052749f9ab22c0777617a347d": null,
+        "header-9e5479bc39cc08109abaf9a162dbf50a": null,
         "columns_mobile": "1",
         "swipe_on_mobile": false,
-        "header-4cdfacb828cbe453016f14a0675043ee": null,
+        "header-90b67f3e59a7a91dab437d4c6b4f753f": null,
         "padding_top": 36,
         "padding_bottom": 36
       },
@@ -331,22 +340,22 @@
           "type": "column",
           "disabled": false,
           "settings": {
-            "image": "shopify://shop_images/2-02-26_B2B-Project-1_Gandia-Blasco.jpg",
-            "title": "Gandia Blasco | St. Regis La Bahia Blanca",
-            "text": "<p>Gandia Blasco's sleek outdoor seating brings Mediterranean minimalism to this Moroccan resort, balancing clean lines with coastal luxury.</p>",
+            "image": "shopify://shop_images/3-02-26_B2B-Project-1_Bend-Goods.jpg",
+            "title": "Black Butte Ranch | Bend Goods",
+            "text": "<p>Bend Goods' Lucy chairs bring contemporary elegance to this Oregon retreat, balancing modern design with the high desert's rugged warmth.</p>",
             "link_label": "READ MORE",
-            "link": "https://www.2modern.com/blogs/projects/st-regis-la-bahia-blanca"
+            "link": "https://www.2modern.com/blogs/projects/black-butte-ranch"
           }
         },
         "column_d9XXyq": {
           "type": "column",
           "disabled": false,
           "settings": {
-            "image": "shopify://shop_images/2-02-26_B2B-Project-2_Houe.jpg",
-            "title": "Houe | Mykonos Boutique Hotel",
-            "text": "<p>Houe's sculptural poolside furniture underscores the ethos of Greece’s luxury wellness hotel, chosen for their beauty, durability, and sustainable craftsmanship.</p>",
+            "image": "shopify://shop_images/3-02-26_B2B-Project-2_Point.jpg",
+            "title": "Four Seasons Marrakech | Point",
+            "text": "<p>At the Four Seasons Marrakech, Point's Paralel loungers and Pal sofas enhance lush gardens with casual comfort and sophisticated style.<br/><br/></p>",
             "link_label": "READ MORE",
-            "link": "https://www.2modern.com/blogs/projects/mykonos-boutique-hotel"
+            "link": "https://www.2modern.com/blogs/projects/four-seasons-marrakech"
           }
         }
       },
@@ -365,27 +374,15 @@
         "title": "Trending Brands"
       },
       "blocks": {
-        "item_Hyndw8": {
-          "type": "item",
-          "disabled": false,
-          "settings": {
-            "image": "shopify://shop_images/2-02-26_B2B-Brand-1_Four-Hands.jpg",
-            "url": "shopify://collections/four-hands",
-            "color": "dark",
-            "title": "Four Hands",
-            "text": "Trend-forward pieces that span diverse design eras through luxury, livability, and materials.",
-            "link_text": "SHOP THE LOOK"
-          }
-        },
         "item_dfDG4W": {
           "type": "item",
           "disabled": false,
           "settings": {
-            "image": "shopify://shop_images/2-02_B2B-Brand-2_Vondom.jpg",
-            "url": "shopify://collections/vondom",
+            "image": "shopify://shop_images/3-02-26_B2B-Brand-1_Fritz-Hansen.jpg",
+            "url": "shopify://collections/fritz-hansen",
             "color": "dark",
-            "title": "Vondom",
-            "text": "Sculptural silhouettes surprise on high-performance pieces for outdoor furniture with a vanguard spirit.",
+            "title": "Fritz Hansen",
+            "text": "Classic silhouettes reimagined for modern living with contemporary lines and considered details.",
             "link_text": "SHOP THE LOOK"
           }
         },
@@ -393,19 +390,31 @@
           "type": "item",
           "disabled": false,
           "settings": {
-            "image": "shopify://shop_images/2-02-26_B2B-Brand-3_-Loll-Designs.jpg",
-            "url": "shopify://collections/loll-designs",
+            "image": "shopify://shop_images/3-02_B2B-Brand-2_Ethnicraft.jpg",
+            "url": "shopify://collections/ethnicraft",
             "color": "dark",
-            "title": "Loll Designs",
-            "text": "Repurposed skateboard ramps turned into award-winning, innovative sustainable finds.",
+            "title": "Ethnicraft",
+            "text": "Heirloom-quality furniture rooted in sustainability, natural materials, and minimalist Nordic character.",
             "link_text": "Shop The Look"
+          }
+        },
+        "item_Hyndw8": {
+          "type": "item",
+          "disabled": false,
+          "settings": {
+            "image": "shopify://shop_images/3-02-26_B2B-Brand-3_-Four-Hands.jpg",
+            "url": "shopify://collections/four-hands",
+            "color": "dark",
+            "title": "Four Hands",
+            "text": "Trend-forward pieces that blend diverse design eras and unexpected materials for livable luxury.",
+            "link_text": "SHOP THE LOOK"
           }
         }
       },
       "block_order": [
-        "item_Hyndw8",
         "item_dfDG4W",
-        "item_xG8nmz"
+        "item_xG8nmz",
+        "item_Hyndw8"
       ],
       "name": "Brands_Homepage 3 Up"
     },
@@ -571,11 +580,11 @@
   },
   "order": [
     "1b0a1951-c550-460c-b4d8-af01fde57fab",
+    "hc_hero_kd63Ee",
     "1657299170d2af1a5d",
-    "hc_hero_8mk4t",
-    "hc_hero_HXC9fn",
     "hc_hero_zHUR6g",
-    "hc_hero_yVFUx6",
+    "hc_hero_Dka4TF",
+    "hc_hero_QjN6Di",
     "searchspring_recs_2_TJ3Pi3",
     "section_multicolumn_RanmEP",
     "hp_3up_Miqm6L",
