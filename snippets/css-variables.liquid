@@ -86,9 +86,10 @@
     --color-main-background: {{ settings.color_main_bg }};
     --color-border: {{ settings.color_body_text | color_lighten: 50 }};
 
-    --font-heading: {{ settings.font_heading.family | default: '"Brandon Grotesque"' }}, {{ settings.font_heading.fallback_families | default: 'sans-serif' }};
-    --font-body: {{ settings.font_body.family | default: '"Open Sans"' }}, {{ settings.font_body.fallback_families | default: 'sans-serif' }};
-    --font-accent: {{ settings.font_accent.family | default: '"miller-banner"' }}, {{ settings.font_body.fallback_families | default: 'sans-serif' }};
+
+    --font-heading: {{ settings.font_heading | default: '"sans-serif"' }};
+    --font-body: {{ settings.font_body | default: '"sans-serif"' }};
+    --font-accent: {{ settings.font_accent | default: '"serif"' }};
 
     --font-body-weight: {{ settings.font_body.weight }};
     --font-body-style: {{ settings.font_body.style }};
