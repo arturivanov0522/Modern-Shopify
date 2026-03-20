@@ -99,19 +99,19 @@
     "name": "Typography",
     "settings": [
       {
-        "type": "font_picker",
+        "type": "text",
         "id": "font_heading",
         "default": "helvetica_n4",
         "label": "Headings"
       },
       {
-        "type": "font_picker",
+        "type": "text",
         "id": "font_body",
         "default": "helvetica_n4",
         "label": "Body text"
       },
       {
-        "type": "font_picker",
+        "type": "text",
         "id": "font_accent",
         "default": "helvetica_n4",
         "label": "Accent text"
