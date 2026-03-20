@@ -56,11 +56,7 @@
             }
           }
         },
-        "block_order": [
-          "collection-list-0",
-          "collection-list-1",
-          "collection-list-2"
-        ],
+        "block_order": ["collection-list-0", "collection-list-1", "collection-list-2"],
         "settings": {
           "title": "Collection list"
         }
@@ -81,309 +77,14 @@
       },
       "header": {
         "type": "header",
-        "blocks": {
-          "d65aab90-716b-4801-95f9-206f540872da": {
-            "type": "menu",
-            "settings": {
-              "title": "New",
-              "item_as_heading": "",
-              "menu_title1": "New Arrivals",
-              "hide_menu_title1": true,
-              "menu_list1": "new-new-arrivals-ehs",
-              "menu_title2": "Trending Now",
-              "hide_menu_title2": true,
-              "menu_list2": "new-trending-now-ehs",
-              "menu_title3": "Shop By Style",
-              "hide_menu_title3": true,
-              "menu_list3": "new-shop-by-style-ehs",
-              "menu_title4": "Featured Brands",
-              "hide_menu_title4": true,
-              "menu_list4": "new-featured-brands-ehs",
-              "menu_title5": "",
-              "hide_menu_title5": true,
-              "menu_list5": "",
-              "CTA_title1": "New Arrivals Hit List",
-              "CTA_url1": "shopify://collections/new",
-              "CTA_image1": "shopify://shop_images/Best_Sellers_New.jpg",
-              "CTA_title2": "",
-              "CTA_url2": "",
-              "CTA_title3": "",
-              "CTA_url3": ""
-            }
-          },
-          "0243f599-ee59-44e8-be78-db91aaf673d9": {
-            "type": "menu",
-            "settings": {
-              "title": "Furniture",
-              "item_as_heading": "",
-              "menu_title1": "Living Room",
-              "hide_menu_title1": true,
-              "menu_list1": "furniture-living-room-ehs",
-              "menu_title2": "Kitchen & Dining Room",
-              "hide_menu_title2": true,
-              "menu_list2": "furniture-kitchen-dining-room-ehs",
-              "menu_title3": "Office",
-              "hide_menu_title3": true,
-              "menu_list3": "furniture-office-ehs",
-              "menu_title4": "Bedroom",
-              "hide_menu_title4": true,
-              "menu_list4": "furniture-bedroom-ehs",
-              "menu_title5": "",
-              "hide_menu_title5": true,
-              "menu_list5": "",
-              "CTA_title1": "Top Modern Furniture That’s Timeless",
-              "CTA_url1": "shopify://collections/best-selling-modern-furniture",
-              "CTA_image1": "shopify://shop_images/Best_Sellers_Furniture.jpg",
-              "CTA_title2": "",
-              "CTA_url2": "",
-              "CTA_title3": "",
-              "CTA_url3": ""
-            }
-          },
-          "9d749ba3-a3a0-442a-9fb1-b9c76f4d3bf6": {
-            "type": "menu",
-            "settings": {
-              "title": "Lighting",
-              "item_as_heading": "",
-              "menu_title1": "Ceiling Lights",
-              "hide_menu_title1": true,
-              "menu_list1": "lighting-ceiling-lights-ehs",
-              "menu_title2": "Wall Lights",
-              "hide_menu_title2": true,
-              "menu_list2": "lighting-wall-lights-ehs",
-              "menu_title3": "Table Lamps",
-              "hide_menu_title3": true,
-              "menu_list3": "lighting-table-floor-lamps-ehs",
-              "menu_title4": "Outdoor Lighting",
-              "hide_menu_title4": true,
-              "menu_list4": "lighting-outdoor-lighting-ehs",
-              "menu_title5": "",
-              "hide_menu_title5": true,
-              "menu_list5": "",
-              "CTA_title1": "Best Selling Modern Lighting",
-              "CTA_url1": "shopify://collections/best-selling-modern-lighting",
-              "CTA_image1": "shopify://shop_images/Best_Sellers_Lighting.jpg",
-              "CTA_title2": "",
-              "CTA_url2": "",
-              "CTA_title3": "",
-              "CTA_url3": ""
-            }
-          },
-          "25233dc3-f3a3-4980-a4b0-c76c8789ca95": {
-            "type": "menu",
-            "settings": {
-              "title": "Outdoor",
-              "item_as_heading": "",
-              "menu_title1": "Outdoor Lounging",
-              "hide_menu_title1": true,
-              "menu_list1": "outdoor-outdoor-lounging-ehs",
-              "menu_title2": "Outdoor Dining",
-              "hide_menu_title2": true,
-              "menu_list2": "outdoor-outdoor-dining-ehs",
-              "menu_title3": "Outdoor Accessories",
-              "hide_menu_title3": true,
-              "menu_list3": "outdoor-outdoor-accessories-ehs",
-              "menu_title4": "Outdoor Lighting",
-              "hide_menu_title4": true,
-              "menu_list4": "outdoor-outdoor-lighting-ehs",
-              "menu_title5": "",
-              "hide_menu_title5": true,
-              "menu_list5": "",
-              "CTA_title1": "Top Designs For Al Fresco Living",
-              "CTA_url1": "shopify://collections/best-selling-outdoor-furniture",
-              "CTA_image1": "shopify://shop_images/Best_Seller_Outdoor.jpg",
-              "CTA_title2": "",
-              "CTA_url2": "",
-              "CTA_title3": "",
-              "CTA_url3": ""
-            }
-          },
-          "7eda4c13-d2e4-46d6-8cbb-725e07affc07": {
-            "type": "menu",
-            "settings": {
-              "title": "Kids & Baby",
-              "item_as_heading": "",
-              "menu_title1": "Nursery Furniture",
-              "hide_menu_title1": true,
-              "menu_list1": "kids-baby-nursery-furniture-ehs",
-              "menu_title2": "Kids Furniture",
-              "hide_menu_title2": true,
-              "menu_list2": "kids-baby-kids-furniture-ehs",
-              "menu_title3": "Kids & Baby Bedding",
-              "hide_menu_title3": true,
-              "menu_list3": "kids-baby-kids-baby-bedding-ehs",
-              "menu_title4": "Kids & Nursery Decor",
-              "hide_menu_title4": true,
-              "menu_list4": "kids-baby-kids-nursery-decor-ehs",
-              "menu_title5": "",
-              "hide_menu_title5": true,
-              "menu_list5": "",
-              "CTA_title1": "Sweet Stand-Outs For Kids & Baby",
-              "CTA_url1": "shopify://collections/best-selling-kids-baby",
-              "CTA_image1": "shopify://shop_images/best_selling_kids_baby.jpg",
-              "CTA_title2": "",
-              "CTA_url2": "",
-              "CTA_title3": "",
-              "CTA_url3": ""
-            }
-          },
-          "abb346c9-c2c0-4c4b-a8c8-2c2236c4d1b2": {
-            "type": "menu",
-            "settings": {
-              "title": "Rugs",
-              "item_as_heading": "",
-              "menu_title1": "Rugs",
-              "hide_menu_title1": true,
-              "menu_list1": "rugs-rugs-by-type-ehs",
-              "menu_title2": "Rugs by Shape",
-              "hide_menu_title2": true,
-              "menu_list2": "rugs-rugs-by-shape-ehs",
-              "menu_title3": "Rugs by Size",
-              "hide_menu_title3": true,
-              "menu_list3": "rugs-rugs-by-size-ehs",
-              "menu_title4": "",
-              "hide_menu_title4": true,
-              "menu_list4": "",
-              "menu_title5": "",
-              "hide_menu_title5": true,
-              "menu_list5": "",
-              "CTA_title1": "Luxe Layers: Best Selling Modern Rug Designs",
-              "CTA_url1": "shopify://collections/best-selling-rugs",
-              "CTA_image1": "shopify://shop_images/Best_Sellers_Rugs.jpg",
-              "CTA_title2": "",
-              "CTA_url2": "",
-              "CTA_title3": "",
-              "CTA_url3": ""
-            }
-          },
-          "daff4795-916b-416e-a67c-5d36abdde1b6": {
-            "type": "menu",
-            "settings": {
-              "title": "Decor",
-              "item_as_heading": "",
-              "menu_title1": "Home Decor",
-              "hide_menu_title1": true,
-              "menu_list1": "decor-home-decor-ehs",
-              "menu_title2": "Wall Decor",
-              "hide_menu_title2": true,
-              "menu_list2": "decor-wall-decor-ehs",
-              "menu_title3": "Blankets & Pillows",
-              "hide_menu_title3": true,
-              "menu_list3": "decor-blankets-pillows-ehs",
-              "menu_title4": "Bathroom Accessories",
-              "hide_menu_title4": true,
-              "menu_list4": "decor-bathroom-accessories-ehs",
-              "menu_title5": "",
-              "hide_menu_title5": true,
-              "menu_list5": "",
-              "CTA_title1": "Designer Decor Must-Haves",
-              "CTA_url1": "shopify://collections/best-selling-modern-decor",
-              "CTA_image1": "shopify://shop_images/Best_Sellers_Decor.jpg",
-              "CTA_title2": "",
-              "CTA_url2": "",
-              "CTA_title3": "",
-              "CTA_url3": ""
-            }
-          },
-          "de16c789-5845-4359-8624-018e4f1b021a": {
-            "type": "menu",
-            "settings": {
-              "title": "Kitchen & Table",
-              "item_as_heading": "",
-              "menu_title1": "Drinkware",
-              "hide_menu_title1": true,
-              "menu_list1": "kitchen-table-drinkware-ehs",
-              "menu_title2": "Barware",
-              "hide_menu_title2": true,
-              "menu_list2": "kitchen-table-barware-ehs",
-              "menu_title3": "Dinnerware",
-              "hide_menu_title3": true,
-              "menu_list3": "kitchen-table-dinnerware-ehs",
-              "menu_title4": "Table Linens",
-              "hide_menu_title4": true,
-              "menu_list4": "kitchen-table-table-linens-ehs",
-              "menu_title5": "",
-              "hide_menu_title5": true,
-              "menu_list5": "",
-              "CTA_title1": "Top-Selling Kitchen & Tabletop Designs",
-              "CTA_url1": "shopify://collections/best-selling-modern-tabletop",
-              "CTA_image1": "shopify://shop_images/Best_Sellers_Tabletop.jpg",
-              "CTA_title2": "",
-              "CTA_url2": "",
-              "CTA_title3": "",
-              "CTA_url3": ""
-            }
-          },
-          "9dcc14ee-9c29-404e-89ec-e75eca79269b": {
-            "type": "menu",
-            "settings": {
-              "title": "Trends",
-              "item_as_heading": "",
-              "menu_title1": "Editor's Picks",
-              "hide_menu_title1": true,
-              "menu_list1": "trends-editors-picks-ehs",
-              "menu_title2": "Trend Reports",
-              "hide_menu_title2": true,
-              "menu_list2": "trends-trend-reports-ehs",
-              "menu_title3": "How To Tutorials",
-              "hide_menu_title3": true,
-              "menu_list3": "trends-how-to-tutorials-ehs",
-              "menu_title4": "Shop by Style",
-              "hide_menu_title4": true,
-              "menu_list4": "trends-shop-by-style-ehs",
-              "menu_title5": "",
-              "hide_menu_title5": true,
-              "menu_list5": "",
-              "CTA_title1": "Sustainable Designs",
-              "CTA_url1": "shopify://collections/sustainable-furniture",
-              "CTA_image1": "shopify://shop_images/Sustainable-Top-Nav_2.jpg",
-              "CTA_title2": "",
-              "CTA_url2": "",
-              "CTA_title3": "",
-              "CTA_url3": ""
-            }
-          },
-          "cbc3716c-6a66-456b-813a-75faf4a1aba3": {
-            "type": "menu",
-            "settings": {
-              "title": "Sale",
-              "item_as_heading": "",
-              "menu_title1": "Furniture on Sale",
-              "hide_menu_title1": true,
-              "menu_list1": "sale-furniture-sale-ehs",
-              "menu_title2": "Lighting on Sale",
-              "hide_menu_title2": true,
-              "menu_list2": "sale-lighting-sale-ehs",
-              "menu_title3": "Outdoor on Sale",
-              "hide_menu_title3": true,
-              "menu_list3": "sale-outdoor-sale-ehs",
-              "menu_title4": "Rugs on Sale",
-              "hide_menu_title4": true,
-              "menu_list4": "sale-rugs-sale-ehs",
-              "menu_title5": "",
-              "hide_menu_title5": true,
-              "menu_list5": "",
-              "CTA_title1": "Open Box Sale",
-              "CTA_url1": "shopify://collections/open-box-sale",
-              "CTA_image1": "shopify://shop_images/best_sellers.jpg",
-              "CTA_title2": "",
-              "CTA_url2": "",
-              "CTA_title3": "",
-              "CTA_url3": ""
-            }
-          }
-        },
         "block_order": [
-          "d65aab90-716b-4801-95f9-206f540872da",
-          "0243f599-ee59-44e8-be78-db91aaf673d9",
           "9d749ba3-a3a0-442a-9fb1-b9c76f4d3bf6",
           "25233dc3-f3a3-4980-a4b0-c76c8789ca95",
           "7eda4c13-d2e4-46d6-8cbb-725e07affc07",
           "abb346c9-c2c0-4c4b-a8c8-2c2236c4d1b2",
           "daff4795-916b-416e-a67c-5d36abdde1b6",
           "de16c789-5845-4359-8624-018e4f1b021a",
-          "9dcc14ee-9c29-404e-89ec-e75eca79269b",
-          "cbc3716c-6a66-456b-813a-75faf4a1aba3"
+          "9dcc14ee-9c29-404e-89ec-e75eca79269b"
         ],
         "settings": {
           "logo": "shopify://shop_images/2Modern_logo_tagline_black_ecf8c85a-8b1d-4c15-a86b-6409b956b1a5.png",
@@ -409,10 +110,7 @@
             }
           }
         },
-        "block_order": [
-          "e86454dd-1667-4506-8146-14490e965547",
-          "fcf794db-8848-47fd-960c-f059e616e3b5"
-        ],
+        "block_order": ["e86454dd-1667-4506-8146-14490e965547", "fcf794db-8848-47fd-960c-f059e616e3b5"],
         "settings": {
           "contact_title": "",
           "contact_copy": "<p>1-888-222-4410 | 6am-4pm PT M-F</p>",
@@ -483,10 +181,7 @@
             }
           }
         },
-        "block_order": [
-          "7e10c67c-724e-4eb0-b739-863571f7d5fc",
-          "6e36b369-f3c5-40f5-995e-fb7f526beb52"
-        ],
+        "block_order": ["7e10c67c-724e-4eb0-b739-863571f7d5fc", "6e36b369-f3c5-40f5-995e-fb7f526beb52"],
         "settings": {
           "home_page_only": false
         }
@@ -877,10 +572,7 @@
             }
           }
         },
-        "block_order": [
-          "ef35c6f4-4442-461e-a687-0da7faa2d20f",
-          "060771bc-8d93-413f-a6d6-4b0541050314"
-        ],
+        "block_order": ["ef35c6f4-4442-461e-a687-0da7faa2d20f", "060771bc-8d93-413f-a6d6-4b0541050314"],
         "settings": {
           "header": ""
         }
@@ -903,10 +595,7 @@
             }
           }
         },
-        "block_order": [
-          "8fbb30d0-75fc-4bea-bc01-4282cc1d6cb7",
-          "e99ff381-c67f-4e94-abe9-6de9be1bbf52"
-        ],
+        "block_order": ["8fbb30d0-75fc-4bea-bc01-4282cc1d6cb7", "e99ff381-c67f-4e94-abe9-6de9be1bbf52"],
         "settings": {}
       },
       "lp-sidebar": {
@@ -1066,9 +755,7 @@
             }
           }
         },
-        "block_order": [
-          "a6c5d1cf-5617-4629-b907-8523409298a5"
-        ],
+        "block_order": ["a6c5d1cf-5617-4629-b907-8523409298a5"],
         "settings": {
           "page_header": "Ordering"
         }
@@ -1146,9 +833,7 @@
             }
           }
         },
-        "block_order": [
-          "e41096df-874d-4e65-b10e-8d88eab5cdc4"
-        ],
+        "block_order": ["e41096df-874d-4e65-b10e-8d88eab5cdc4"],
         "settings": {
           "page_header": "Safety and Security"
         }
@@ -1246,10 +931,7 @@
             }
           }
         },
-        "block_order": [
-          "1b055d68-629a-4e9e-a2b4-51c60926cb59",
-          "04be46fc-96a2-40a4-8447-157ed7953c2a"
-        ],
+        "block_order": ["1b055d68-629a-4e9e-a2b4-51c60926cb59", "04be46fc-96a2-40a4-8447-157ed7953c2a"],
         "settings": {
           "blog": "editors-picks",
           "title": "Editor's Picks",
@@ -1485,10 +1167,7 @@
             }
           }
         },
-        "block_order": [
-          "2d019ae6-d6ee-4efe-89d5-d9f5e92051ba",
-          "49876a08-52c3-4759-9247-97d2f4f62062"
-        ],
+        "block_order": ["2d019ae6-d6ee-4efe-89d5-d9f5e92051ba", "49876a08-52c3-4759-9247-97d2f4f62062"],
         "settings": {}
       },
       "ptp-our-team": {
@@ -1513,10 +1192,7 @@
             }
           }
         },
-        "block_order": [
-          "3576759a-2bf0-431f-964a-5f8f92077403",
-          "4ee37940-4da3-46ee-8c74-18bf6c72ec7b"
-        ],
+        "block_order": ["3576759a-2bf0-431f-964a-5f8f92077403", "4ee37940-4da3-46ee-8c74-18bf6c72ec7b"],
         "settings": {
           "title": "Meet Our Trade Team"
         }
@@ -1763,10 +1439,7 @@
             }
           }
         },
-        "block_order": [
-          "d1c003a5-ce33-4271-a5db-dfca6f53c859",
-          "078f9adf-f41b-40da-9f62-0a851c3e10b4"
-        ],
+        "block_order": ["d1c003a5-ce33-4271-a5db-dfca6f53c859", "078f9adf-f41b-40da-9f62-0a851c3e10b4"],
         "settings": {
           "enable_border_top": false,
           "color_scheme": "background-1"
@@ -1849,9 +1522,7 @@
             }
           }
         },
-        "block_order": [
-          "d7f238cb-8739-4ee8-abb2-6b5405d540ef"
-        ],
+        "block_order": ["d7f238cb-8739-4ee8-abb2-6b5405d540ef"],
         "settings": {
           "hero_type": "full",
           "slide_min_height": 526,
@@ -1921,9 +1592,7 @@
             }
           }
         },
-        "block_order": [
-          "3c8697b6-18ae-41d8-b672-cfde3cb5c31a"
-        ],
+        "block_order": ["3c8697b6-18ae-41d8-b672-cfde3cb5c31a"],
         "disabled": true,
         "settings": {
           "image": "shopify://shop_images/06-26_AmericanMade_Desktop_720x_jpg_75e7a05f-8cf4-4c77-9127-2ecc66ff9002.png",
@@ -2449,11 +2118,7 @@
               "settings": {}
             }
           },
-          "block_order": [
-            "collection-list-0",
-            "collection-list-1",
-            "collection-list-2"
-          ],
+          "block_order": ["collection-list-0", "collection-list-1", "collection-list-2"],
           "settings": {}
         },
         "featured-collection": {
@@ -2467,11 +2132,7 @@
           "settings": {}
         }
       },
-      "content_for_index": [
-        "collection-list",
-        "featured-collection",
-        "featured-product"
-      ]
+      "content_for_index": ["collection-list", "featured-collection", "featured-product"]
     }
   }
 }
