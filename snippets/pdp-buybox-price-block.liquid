@@ -1,0 +1,132 @@
+{% comment %} Price display with B2B pricing logic {% endcomment %}
+      {% if is_b2b %}
+        <div class="pdp-price{% if selected_variant.compare_at_price > selected_variant.price and on_sale or product.compare_at_price_max > product.price and selected_variant == nil and on_sale%} pdp-price--sale{% endif %}{% if gift_card %} pdp-price--giftcard{% endif %}" data-price-wrapper {% if is_b2b %}data-product-url="{{ product.url }}"{% endif %}>
+      {% else %}
+        <div class="pdp-price{% if selected_variant.compare_at_price > selected_variant.price or product.compare_at_price_max > product.price and selected_variant == nil %} pdp-price--sale{% endif %}{% if gift_card %} pdp-price--giftcard{% endif %}" data-price-wrapper>
+      {% endif %}
+
+      {% if is_b2b %}
+        {% capture regular_pricing_scenario %}
+          <span class="visually-hidden" data-compare-text>{{ 'products.product.regular_price' | t }}</span>
+          <span class="b2b_sale-price" data-product-price>
+            {% if selected_variant %}
+              {{ selected_variant.price | money }}
+            {% elsif product.price_varies %}
+              <i>from</i> {{ product.price_min | money }}
+            {% else %}
+              {{ product.price | money }}
+            {% endif %}
+          </span>
+        {% endcapture %}
+
+        {% capture regular_pricing_scenario_red %}
+          <span class="visually-hidden" data-compare-text>{{ 'products.product.regular_price' | t }}</span>
+          <span class="b2b_sale-price {% if on_sale %}red{% endif %}" data-product-price>
+            {% if selected_variant %}
+              {{ selected_variant.price | money }}
+            {% elsif product.price_varies %}
+              <i>from</i> {{ product.price_min | money }}
+            {% else %}
+              {{ product.price | money }}
+            {% endif %}
+          </span>
+        {% endcapture %}
+
+        {% capture trade_badge %}
+          {% if b2b_price <= retail_price or b2b_price <= retail_compare_at_price %}
+            <span class="trade-badge">Trade Price</span>
+          {% endif %}
+        {% endcapture %}
+
+        {% capture on_sale_show_compare %}
+          {{ regular_pricing_scenario_red }}
+          <span class="visually-hidden" data-compare-text>{{ 'products.product.regular_price' | t }}</span>
+          <s data-compare-price>{{ retail_compare_at_price | money }}</s>
+          {{ trade_badge }}
+        {% endcapture %}
+      
+        {% capture no_sale_show_compare %}
+          {{ regular_pricing_scenario }}
+          <span class="visually-hidden" data-compare-text>{{ 'products.product.regular_price' | t }}</span>
+          <s data-compare-price>{{ retail_compare_at_price | money }}</s>
+          {{ trade_badge }}
+        {% endcapture %}
+
+        {% if b2b_price < retail_price %}
+          {% if on_sale %}
+            {% if retail_compare_at_price and retail_compare_at_price > b2b_price %}
+              {{ on_sale_show_compare }}
+            {% else %}
+              {{ regular_pricing_scenario_red }}
+              <s data-compare-price>{{ retail_price | money }}</s>
+              {{ trade_badge }}
+            {% endif %}
+          {% else %}
+            {% if retail_compare_at_price and retail_compare_at_price > b2b_price %}
+              {{ no_sale_show_compare }}
+            {% else %}
+              {{ regular_pricing_scenario }}
+                <s data-compare-price>{{ retail_price | money }}</s>
+              {{ trade_badge }}
+            {% endif %}
+          {% endif %}
+        {% elsif b2b_price == retail_price %}
+          {% if on_sale %}
+            {% if retail_compare_at_price and retail_compare_at_price > b2b_price %}
+              {{ on_sale_show_compare }}
+            {% else %}
+              {{ regular_pricing_scenario }}
+            {% endif %}
+          {% else %}
+            {% comment %} show a regular pricing situation {% endcomment %}
+            {% if retail_compare_at_price and retail_compare_at_price > b2b_price %}
+              {{ no_sale_show_compare }}
+            {% else %}
+              {% comment %} otherwise, show a regular pricing situation {% endcomment %}
+              {{ regular_pricing_scenario }}
+            {% endif %}            
+          {% endif %}
+        {% elsif b2b_price > retail_price %}
+          {% if on_sale %}
+            {% if retail_compare_at_price and retail_compare_at_price > b2b_price %}
+              {{ on_sale_show_compare }}
+            {% elsif retail_compare_at_price == b2b_price %}
+              {{ regular_pricing_scenario }}
+            {% else %}
+              <span class="b2b_sale-price" data-product-price>{{ b2b_price | money }}</span>
+              <span class="visually-hidden" data-compare-text>{{ 'products.product.regular_price' | t }}</span>
+              {{ trade_badge }}
+            {% endif %}
+          {% else %}
+            {{ regular_pricing_scenario }}
+          {% endif %}
+        {% else %}
+        {{ regular_pricing_scenario }}
+        {% endif %}
+
+        {% if is_b2b %}
+          <input id="order-type" type="hidden" name="properties[Order Type]" value="B2B">
+        {% endif %}
+
+      {% else %}
+        <span data-product-price>
+          {% if selected_variant %}
+            {{ selected_variant.price | money }}
+          {% elsif product.price_varies %}
+            <i>from</i> {{ product.price_min | money }}
+          {% else %}
+            {{ product.price | money }}
+          {% endif %}
+        </span>
+        {% if product.compare_at_price_max > product.price %}
+          <span class="visually-hidden" data-compare-text>{{ 'products.product.regular_price' | t }}</span>
+          <s data-compare-price>
+            {% if selected_variant != nil and selected_variant.compare_at_price > selected_variant.price %}
+              {{ selected_variant.compare_at_price | money }}
+            {% elsif selected_variant == nil and product.compare_at_price_max > product.price %}
+              {{ product.compare_at_price | money }}
+            {% endif %}
+          </s>
+        {% endif %}
+      {% endif %}
+    </div>
