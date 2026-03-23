@@ -1,0 +1,54 @@
+{% comment %} 
+  - object: the object to render the grid items from
+{% endcomment %}
+
+{%- liquid
+  assign context_style_collection_id = blank
+  assign context_room_collection_id = blank
+  
+  if template.suffix == "shop-by-style" and collection != blank
+    assign context_style_collection_id = collection.id
+  elsif template.suffix == "shop-by-room" and collection != blank
+    assign context_room_collection_id = collection.id
+  endif
+-%}
+
+{% for item in object %}
+  {%- liquid
+    assign shop_items = shop.metaobjects.shop_by_index.values
+    assign shop_item_link = item.collection.value.url
+
+    if context_room_collection_id != blank
+      for shop_item in shop_items
+        assign feature_room = shop_item.featured_room.value
+        assign feature_style = shop_item.featured_style.value
+
+        if feature_room.collection.value.id == context_room_collection_id and item.collection.value.id == feature_style.collection.value.id
+          assign shop_item_link = shop_item.collection.value.url
+          break
+        endif
+      endfor
+    elsif context_style_collection_id != blank
+      for shop_item in shop_items
+        assign feature_room = shop_item.featured_room.value
+        assign feature_style = shop_item.featured_style.value
+        
+        if feature_style.collection.value.id == context_style_collection_id and item.collection.value.id == feature_room.collection.value.id
+          assign shop_item_link = shop_item.collection.value.url
+          break
+        endif
+      endfor
+    endif
+  -%}
+
+  <div class="shop-by-meta-grid__grid-item">
+    <div class="shop-by-meta-grid__grid-item-image">
+      <img src="{{ item.hero_image.value | image_url: width: 760 }}" width="" height="" alt="">
+    </div>
+    <div class="shop-by-meta-grid__grid-item-content">
+      <a href="{{ shop_item_link }}{%- if col_template != blank -%}?view={{ col_template }}{%- endif -%}" class="shop-by-meta-grid__grid-item-name">
+        <p>{{ item.name }}</p>
+      </a>
+    </div>
+  </div>
+{% endfor %}
