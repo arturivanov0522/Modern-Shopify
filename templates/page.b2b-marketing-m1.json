@@ -62,9 +62,7 @@
           }
         }
       },
-      "block_order": [
-        "text_with_image_n7dzNJ"
-      ],
+      "block_order": ["text_with_image_n7dzNJ"],
       "settings": {
         "hero_type": "full",
         "slide_min_height": 526,
@@ -97,13 +95,8 @@
           }
         }
       },
-      "block_order": [
-        "column_fD3VAq",
-        "column_7KXjt7"
-      ],
-      "custom_css": [
-        "strong {font-size: 30px; font-family: \"miller-banner\", serif; letter-spacing: 1px; font-weight: 400;}"
-      ],
+      "block_order": ["column_fD3VAq", "column_7KXjt7"],
+      "custom_css": ["strong {font-size: 30px; font-family: var(--font-accent); letter-spacing: 1px; font-weight: 400;}"],
       "settings": {
         "title": "",
         "heading_size": "h2",
@@ -149,9 +142,7 @@
           }
         }
       },
-      "block_order": [
-        "text_GEHjVK"
-      ],
+      "block_order": ["text_GEHjVK"],
       "custom_css": [],
       "settings": {
         "desktop_content_position": "center",
@@ -259,11 +250,7 @@
           }
         }
       },
-      "block_order": [
-        "column_h97fTQ",
-        "column_43AKwz",
-        "column_6wfeT6"
-      ],
+      "block_order": ["column_h97fTQ", "column_43AKwz", "column_6wfeT6"],
       "settings": {
         "title": "",
         "heading_size": "h1",
@@ -291,12 +278,8 @@
           }
         }
       },
-      "block_order": [
-        "text_kPiXEd"
-      ],
-      "custom_css": [
-        "h2 {font-size: 24px;}"
-      ],
+      "block_order": ["text_kPiXEd"],
+      "custom_css": ["h2 {font-size: 24px;}"],
       "settings": {
         "desktop_content_position": "center",
         "content_alignment": "center",
@@ -477,14 +460,7 @@
           }
         }
       },
-      "block_order": [
-        "column_cQe4Gx",
-        "column_KTxGT7",
-        "column_BXfxAR",
-        "column_Kgr7EJ",
-        "column_jrmHdK",
-        "column_RTcBRA"
-      ],
+      "block_order": ["column_cQe4Gx", "column_KTxGT7", "column_BXfxAR", "column_Kgr7EJ", "column_jrmHdK", "column_RTcBRA"],
       "settings": {
         "title": "",
         "heading_size": "h2",
@@ -522,13 +498,8 @@
           }
         }
       },
-      "block_order": [
-        "member_LiWCgD",
-        "member_cFdkbJ"
-      ],
-      "custom_css": [
-        ".ptp-section {margin-top: 50px;}"
-      ],
+      "block_order": ["member_LiWCgD", "member_cFdkbJ"],
+      "custom_css": [".ptp-section {margin-top: 50px;}"],
       "settings": {
         "title": "Meet Our Account Executives & Design Team"
       }
@@ -553,10 +524,7 @@
           }
         }
       },
-      "block_order": [
-        "member_nw7PWN",
-        "member_BH8xLj"
-      ],
+      "block_order": ["member_nw7PWN", "member_BH8xLj"],
       "settings": {
         "title": ""
       }
@@ -571,9 +539,7 @@
           }
         }
       },
-      "block_order": [
-        "text_9EeXrx"
-      ],
+      "block_order": ["text_9EeXrx"],
       "disabled": true,
       "custom_css": [],
       "settings": {
@@ -667,13 +633,9 @@
           }
         }
       },
-      "block_order": [
-        "button_XTF7Lm"
-      ],
+      "block_order": ["button_XTF7Lm"],
       "disabled": true,
-      "custom_css": [
-        ".btn--primary {padding-left: 10%; padding-right: 10%;}"
-      ],
+      "custom_css": [".btn--primary {padding-left: 10%; padding-right: 10%;}"],
       "settings": {
         "desktop_content_position": "center",
         "content_alignment": "center",
@@ -799,13 +761,8 @@
           }
         }
       },
-      "block_order": [
-        "heading_V9Rkt9"
-      ],
-      "custom_css": [
-        ".rich-text {margin: 60px auto 0 auto;}",
-        "h2 {font-size: 30px;}"
-      ],
+      "block_order": ["heading_V9Rkt9"],
+      "custom_css": [".rich-text {margin: 60px auto 0 auto;}", "h2 {font-size: 30px;}"],
       "settings": {
         "desktop_content_position": "center",
         "content_alignment": "center",
@@ -836,12 +793,8 @@
           }
         }
       },
-      "block_order": [
-        "forms_inline_Fjbk7t"
-      ],
-      "custom_css": [
-        ".shopify-app-block {background: #eae2e0; margin: 0 auto;}"
-      ],
+      "block_order": ["forms_inline_Fjbk7t"],
+      "custom_css": [".shopify-app-block {background: #eae2e0; margin: 0 auto;}"],
       "settings": {}
     },
     "section_custom_liquid_Me7Nge": {
