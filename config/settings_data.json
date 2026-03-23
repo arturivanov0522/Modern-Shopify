@@ -9,9 +9,9 @@
  */
 {
   "current": {
-    "font_heading": "Avenir",
-    "font_body": "Avenir",
-    "font_accent": "Didot",
+    "font_heading": "Avenir, Montserrat, Corbel, 'URW Gothic', source-sans-pro, sans-serif;",
+    "font_body": "Avenir, Montserrat, Corbel, 'URW Gothic', source-sans-pro, sans-serif;",
+    "font_accent": "Didot, 'Bodoni MT', 'Noto Serif Display', 'URW Palladio L', P052, Sylfaen, serif;",
     "shopinfo_title": "Need Help? Contact Us",
     "shopinfo_openhours": "6am - 4pm PST M-F",
     "b2b_login_link": true,
