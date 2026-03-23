@@ -375,7 +375,7 @@
           "settings": {
             "bg_color": "background-1",
             "image": "shopify://shop_images/3-17-26_B2C-Hero_Desktop.jpg",
-            "image_mobile": "shopify://shop_images/3-17_26_B2C_Feature-Outdoor.jpg",
+            "image_mobile": "shopify://shop_images/3-17_26_B2C_Feature-Outdoor_2.jpg",
             "align_layout_text": "center",
             "align_text": "center",
             "max_width": "600px",
