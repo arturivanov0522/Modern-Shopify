@@ -9,6 +9,16 @@
  */
 {
   "sections": {
+    "custom_image_banner_WMiGnp": {
+      "type": "custom-image-banner",
+      "name": "Custom image banner",
+      "settings": {
+        "image": "{{ collection.metafields.custom.shop_by_index.value.hero_image.value }}",
+        "subheading": "",
+        "heading": "",
+        "description": ""
+      }
+    },
     "shogun-helper": {
       "type": "shogun-helper",
       "settings": {}
@@ -17,26 +27,63 @@
       "type": "shogun-above",
       "settings": {}
     },
+    "section_centered_heading_text_xkQqH8": {
+      "type": "section-centered-heading-text",
+      "name": "Centered heading & text",
+      "settings": {
+        "heading": "{{ collection.metafields.custom.shop_by_index.value.styled_room_name.value }}",
+        "background_color": "#ebe1d9",
+        "description": "<p>{{ collection.metafields.custom.shop_by_index.value.description | metafield_tag }}</p>",
+        "padding_top": 32,
+        "padding_bottom": 32
+      }
+    },
     "main-collection": {
       "type": "main-collection",
       "settings": {
-        "show_promotion_bar": true
+        "hide_collection_header": true,
+        "show_promotion_bar": true,
+        "show_breadcrumbs": false,
+        "show_recommendations": false,
+        "show_plp_seo": false,
+        "show_related_faqs": false,
+        "show_related_searchs": false
       }
     },
     "shogun-below": {
       "type": "shogun-below",
+      "disabled": true,
       "settings": {}
     },
     "shogun-optimizer": {
       "type": "shogun-optimizer",
+      "disabled": true,
       "settings": {}
+    },
+    "ss_recommendations_enhanced_EcVYwA": {
+      "type": "ss-recommendations-enhanced",
+      "name": "Searchspring recs",
+      "settings": {
+        "collection": "{{ collection }}",
+        "seed_product": "",
+        "heading": "Stylish Essential",
+        "heading_tag": "h4",
+        "heading_alignment": "center",
+        "products_limit": 12,
+        "layout_type": "slider",
+        "padding_top": 52,
+        "padding_bottom": 52
+      }
     }
   },
   "order": [
+    "custom_image_banner_WMiGnp",
     "shogun-helper",
     "shogun-above",
+    "section_centered_heading_text_xkQqH8",
     "main-collection",
     "shogun-below",
-    "shogun-optimizer"
+    "shogun-optimizer",
+    "ss_recommendations_enhanced_EcVYwA"
   ]
 }

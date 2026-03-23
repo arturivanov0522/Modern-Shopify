@@ -1,0 +1,112 @@
+{{ 'section-shop-by-meta-grid.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 768px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+
+  #shop-by-meta-grid-{{ section.id }} {
+    background-color: {{ section.settings.background_color }};
+  }
+{%- endstyle -%}
+
+<section
+  id="shop-by-meta-grid-{{ section.id }}"
+  class="shop-by-meta-grid section-wrapper"
+  data-section-id="{{ section.id }}"
+>
+  <div class="container section-{{ section.id }}-padding">
+    {%- if section.settings.heading != blank -%}
+      <h2 class="shop-by-meta-grid__heading h4">{{ section.settings.heading | escape }}</h2>
+    {%- endif -%}
+
+    {% liquid
+      assign col_template = ''
+      if section.settings.list_source == 'room'
+        assign object = shop.metaobjects.shop_by_room.values
+        if template.name == 'page'
+          assign col_template = 'shop-by-room'
+        endif
+      else
+        assign object = shop.metaobjects.shop_by_style.values
+        if template.name == 'page'
+          assign col_template = 'shop-by-style'
+        endif
+      endif
+    %}
+
+    {%- if object != blank -%}
+      <div class="grid-flex shop-by-meta-grid__listing" data="{{ template.name }}" data-a="{{ col_template }}">
+        {% render 'shop-by-meta-grid-items', object: object, col_template: col_template %}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Shop by grid",
+  "class": "shop-by-meta-grid-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Modern Styles for Every Room"
+    },
+    {
+      "type": "select",
+      "id": "list_source",
+      "label": "Show entries from",
+      "options": [
+        { "value": "room", "label": "Shop by Room" },
+        { "value": "style", "label": "Shop by Style" }
+      ],
+      "default": "room"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding top",
+      "default": 52
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding bottom",
+      "default": 52
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background",
+      "default": "#f5f2eb"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Shop by grid"
+    }
+  ]
+}
+{% endschema %}
