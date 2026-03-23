@@ -1,0 +1,38 @@
+.centered-heading-text__surface {
+  width: 100%;
+}
+
+.centered-heading-text__inner {
+  text-align: center;
+}
+
+.centered-heading-text__heading {
+  margin: 0 0 1.25rem;
+  font-family: miller-banner, var(--font-heading), Georgia, "Times New Roman", serif;
+  font-size: 24px;
+  line-height: 1.2;
+  color: #2c2c2c;
+}
+
+@media (min-width: 768px) {
+  .centered-heading-text__heading  {
+    font-size: 28px;
+  }
+}
+
+.centered-heading-text__description {
+  max-width: 60rem;
+  margin: 0 auto;
+  font-family: var(--font-body), "Open Sans", Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.4;
+  color: #4a4a4a;
+}
+
+.centered-heading-text__description p {
+  margin: 0;
+}
+
+.centered-heading-text__description p + p {
+  margin-top: 0.75rem;
+}
