@@ -48,9 +48,11 @@
   {%- endif -%}
 </style>
 
-<div class="breadcrumbs-wrapper container">
-	{% include 'breadcrumbs' %}
-</div>
+{% if section.settings.show_breadcrumbs %}
+  <div class="breadcrumbs-wrapper container">
+    {% include 'breadcrumbs' %}
+  </div>
+{% endif %}
 
 {% assign hero_type = collection.metafields["global"]["hero-type"] | default: 'container' %}
 {% assign button_text = collection.metafields["global"]["hero-button-label"] %}
@@ -134,7 +136,7 @@
           </div>
         </div>
       </div>
-    {%- else -%}
+    {%- elsif section.settings.hide_collection_header != true -%}
       <div class="collection-header container">
         <div {% if header_border and has_sbc == false %}class="bb"{% endif %}>
           <div class="collection-desc-inner center-text {% if tall_header %}tall-header{% endif %} {% if has_hero_img %}has-img{% endif %}">
@@ -146,7 +148,6 @@
     {%- endif -%}
 
     <div class="container">
-
       {% if section.settings.show_promotion_bar %}
         {% render 'plp-promotions', collection: collection %}
       {% endif %}
@@ -354,7 +355,7 @@
           </div>
         </div>
 
-        {% if settings.ss_enable %}
+        {% if settings.ss_enable and section.settings.show_recommendations %}
           {% if collection.all_products_count > 0 %}
             <script type="searchspring/personalized-recommendations" profile="24-collection-trending">
               options = {
@@ -419,22 +420,24 @@
         </div>
       {% endif %}
 
-      {% if collection.metafields.category.featured_articles_html != blank %}
+      {% if collection.metafields.category.featured_articles_html != blank and section.settings.show_plp_seo %}
         <div class="plp-seo-ideas-advice">
           {{ collection.metafields.category.featured_articles_html }}
         </div>
       {% endif %}
 
-      {%- unless collection.metafields["category"]["breadcrumb_type"] == 'brand' -%}
-        {% assign collection_faqs = collection.metafields["global"]["collection-faqs"] %}
-        <div class="collection-faqs" id="plp-faqs">
-          <div class="collection-faqs__content">
-            {{ collection_faqs }}
+      {%- if section.settings.show_related_faqs -%}
+        {%- unless collection.metafields["category"]["breadcrumb_type"] == 'brand' -%}
+          {% assign collection_faqs = collection.metafields["global"]["collection-faqs"] %}
+          <div class="collection-faqs" id="plp-faqs">
+            <div class="collection-faqs__content">
+              {{ collection_faqs }}
+            </div>
           </div>
-        </div>
-      {% endunless %}
+        {% endunless %}
+      {%- endif -%}
 
-      {% if collection.metafields.category.related_searches_html != blank %}
+      {% if collection.metafields.category.related_searches_html != blank and section.settings.show_related_searchs == true %}
         <div class="plp-seo-related-searches">
           {{ collection.metafields.category.related_searches_html }}
         </div>
@@ -505,10 +508,47 @@
   "settings": [
     {
       "type": "checkbox",
+      "id": "hide_collection_header",
+      "label": "Hide Collection Header",
+      "info": "*Title and Description",
+      "default": false
+    },
+    {
+      "type": "checkbox",
       "id": "show_promotion_bar",
       "label": "Display promotion bar?",
       "default": false
-    }
+    },
+    {
+      "type": "checkbox",
+      "id": "show_breadcrumbs",
+      "label": "Show Breadcrumbs",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_recommendations",
+      "label": "Show Recommendations",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_plp_seo",
+      "label": "Show PLP SEO",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_related_faqs",
+      "label": "Show FAQs",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_related_searchs",
+      "label": "Show Related Searchs",
+      "default": true
+    },
   ]
 }
 {% endschema %}

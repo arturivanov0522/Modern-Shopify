@@ -13,32 +13,36 @@
   }
 {%- endstyle -%}
 
-{% liquid 
-  assign background = nil
-  assign background_mobile = nil
+{% liquid
+  assign background = null
+  assign background_mobile = null
   if section.settings.image != blank
     assign background = section.settings.image
   endif
   if section.settings.image_mobile != blank
     assign background_mobile = section.settings.image_mobile
-  endif  
+  endif
 %}
 
 {% if section.blocks.size > 0 %}
-<section data-section-id="{{ section.id }}" data-section-type="hero-slider" class="hp-hero hp-hero--{{ section.settings.hero_type }} {% if section.settings.hero_type == 'collage' and section.settings.overhang %}hp-hero--overhang{% endif %} section-{{ section.id }}-margin">
-	<div class="hp-hero-slider" tiny-slider>
-	  {% for block in section.blocks %}
-      {% liquid 
-        assign block_bg = background
-        assign block_bg_m = background_mobile
-        if block.settings.image != blank
-          assign block_bg = block.settings.image
-        endif
-        if block.settings.image_mobile != blank
-          assign block_bg_m = block.settings.image_mobile
-        endif
-      %}
-	  	{% capture image_layout %}
+  <section
+    data-section-id="{{ section.id }}"
+    data-section-type="hero-slider"
+    class="hp-hero hp-hero--{{ section.settings.hero_type }} {% if section.settings.hero_type == 'collage' and section.settings.overhang %}hp-hero--overhang{% endif %} section-{{ section.id }}-margin"
+  >
+    <div class="hp-hero-slider" tiny-slider>
+      {% for block in section.blocks %}
+        {% liquid
+          assign block_bg = background
+          assign block_bg_m = background_mobile
+          if block.settings.image != blank
+            assign block_bg = block.settings.image
+          endif
+          if block.settings.image_mobile != blank
+            assign block_bg_m = block.settings.image_mobile
+          endif
+        %}
+        {% capture image_layout %}
 		    <div class="hp-hero__media {% if section.settings.hero_type == 'collage' and section.settings.overhang == true or section.settings.hero_type != 'collage'%}js-auto-height{% endif %}">
 		      {% if block_bg != blank %}
 		      	{% if block.type == 'text-with-image' %}
@@ -112,185 +116,205 @@
 		    </div>
 		  {% endcapture %}
 
-		  <div class="hp-hero-slide text-layout-{% if section.settings.hero_type == 'collage' and block.settings.align_layout_text == 'center' %}left{% else %}{{ block.settings.align_layout_text }}{% endif %} hero-type-{{ section.settings.hero_type }} {% if section.settings.text_container_overlay %}hp-hero-text-overlayed{% endif %}" data-slide="{{ forloop.index0 }}" data-block-id="{{block.id}}" >
-        <style type="text/css">
-          [data-block-id="{{ block.id }}"] .hp-hero__text-inner{
-          	margin: {{ block.settings.margins_box_desktop }};
-          	padding: {{ block.settings.paddings_box_desktop }};
-          	max-width: {{ block.settings.max_width }};
-          }
-          [data-block-id="{{ block.id }}"] .hp-hero__text-inner .section__title--small{
-          	margin: {{ block.settings.margins_sub_header_desktop }};
-          	font-size: {{ block.settings.sub_heading_font_size | append:'px' }};
-          }
-          [data-block-id="{{ block.id }}"] .hp-hero__text-inner .hp-hero__text-title{
-          	margin: {{ block.settings.margins_header_desktop }};
-            color: inherit;
-          	font-size: {{ block.settings.heading_font_size | append:'px' }};
-          }
-          [data-block-id="{{ block.id }}"] .hp-hero__text-inner .hp-hero__text-text{
-          	margin: {{ block.settings.margins_content_desktop }};
-          	font-size: {{ block.settings.content_font_size | append:'px' }};
-          }
-          [data-block-id="{{ block.id }}"] .hp-hero__actions .btn{
-          	padding:{{ block.settings.button_paddings }};
-          	margin:{{ block.settings.button_margins }};
-            font-size:{{ block.settings.button_font_size | append: 'px'}};
-          }
-          [data-block-id="{{ block.id }}"] .hp-hero__text-inner .hp-hero__actions{
-          	justify-content: {{ block.settings.align_text }};
-          }
-          {% if section.settings.hero_type == 'full' %}
-            [data-block-id="{{ block.id}}"] .hp-hero__text-inner{
-              background-color: rgba({{block.settings.bg_color.settings.background.red}}, {{block.settings.bg_color.settings.background.green}}, {{block.settings.bg_color.settings.background.blue}}, {{block.settings.opacity}}%)!important;
-            }            
-            [data-block-id="{{ block.id}}"] .hp-hero__text-inner .btn--secondary {
-              background-color: transparent !important;
+        <div
+          class="hp-hero-slide text-layout-{% if section.settings.hero_type == 'collage' and block.settings.align_layout_text == 'center' %}left{% else %}{{ block.settings.align_layout_text }}{% endif %} hero-type-{{ section.settings.hero_type }} {% if section.settings.text_container_overlay %}hp-hero-text-overlayed{% endif %}"
+          data-slide="{{ forloop.index0 }}"
+          data-block-id="{{block.id}}"
+        >
+          <style type="text/css">
+            [data-block-id="{{ block.id }}"] .hp-hero__text-inner{
+            	margin: {{ block.settings.margins_box_desktop }};
+            	padding: {{ block.settings.paddings_box_desktop }};
+            	max-width: {{ block.settings.max_width }};
             }
-          {% endif %}
-          @media screen and (min-width:768px){
-            {% if section.settings.hero_type == 'collage' or section.settings.hero_type == 'grid'%}
-              [data-block-id="{{ block.id}}"].hp-hero-slide{
-                background-color: rgba({{block.settings.bg_color.settings.background.red}}, {{block.settings.bg_color.settings.background.green}}, {{block.settings.bg_color.settings.background.blue}}, {{block.settings.opacity}}%)!important;
-              }
-
-              [data-block-id="{{ block.id}}"].hp-hero-slide .hp-hero__text-inner{
-                background-color: transparent;
-              }
-            {% endif %}
-          }
-          @media screen and (max-width:767px){
-            [data-block-id="{{ block.id}}"] .hp-hero__text--overlay .hp-hero__text-inner{
-              margin: {{ block.settings.margins_box_mobile }};
-              padding: {{ block.settings.paddings_box_mobile }};	
-              max-width: {{ block.settings.max_width_mobile }};
-              background-color: rgba({{block.settings.bg_color.settings.background.red}}, {{block.settings.bg_color.settings.background.green}}, {{block.settings.bg_color.settings.background.blue}}, {{block.settings.opacity}}%)!important;
-            }
-            {% unless section.settings.text_container_overlay %}
-              [data-block-id="{{ block.id}}"] .hp-hero__text.hp-hero__text--below{
-                background-color: rgba({{block.settings.bg_color.settings.background.red}}, {{block.settings.bg_color.settings.background.green}}, {{block.settings.bg_color.settings.background.blue}}, {{block.settings.opacity}}%)!important;
-              }
-              [data-block-id="{{ block.id}}"] .hp-hero__text-inner{
-                background-color: transparent !important;
-              }
-            {% endunless %}
-            [data-block-id="{{ block.id}}"] .hp-hero__text-inner{ 
-              margin: {{ block.settings.margins_box_mobile }};
-            	padding: {{ block.settings.paddings_box_mobile }};	
-          		max-width: {{ block.settings.max_width_mobile }};
-            }
-          	[data-block-id="{{ block.id }}"] .hp-hero__text-inner .section__title--small{
-          	  margin: {{ block.settings.margins_sub_header_mobile }};
-              font-size: {{ block.settings.sub_heading_font_size_mobile | append:'px' }};
+            [data-block-id="{{ block.id }}"] .hp-hero__text-inner .section__title--small{
+            	margin: {{ block.settings.margins_sub_header_desktop }};
+            	font-size: {{ block.settings.sub_heading_font_size | append:'px' }};
             }
             [data-block-id="{{ block.id }}"] .hp-hero__text-inner .hp-hero__text-title{
-              margin: {{ block.settings.margins_header_mobile }};
-              font-size: {{ block.settings.heading_font_size_mobile | append:'px' }};
+            	margin: {{ block.settings.margins_header_desktop }};
+              color: inherit;
+            	font-size: {{ block.settings.heading_font_size | append:'px' }};
             }
             [data-block-id="{{ block.id }}"] .hp-hero__text-inner .hp-hero__text-text{
-              margin: {{ block.settings.margins_content_mobile }};
-            }
-            [data-block-id="{{ block.id }}"] .hp-hero__text-inner .hp-hero__text-text, [data-block-id="{{ block.id }}"] .hp-hero__text-inner .hp-hero__text-text p {
-              font-size: {{ block.settings.content_font_size_mobile | append:'px' }};
+            	margin: {{ block.settings.margins_content_desktop }};
+            	font-size: {{ block.settings.content_font_size | append:'px' }};
             }
             [data-block-id="{{ block.id }}"] .hp-hero__actions .btn{
-              padding:{{ block.settings.button_paddings_mobile }};
-          	  margin:{{ block.settings.button_margins_mobile }};
-              font-size:{{ block.settings.button_font_size_mobile | append: 'px'}};
+            	padding:{{ block.settings.button_paddings }};
+            	margin:{{ block.settings.button_margins }};
+              font-size:{{ block.settings.button_font_size | append: 'px'}};
             }
-          }
-        </style>
-        {% if section.settings.hero_type == 'grid' %}
-        <div class="hp-hero-type-grid text-layout-{% if section.settings.hero_type == 'collage' and block.settings.align_layout_text == 'center' %}left{% else %}{{ block.settings.align_layout_text }}{% endif %}">
-        {% elsif section.settings.hero_type == 'collage' %}
-        <div class="hp-hero-slide__inner">
-        {% endif %}
-  		  	{{ image_layout }}
-  			  <div class="hp-hero__text{% if section.settings.text_container_overlay %} hp-hero__text--overlay{% else %} hp-hero__text--below{% endif %} text-layout-{% if section.settings.hero_type == 'collage' and block.settings.align_layout_text == 'center' %}left{% else %}{{ block.settings.align_layout_text }}{% endif %} js-auto-height">
-  			    <div class="container">
-                  <!-- HC - 14 Apr '22 - link -->
-                    {% if block.settings.button_link != blank %}
-                      <a class="hc-hero-link" href="{{  block.settings.button_link }}"><span class="sr-only">{{  block.settings.title }}</span></a>
-                    {% endif %}
-  			      <div class="grid-flex">
-  			          <div class="gradient color-{{ block.settings.bg_color }} hp-hero__text-inner text-layout-{% if section.settings.hero_type == 'collage' and block.settings.align_layout_text == 'center' %}left{% else %}{{ block.settings.align_layout_text }}{% endif %} text-align-{{ block.settings.align_text }}">
-                {% if block.settings.subtitle != blank %}
-  						        <div class="section__title--small">{{ block.settings.subtitle | escape }}</div>
-  						      {% endif %}
-  			            {% if block.settings.title != blank %}
-  							    <div class="hp-hero__text-title h2">
-  							        {{ block.settings.title }}
-  							    </div>
-  							    {% endif %}
-  						      {% if block.settings.text != blank %}
-  						        <div class="hp-hero__text-text">{{ block.settings.text }}</div>
-  						      {% endif %}
-                    {% if block.settings.button_label != blank and block.settings.button_link != blank and block.settings.button_label2 != blank and block.settings.button_link2 != blank %}
-                      {% assign action_class = ' two-btns' %}
-                    {% else %}
-                      {% assign action_class = '' %}
-                    {% endif %}
-  						      <div class="hp-hero__actions{{ action_class }}">
-  						      {% if block.settings.button_label != blank and block.settings.button_link != blank %}
-                  <a href="{{ block.settings.button_link }}" class="btn hp-hero__cta1 {% if block.settings.button_style == 'outline' %} btn--secondary {% else %} btn--primary {% endif %}">
-  						          {{ block.settings.button_label | escape }}
-  						        </a>
-  						      {% endif %}
-  						    	</div>
-                    {% if section.settings.hero_type == 'full' and section.blocks.size > 1 %}
-  						    	<div class="tns-controls tns-controls--customize">
-  						      	<button type="button" data-controls="prev" tabindex="-1"><span class="icon-fallback-text">prev</span></button>
-  						      	<button type="button" data-controls="next" tabindex="-1"><span class="icon-fallback-text">next</span></button>
-  						      </div>
-                    {% endif %}
+            [data-block-id="{{ block.id }}"] .hp-hero__text-inner .hp-hero__actions{
+            	justify-content: {{ block.settings.align_text }};
+            }
+            {% if section.settings.hero_type == 'full' %}
+              [data-block-id="{{ block.id}}"] .hp-hero__text-inner{
+                background-color: rgba({{block.settings.bg_color.settings.background.red}}, {{block.settings.bg_color.settings.background.green}}, {{block.settings.bg_color.settings.background.blue}}, {{block.settings.opacity}}%)!important;
+              }
+              [data-block-id="{{ block.id}}"] .hp-hero__text-inner .btn--secondary {
+                background-color: transparent !important;
+              }
+            {% endif %}
+            @media screen and (min-width:768px){
+              {% if section.settings.hero_type == 'collage' or section.settings.hero_type == 'grid'%}
+                [data-block-id="{{ block.id}}"].hp-hero-slide{
+                  background-color: rgba({{block.settings.bg_color.settings.background.red}}, {{block.settings.bg_color.settings.background.green}}, {{block.settings.bg_color.settings.background.blue}}, {{block.settings.opacity}}%)!important;
+                }
 
-  			          </div>
-  			      </div>
+                [data-block-id="{{ block.id}}"].hp-hero-slide .hp-hero__text-inner{
+                  background-color: transparent;
+                }
+              {% endif %}
+            }
+            @media screen and (max-width:767px){
+              [data-block-id="{{ block.id}}"] .hp-hero__text--overlay .hp-hero__text-inner{
+                margin: {{ block.settings.margins_box_mobile }};
+                padding: {{ block.settings.paddings_box_mobile }};
+                max-width: {{ block.settings.max_width_mobile }};
+                background-color: rgba({{block.settings.bg_color.settings.background.red}}, {{block.settings.bg_color.settings.background.green}}, {{block.settings.bg_color.settings.background.blue}}, {{block.settings.opacity}}%)!important;
+              }
+              {% unless section.settings.text_container_overlay %}
+                [data-block-id="{{ block.id}}"] .hp-hero__text.hp-hero__text--below{
+                  background-color: rgba({{block.settings.bg_color.settings.background.red}}, {{block.settings.bg_color.settings.background.green}}, {{block.settings.bg_color.settings.background.blue}}, {{block.settings.opacity}}%)!important;
+                }
+                [data-block-id="{{ block.id}}"] .hp-hero__text-inner{
+                  background-color: transparent !important;
+                }
+              {% endunless %}
+              [data-block-id="{{ block.id}}"] .hp-hero__text-inner{
+                margin: {{ block.settings.margins_box_mobile }};
+              	padding: {{ block.settings.paddings_box_mobile }};
+            		max-width: {{ block.settings.max_width_mobile }};
+              }
+            	[data-block-id="{{ block.id }}"] .hp-hero__text-inner .section__title--small{
+            	  margin: {{ block.settings.margins_sub_header_mobile }};
+                font-size: {{ block.settings.sub_heading_font_size_mobile | append:'px' }};
+              }
+              [data-block-id="{{ block.id }}"] .hp-hero__text-inner .hp-hero__text-title{
+                margin: {{ block.settings.margins_header_mobile }};
+                font-size: {{ block.settings.heading_font_size_mobile | append:'px' }};
+              }
+              [data-block-id="{{ block.id }}"] .hp-hero__text-inner .hp-hero__text-text{
+                margin: {{ block.settings.margins_content_mobile }};
+              }
+              [data-block-id="{{ block.id }}"] .hp-hero__text-inner .hp-hero__text-text, [data-block-id="{{ block.id }}"] .hp-hero__text-inner .hp-hero__text-text p {
+                font-size: {{ block.settings.content_font_size_mobile | append:'px' }};
+              }
+              [data-block-id="{{ block.id }}"] .hp-hero__actions .btn{
+                padding:{{ block.settings.button_paddings_mobile }};
+            	  margin:{{ block.settings.button_margins_mobile }};
+                font-size:{{ block.settings.button_font_size_mobile | append: 'px'}};
+              }
+            }
+          </style>
+          {% if section.settings.hero_type == 'grid' %}
+            <div
+              class="hp-hero-type-grid text-layout-{% if section.settings.hero_type == 'collage' and block.settings.align_layout_text == 'center' %}left{% else %}{{ block.settings.align_layout_text }}{% endif %}"
+            >
+          {% elsif section.settings.hero_type == 'collage' %}
+            <div class="hp-hero-slide__inner">
+          {% endif %}
+          {{ image_layout }}
+          <div class="hp-hero__text{% if section.settings.text_container_overlay %} hp-hero__text--overlay{% else %} hp-hero__text--below{% endif %} text-layout-{% if section.settings.hero_type == 'collage' and block.settings.align_layout_text == 'center' %}left{% else %}{{ block.settings.align_layout_text }}{% endif %} js-auto-height">
+            <div class="container">
+              <!-- HC - 14 Apr '22 - link -->
+              {% if block.settings.button_link != blank %}
+                <a class="hc-hero-link" href="{{  block.settings.button_link }}"
+                  ><span class="sr-only">{{ block.settings.title }}</span></a
+                >
+              {% endif %}
+              <div class="grid-flex">
+                <div class="gradient color-{{ block.settings.bg_color }} hp-hero__text-inner text-layout-{% if section.settings.hero_type == 'collage' and block.settings.align_layout_text == 'center' %}left{% else %}{{ block.settings.align_layout_text }}{% endif %} text-align-{{ block.settings.align_text }}">
+                  {% if block.settings.subtitle != blank %}
+                    <div class="section__title--small">{{ block.settings.subtitle | escape }}</div>
+                  {% endif %}
+                  {% if block.settings.title != blank %}
+                    <div class="hp-hero__text-title h2">
+                      {{ block.settings.title }}
+                    </div>
+                  {% endif %}
+                  {% if block.settings.text != blank %}
+                    <div class="hp-hero__text-text">{{ block.settings.text }}</div>
+                  {% endif %}
+                  {% if block.settings.button_label != blank
+                    and block.settings.button_link != blank
+                    and block.settings.button_label2 != blank
+                    and block.settings.button_link2 != blank
+                  %}
+                    {% assign action_class = ' two-btns' %}
+                  {% else %}
+                    {% assign action_class = '' %}
+                  {% endif %}
+                  <div class="hp-hero__actions{{ action_class }}">
+                    {% if block.settings.button_label != blank and block.settings.button_link != blank %}
+                      <a
+                        href="{{ block.settings.button_link }}"
+                        class="btn hp-hero__cta1 {% if block.settings.button_style == 'outline' %} btn--secondary {% else %} btn--primary {% endif %}"
+                      >
+                        {{ block.settings.button_label | escape }}
+                      </a>
+                    {% endif %}
+                  </div>
+                  {% if section.settings.hero_type == 'full' and section.blocks.size > 1 %}
+                    <div class="tns-controls tns-controls--customize">
+                      <button type="button" data-controls="prev" tabindex="-1">
+                        <span class="icon-fallback-text">prev</span>
+                      </button>
+                      <button type="button" data-controls="next" tabindex="-1">
+                        <span class="icon-fallback-text">next</span>
+                      </button>
+                    </div>
+                  {% endif %}
+                </div>
+              </div>
               {%- if section.blocks.size > 1 -%}
                 {%- if section.settings.hero_type == 'grid' or section.settings.hero_type == 'collage' %}
-                <div class="tns-controls tns-controls--customize">
-                  <div class="container">
-                        <button type="button" data-controls="prev" tabindex="-1"><span class="icon-fallback-text">prev</span></button>
-                        <button type="button" data-controls="next" tabindex="-1"><span class="icon-fallback-text">next</span></button>
+                  <div class="tns-controls tns-controls--customize">
+                    <div class="container">
+                      <button type="button" data-controls="prev" tabindex="-1">
+                        <span class="icon-fallback-text">prev</span>
+                      </button>
+                      <button type="button" data-controls="next" tabindex="-1">
+                        <span class="icon-fallback-text">next</span>
+                      </button>
                     </div>
-                </div>
+                  </div>
                 {%- endif -%}
               {%- endif -%}
-
-  			    </div>
-  			  </div>
-        {% if section.settings.hero_type == 'grid' %}
+            </div>
+          </div>
+          {% if section.settings.hero_type == 'grid' %}
+            </div>
+          {% elsif section.settings.hero_type == 'collage' %}
+            </div>
+          {% endif %}
         </div>
-        {% elsif section.settings.hero_type == 'collage' %}
-        </div>
-        {% endif %}
-
-			</div>
-	  {% endfor %}
-	</div>
-  {% assign slide_styles = '' %}
-  {%- if section.settings.slide_min_height != blank -%}
-    {%- capture slide_min_height -%}
+      {% endfor %}
+    </div>
+    {% assign slide_styles = '' %}
+    {%- if section.settings.slide_min_height != blank -%}
+      {%- capture slide_min_height -%}
       min-height:{{ section.settings.slide_min_height }}px;
     {%- endcapture -%}
-  {%- endif -%}
-  {%- if section.settings.slide_max_height != blank -%}
-    {%- capture slide_max_height -%}
+    {%- endif -%}
+    {%- if section.settings.slide_max_height != blank -%}
+      {%- capture slide_max_height -%}
       max-height:{{ section.settings.slide_max_height }}px;
     {%- endcapture -%}
-  {%- endif -%}
-  {%- assign slide_styles = slide_styles | append: slide_min_height | append: slide_max_height -%}
-  {% if section.blocks.size > 0 %}
-  <style type="text/css">
-    @media only screen and (min-width: 768px){
-      {% unless section.settings.hero_type == 'collage' and section.settings.overhang == false %}#shopify-section-{{ section.id  }} .hp-hero__media,{% endunless %}
-      #shopify-section-{{ section.id  }} .hp-hero__text{
-        {{ slide_styles  }}
-      }
-    }
-  </style>
-  {% endif %}
-</section>
+    {%- endif -%}
+    {%- assign slide_styles = slide_styles | append: slide_min_height | append: slide_max_height -%}
+    {% if section.blocks.size > 0 %}
+      <style type="text/css">
+        @media only screen and (min-width: 768px){
+          {% unless section.settings.hero_type == 'collage' and section.settings.overhang == false %}#shopify-section-{{ section.id  }} .hp-hero__media,{% endunless %}
+          #shopify-section-{{ section.id  }} .hp-hero__text{
+            {{ slide_styles  }}
+          }
+        }
+      </style>
+    {% endif %}
+  </section>
 {% endif %}
 {% schema %}
 {
@@ -347,7 +371,7 @@
     {
       "type": "header",
       "content": "Section margin"
-    }, 
+    },
     {
       "type": "range",
       "id": "margin_top",
@@ -357,7 +381,7 @@
       "unit": "px",
       "label": "Top margin",
       "default": 36
-    }, 
+    },
     {
       "type": "range",
       "id": "margin_bottom",
@@ -804,8 +828,8 @@
   ],
   "presets": [
     {
-        "name": "Hero Slideshow",
-        "category": "Section"
+      "name": "Hero Slideshow",
+      "category": "Section"
     }
   ],
   "disabled_on": {

@@ -1,0 +1,37 @@
+.shop-by-meta-grid__heading {
+  text-align: center;
+}
+
+.shop-by-meta-grid__listing {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.shop-by-meta-grid__grid-item {
+  position: relative;
+}
+
+.shop-by-meta-grid__grid-item-image {
+  aspect-ratio: 1;
+  width: 100%;
+  object-fit: cover;
+  height: auto;
+}
+
+.shop-by-meta-grid__grid-item-name {
+  text-align: center;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.shop-by-meta-grid__grid-item-name::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+}
