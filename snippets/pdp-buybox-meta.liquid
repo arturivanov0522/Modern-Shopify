@@ -22,9 +22,11 @@
     {% endcapture %}
 
     {% if gift_card %}
-      <div class="pdp-label">
-        <span class="pdp-label__text pdp-label__text--gift-card">Great Gift</span>
-      </div>
+      {% unless hide_gift_card_great_gift_badge %}
+        <div class="pdp-label">
+          <span class="pdp-label__text pdp-label__text--gift-card">Great Gift</span>
+        </div>
+      {% endunless %}
     {% else %}
 
       {% comment %}
