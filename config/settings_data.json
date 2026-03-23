@@ -9,7 +9,9 @@
  */
 {
   "current": {
-    "font_body": "open_sans_n4",
+    "font_heading": "Avenir",
+    "font_body": "Avenir",
+    "font_accent": "Didot",
     "shopinfo_title": "Need Help? Contact Us",
     "shopinfo_openhours": "6am - 4pm PST M-F",
     "b2b_login_link": true,
