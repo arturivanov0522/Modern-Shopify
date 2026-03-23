@@ -1,0 +1,19 @@
+{% comment %} Returnable / price match, SKU, and view details {% endcomment %}
+  {% if gift_card == false %}
+  {% unless openbox %}
+  <li>
+      <span data-variant-non-returnable {% if non_returnable == false and custom_made == false %} style="display: none;"{% endif %}>{% render 'icon-tag' %} <strong>100% Price Match</strong></span>
+      <span data-variant-returnable {% if non_returnable or custom_made %} style="display: none;"{% endif %}>{% render 'icon-secure' %} <strong>Shop with Confidence:</strong> 30 Day Returns</span>
+  </li>
+  {% endunless %}
+  {% endif %}
+  {% if show_sku_details %}
+  <li class="pdp-references">
+    <span>#</span>
+    <span id="reference-sku"><strong>SKU: </strong> <span class="renderSku2-js">{% if selected_variant %}{{ selected_variant.sku }}{% else %}Make a selection{% endif %}</span>
+  </li>
+
+  <li class="pdp-view-details" id="click_view_details" style="cursor:pointer;">
+    {% render 'icon-view-details' %} <strong>View Product Details</strong>
+  </li>
+  {% endif %}
