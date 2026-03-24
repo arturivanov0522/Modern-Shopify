@@ -1,6 +1,6 @@
 <style>
   /* Bundle/Upsell item styling for cart page */
-  .cart-item--bundle {    
+  .cart-item--bundle {
     margin-top: -10px !important;
     position: relative;
     background-color: #fff;
@@ -13,10 +13,7 @@
     padding-left: 40px;
   }
 
-
   @media (min-width: 768px) {
-   
-
     .cart-item--bundle .cart-item__image-wrapper {
       transform: translateX(30px);
     }
@@ -25,20 +22,20 @@
       transform: translateX(30px);
     }
   }
-  
+
   .cart-item--bundle .cart-item__image-wrapper {
     padding-left: 10px;
   }
-  
+
   .cart-item--bundle .cart-item__image-wrapper img {
     max-width: 80px;
     height: auto;
   }
-  
+
   .cart-item--bundle .responsive-image__wrapper {
     max-width: 80px;
   }
-  
+
   .cart-item--bundle + .cart-item--actions {
     padding-left: 30px !important;
     background-color: #fff;
@@ -47,14 +44,14 @@
     padding-top: 10px !important;
     padding-bottom: 10px !important;
   }
-  
+
   .cart-item__bundle-label {
     display: inline-block;
     font-size: 10px;
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.5px;
-    color: #666;    
+    color: #666;
     padding: 2px 8px;
     border-radius: 3px;
     margin-bottom: 5px;
@@ -67,7 +64,6 @@
 <section data-section-id="{{ section.id }}" data-section-type="cart">
   <div class="container">
     <div class="cart-wrapper{% if cart.item_count == 0 %} cart--empty center{% endif %}">
-
       {% if cart.item_count != 0 %}
         <form action="/cart" method="post" novalidate class="cart-form">
           <!-- HC Adjusting content heading on checkout page 27 may '22 -->
@@ -75,7 +71,9 @@
             <div class="grid__item grid-12 grid-sm-12">
               <div class="cart__header">
                 <div class="hc-mobile-checkout">
-                  <button type="submit" name="checkout" class="btn btn--primary btn--checkout"><span>Continue to</span>Checkout</button>
+                  <button type="submit" name="checkout" class="btn btn--primary btn--checkout">
+                    <span>Continue to</span>Checkout
+                  </button>
                 </div>
                 <h1 class="cart__title h4">{{ 'cart.general.title' | t }}</h1>
                 {% render 'cart-badges' %}
@@ -98,7 +96,7 @@
                   {% if item.properties._type == 'bundle' and item.properties._ts %}
                     {% continue %}
                   {% endif %}
-                  
+
                   {% assign on_sale = false %}
                   {% if item.product.tags contains 'On Sale' %}
                     {% assign on_sale = true %}
@@ -115,10 +113,10 @@
                   {% assign backorder_date = item.variant.metafields.variant_shipping.backorder_date %}
                   {% assign ship_date_begin = item.variant.metafields.variant_shipping.ship_date_begin | plus: 0 %}
                   {% assign ship_date_end = item.variant.metafields.variant_shipping.ship_date_end | plus: 0 %}
-            
+
                   {% include 'shipping-day-logic', product: item.product %}
                   {% include 'backorder-date-logic' %}
-      
+
                   <div class="cart-item">
                     <div class="cart-item__image-wrapper">
                       <a href="{{ item.url | within: collections.all }}">
@@ -135,30 +133,41 @@
                       </a>
                     </div>
                     <div class="cart-item__meta">
-                        <a href="{{ item.url | within: collections.all }}"
-                            class="cart-item__title">{{ item.product.title }}</a>
-                        {% if brand != blank %}
-                            <p class="cart-item__brand">By {{ brand }}</p>
-                        {% endif %}
-                        {% unless item.product.has_only_default_variant %}
-                            <div class="cart-item-options-wrapper">
-                                {% for option in item.options_with_values %}
-                                    <p class="cart-item__option"><span
-                                                class="cart-item__option-name">{{ option.name }}:</span><span
-                                                class="cart-item__option-value">{{ option.value }}</span>
-                                    </p>
-                                {% endfor %}
-                            </div>
-                        {% endunless %}
+                      <a
+                        href="{{ item.url | within: collections.all }}"
+                        class="cart-item__title"
+                      >
+                        {{- item.product.title -}}
+                      </a>
+                      {% if brand != blank %}
+                        <p class="cart-item__brand">By {{ brand }}</p>
+                      {% endif %}
+                      {% unless item.product.has_only_default_variant %}
+                        <div class="cart-item-options-wrapper">
+                          {% for option in item.options_with_values %}
+                            <p class="cart-item__option">
+                              <span
+                                class="cart-item__option-name"
+                              >
+                                {{- option.name }}:</span
+                              ><span
+                                class="cart-item__option-value"
+                              >
+                                {{- option.value -}}
+                              </span>
+                            </p>
+                          {% endfor %}
+                        </div>
+                      {% endunless %}
                     </div>
                     <div class="cart-item__shipping">
-                        {% if shipping_price != "0" %}
-                            {{ shipping_price | money }}
-                        {% else %}
-                            Free
-                        {% endif %}
+                      {% if shipping_price != '0' %}
+                        {{ shipping_price | money }}
+                      {% else %}
+                        Free
+                      {% endif %}
                     </div>
-                      
+
                     {% if section.settings.show_b2b_price %}
                       {% assign b2b_price = item.price %}
                       {% assign retail_price_string = item.variant.metafields.b2b_data.retail_price %}
@@ -167,17 +176,31 @@
                       {% assign retail_compare_at_price_split = retail_compare_at_price_string | split: '.' %}
 
                       {% if retail_price_split[1].size == 1 %}
-                        {% assign retail_price = item.variant.metafields.b2b_data.retail_price | remove: '.' | append: '0' | times: 1 %}
+                        {% assign retail_price = item.variant.metafields.b2b_data.retail_price
+                          | remove: '.'
+                          | append: '0'
+                          | times: 1
+                        %}
                       {% else %}
-                        {% assign retail_price = item.variant.metafields.b2b_data.retail_price | remove: '.' | times: 1 %}
+                        {% assign retail_price = item.variant.metafields.b2b_data.retail_price
+                          | remove: '.'
+                          | times: 1
+                        %}
                       {% endif %}
 
                       {% if retail_compare_at_price_split[1].size == 1 %}
-                        {% assign retail_compare_at_price = item.variant.metafields.b2b_data.retail_compare_at | remove: '.' | append: '0' | times: 1 %}
+                        {% assign retail_compare_at_price = item.variant.metafields.b2b_data.retail_compare_at
+                          | remove: '.'
+                          | append: '0'
+                          | times: 1
+                        %}
                       {% else %}
-                        {% assign retail_compare_at_price = item.variant.metafields.b2b_data.retail_compare_at | remove: '.' | times: 1 %}
+                        {% assign retail_compare_at_price = item.variant.metafields.b2b_data.retail_compare_at
+                          | remove: '.'
+                          | times: 1
+                        %}
                       {% endif %}
-                      
+
                       <div class="cart-item__price{% if b2b_price < retail_price and on_sale or b2b_price < retail_compare_at_price and on_sale %} cart-item__price--sale{% elsif b2b_price == retail_price and retail_compare_at_price > b2b_price and on_sale %} cart-item__price--sale{% else %} {% endif %} hidden-mobile">
                         {% if item.price < retail_price %}
                           {% if on_sale %}
@@ -223,77 +246,97 @@
                       </div>
 
                     {% else %}
-
                       <div class="cart-item__price{% if item.original_price != item.price or item.price < item.variant.compare_at_price %} cart-item__price--sale{% endif %} hidden-mobile">
                         {% if item.original_price != item.price or item.price < item.variant.compare_at_price %}
                           <span class="visually-hidden">{{ 'cart.label.discounted_price' | t }}</span>
                           {{ item.final_price | money }}
                           <span class="visually-hidden">{{ 'cart.label.original_price' | t }}</span>
                           {% if item.original_price != item.price %}
-                              <s>{{ item.price | money }}</s>
+                            <s>{{ item.price | money }}</s>
                           {% else %}
-                              <s>{{ item.variant.compare_at_price | money }}</s>
+                            <s>{{ item.variant.compare_at_price | money }}</s>
                           {% endif %}
                         {% else %}
                           {{ item.price | money }}
                         {% endif %}
                       </div>
-
                     {% endif %}
 
                     <div class="cart-item__action">
-                        <div class="quantity__input-wrapper cart-quantity__input-wrapper">
-                            <button class="js--qty-adjuster js--add">{% render 'icon-chevron-up' %}
-                                <span class="visually-hidden">Increase item quantity by one</span>
-                            </button>
-                            <input class="quantity__input cart-quantity__input js--qty-num"
-                                    type="number" name="updates[]"
-                                    oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*?)\..*/g, '$1');"
-                                    id="updates_{{ item.key }}" value="{{ item.quantity }}"
-                                    data-value="{{ item.quantity }}" min="0"
-                                    {% unless item.variant.inventory_management == blank or item.variant.inventory_policy == 'continue' %}max="{{ item.variant.inventory_quantity }}"{% endunless %}
-                                    aria-label="{{ 'cart.general.item_quantity' | t }}">
-                            <button class="js--qty-adjuster js--minus">{% render 'icon-chevron-down' %}
-                                <span class="visually-hidden">Reduce item quantity by one</span>
-                            </button>
-                        </div>
-                        <a class="cart-item__remove hidden-desktop"
-                            href="/cart/change?line={{ forloop.index }}&amp;quantity=0">{{ 'cart.general.remove' | t }}</a>
-                        <div class="cart-item__price{% if item.original_price != item.price %} cart-item__price--sale{% endif %} hidden-desktop">
-                            {% if item.original_price != item.price %}
-                                <span class="visually-hidden">{{ 'cart.label.discounted_price' | t }}</span>
-                                {{ item.price | money }}
-                                <span class="visually-hidden">{{ 'cart.label.original_price' | t }}</span>
-                                <s>{{ item.original_price | money }}</s>
-                            {% else %}
-                                {{ item.price | money }}
-                            {% endif %}
-                        </div>
+                      <div class="quantity__input-wrapper cart-quantity__input-wrapper">
+                        <button class="js--qty-adjuster js--add">
+                          {% render 'icon-chevron-up' %}
+                          <span class="visually-hidden">Increase item quantity by one</span>
+                        </button>
+                        <input
+                          class="quantity__input cart-quantity__input js--qty-num"
+                          type="number"
+                          name="updates[]"
+                          oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*?)\..*/g, '$1');"
+                          id="updates_{{ item.key }}"
+                          value="{{ item.quantity }}"
+                          data-value="{{ item.quantity }}"
+                          min="0"
+                          {% unless item.variant.inventory_management == blank
+                            or item.variant.inventory_policy == 'continue'
+                          %}
+                            max="{{ item.variant.inventory_quantity }}"
+                          {% endunless %}
+                          aria-label="{{ 'cart.general.item_quantity' | t }}"
+                        >
+                        <button class="js--qty-adjuster js--minus">
+                          {% render 'icon-chevron-down' %}
+                          <span class="visually-hidden">Reduce item quantity by one</span>
+                        </button>
+                      </div>
+                      <a
+                        class="cart-item__remove hidden-desktop"
+                        href="/cart/change?line={{ forloop.index }}&amp;quantity=0"
+                      >
+                        {{- 'cart.general.remove' | t -}}
+                      </a>
+                      <div class="cart-item__price{% if item.original_price != item.price %} cart-item__price--sale{% endif %} hidden-desktop">
+                        {% if item.original_price != item.price %}
+                          <span class="visually-hidden">{{ 'cart.label.discounted_price' | t }}</span>
+                          {{ item.price | money }}
+                          <span class="visually-hidden">{{ 'cart.label.original_price' | t }}</span>
+                          <s>{{ item.original_price | money }}</s>
+                        {% else %}
+                          {{ item.price | money }}
+                        {% endif %}
+                      </div>
                     </div>
                   </div>
 
                   <div class="cart-item cart-item--actions">
                     <div>
-                      <a class="cart-item__remove hidden-mobile" href="/cart/change?line={{ forloop.index }}&amp;quantity=0">{{ 'cart.general.remove' | t }}</a>
+                      <a
+                        class="cart-item__remove hidden-mobile"
+                        href="/cart/change?line={{ forloop.index }}&amp;quantity=0"
+                      >
+                        {{- 'cart.general.remove' | t -}}
+                      </a>
                     </div>
                     <div id="misc-notes-container">
-                      {% if item.product.tags contains "2M Warehouse: Open Box" %}
+                      {% if item.product.tags contains '2M Warehouse: Open Box' %}
                         <div class="cart-item__openbox">
                           <b>All Open Box Sales are Final.</b>
                         </div>
                       {% endif %}
-                        <div class="cart-item__ship_notes">
-                          <span class="cart-item__stock-notes">
-                            {%- for property in item.properties -%}
-                                  {%- assign property_first_char = property.first | slice: 0 -%}
-                                  {%- if property.last != blank and property_first_char != '_' -%}
-                                    {%- if property.first contains 'VENDOR Promise Date' or property.first contains 'Shipping Time' -%}
-                                      {{ property.last }}
-                                    {%- endif -%}
-                                  {%- endif -%}
-                            {%- endfor -%}
-                          </span>
-                        </div>
+                      <div class="cart-item__ship_notes">
+                        <span class="cart-item__stock-notes">
+                          {%- for property in item.properties -%}
+                            {%- assign property_first_char = property.first | slice: 0 -%}
+                            {%- if property.last != blank and property_first_char != '_' -%}
+                              {%- if property.first contains 'VENDOR Promise Date'
+                                or property.first contains 'Shipping Time'
+                              -%}
+                                {{ property.last }}
+                              {%- endif -%}
+                            {%- endif -%}
+                          {%- endfor -%}
+                        </span>
+                      </div>
                     </div>
                     <div></div>
                     <div></div>
@@ -334,49 +377,72 @@
                           </div>
                           <div class="cart-item__meta">
                             <span class="cart-item__bundle-label">Bundle Add-On</span>
-                            <a href="{{ bundle_item.url | within: collections.all }}" class="cart-item__title">{{ bundle_item.product.title }}</a>
+                            <a href="{{ bundle_item.url | within: collections.all }}" class="cart-item__title">
+                              {{- bundle_item.product.title -}}
+                            </a>
                             {% if bundle_brand != blank %}
                               <p class="cart-item__brand">By {{ bundle_brand }}</p>
                             {% endif %}
                             {% unless bundle_item.product.has_only_default_variant %}
                               <div class="cart-item-options-wrapper">
                                 {% for option in bundle_item.options_with_values %}
-                                  <p class="cart-item__option"><span class="cart-item__option-name">{{ option.name }}:</span><span class="cart-item__option-value">{{ option.value }}</span></p>
+                                  <p class="cart-item__option">
+                                    <span class="cart-item__option-name">{{ option.name }}:</span
+                                    ><span class="cart-item__option-value">{{ option.value }}</span>
+                                  </p>
                                 {% endfor %}
                               </div>
                             {% endunless %}
                           </div>
                           <div class="cart-item__shipping">
-                            {% if bundle_shipping_price != "0" %}
+                            {% if bundle_shipping_price != '0' %}
                               {{ bundle_shipping_price | money }}
                             {% else %}
                               Free
                             {% endif %}
                           </div>
-                          
+
                           {% if section.settings.show_b2b_price %}
                             {% assign bundle_b2b_price = bundle_item.price %}
                             {% assign bundle_retail_price_string = bundle_item.variant.metafields.b2b_data.retail_price %}
                             {% assign bundle_retail_compare_at_price_string = bundle_item.variant.metafields.b2b_data.retail_compare_at %}
                             {% assign bundle_retail_price_split = bundle_retail_price_string | split: '.' %}
-                            {% assign bundle_retail_compare_at_price_split = bundle_retail_compare_at_price_string | split: '.' %}
+                            {% assign bundle_retail_compare_at_price_split = bundle_retail_compare_at_price_string
+                              | split: '.'
+                            %}
 
                             {% if bundle_retail_price_split[1].size == 1 %}
-                              {% assign bundle_retail_price = bundle_item.variant.metafields.b2b_data.retail_price | remove: '.' | append: '0' | times: 1 %}
+                              {% assign bundle_retail_price = bundle_item.variant.metafields.b2b_data.retail_price
+                                | remove: '.'
+                                | append: '0'
+                                | times: 1
+                              %}
                             {% else %}
-                              {% assign bundle_retail_price = bundle_item.variant.metafields.b2b_data.retail_price | remove: '.' | times: 1 %}
+                              {% assign bundle_retail_price = bundle_item.variant.metafields.b2b_data.retail_price
+                                | remove: '.'
+                                | times: 1
+                              %}
                             {% endif %}
 
                             {% if bundle_retail_compare_at_price_split[1].size == 1 %}
-                              {% assign bundle_retail_compare_at_price = bundle_item.variant.metafields.b2b_data.retail_compare_at | remove: '.' | append: '0' | times: 1 %}
+                              {% assign bundle_retail_compare_at_price = bundle_item.variant.metafields.b2b_data.retail_compare_at
+                                | remove: '.'
+                                | append: '0'
+                                | times: 1
+                              %}
                             {% else %}
-                              {% assign bundle_retail_compare_at_price = bundle_item.variant.metafields.b2b_data.retail_compare_at | remove: '.' | times: 1 %}
+                              {% assign bundle_retail_compare_at_price = bundle_item.variant.metafields.b2b_data.retail_compare_at
+                                | remove: '.'
+                                | times: 1
+                              %}
                             {% endif %}
-                            
+
                             <div class="cart-item__price{% if bundle_b2b_price < bundle_retail_price and bundle_on_sale or bundle_b2b_price < bundle_retail_compare_at_price and bundle_on_sale %} cart-item__price--sale{% elsif bundle_b2b_price == bundle_retail_price and bundle_retail_compare_at_price > bundle_b2b_price and bundle_on_sale %} cart-item__price--sale{% endif %} hidden-mobile">
                               {% if bundle_item.price < bundle_retail_price %}
                                 {% if bundle_on_sale %}
-                                  {% if bundle_retail_compare_at_price and bundle_retail_compare_at_price > bundle_b2b_price %}
+                                  {% if bundle_retail_compare_at_price
+                                    and bundle_retail_compare_at_price > bundle_b2b_price
+                                  %}
                                     <span class="red">{{ bundle_item.price | money }}</span>
                                     <s>{{ bundle_retail_compare_at_price | money }}</s>
                                   {% else %}
@@ -389,7 +455,9 @@
                                 {% endif %}
                               {% elsif bundle_item.price == bundle_retail_price %}
                                 {% if bundle_on_sale %}
-                                  {% if bundle_retail_compare_at_price and bundle_retail_compare_at_price > bundle_b2b_price %}
+                                  {% if bundle_retail_compare_at_price
+                                    and bundle_retail_compare_at_price > bundle_b2b_price
+                                  %}
                                     {{ bundle_item.price | money }}
                                     <s>{{ bundle_retail_compare_at_price | money }}</s>
                                   {% else %}
@@ -400,7 +468,9 @@
                                 {% endif %}
                               {% elsif bundle_item.price > bundle_retail_price %}
                                 {% if bundle_on_sale %}
-                                  {% if bundle_retail_compare_at_price and bundle_retail_compare_at_price > bundle_item.price %}
+                                  {% if bundle_retail_compare_at_price
+                                    and bundle_retail_compare_at_price > bundle_item.price
+                                  %}
                                     <span class="red">{{ bundle_item.price | money }}</span>
                                     <s>{{ bundle_retail_compare_at_price | money }}</s>
                                   {% elsif bundle_retail_compare_at_price == bundle_item.price %}
@@ -418,7 +488,9 @@
                             </div>
                           {% else %}
                             <div class="cart-item__price{% if bundle_item.original_price != bundle_item.price or bundle_item.price < bundle_item.variant.compare_at_price %} cart-item__price--sale{% endif %} hidden-mobile">
-                              {% if bundle_item.original_price != bundle_item.price or bundle_item.price < bundle_item.variant.compare_at_price %}
+                              {% if bundle_item.original_price != bundle_item.price
+                                or bundle_item.price < bundle_item.variant.compare_at_price
+                              %}
                                 <span class="visually-hidden">{{ 'cart.label.discounted_price' | t }}</span>
                                 {{ bundle_item.final_price | money }}
                                 <span class="visually-hidden">{{ 'cart.label.original_price' | t }}</span>
@@ -466,11 +538,17 @@
                             {% assign other_bundle_count = 0 %}
 
                             {% for other_item in cart.items %}
-                              {% if other_item.properties._ts == base_ts and other_item.variant.id != bundle_item.variant.id %}
-                                {% assign begin_date = other_item.variant.metafields.variant_shipping.ship_date_begin | plus: 0 %}
-                                {% assign end_date = other_item.variant.metafields.variant_shipping.ship_date_end | plus: 0 %}
+                              {% if other_item.properties._ts == base_ts
+                                and other_item.variant.id != bundle_item.variant.id
+                              %}
+                                {% assign begin_date = other_item.variant.metafields.variant_shipping.ship_date_begin
+                                  | plus: 0
+                                %}
+                                {% assign end_date = other_item.variant.metafields.variant_shipping.ship_date_end
+                                  | plus: 0
+                                %}
                                 {% assign other_backorder = other_item.variant.metafields.variant_shipping.backorder_date %}
-                                
+
                                 {% if begin_date > recalc_shipping_begin %}
                                   {% assign recalc_shipping_begin = begin_date %}
                                 {% endif %}
@@ -482,12 +560,17 @@
                                 {% if other_backorder != blank %}
                                   {% assign bo_parts = other_backorder | split: '/' %}
                                   {% if bo_parts.size == 3 %}
-                                    {% assign bo_iso = bo_parts[2] | append: '-' | append: bo_parts[0] | append: '-' | append: bo_parts[1] %}
+                                    {% assign bo_iso = bo_parts[2]
+                                      | append: '-'
+                                      | append: bo_parts[0]
+                                      | append: '-'
+                                      | append: bo_parts[1]
+                                    %}
                                     {% assign bo_seconds = bo_iso | date: '%s' | plus: 0 %}
                                   {% else %}
                                     {% assign bo_seconds = other_backorder | date: '%s' | plus: 0 %}
                                   {% endif %}
-                                  
+
                                   {% if recalc_backorder_date == '' %}
                                     {% assign recalc_backorder_date = other_backorder %}
                                     {% assign recalc_backorder_seconds = bo_seconds %}
@@ -503,18 +586,24 @@
                               {% endif %}
                             {% endfor %}
 
-                            <a class="cart-item__remove cart-item__remove--bundle-item" 
-                               href="/cart/change?line={{ bundle_line_index }}&amp;quantity=0"
-                               data-bundle-item-key="{{ bundle_item.key }}"
-                               data-base-item-key="{{ item.key }}"
-                               data-bundle-ts="{{ base_ts }}"
-                               data-shipping-begin="{{ recalc_shipping_begin }}"
-                               data-shipping-end="{{ recalc_shipping_end }}"
-                               data-backorder-date="{{ recalc_backorder_date }}"
-                               {% if other_bundle_count > 0 %}data-has-other-bundles="true"{% endif %}>{{ 'cart.general.remove' | t }}</a>
+                            <a
+                              class="cart-item__remove cart-item__remove--bundle-item"
+                              href="/cart/change?line={{ bundle_line_index }}&amp;quantity=0"
+                              data-bundle-item-key="{{ bundle_item.key }}"
+                              data-base-item-key="{{ item.key }}"
+                              data-bundle-ts="{{ base_ts }}"
+                              data-shipping-begin="{{ recalc_shipping_begin }}"
+                              data-shipping-end="{{ recalc_shipping_end }}"
+                              data-backorder-date="{{ recalc_backorder_date }}"
+                              {% if other_bundle_count > 0 %}
+                                data-has-other-bundles="true"
+                              {% endif %}
+                            >
+                              {{- 'cart.general.remove' | t -}}
+                            </a>
                           </div>
                           <div id="misc-notes-container">
-                            {% if bundle_item.product.tags contains "2M Warehouse: Open Box" %}
+                            {% if bundle_item.product.tags contains '2M Warehouse: Open Box' %}
                               <div class="cart-item__openbox">
                                 <b>All Open Box Sales are Final.</b>
                               </div>
@@ -533,7 +622,11 @@
               {% if settings.cart_notes_enable %}
                 <div class="cart__notes">
                   <label for="CartSpecialInstructions">{{ 'cart.general.note' | t }}</label>
-                  <textarea name="note" id="CartSpecialInstructions" placeholder="{{ 'cart.general.note_placeholder' | t }}">{{ cart.note }}</textarea>
+                  <textarea
+                    name="note"
+                    id="CartSpecialInstructions"
+                    placeholder="{{ 'cart.general.note_placeholder' | t }}"
+                  >{{ cart.note }}</textarea>
                 </div>
               {% endif %}
             </div>
@@ -541,12 +634,13 @@
               <div class="cart-summary">
                 <h2 class="cart-summary__title">Order Summary</h2>
                 <div class="cart-summary-row">
-                  <label>Subtotal </label><span id="fc-subtotal-price-value">{{ cart.original_total_price | money }}</span>
+                  <label>Subtotal </label
+                  ><span id="fc-subtotal-price-value">{{ cart.original_total_price | money }}</span>
                 </div>
                 <div class="cart-summary-row cart__shipping">
                   <label>Shipping </label>
                   <span class="fc-order-detail-shipping">
-                    {% if shipping_total != "0" %}
+                    {% if shipping_total != '0' %}
                       {{ shipping_total | money_with_currency }}
                     {% else %}
                       Free
@@ -554,76 +648,78 @@
                   </span>
                 </div>
                 <div class="cart-summary-row">
-                    <label>Taxes<sup>*</sup> </label><span>——</span>
+                  <label>Taxes<sup>*</sup> </label><span>——</span>
                 </div>
                 <div class="cart-summary-row cart__total">
-                    {% assign total_price = cart.total_price | plus: shipping_total %}
-                    <label>Total </label><span
-                            id="fc-total-price-value">{{ total_price | money }}</span>
+                  {% assign total_price = cart.total_price | plus: shipping_total %}
+                  <label>Total </label
+                  ><span
+                    id="fc-total-price-value"
+                  >
+                    {{- total_price | money -}}
+                  </span>
                 </div>
                 {% if cart.total_discounts > 0 %}
-                    <div class="cart-summary-row cart__savings">
-                        <label>{{ 'cart.general.savings' | t }}</label>
-                        <span class="cart__savings-amount">{{ cart.total_discounts | money }}</span>
-                    </div>
+                  <div class="cart-summary-row cart__savings">
+                    <label>{{ 'cart.general.savings' | t }}</label>
+                    <span class="cart__savings-amount">{{ cart.total_discounts | money }}</span>
+                  </div>
                 {% endif %}
                 <div class="cart-checkout-action">
-                    <input type="hidden" name="update" value="{{ 'cart.general.update' | t }}">
-                    <button type="submit" name="checkout" class="btn btn--primary btn--checkout"><span>Continue to</span>
-                        Checkout
-                    </button>
+                  <input type="hidden" name="update" value="{{ 'cart.general.update' | t }}">
+                  <button type="submit" name="checkout" class="btn btn--primary btn--checkout">
+                    <span>Continue to</span>
+                    Checkout
+                  </button>
                 </div>
                 {% if additional_checkout_buttons %}
-                    <div class="additional-checkout-header"><span>Or</span></div>
-                    <div class="cart_paypal" id="addtl-payment-buttons" role="group">
-                        {{ content_for_additional_checkout_buttons }}
-                    </div>
+                  <div class="additional-checkout-header"><span>Or</span></div>
+                  <div class="cart_paypal" id="addtl-payment-buttons" role="group">
+                    {{ content_for_additional_checkout_buttons }}
+                  </div>
                 {% endif %}
                 <div class="cart__disclaimer">
-                    <p>Shipping & taxes calculated at checkout</p>
+                  <p>Shipping & taxes calculated at checkout</p>
                 </div>
               </div>
-                {% if section.blocks.size > 0 and section.settings.enable_block_content %}
-                    <div class="cart__additional-contents">
-                        {% for block in section.blocks %}
-                            <div class="accordion">
-                                <div class="accordion__panel{% if forloop.first %} accordion__panel--active{% endif %}">
-                                    <div class="accordion__title accordion__title--faq-details">
-                                        <span class="pdp-details__title">{{ block.settings.title }}</span>
-                                    </div>
-                                    <div class="accordion__content">
-                                        {{ block.settings.text }}
-                                    </div>
-                                </div>
-                            </div>
-                        {% endfor %}
+              {% if section.blocks.size > 0 and section.settings.enable_block_content %}
+                <div class="cart__additional-contents">
+                  {% for block in section.blocks %}
+                    <div class="accordion">
+                      <div class="accordion__panel{% if forloop.first %} accordion__panel--active{% endif %}">
+                        <div class="accordion__title accordion__title--faq-details">
+                          <span class="pdp-details__title">{{ block.settings.title }}</span>
+                        </div>
+                        <div class="accordion__content">
+                          {{ block.settings.text }}
+                        </div>
+                      </div>
                     </div>
-                {% endif %}
-
+                  {% endfor %}
+                </div>
+              {% endif %}
             </div>
           </div>
         </form>
-      {% comment %}Cart empty{% endcomment %}
+        {% comment %}Cart empty{% endcomment %}
       {% else %}
         <div class="cart__header">
-            <h1 class="cart__title h4">{{ 'cart.general.title' | t }}</h1>
+          <h1 class="cart__title h4">{{ 'cart.general.title' | t }}</h1>
         </div>
         <div class="cart-content">
-            <div class="cart-empty__text">There are no items in your cart.</div>
-            <a href="/" onclick='history.back();' class="btn btn--primary btn--continue-shopping">Continue
-                Shopping</a>
+          <div class="cart-empty__text">There are no items in your cart.</div>
+          <a href="/" onclick="history.back();" class="btn btn--primary btn--continue-shopping">Continue Shopping</a>
         </div>
       {% endif %}
 
       {% if settings.ss_enable %}
-          <script type="searchspring/personalized-recommendations" profile="24-cart-cross-sell">
-              options= { title : "You May Also Like" };
-          </script>
-          <script type="searchspring/personalized-recommendations" profile="24-cart-session">
-            options= { title : "Recommended For You" };
+        <script type="searchspring/personalized-recommendations" profile="24-cart-cross-sell">
+          options = { title: 'You May Also Like' };
+        </script>
+        <script type="searchspring/personalized-recommendations" profile="24-cart-session">
+          options = { title: 'Recommended For You' };
         </script>
       {% endif %}
-
     </div>
   </div>
 </section>
@@ -644,18 +740,22 @@
       if (backorderDate && backorderDate !== '' && backorderDate !== 'false' && backorderDate !== '12/31/1969' && backorderDate !== '01/01/1970') {
         return 'Backordered. Scheduled to ship ' + backorderDate + '.';
       }
-      if (shippingStart >= 7) {
-        var weeksStart = Math.ceil(shippingStart / 7);
-        var weeksEnd = Math.ceil(shippingEnd / 7);
+      if (shippingStart >= 7 && shippingEnd >= 14) {
+        var weeksStart = Math.floor(shippingStart / 7);
+        var weeksEnd = Math.floor(shippingEnd / 7);
         if (weeksStart === weeksEnd) {
           return 'Ships in ' + weeksStart + ' weeks.';
         }
         return 'Ships in ' + weeksStart + '-' + weeksEnd + ' weeks.';
       }
-      if (shippingStart === shippingEnd) {
-        return 'Ships in ' + shippingStart + ' business days.';
+      var rangeType = "business days";
+      if (shippingEnd === 1) {
+        rangeType = "business day";
       }
-      return 'Ships in ' + shippingStart + '-' + shippingEnd + ' business days.';
+      if (shippingStart === shippingEnd) {
+        return 'Ships in ' + shippingStart + ' ' + rangeType + '.';
+      }
+      return 'Ships in ' + shippingStart + '-' + shippingEnd + ' ' + rangeType + '.';
     }
 
     // Bundle relationships data from Liquid
@@ -714,7 +814,7 @@
       var inputId = input.id;
       // Input id format: updates_{{ item.key }}
       var itemKey = inputId.replace('updates_', '');
-      
+
       if (bundleRelationships[itemKey]) {
         return {
           key: itemKey,
@@ -732,7 +832,7 @@
       if (!lineMatch) return null;
 
       var lineIndex = parseInt(lineMatch[1]);
-      
+
       // Find if this line corresponds to a base item
       for (var key in bundleRelationships) {
         if (bundleRelationships[key].lineIndex === lineIndex) {
@@ -806,10 +906,10 @@
         try {
           // First remove all bundle items
           await removeBundleItems(baseItemData.bundleItems);
-          
+
           // Then remove the base product via Ajax API
           await updateItemByKey(baseItemData.key, 0);
-          
+
           // Refresh the cart page
           window.location.reload();
         } catch (error) {
@@ -832,7 +932,7 @@
       // Find the associated quantity input
       var wrapper = adjusterBtn.closest('.quantity__input-wrapper');
       if (!wrapper) return;
-      
+
       var input = wrapper.querySelector('.js--qty-num');
       if (!input) return;
 
@@ -851,7 +951,7 @@
         // Calculate new quantity
         var currentQty = parseInt(input.value) || 1;
         var newQty = currentQty;
-        
+
         if (adjusterBtn.classList.contains('js--add')) {
           newQty = currentQty + 1;
         } else if (adjusterBtn.classList.contains('js--minus')) {
@@ -881,10 +981,10 @@
         try {
           // Update base product quantity
           await updateItemByKey(baseItemData.key, newQty);
-          
+
           // Sync bundle items to same quantity
           await syncBundleQuantity(baseItemData.bundleItems, newQty);
-          
+
           // Refresh the cart page
           window.location.reload();
         } catch (error) {
@@ -913,7 +1013,7 @@
       isProcessingQtyChange = true;
 
       console.log("baseItemData >>> ", baseItemData);
-      
+
 
       var newQty = parseInt(input.value) || 0;
 
@@ -940,10 +1040,10 @@
       try {
         // Update base product quantity
         await updateItemByKey(baseItemData.key, newQty);
-        
+
         // Sync bundle items to same quantity
         await syncBundleQuantity(baseItemData.bundleItems, newQty);
-        
+
         // Refresh the cart page
         window.location.reload();
       } catch (error) {
