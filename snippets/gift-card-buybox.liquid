@@ -102,7 +102,6 @@ NOTE: See if we should 'handleize' brand_url instead of using replace
     {% assign current_variant = product.first_available_variant %}
     {% assign selected_variant = product.selected_variant %}
 
-    current_variant.id: {{ current_variant.id }}
     {% comment %}
     Find out what the lowest priced variant is.
     Base the logic for initial prices from this product (retail price, metafield prices etc...)
