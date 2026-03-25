@@ -1,6 +1,6 @@
 {%- if tag == 'GTK:' -%}
-	<li>
-    {%- liquid 
+  <li>
+    {%- liquid
       if icon == 'Sustainable Brand'
         render 'icon-sustainable-brand'
       elsif icon == 'Award Winner'
@@ -58,15 +58,13 @@
       elsif icon == 'Climate Neutral'
         render 'gtk_icon_climate_neutral'
       endif
-      
+
       echo icon
     -%}
-
-	</li>
+  </li>
 {%- elsif tag == 'Feature:' -%}
-	<li>
-    {%- liquid 
-
+  <li>
+    {%- liquid
       if icon == 'Quick Ship'
         render 'wwli_icon_quick_ship'
       elsif icon == 'Eco-Friendly'
@@ -84,13 +82,13 @@
       elsif icon == 'UL Listed'
         render 'wwli_icon_ul_listed'
       endif
-      
+
       echo icon
     -%}
-	</li>
+  </li>
 {%- elsif tag == 'Assembly:' -%}
-	<li>
-    {%- liquid 
+  <li>
+    {%- liquid
       if icon == 'Fully Assembled'
         render 'wwli_icon_fully_assembled'
       elsif icon == 'Light Assembly'
@@ -98,10 +96,10 @@
       endif
       echo icon
     -%}
-	</li>
+  </li>
 {%- elsif tag == 'Material:' -%}
-	<li>
-    {%- liquid 
+  <li>
+    {%- liquid
       if icon == 'Recycled Material'
         render 'wwli_icon_recycled_material'
       elsif icon == 'Solid Wood'
@@ -109,55 +107,56 @@
       endif
       echo icon
     -%}
-	</li>
+  </li>
 {%- else -%}
-<li>
-  {%- liquid 
-    case icon
-      when 'Best Seller'
+  <li>
+    {%- liquid
+      if icon contains 'Best Seller'
         render 'wwli_icon_limited_edition'
         echo icon
-      when 'Iconic Design'
-        render 'wwli_icon_iconic_design'
-        echo icon
-      when 'Limited Edition'
-        render 'wwli_icon_limited_edition'
-        echo icon
-      when 'Scandi Style'
-        render 'wwli_icon_scandi_style'
-        echo icon
-      when 'Rechargeable'
-        render 'wwli_icon_rechargeable'
-        echo icon
-      when 'Dimmable'
-        render 'wwli_icon_dimmable'
-        echo icon
-      when 'Indoor/Outdoor'
-        render 'wwli_icon_outdoor_rated'
-        echo icon
-      when 'Portable'
-        render 'wwli_icon_portable'
-        echo icon
-      when 'Damp Rated'
-        render 'wwli_icon_damp_rated'
-        echo icon
-      when 'Wet Rated'
-        render 'wwli_icon_wet_rated'
-        echo icon
-      when 'Vegan'
-        render 'wwli_icon_vegan'
-        echo icon
-      when 'LED Compatible'
-        render 'wwli_icon_led_compatible'
-        echo icon
-      when 'Inside Delivery'
-        render 'wwli_icon_inside_delivery_and_debris_removal'
-        echo icon
-      when 'Warranty Included'
-        render 'wwli_icon_warranty'
-        echo icon
-      
-    endcase
-  -%}
-</li>
+      else
+        case icon
+          when 'Iconic Design'
+            render 'wwli_icon_iconic_design'
+            echo icon
+          when 'Limited Edition'
+            render 'wwli_icon_limited_edition'
+            echo icon
+          when 'Scandi Style'
+            render 'wwli_icon_scandi_style'
+            echo icon
+          when 'Rechargeable'
+            render 'wwli_icon_rechargeable'
+            echo icon
+          when 'Dimmable'
+            render 'wwli_icon_dimmable'
+            echo icon
+          when 'Indoor/Outdoor'
+            render 'wwli_icon_outdoor_rated'
+            echo icon
+          when 'Portable'
+            render 'wwli_icon_portable'
+            echo icon
+          when 'Damp Rated'
+            render 'wwli_icon_damp_rated'
+            echo icon
+          when 'Wet Rated'
+            render 'wwli_icon_wet_rated'
+            echo icon
+          when 'Vegan'
+            render 'wwli_icon_vegan'
+            echo icon
+          when 'LED Compatible'
+            render 'wwli_icon_led_compatible'
+            echo icon
+          when 'Inside Delivery'
+            render 'wwli_icon_inside_delivery_and_debris_removal'
+            echo icon
+          when 'Warranty Included'
+            render 'wwli_icon_warranty'
+            echo icon
+        endcase
+      endif
+    -%}
+  </li>
 {%- endif -%}
