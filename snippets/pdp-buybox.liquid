@@ -65,7 +65,7 @@ NOTE: See if we should 'handleize' brand_url instead of using replace
   {% if tag == "Exclusive Sale" %}{% assign exclusive_sale = true %}{% endif %}
   {% if tag == "On Sale" %}{% assign on_sale = true %}{% endif %}
   {% if tag == "New" %}{% assign new_product = true %}{% endif %}
-  {% if tag == "Best Seller" %}{% assign best_seller = true %}{% endif %}
+  {% if tag contains "Best Seller" %}{% assign best_seller = true %}{% endif %}
   {% if tag contains "Editor's Pick" %}{% assign editors_pick = true %}{% endif %}
   {% if t contains "promo:" %}{% assign promo = true %}{% assign promo_text = tag | split: ':' | last %}{% endif %}
   {% if t == "final sale" %}{% assign final_sale = true %}{% endif %}
