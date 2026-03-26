@@ -84,7 +84,7 @@
   </div>
   <h1>
     {% if brand != blank %}
-      <a class="pdp-brand-name" href="/collections/{{ brand_url }}">{{ brand }}</a>
+      <a class="pdp-brand-name" href="{{ routes.collections_url }}/{{ brand_url }}">{{ brand }}</a>
     {% endif %}
     <span class="pdp-title h4">{{ product.title }}</span>
   </h1>
