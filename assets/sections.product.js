@@ -697,7 +697,10 @@ register("product", {
 
       const shipping_info = await this.getProductShippingInfo(productFormElement.dataset.productHandle);
       let variant_shipping = null;
-      this.container.querySelector(".pdp-shipping-info").innerHTML = shipping_info;
+      const pdpShippingInfoEl = this.container.querySelector(".pdp-shipping-info");
+      if (pdpShippingInfoEl) {
+        pdpShippingInfoEl.innerHTML = shipping_info;
+      }
 
       let promiseDateHTML = "";
       let promiseDateText = "";
@@ -752,7 +755,10 @@ register("product", {
         promise_date_input.value = promiseDateText;
         promise_date_input.setAttribute("value", promiseDateText);
       }
-      document.querySelector(".variant-shipping-lead-time").innerHTML = promiseDateHTML;
+      const leadTimeEl = document.querySelector(".variant-shipping-lead-time");
+      if (leadTimeEl) {
+        leadTimeEl.innerHTML = promiseDateHTML;
+      }
       // Re-enable add to cart button after shipping info is updated
       this.enableAddToCartButton(variant);
     }, 100);
