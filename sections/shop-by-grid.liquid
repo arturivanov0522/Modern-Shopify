@@ -29,23 +29,16 @@
     {%- endif -%}
 
     {% liquid
-      assign col_template = ''
       if section.settings.list_source == 'room'
         assign object = shop.metaobjects.shop_by_room.values
-        if template.name == 'page'
-          assign col_template = 'shop-by-room'
-        endif
       else
         assign object = shop.metaobjects.shop_by_style.values
-        if template.name == 'page'
-          assign col_template = 'shop-by-style'
-        endif
       endif
     %}
 
     {%- if object != blank -%}
       <div class="grid-flex shop-by-meta-grid__listing" data="{{ template.name }}" data-a="{{ col_template }}">
-        {% render 'shop-by-meta-grid-items', object: object, col_template: col_template %}
+        {% render 'shop-by-meta-grid-items', object: object %}
       </div>
     {%- endif -%}
   </div>
