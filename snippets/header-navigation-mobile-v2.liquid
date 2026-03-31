@@ -1,3 +1,6 @@
+{% comment %} Fallback variables if not passed by parent {% endcomment %}
+{% assign nav_id = nav_id | default: 'mobile-navbar' %}
+
 <style>
   .mobile-nav .mobile-nav__link--no-click {
     cursor: default;
@@ -5,7 +8,7 @@
   }
 </style>
 
-<nav role="navigation" id="mobile-navbar" class="mobile-nav">
+<nav role="navigation" id="{{ nav_id }}" class="mobile-nav">
   <ul class="mobile-nav__list">
 
     {% for link in linklists[menu_handle].links %}
@@ -131,12 +134,14 @@
 
               </ul>
 
-              <div class="mobile-bottom-nav">
-                <div class="header-shopinfo">
-                  <div class="header-shopinfo__title">{{ settings.shopinfo_title }}</div>
-                  <div class="header-shopinfo__phone"><a href="tel:{{ settings.shopinfo_phone }}">{{ settings.shopinfo_phone }}</a></div>
+              {% unless hide_bottom_nav %}
+                <div class="mobile-bottom-nav">
+                  <div class="header-shopinfo">
+                    <div class="header-shopinfo__title">{{ settings.shopinfo_title }}</div>
+                    <div class="header-shopinfo__phone"><a href="tel:{{ settings.shopinfo_phone }}">{{ settings.shopinfo_phone }}</a></div>
+                  </div>
                 </div>
-              </div>
+              {% endunless %}
             </div>
           </div>
         {% endif %}
@@ -146,21 +151,23 @@
 
   </ul>
 
-  <div class="mobile-bottom-nav">
-    <ul class="mobile-bottom-actions">
-      {% if shop.customer_accounts_enabled %}
-      <li class="mobile-bottom-actions__item mobile-bottom-actions__item--user">
-        {% if customer %}
-          <a href="/account" class="Link">{% render 'icon-user' %}<span>My Account</span></a>
-        {% else %}
-          <a href="/account/login" class="Link">{% render 'icon-user' %}<span>Sign In</span></a>
+  {% unless hide_bottom_nav %}
+    <div class="mobile-bottom-nav">
+      <ul class="mobile-bottom-actions">
+        {% if shop.customer_accounts_enabled %}
+        <li class="mobile-bottom-actions__item mobile-bottom-actions__item--user">
+          {% if customer %}
+            <a href="/account" class="Link">{% render 'icon-user' %}<span>My Account</span></a>
+          {% else %}
+            <a href="/account/login" class="Link">{% render 'icon-user' %}<span>Sign In</span></a>
+          {% endif %}
+        </li>
         {% endif %}
-      </li>
-      {% endif %}
-    </ul>
-    <div class="header-shopinfo">
-      <div class="header-shopinfo__title">{{ settings.shopinfo_title }}</div>
-      <div class="header-shopinfo__phone"><a href="tel:{{ settings.shopinfo_phone }}">{{ settings.shopinfo_phone }}</a></div>
+      </ul>
+      <div class="header-shopinfo">
+        <div class="header-shopinfo__title">{{ settings.shopinfo_title }}</div>
+        <div class="header-shopinfo__phone"><a href="tel:{{ settings.shopinfo_phone }}">{{ settings.shopinfo_phone }}</a></div>
+      </div>
     </div>
-  </div>
+  {% endunless %}
 </nav>
