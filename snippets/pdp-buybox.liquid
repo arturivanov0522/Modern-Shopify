@@ -178,6 +178,11 @@ NOTE: See if we should 'handleize' brand_url instead of using replace
     %}
 
     <div class="pdp-price-container">
+      {% if is_b2b %}
+        <div class="pdp-price{% if selected_variant.compare_at_price > selected_variant.price and on_sale or product.compare_at_price_max > product.price and selected_variant == nil and on_sale %} pdp-price--sale{% endif %}{% if gift_card %} pdp-price--giftcard{% endif %}" data-price-wrapper data-product-url="{{ product.url }}">
+      {% else %}
+        <div class="pdp-price{% if selected_variant.compare_at_price > selected_variant.price or product.compare_at_price_max > product.price and selected_variant == nil %} pdp-price--sale{% endif %}{% if gift_card %} pdp-price--giftcard{% endif %}" data-price-wrapper>
+      {% endif %}
       {% render 'pdp-buybox-price-block',
         product: product,
         is_b2b: is_b2b,
@@ -188,6 +193,7 @@ NOTE: See if we should 'handleize' brand_url instead of using replace
         retail_price: retail_price,
         retail_compare_at_price: retail_compare_at_price
       %}
+      </div>
 
     {% render 'pdp-buybox-promo-labels',
       promo: promo,
