@@ -1,3 +1,7 @@
+{% comment %} Fallback variables if not passed by parent {% endcomment %}
+{% assign nav_id = nav_id | default: 'main-navbar' %}
+{% assign nav_class = nav_class | default: 'main-navbar' %}
+
 <style>
   .main-navbar .mega-menu__item-text {
     color: #545454;
@@ -5,9 +9,24 @@
     font-size: 14px;
     text-decoration: none;
   }
+
+  /* Secondary navigation overrides */
+  .secondary-navbar .main-navbar__link,
+  .secondary-navbar .mega-menu__title a,
+  .secondary-navbar .mega-menu__item-link {
+    font-weight: 1000;
+  }
+  
+  .secondary-navbar .mega-menu-block {
+    width: 80vw;
+    max-width: 1400px;
+    margin: 0 auto;
+    left: 50%;
+    transform: translateX(-50%);
+  }
 </style>
 
-<nav id="main-navbar" class="main-navbar">
+<nav id="{{ nav_id }}" class="{{ nav_class }}">
   <ul class="main-navbar__list">
 
     {% for link in linklists[menu_handle].links %}
