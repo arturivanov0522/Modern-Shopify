@@ -160,6 +160,13 @@
     {% unless settings.ss_enable %}
       {% include 'search-suggest-drawer' %}
     {% endunless %}
+    {% if section.settings.secondary_menu != blank %}
+      {% render 'header-navigation-v2',
+        menu_handle: section.settings.secondary_menu,
+        nav_id: 'secondary-navbar',
+        nav_class: 'main-navbar secondary-navbar'
+      %}
+    {% endif %}
     <div class="site-navigation-wrapper">
         {% render 'header-navigation-v2', menu_handle: section.settings.menu %}
     </div>
@@ -201,6 +208,14 @@
     </div>
     <div class="mobile-navigation-wrapper">
       {% render 'header-navigation-mobile-v2', menu_handle: section.settings.menu %}
+      {% if section.settings.secondary_menu != blank %}
+        <hr>
+        {% render 'header-navigation-mobile-v2',
+          menu_handle: section.settings.secondary_menu,
+          nav_id: 'mobile-secondary-navbar',
+          hide_bottom_nav: true
+        %}
+      {% endif %}
     </div>
   </header>
 </section>
