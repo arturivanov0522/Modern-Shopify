@@ -1055,6 +1055,49 @@ deferred-media {
   padding-right: 35px;
 }
 
+.mobile-nav__link--no-click {
+  cursor: default;
+  pointer-events: none;
+}
+
+@media screen and (max-width: 1024px) {
+  /* Prevent desktop nav layers from appearing on mobile */
+  #secondary-navbar,
+  nav#secondary-navbar,
+  #main-navbar,
+  nav#main-navbar,
+  .site-navigation-wrapper {
+    display: none;
+  }
+}
+
+
+.mobile-navigation-wrapper > hr {
+  border: 0;
+  border-top: 1px solid #eaeaea;
+  margin: 0 18px;
+}
+
+.mobile-nav {
+  border-right: 0;
+  box-shadow: none;
+}
+
+.mobile-nav__item,
+.mobile-nav__item:first-of-type,
+.level-1.mobile-nav__item:first-of-type {
+  border: 0;
+}
+
+.mobile-nav__link {
+  border-bottom: 0;
+}
+
+.mobile-nav__link--sale,
+.mobile-nav__item--sale > .mobile-nav__link {
+  color: #d0021b;
+}
+
 .mobile-nav__dropdown.sub-nav--is-open {
   padding: 0 18px;
 }
@@ -1135,6 +1178,13 @@ deferred-media {
 
 .mobile-bottom-nav {
   padding: 17px 20px;
+  position: static;
+}
+
+/* Match theme behavior: hide bottom nav when any submenu is open */
+.mobile-navigation-wrapper .mobile-nav.sub-nav--is-open ~ .mobile-bottom-nav {
+  opacity: 0;
+  pointer-events: none;
 }
 
 .mobile-nav.sub-nav--is-open .mobile-nav__list > li > a {
@@ -1149,9 +1199,6 @@ deferred-media {
 }
 
 @media only screen and (max-width: 767px) {
-  .site-header-search__input {
-
-  }
   .site-header-search__button {
     padding-right: 12px;
   }

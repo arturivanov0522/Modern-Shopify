@@ -1,13 +1,6 @@
 {% comment %} Fallback variables if not passed by parent {% endcomment %}
 {% assign nav_id = nav_id | default: 'mobile-navbar' %}
 
-<style>
-  .mobile-nav .mobile-nav__link--no-click {
-    cursor: default;
-    pointer-events: none;
-  }
-</style>
-
 <nav role="navigation" id="{{ nav_id }}" class="mobile-nav">
   <ul class="mobile-nav__list">
 
@@ -19,19 +12,25 @@
         {% assign has_children = true %}
       {% endif %}
 
+      {% assign is_sale = false %}
+      {% assign link_title_down = link.title | strip | downcase %}
+      {% if link_title_down == 'sale' %}
+        {% assign is_sale = true %}
+      {% endif %}
+
       {% capture child_list_handle %}{{ link.handle }}-{{ forloop.index }}{% endcapture %}
 
       {% comment %} Tier 1 item: slide panel if has children {% endcomment %}
       <li
-        class="mobile-nav__item {% if has_children %}has-child level-1{% endif %}"
+        class="mobile-nav__item {% if has_children %}has-child level-1{% endif %}{% if is_sale %} mobile-nav__item--sale{% endif %}"
         data-handle="{{ link.title | handleize }}"
         data-target="{{ child_list_handle }}"
       >
-        <a class="mobile-nav__link" href="{{ link.url }}">
+        <a class="mobile-nav__link{% if is_sale %} mobile-nav__link--sale{% endif %}" href="{{ link.url }}">
           <span class="mobile-nav__label">{{ link.title }}</span>
           {% if has_children %}
             <div class="mobile-nav__icon">
-              {% render 'icon-chevron-right' %}
+              {% render 'icon-plus' %}
             </div>
           {% endif %}
         </a>
@@ -152,22 +151,6 @@
   </ul>
 
   {% unless hide_bottom_nav %}
-    <div class="mobile-bottom-nav">
-      <ul class="mobile-bottom-actions">
-        {% if shop.customer_accounts_enabled %}
-        <li class="mobile-bottom-actions__item mobile-bottom-actions__item--user">
-          {% if customer %}
-            <a href="/account" class="Link">{% render 'icon-user' %}<span>My Account</span></a>
-          {% else %}
-            <a href="/account/login" class="Link">{% render 'icon-user' %}<span>Sign In</span></a>
-          {% endif %}
-        </li>
-        {% endif %}
-      </ul>
-      <div class="header-shopinfo">
-        <div class="header-shopinfo__title">{{ settings.shopinfo_title }}</div>
-        <div class="header-shopinfo__phone"><a href="tel:{{ settings.shopinfo_phone }}">{{ settings.shopinfo_phone }}</a></div>
-      </div>
-    </div>
+    {% render 'mobile-bottom-nav' %}
   {% endunless %}
 </nav>
