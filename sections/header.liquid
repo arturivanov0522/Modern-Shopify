@@ -207,16 +207,10 @@
       </div>
     </div>
     <div class="mobile-navigation-wrapper">
-      {% render 'header-navigation-mobile-v2', menu_handle: section.settings.menu, hide_bottom_nav: true %}
-      {% if section.settings.secondary_menu != blank %}
-        <hr>
-        {% render 'header-navigation-mobile-v2',
-          menu_handle: section.settings.secondary_menu,
-          nav_id: 'mobile-secondary-navbar',
-          hide_bottom_nav: true
-        %}
-      {% endif %}
-      {% render 'mobile-bottom-nav' %}
+      {% render 'header-navigation-mobile-v2',
+        menu_handle: section.settings.menu,
+        secondary_menu_handle: section.settings.secondary_menu
+      %}
     </div>
   </header>
 </section>
