@@ -60,7 +60,7 @@
 
 .pdp-buybox__cross-sell .product-item__vendor {
   font-family: var(--font-heading);
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.6;
   letter-spacing: 0.15em;
   font-weight: 700;
@@ -79,7 +79,7 @@
 .pdp-buybox__cross-sell-heading {
   margin: 0;
   font-family: var(--font-heading);
-  font-size: 14px;
+  font-size: 16px;
   line-height: 160%;
   letter-spacing: 0.15em;
   text-transform: uppercase;
@@ -149,7 +149,7 @@
 
 .pdp-buybox__cross-sell .product-list .product-item .product-item__price {
   font-family: var(--font-heading);
-  font-size: 14px;
+  font-size: 16px;
   line-height: 100%;
   letter-spacing: 0.15em;
   font-weight: 700;  
@@ -178,7 +178,7 @@
   background: transparent;
   color: #252525;
   font-family: var(--font-heading);
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.13em;
   width: 109px;
   height: 32px;
@@ -251,7 +251,7 @@
 
 .pdp-buybox__cross-sell-wrapper.carousel_grouped .product-tabs .product-tab__heading {
   font-family: var(--font-heading);
-  font-size: 10px;
+  font-size: 12px;
   text-transform: uppercase;
   font-weight: 500;
   letter-spacing: 0.15em;
@@ -285,12 +285,12 @@
 }
 
 .pdp-buybox__cross-sell-wrapper.carousel_grouped .product-list .product-item .product-item__price {
-  font-size: 9px;
+  font-size: 12px;
   letter-spacing: 0.05em;
 }
 
 .pdp-buybox__cross-sell-wrapper.carousel_grouped .product-list .product-item button {
-  font-size: 9px;
+  font-size: 12px;
   width: auto;
 }
 

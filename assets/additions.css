@@ -65,7 +65,7 @@
 }
 /* March 2022 Quick Fix - Font Consistencies */
 body {
-  font-size: 14px;
+  font-size: 16px;
 }
 .AnnouncementBar__Wrapper > a,
 .AnnouncementBar__Wrapper > p {
@@ -105,7 +105,7 @@ body {
 }
 .product__details-features .features-col .features-title {
   font-weight: 400;
-  font-size: 14px;
+  font-size: 16px;
   letter-spacing: 1px;
 }
 .pdp__image-text .image__text-row .image__text-col--text-well .text-well-wrap .well-header {
@@ -159,7 +159,7 @@ body {
   /* color: #368090; */
   color: #295e6a;
   font-family: var(--font-heading);
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 550;
   letter-spacing: 1px;
 }
@@ -167,7 +167,7 @@ body {
 .designed_by_title {
   color: #252525;
   font-family: var(--font-body);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 2px;
   line-height: 20px;
@@ -453,7 +453,7 @@ a.footer-badge img {
 /* PDP Last Call */
 .pdp_lastcall {
   font-family: var(--font-heading);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   text-transform: uppercase;
   text-decoration: none;
@@ -494,7 +494,7 @@ a.footer-badge img {
   }
   .hc-only-mobile {
     display: block;
-    font-size: 10px;
+    font-size: 12px;
     margin-top: 10px;
   }
 }
@@ -720,7 +720,7 @@ a.footer-badge img {
 .breadcrumbs ol,
 .breadcrumbs li a,
 .breadcrumbs ol a {
-  font-size: 10px;
+  font-size: 12px;
 }
 
 @media only screen and (min-width: 768px) {
@@ -728,7 +728,7 @@ a.footer-badge img {
   .breadcrumbs ol,
   .breadcrumbs li a,
   .breadcrumbs ol a {
-    font-size: 8px;
+    font-size: 12px;
   }
 }
 
@@ -762,14 +762,14 @@ a.footer-badge img {
   .total-line--shipping .total-line__price span,
   .sidebar-footer-content .about-us,
   .sidebar-footer-content .about-us p {
-    font-size: 10px;
+    font-size: 12px;
   }
   .breadcrumb__item,
   .floating-labels .sidebar .edit_checkout .field__label,
   .step__sections .section--payment-method .field__label,
   .card-fields-iframe,
   .card-fields-iframe input {
-    font-size: 11px;
+    font-size: 12px;
   }
   .site-header .header-actions .Link,
   .wrapper-menu-nav .footer-menu-item,
@@ -801,7 +801,7 @@ a.footer-badge img {
   .pdp-buybox__content p,
   .cart__disclaimer,
   .cart__disclaimer p {
-    font-size: 14px;
+    font-size: 16px;
     line-height: 20px;
   }
   .image-with-text .image-with-text__text-inner p,
@@ -842,7 +842,7 @@ a.footer-badge img {
   color: #fff;
   background-color: #493843;
   line-height: 9px;
-  font-size: 9.5px;
+  font-size: 12px;
   letter-spacing: 1px;
   font-weight: 500;
 }
@@ -875,11 +875,11 @@ a.footer-badge img {
 /* SearchSpring Product Card fixes */
 .plp-products .ss__results.grid-flex .product-card .product-info .product-card__brand,
 .plp-products .ss__results.grid-flex .product-card .product-card__price {
-  font-size: 10px !important;
+  font-size: 12px !important;
 }
 .plp-products .ss__results.grid-flex .product-card .product-card__sale-treatment {
   color: #368090 !important;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 1px;
   line-height: 1.5 !important;
@@ -887,7 +887,7 @@ a.footer-badge img {
 /* TRADE TEXT */
 .header-actions li.header-actions__item--trade a.header-trade-link,
 .header-actions li.header-actions__item--design a.header-design-link {
-  font-size: 11px;
+  font-size: 12px;
   border-bottom: solid 1px black;
 }
 /* Apply this to anything that is desktop only */

@@ -45,7 +45,7 @@
 
 @media (min-width: 768px) {
   .section-img-with-text .image-with-text__text-inner p {
-    font-size: 14px;
+    font-size: 16px;
     line-height: 21px; /* 150% */
   }
 
@@ -61,7 +61,7 @@
 
   .hp-dept__name {
     line-height: 14px;
-    font-size: 14px;
+    font-size: 16px;
   }
 
   .image-with-text .image-with-text__text .grid-flex{

@@ -56,7 +56,7 @@
 .account-section .section__title,
 .swym-ui-component.swym-wishlist-page .swym-wishlist-container-title-bar .swym-wishlist-main-title {
   font-family: var(--font-heading);
-  font-size: 14px;
+  font-size: 16px;
   text-transform: uppercase;
   font-weight: 550;
   line-height: 20px;
@@ -151,7 +151,7 @@
   .order-histories .back-to-all {
     letter-spacing: 0;
     text-transform: unset;
-    font-size: 14px;
+    font-size: 16px;
   }
   .account-sidebar {
     max-width: calc(320 / 1440 * 100vw);
@@ -272,7 +272,7 @@
 
 @media (min-width: 768px) {
   .order-histories .order-information h3 {
-    font-size: 11px;
+    font-size: 12px;
     color: #545454;
   }
 
@@ -339,7 +339,7 @@
 .order-histories table.ordered-items th:first-child,
 .order-histories table.ordered-items th {
   color: #545454;
-  font-size: 11px;
+  font-size: 12px;
   line-height: 20px;
   font-weight: 450;
 }
@@ -462,14 +462,14 @@
     font-weight: 400;
     color: #545454;
     font-family: var(--font-body);
-    font-size: 14px;
+    font-size: 16px;
   }
   .ordered-item--foot .order-history-item__title {
     font-weight: 420;
     font-family: var(--font-heading);
     color: #252525;
     text-transform: uppercase;
-    font-size: 11px;
+    font-size: 12px;
     display: block;
   } 
 
@@ -490,7 +490,7 @@
 }
 
 .addresses-list .addresses-list__heading .address-new {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 550;
   line-height: 24px;
   padding: 4px 25px;
@@ -543,7 +543,7 @@
   text-transform: unset;
   color: #545454;
   font-family: var(--font-body);
-  font-size: 14px;
+  font-size: 16px;
   font-style: normal;
   font-weight: 400;
   line-height: 21px;
@@ -557,7 +557,7 @@
 .address-form :is(select, input:not([type="checkbox"]):not([type="radio"])){
   height: 48px;
   padding: 0 15px;
-  font-size: 14px;
+  font-size: 16px;
 }
 
 [data-address-form] [data-address-fields] label {
@@ -566,7 +566,7 @@
   transform: translateY(-50%);
   left: 35px;
   transition: 0.2s all;
-  font-size: 10px;
+  font-size: 12px;
 }
 
 [data-address-form] label.custom-checkbox {
@@ -586,7 +586,7 @@
 [data-address-form] .grid__item input:not(:placeholder-shown) ~ label,
 [data-address-form] .grid__item input:-webkit-autofill:focus ~ label,
 [data-address-form] .grid__item input:-webkit-autofill ~ label {
-  font-size: 10.5px;
+  font-size: 12px;
   top: 15px;
 }
 
@@ -600,7 +600,7 @@
 }
 
 .addresses-list .address-default {
-  font-size: 9.5px;
+  font-size: 12px;
   letter-spacing: 1px;
   height: 17px;
   width: 62px;
@@ -640,7 +640,7 @@
 
 .swym-ui-component.swym-wishlist-page .swym-wishlist-container-title-bar .swym-wishlist-main-title {
   font-family: var(--font-heading) !important;
-  font-size: 14px !important;
+  font-size: 16px !important;
   color: #000;
   font-weight: 450 !important;
 }

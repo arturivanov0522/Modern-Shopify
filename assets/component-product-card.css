@@ -1,7 +1,7 @@
 .product-info .product-card__brand {
   color: #252525;
   font-family: var(--font-heading);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 450;
   line-height: 24px; /* 218.182% */
   letter-spacing: 2px;
@@ -11,7 +11,7 @@
 .product-card__title {
   color: #545454;
   font-family: var(--font-body);
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 400;
   line-height: 24px; /* 150% */
   text-transform: capitalize;
