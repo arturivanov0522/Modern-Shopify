@@ -83,7 +83,7 @@
   content: "Email Address:";
   color: #252525;
   font-family: var(--font-heading);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: bold;
   letter-spacing: 2px;
   text-transform: uppercase;
@@ -111,7 +111,7 @@
 #klaviyo-bis-modal form button {
   color: #ffffff;
   font-family: var(--font-heading);
-  font-size: 14px;
+  font-size: 16px;
   font-weight: bold;
   letter-spacing: 2px;
   line-height: 2;

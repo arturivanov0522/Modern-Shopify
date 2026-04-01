@@ -35,7 +35,7 @@ div .ss__theme.ss__recommendation--carousel .ss__recommendation__header .ss__tit
 }
 
 .product-card__price {
-  font-size: 9px;
+  font-size: 12px;
 }
 
 .product-card__image {
@@ -112,7 +112,7 @@ div .ss__theme.ss__recommendation--carousel .ss__recommendation__header .ss__tit
     margin-top: 8px;
   }  
   .product-card__label .label {
-    font-size: 8px;
+    font-size: 12px;
     padding: 1px 6px;
   }
   .product-card__wishlist {
@@ -235,7 +235,7 @@ div .ss__theme.ss__recommendation--carousel .ss__recommendation .swiper-paginati
   }
 
   .product-card__brand {
-    font-size: 11px;
+    font-size: 12px;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -350,7 +350,7 @@ div .ss__theme.ss__recommendation--carousel .ss__recommendation .swiper-paginati
 .site-header-search__inner .ss__autocomplete--target .ss__autocomplete .ss__autocomplete__content__results .ss__results .ss__result .ss__result__details .product-card__price{
   color: #252525;
   font-family: var(--font-heading);
-  font-size: 9px;
+  font-size: 12px;
   font-weight: bolder;
   line-height: 20px; /* 222.222% */
   letter-spacing: 2px;
@@ -360,7 +360,7 @@ div .ss__theme.ss__recommendation--carousel .ss__recommendation .swiper-paginati
 
 .header-search-form .ss__autocomplete--target .ss__autocomplete .ss__autocomplete__content__results .ss__results .ss__result .ss__result__details .ss__result__details__title a,
 .site-header-search__inner .ss__autocomplete--target .ss__autocomplete .ss__autocomplete__content__results .ss__results .ss__result .ss__result__details .ss__result__details__title a{
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 400;
   line-height: 21px; /* 150% */
   text-transform: capitalize;
@@ -421,7 +421,7 @@ div .ss__theme.ss__recommendation--carousel .ss__recommendation .swiper-paginati
 #searchspring-content .ss__content.ss__theme .ss__no-results .ss__contact--row{
   color: #000;
   font-family: var(--font-body);
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 400;
   line-height: 21px; /* 150% */
   padding: 0 20px;
@@ -487,7 +487,7 @@ div .ss__theme.ss__recommendation--carousel .ss__recommendation .swiper-paginati
 
 @media screen and (max-width: 1024px){
   .header-shopinfo.hidden-mobile .header-search-form .ss__autocomplete--target .ss__autocomplete .ss__autocomplete__content__info a {
-    font-size: 11px!important;
+    font-size: 12px!important;
     text-align: left;
   }
   .header-shopinfo.hidden-mobile .ss__autocomplete--target .ss__autocomplete .ss__autocomplete__content__info {

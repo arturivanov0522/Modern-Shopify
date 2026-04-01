@@ -150,7 +150,7 @@
 
 #quick-view-form .option-group .option-group__title {
   font-family: var(--font-heading);
-  font-size: 10px;
+  font-size: 12px;
   line-height: 20px;
 }
 
@@ -226,7 +226,7 @@
 .quick-view__price * {
   color: #252525;
   font-family: var(--font-heading);
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 700;
   letter-spacing: 2px;
   line-height: 2;

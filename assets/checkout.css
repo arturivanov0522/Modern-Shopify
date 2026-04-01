@@ -117,7 +117,7 @@ html {
 .breadcrumb__item {
     color: #252525;
     font-family: var(--font-heading);
-    font-size: 8px;
+    font-size: 12px;
     font-weight: 700;
     letter-spacing: 2px;
     line-height: 2;
@@ -147,7 +147,7 @@ html {
     color: #252525;
     display: inline-block;
     font-family: var(--font-heading);
-    font-size: 14px;
+    font-size: 16px;
     font-weight: 700;
     letter-spacing: 2px;
     line-height: 28px;
@@ -170,7 +170,7 @@ html {
 .alternative-payment-separator {
     color: #252525;
     font-family: var(--font-heading);
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 700;
     letter-spacing: 2px;
     line-height: 20px;
@@ -201,7 +201,7 @@ html {
     border-radius: 0;
     color: #fff;
     font-family: var(--font-heading);
-    font-size: 14px;
+    font-size: 16px;
     font-weight: 500;
     letter-spacing: 2px;
     line-height: 2;
@@ -250,7 +250,7 @@ html {
 .step__footer__continue-btn > .btn__content:after {
     content: ">>";
     display: inline-block;
-    font-size: 14px;
+    font-size: 16px;
     line-height: 1.5;
     padding-left: 5px;
     position: relative;
@@ -290,7 +290,7 @@ form .fieldset--inline .btn[type="submit"] {
     background-color: rgba(0, 0, 0, 0.5);
     border-radius: 50%;
     display: block;
-    font-size: 10px;
+    font-size: 12px;
     height: 16px;
     line-height: 16px;
     min-width: 16px;
@@ -303,7 +303,7 @@ form .fieldset--inline .btn[type="submit"] {
 .product__price .order-summary__emphasis {
     color: #252525;
     font-family: var(--font-heading);
-    font-size: 14px;
+    font-size: 16px;
     font-weight: 500;
     letter-spacing: 0;
     line-height: 1.5;
@@ -366,7 +366,7 @@ form .fieldset--inline .btn[type="submit"] {
 .step__sections .field__label {
     color: #252525;
     font-family: var(--font-heading);
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 700;
     letter-spacing: 2px;
     line-height: 2;
@@ -389,7 +389,7 @@ form .fieldset--inline .btn[type="submit"] {
     border-radius: 0;
     color: #fff;
     font-family: var(--font-heading);
-    font-size: 14px;
+    font-size: 16px;
     font-weight: 500;
     height: 48px;
     letter-spacing: 2px;
@@ -406,7 +406,7 @@ form .fieldset--inline .btn[type="submit"] {
 .total-line-table {
     color: #252525;
     font-family: var(--font-heading);
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 700;
     letter-spacing: 2px;
     line-height: 2;
@@ -440,13 +440,13 @@ form .fieldset--inline .btn[type="submit"] {
     font-weight: 700;
 }
 .total-line-table__footer {
-    font-size: 14px;
+    font-size: 16px;
 }
 .sidebar .payment-due-label__total,
 .sidebar .payment-due__price,
 .total-recap__final-price {
     color: #252525;
-    font-size: 14px;
+    font-size: 16px;
     font-weight: 700;
     letter-spacing: 2px;
     line-height: 2;
@@ -462,7 +462,7 @@ form .fieldset--inline .btn[type="submit"] {
 body {
     color: #545454;
     font-family: var(--font-body);
-    font-size: 14px;
+    font-size: 16px;
     font-weight: 400;
 }
 body {
@@ -526,7 +526,7 @@ h2 {
 .content-box h3 {
     color: #252525;
     font-family: var(--font-heading);
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 700;
     letter-spacing: 2px;
     line-height: 2;
@@ -567,7 +567,7 @@ h2 {
     border-right: none;
     color: #252525;
     font-family: var(--font-heading);
-    font-size: 8px;
+    font-size: 12px;
     font-weight: 700;
     letter-spacing: 2px;
     line-height: 2;
@@ -605,7 +605,7 @@ h2 {
     margin: 0 0 0 16px;
 }
 .policy-list__item a {
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 500;
     letter-spacing: 2px;
     text-decoration: underline;
@@ -659,7 +659,7 @@ h2 {
 .order-summary-toggle__text {
     color: #545454;
     font-family: var(--font-body);
-    font-size: 14px;
+    font-size: 16px;
     letter-spacing: 0;
     line-height: 1.5;
     position: relative;

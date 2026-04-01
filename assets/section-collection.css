@@ -43,7 +43,7 @@
 }
 
 .collection-desc__text{
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 400;
   line-height: 21px;
 }
@@ -127,7 +127,7 @@
 .template-collection .half-page-ads .item-content a {
   color: #252525;
   font-family: var(--font-heading);
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 550;
   line-height: 12px; /* 100% */
   letter-spacing: 2px;
@@ -384,7 +384,7 @@
     margin-bottom: 20px;
   }
   .plp-promotions .plp-promotion {
-    font-size: 11px;
+    font-size: 12px;
   }
   .plp-tiles-wrapper {
     grid-gap: 20px 0;
