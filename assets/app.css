@@ -1126,11 +1126,11 @@ deferred-media {
 }
 
 .mobile-nav__item:first-of-type {
-  border-top: 1px solid #eaeaea;
+  border-top: 0;
 }
 
 .mobile-nav__item {
-  border-bottom: 1px solid #eaeaea;
+  border-bottom: 0;
 }
 
 .mobile-nav__link {

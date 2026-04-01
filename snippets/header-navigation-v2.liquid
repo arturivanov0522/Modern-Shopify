@@ -11,10 +11,17 @@
   }
 
   /* Secondary navigation overrides */
+  .secondary-navbar {
+    text-align: center;
+  }
+
   .secondary-navbar .main-navbar__link,
   .secondary-navbar .mega-menu__title a,
-  .secondary-navbar .mega-menu__item-link {
+  .secondary-navbar .mega-menu__item-link,
+  .secondary-navbar .mega-menu__title,
+  .secondary-navbar .mega-menu-image__title {
     font-weight: 1000;
+    text-transform: none;
   }
   
   .secondary-navbar .mega-menu-block {
@@ -23,6 +30,15 @@
     margin: 0 auto;
     left: 50%;
     transform: translateX(-50%);
+  }
+
+  .secondary-navbar .mega-menu__column {
+    border-left: 1px solid #eaeaea;
+    padding-left: 20px;
+  }
+
+  .secondary-navbar .mega-menu__column:first-child {
+    border-left: 0;
   }
 </style>
 
