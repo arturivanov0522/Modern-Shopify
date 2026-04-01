@@ -1070,6 +1070,18 @@ deferred-media {
     display: none;
   }
 }
+.mobile-navigation-wrapper {
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.mobile-navigation-wrapper > .mobile-nav {
+  height: auto;
+  display: block;
+  justify-content: flex-start;
+  overflow: visible;
+}
+
 
 
 .mobile-navigation-wrapper > hr {
@@ -1179,6 +1191,7 @@ deferred-media {
 .mobile-bottom-nav {
   padding: 17px 20px;
   position: static;
+  background: white;
 }
 
 /* Match theme behavior: hide bottom nav when any submenu is open */
