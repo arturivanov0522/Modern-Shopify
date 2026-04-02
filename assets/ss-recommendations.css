@@ -481,7 +481,7 @@ div .ss__theme.ss__recommendation--carousel .ss__recommendation .swiper-paginati
 .header-shopinfo.hidden-mobile .ss__autocomplete__content__info {
   order: 1;
   margin: 0!important;
-  position: relative;
+  
   top: 32px;
 }
 
