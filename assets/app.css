@@ -1661,6 +1661,10 @@ textarea {
   border-color: #545454!important;
 }
 
+.ss__theme.ss__content .ss__dropdown span {
+  font-size: 12px !important;
+}
+
 .ss__theme.ss__content .ss__dropdown.ss__dropdown--open {
   border-color: #000!important;
 }
@@ -1683,4 +1687,8 @@ textarea {
 
 [data-address-form] label.custom-checkbox .checkmark:focus-visible {
   outline: 1px solid black !important
+}
+
+.kl-private-reset-css-Xuajs1 p span {
+  font-size: 12px !important;
 }

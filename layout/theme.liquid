@@ -275,6 +275,21 @@
   {% sections 'footer-group' %}
   
   <script>var page_type = '{{ page_type }}';</script>
+  <script>
+    setTimeout(() => {
+      const el = document.querySelector('#app-embed');
+      const shadow = el.shadowRoot;
+      
+      const style = document.createElement('style');
+      style.textContent = `
+        ._formDisclaimer_cit2d_38 p {
+          font-size: 12px !important;
+        }
+      `;
+      
+      shadow.appendChild(style);
+    }, 2000);
+  </script>
   
   {% if template contains "product" %}
     {% comment %} Additional stuff due for refactor {% endcomment %}
