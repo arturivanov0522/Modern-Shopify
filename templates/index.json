@@ -419,8 +419,8 @@
         ".section__title--small {color: #778e7c;}",
         "@media only screen and (max-width: 767px) {.hp-hero__text-text p {font-size: 16px !important; padding: 0 8%; max-width: 90%; margin: 0 auto; }}",
         "@media only screen and (max-width: 767px) {section .hp-hero__text--overlay {background: none; }}",
-        "#template--19400475803693__hc_hero_4waLib .text-with-image {display: flex; align-items: center;}",
-        "#template--19400475803693__hc_hero_4waLib__text_with_image_ndXm8i {display: flex; align-items: center; justify-content: center;}"
+        "#template--19400475803693__hc_hero_YpThiL .text-with-image {display: flex; align-items: center; min-height: 100%;}",
+        "#template--19400475803693__hc_hero_YpThiL__text_with_image_D3mQhQ {display: flex; align-items: center; justify-content: center;}"
       ],
       "name": "Hero_Full Width_PDS",
       "settings": {
