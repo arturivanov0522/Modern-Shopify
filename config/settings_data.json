@@ -14,8 +14,8 @@
     "shopinfo_openhours": "6am - 4pm PST M-F",
     "b2b_login_link": true,
     "b2b_login_url": "https://accounts.2modern.com",
-    "home_preload": "shopify://shop_images/3-17-26_B2C-Hero_Desktop.jpg",
-    "home_preload_mobile": "shopify://shop_images/3-17_26_B2C_Feature-Outdoor.jpg",
+    "home_preload": "shopify://shop_images/04-03_Outdoor_Sale_Hero_Desktop.jpg",
+    "home_preload_mobile": "shopify://shop_images/04-03_Outdoor_Sale_Hero_Mobile.jpg",
     "card_style": "standard",
     "text_boxes_border_thickness": 0,
     "share_image": "shopify://shop_images/2modern_og_2024.jpg",
@@ -2115,11 +2115,11 @@
       },
       "scheme-38ff33d4-b9cc-4fe2-95b4-5f6208ee9727": {
         "settings": {
-          "background": "#022e4c",
+          "background": "#ffffff",
           "background_gradient": "",
-          "text": "#ffffff",
-          "button": "#ffffff",
-          "button_label": "#121212",
+          "text": "#121212",
+          "button": "#778e7c",
+          "button_label": "#ffffff",
           "secondary_button_label": "#121212",
           "shadow": "#121212"
         }

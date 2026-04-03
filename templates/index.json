@@ -373,9 +373,9 @@
         "text_with_image_D3mQhQ": {
           "type": "text-with-image",
           "settings": {
-            "bg_color": "background-1",
-            "image": "shopify://shop_images/3-17-26_B2C-Hero_Desktop.jpg",
-            "image_mobile": "shopify://shop_images/3-17_26_B2C_Feature-Outdoor_2.jpg",
+            "bg_color": "scheme-38ff33d4-b9cc-4fe2-95b4-5f6208ee9727",
+            "image": "shopify://shop_images/04-03_Outdoor_Sale_Hero_Desktop.jpg",
+            "image_mobile": "shopify://shop_images/04-03_Outdoor_Sale_Hero_Mobile.jpg",
             "align_layout_text": "center",
             "align_text": "center",
             "max_width": "600px",
@@ -385,9 +385,9 @@
             "margins_box_mobile": "10px 2px 10px 2px",
             "paddings_box_mobile": "21px 10px 0px 10px",
             "opacity": 90,
-            "title": "New & Now",
-            "subtitle": "",
-            "text": "<p>Introducing spring’s signature designs shaping what’s now and next.</p>",
+            "title": "Outdoor Sale",
+            "subtitle": "Up to 25% Off",
+            "text": "<p>It’s time to bring home the sunny season’s best.</p>",
             "margins_header_desktop": "10px 20px 2px 20px",
             "heading_font_size": "70",
             "margins_sub_header_desktop": "10px 30px 10px 30px",
@@ -395,13 +395,13 @@
             "margins_content_desktop": "5px 80px 20px 80px",
             "content_font_size": "18",
             "margins_header_mobile": "2px 1px 10px 1px",
-            "heading_font_size_mobile": "30",
+            "heading_font_size_mobile": "32",
             "margins_sub_header_mobile": "2px 2px 8px 2px",
-            "sub_heading_font_size_mobile": "12",
+            "sub_heading_font_size_mobile": "16",
             "margins_content_mobile": "0px 0px 10px 0px",
             "content_font_size_mobile": "",
-            "button_label": "Shop New Arrivals",
-            "button_link": "shopify://collections/new",
+            "button_label": "Shop Outdoor Sale",
+            "button_link": "shopify://collections/outdoor-on-sale",
             "button_style": "solid",
             "button_paddings": "11px 20px 11px 20px",
             "button_margins": "0px 0px 0px 0px",
@@ -416,8 +416,8 @@
         "text_with_image_D3mQhQ"
       ],
       "custom_css": [
-        ".section__title--small {color: #b17651;}",
-        "@media only screen and (max-width: 767px) {.hp-hero__text-text p {font-size: 14px !important; padding: 0 8%; max-width: 90%; margin: 0 auto; }}",
+        ".section__title--small {color: #778e7c;}",
+        "@media only screen and (max-width: 767px) {.hp-hero__text-text p {font-size: 16px !important; padding: 0 8%; max-width: 90%; margin: 0 auto; }}",
         "@media only screen and (max-width: 767px) {section .hp-hero__text--overlay {background: none; }}"
       ],
       "name": "Hero_Full Width_PDS",
@@ -425,7 +425,7 @@
         "hero_type": "full",
         "slide_min_height": 526,
         "slide_max_height": 526,
-        "text_container_overlay": false,
+        "text_container_overlay": true,
         "overhang": false,
         "margin_top": 0,
         "margin_bottom": 0
@@ -445,25 +445,25 @@
         "14bf2146-b669-4865-9caf-e098e816dc46": {
           "type": "cta",
           "settings": {
-            "heading": "Wonder Wall",
-            "sub_heading": "Mirrors, Art, & Wallpaper",
-            "link": "https://www.2modern.com/collections/modern-wallpaper-wall-decor"
+            "heading": "Show Her The Love",
+            "sub_heading": "Mother’s Day Gifts",
+            "link": "https://www.2modern.com/collections/mothers-day-gifts"
           }
         },
         "cff7f64b-c574-420c-aa91-999ddc365b4a": {
           "type": "cta",
           "settings": {
-            "heading": "Top 2026 Trend",
-            "sub_heading": "New Romantics",
-            "link": "shopify://collections/the-new-romantics-trend-toile-florals-chinoiserie"
+            "heading": "Trending Now",
+            "sub_heading": "In-Demand Designer Favorites",
+            "link": "shopify://collections/trending-now"
           }
         },
         "0d76f9e8-4a21-4371-a557-b06237cea272": {
           "type": "cta",
           "settings": {
             "heading": "New Arrival",
-            "sub_heading": "Exquisite Rugs",
-            "link": "shopify://collections/exquisite-rugs"
+            "sub_heading": "Brdr. Krüger",
+            "link": "shopify://collections/brdr-kruger"
           }
         }
       },
@@ -608,24 +608,24 @@
       "type": "image-with-text",
       "custom_css": [
         "@media only screen and (max-width: 767px) {.section__subtitle {font-size: 32px !important; }}",
-        "@media only screen and (max-width: 767px) {.image-with-text__text-inner p {font-size: 14px; }}"
+        "@media only screen and (max-width: 767px) {.image-with-text__text-inner p {font-size: 16px; }}"
       ],
       "name": "Feature 1",
       "settings": {
         "enable_border_top": false,
         "color_scheme": "inverse",
         "paddings_box": "",
-        "image": "shopify://shop_images/3-02_B2C_Feature-Mashup-Female-Visionaries.gif",
+        "image": "shopify://shop_images/3-17_26_B2C_Feature-Outdoor_3.jpg",
         "video": "",
         "image_width": "larger",
         "layout": "right",
         "text_align": "left",
-        "title": "In Celebration Of",
+        "title": "",
         "title_size": "",
-        "subtitle": "Female Visionaries",
-        "text": "<p>Meet six powerhouse women paving the way forward from design to innovation.</p>",
-        "button_label": "Shop Their Designs",
-        "button_link": "shopify://collections/women-designers"
+        "subtitle": "Your Oasis Awaits",
+        "text": "<p>Sunshine is coming—prep your outdoor oasis with designer’s most-wanted.</p>",
+        "button_label": "Shop Outdoor",
+        "button_link": "shopify://pages/outdoor"
       }
     },
     "1654546481fe6f1812": {
@@ -664,24 +664,24 @@
       "type": "image-with-text",
       "custom_css": [
         "@media only screen and (max-width: 767px) {.section__subtitle {font-size: 32px !important; }}",
-        "@media only screen and (max-width: 767px) {.image-with-text__text-inner p {font-size: 14px; }}"
+        "@media only screen and (max-width: 767px) {.image-with-text__text-inner p {font-size: 16px; }}"
       ],
       "name": "Feature 2",
       "settings": {
         "enable_border_top": false,
         "color_scheme": "inverse",
         "paddings_box": "",
-        "image": "shopify://shop_images/3-02_B2C_Feature-1_Loll-Designs.jpg",
+        "image": "shopify://shop_images/4-03-26_B2C_Feature-1_Fermob.jpg",
         "video": "",
         "image_width": "larger",
         "layout": "left",
         "text_align": "left",
         "title": "",
         "title_size": "",
-        "subtitle": "Loll Designs",
-        "text": "<p>Perennial outdoor dining and lounging favorites repurposed from milk jugs and bottles.</p>",
+        "subtitle": "Fermob",
+        "text": "<p>French-inspired outdoor furniture in 25 bright and bold hues—color us delighted.</p>",
         "button_label": "Shop Now",
-        "button_link": "shopify://collections/loll-designs"
+        "button_link": "shopify://collections/fermob"
       }
     },
     "381585dc-e6c2-49c3-be6c-23d2900145c2": {
@@ -759,24 +759,24 @@
       "type": "image-with-text",
       "custom_css": [
         "@media only screen and (max-width: 767px) {.section__subtitle {font-size: 32px !important; }}",
-        "@media only screen and (max-width: 767px) {.image-with-text__text-inner p {font-size: 14px; }}"
+        "@media only screen and (max-width: 767px) {.image-with-text__text-inner p {font-size: 16px; }}"
       ],
       "name": "Feature 3",
       "settings": {
         "enable_border_top": false,
         "color_scheme": "inverse",
         "paddings_box": "",
-        "image": "shopify://shop_images/3-03_B2C_Feature-2_Fritz-Hansen.jpg",
+        "image": "shopify://shop_images/4-03-26_B2C_Feature-2_Heller.jpg",
         "video": "",
         "image_width": "larger",
         "layout": "right",
         "text_align": "left",
         "title": "",
         "title_size": "",
-        "subtitle": "Fritz Hansen",
-        "text": "<p>Classic silhouettes reimagined for modern living with contemporary lines and considered details.</p>",
+        "subtitle": "Heller",
+        "text": "<p>Playful, award-winning furniture on a mission to democratize exceptional design.</p>",
         "button_label": "Shop Now",
-        "button_link": "shopify://collections/fritz-hansen"
+        "button_link": "shopify://collections/heller"
       }
     },
     "1654546405180948cc": {
