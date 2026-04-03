@@ -759,7 +759,7 @@
       "type": "image-with-text",
       "custom_css": [
         "@media only screen and (max-width: 767px) {.section__subtitle {font-size: 32px !important; }}",
-        "@media only screen and (max-width: 767px) {.image-with-text__text-inner p {font-size: 14px; }}"
+        "@media only screen and (max-width: 767px) {.image-with-text__text-inner p {font-size: 16px; }}"
       ],
       "name": "Feature 3",
       "settings": {
