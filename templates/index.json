@@ -395,9 +395,9 @@
             "margins_content_desktop": "5px 80px 20px 80px",
             "content_font_size": "18",
             "margins_header_mobile": "2px 1px 10px 1px",
-            "heading_font_size_mobile": "30",
+            "heading_font_size_mobile": "32",
             "margins_sub_header_mobile": "2px 2px 8px 2px",
-            "sub_heading_font_size_mobile": "12",
+            "sub_heading_font_size_mobile": "16",
             "margins_content_mobile": "0px 0px 10px 0px",
             "content_font_size_mobile": "",
             "button_label": "Shop Outdoor Sale",
@@ -417,7 +417,7 @@
       ],
       "custom_css": [
         ".section__title--small {color: #778e7c;}",
-        "@media only screen and (max-width: 767px) {.hp-hero__text-text p {font-size: 14px !important; padding: 0 8%; max-width: 90%; margin: 0 auto; }}",
+        "@media only screen and (max-width: 767px) {.hp-hero__text-text p {font-size: 16px !important; padding: 0 8%; max-width: 90%; margin: 0 auto; }}",
         "@media only screen and (max-width: 767px) {section .hp-hero__text--overlay {background: none; }}"
       ],
       "name": "Hero_Full Width_PDS",
@@ -608,24 +608,24 @@
       "type": "image-with-text",
       "custom_css": [
         "@media only screen and (max-width: 767px) {.section__subtitle {font-size: 32px !important; }}",
-        "@media only screen and (max-width: 767px) {.image-with-text__text-inner p {font-size: 14px; }}"
+        "@media only screen and (max-width: 767px) {.image-with-text__text-inner p {font-size: 16px; }}"
       ],
       "name": "Feature 1",
       "settings": {
         "enable_border_top": false,
         "color_scheme": "inverse",
         "paddings_box": "",
-        "image": "shopify://shop_images/3-02_B2C_Feature-Mashup-Female-Visionaries.gif",
+        "image": "shopify://shop_images/3-17_26_B2C_Feature-Outdoor_3.jpg",
         "video": "",
         "image_width": "larger",
         "layout": "right",
         "text_align": "left",
-        "title": "In Celebration Of",
+        "title": "",
         "title_size": "",
-        "subtitle": "Female Visionaries",
-        "text": "<p>Meet six powerhouse women paving the way forward from design to innovation.</p>",
-        "button_label": "Shop Their Designs",
-        "button_link": "shopify://collections/women-designers"
+        "subtitle": "Your Oasis Awaits",
+        "text": "<p>Sunshine is coming—prep your outdoor oasis with designer’s most-wanted.</p>",
+        "button_label": "Shop Outdoor",
+        "button_link": "shopify://pages/outdoor"
       }
     },
     "1654546481fe6f1812": {
@@ -664,24 +664,24 @@
       "type": "image-with-text",
       "custom_css": [
         "@media only screen and (max-width: 767px) {.section__subtitle {font-size: 32px !important; }}",
-        "@media only screen and (max-width: 767px) {.image-with-text__text-inner p {font-size: 14px; }}"
+        "@media only screen and (max-width: 767px) {.image-with-text__text-inner p {font-size: 16px; }}"
       ],
       "name": "Feature 2",
       "settings": {
         "enable_border_top": false,
         "color_scheme": "inverse",
         "paddings_box": "",
-        "image": "shopify://shop_images/3-02_B2C_Feature-1_Loll-Designs.jpg",
+        "image": "shopify://shop_images/4-03-26_B2C_Feature-1_Fermob.jpg",
         "video": "",
         "image_width": "larger",
         "layout": "left",
         "text_align": "left",
         "title": "",
         "title_size": "",
-        "subtitle": "Loll Designs",
-        "text": "<p>Perennial outdoor dining and lounging favorites repurposed from milk jugs and bottles.</p>",
+        "subtitle": "Fermob",
+        "text": "<p>French-inspired outdoor furniture in 25 bright and bold hues—color us delighted.</p>",
         "button_label": "Shop Now",
-        "button_link": "shopify://collections/loll-designs"
+        "button_link": "shopify://collections/fermob"
       }
     },
     "381585dc-e6c2-49c3-be6c-23d2900145c2": {
@@ -766,17 +766,17 @@
         "enable_border_top": false,
         "color_scheme": "inverse",
         "paddings_box": "",
-        "image": "shopify://shop_images/3-03_B2C_Feature-2_Fritz-Hansen.jpg",
+        "image": "shopify://shop_images/4-03-26_B2C_Feature-2_Heller.jpg",
         "video": "",
         "image_width": "larger",
         "layout": "right",
         "text_align": "left",
         "title": "",
         "title_size": "",
-        "subtitle": "Fritz Hansen",
-        "text": "<p>Classic silhouettes reimagined for modern living with contemporary lines and considered details.</p>",
+        "subtitle": "Heller",
+        "text": "<p>Playful, award-winning furniture on a mission to democratize exceptional design.</p>",
         "button_label": "Shop Now",
-        "button_link": "shopify://collections/fritz-hansen"
+        "button_link": "shopify://collections/heller"
       }
     },
     "1654546405180948cc": {
