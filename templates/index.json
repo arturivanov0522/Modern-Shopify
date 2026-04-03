@@ -425,7 +425,7 @@
       "name": "Hero_Full Width_PDS",
       "settings": {
         "hero_type": "full",
-        "slide_min_height": 526,
+        "slide_min_height": 600,
         "slide_max_height": 526,
         "text_container_overlay": true,
         "overhang": false,
