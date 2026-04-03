@@ -390,7 +390,7 @@
             "text": "<p>It’s time to bring home the sunny season’s best.</p>",
             "margins_header_desktop": "10px 20px 2px 20px",
             "heading_font_size": "70",
-            "margins_sub_header_desktop": "10px 30px 10px 30px",
+            "margins_sub_header_desktop": "20px 30px 10px 30px",
             "sub_heading_font_size": "22",
             "margins_content_desktop": "5px 80px 20px 80px",
             "content_font_size": "18",
@@ -417,13 +417,16 @@
       ],
       "custom_css": [
         ".section__title--small {color: #778e7c;}",
-        "@media only screen and (max-width: 767px) {.hp-hero__text-text p {font-size: 16px !important; padding: 0 8%; max-width: 90%; margin: 0 auto; }}",
-        "@media only screen and (max-width: 767px) {section .hp-hero__text--overlay {background: none; }}"
+        "@media only screen and (max-width: 767px) {section .hp-hero__text--overlay {background: none; }}",
+        "#template--19400475803693__hc_hero_YpThiL .text-with-image {display: flex; align-items: center; min-height: 100%;}",
+        "#template--19400475803693__hc_hero_YpThiL__text_with_image_D3mQhQ {display: flex; align-items: center; justify-content: center;}",
+        ".hp-hero__text.js-auto-height {display: flex; align-items: center;}",
+        ".hp-hero__text .grid-flex {display: flex; align-items: center; width: 100%;}"
       ],
       "name": "Hero_Full Width_PDS",
       "settings": {
         "hero_type": "full",
-        "slide_min_height": 526,
+        "slide_min_height": 600,
         "slide_max_height": 526,
         "text_container_overlay": true,
         "overhang": false,
