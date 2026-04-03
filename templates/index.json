@@ -390,7 +390,7 @@
             "text": "<p>It’s time to bring home the sunny season’s best.</p>",
             "margins_header_desktop": "10px 20px 2px 20px",
             "heading_font_size": "70",
-            "margins_sub_header_desktop": "10px 30px 10px 30px",
+            "margins_sub_header_desktop": "20px 30px 10px 30px",
             "sub_heading_font_size": "22",
             "margins_content_desktop": "5px 80px 20px 80px",
             "content_font_size": "18",
