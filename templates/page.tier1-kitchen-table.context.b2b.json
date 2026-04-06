@@ -10,7 +10,7 @@
 {
   "parent": "page.tier1-kitchen-table.json",
   "context": {
-    "b2b": true
+    "market": "all-b2b"
   },
   "sections": {
     "homepage_value_prop_NzVH9H": {
