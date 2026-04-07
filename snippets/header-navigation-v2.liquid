@@ -16,12 +16,22 @@
   }
 
   .secondary-navbar .main-navbar__link {
-    font-weight: 1000;
-    text-transform: none;
+    display: inline-block;
+    font-weight: 400;
+    text-transform: lowercase;
+  }
+
+  .secondary-navbar .main-navbar__link::first-letter {
+    text-transform: uppercase;
   }
 
   .secondary-navbar .mega-menu-image__title {
-    text-transform: none;
+    display: inline-block;
+    text-transform: lowercase;
+  }
+
+  .secondary-navbar .mega-menu-image__title::first-letter {
+    text-transform: uppercase;
   }
 
   .secondary-navbar .mega-menu-block {
