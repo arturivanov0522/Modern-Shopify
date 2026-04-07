@@ -335,12 +335,7 @@
         "review_title": "Review and Pay"
       },
       "marketing": {
-        "accept_sms_checkbox_label": "Become an insider: sign up for text-only exclusives",
-        "sms": {
-          "disclaimer": {
-            "description_html": "By submitting this form and signing up for texts, you consent to receive auto-dialed marketing text messages (e.g. promos, cart reminders) from 2Modern at the number provided, and our <a href=\"https://www.2modern.com/pages/terms\" style=\"font-weight: bold; text-decoration: underline;\" title=\"Terms of Service\" aria-label=\"Read our Terms of Service\">TERMS OF SERVICE</a> (including arbitration).  Consent is not required to purchase.  Msg & data rates may apply.  Msg frequency varies.  Reply HELP for help; STOP to opt-out.  View our <a href=\"https://www.2modern.com/pages/privacy\" style=\"font-weight: bold; text-decoration: underline;\" title=\"Privacy Policy\" aria-label=\"Read our Privacy Policy\">Privacy Policy</a>.  <a href=\"https://www.2modern.com/pages/discounting\" style=\"font-weight: bold; text-decoration: underline;\" title=\"Discount Exclusions\" aria-label=\"Read about discount exclusions\">Exclusions may apply</a>. "
-          }
-        }
+        "accept_sms_checkbox_label": "Become an insider: sign up for text-only exclusives"
       },
       "contact": {
         "optional_phone_label": "Phone (required)"
