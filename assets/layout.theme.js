@@ -50,6 +50,7 @@ register("header", {
     window.addEventListener("scroll", debounce(this.stickyHeader, 16), false);
     window.addEventListener("resize", debounce(this.stickyHeader, 16), false);
     this.toggleHeaderSearch();
+    this.initSearchFocusOverlay();
     this.initMegaMenu();
     this.initMobileMenu();
 
@@ -112,6 +113,46 @@ register("header", {
         filter_container.style.paddingTop = (offsetHeight - currScrollTop > 0 ? offsetHeight - currScrollTop : 0) + "px";
       }
     }
+  },
+  // Dim nav rows while search is active (search-nav--dimmed on body). Blur runs before a click
+  // moves focus onto a suggestion, so we remove the class after a tick if focus left for real.
+  initSearchFocusOverlay() {
+    const header = document.querySelector(".site-header");
+    if (!header) {
+      return;
+    }
+
+    const keepNavDimForActiveElement = () => {
+      const focusedElement = document.activeElement;
+      if (!focusedElement) {
+        return false;
+      }
+      if (focusedElement.closest(".site-header")) {
+        return true;
+      }
+      if (
+        focusedElement.closest(".ss__autocomplete--target") ||
+        focusedElement.closest(".ss__autocomplete")
+      ) {
+        return true;
+      }
+      return false;
+    };
+
+    header.addEventListener("focusin", (event) => {
+      const focusTarget = event.target;
+      if (focusTarget?.matches?.("input.site-header-search__input[type='search']")) {
+        document.body.classList.add("search-nav--dimmed");
+      }
+    });
+
+    header.addEventListener("focusout", () => {
+      window.setTimeout(() => {
+        if (!keepNavDimForActiveElement()) {
+          document.body.classList.remove("search-nav--dimmed");
+        }
+      }, 0);
+    });
   },
   toggleHeaderSearch: function () {
     const togglebtn = document.querySelectorAll('[data-action="toggle-search"]');
