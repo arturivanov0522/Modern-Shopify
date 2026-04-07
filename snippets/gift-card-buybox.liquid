@@ -88,11 +88,14 @@ NOTE: See if we should 'handleize' brand_url instead of using replace
   {% if tag == "Feature: Open Box" %}{% assign openbox = true %}{% endif %}
 
 {% endfor %}
-{% assign custom_made = false %} {% comment %} custom made / made to order product {% endcomment %}
-{% assign gift_card = false %}
-{% if product.gift_card? %}
-  {% assign gift_card = true %}
-{% endif %}
+{%- liquid
+  # custom made / made to order product
+  assign custom_made = false
+  assign gift_card = false
+  if product.gift_card?
+    assign gift_card = true
+  endif
+-%}
 
 <div class="pdp-buybox__meta">
 
@@ -104,52 +107,50 @@ NOTE: See if we should 'handleize' brand_url instead of using replace
     Find out what the lowest priced variant is.
     Base the logic for initial prices from this product (retail price, metafield prices etc...)
     {% endcomment %}
-    {% if is_b2b %}
-      {% for variant in product.variants %}
-        {% if variant.available %}
-          {% if variant.price < current_variant.price %}
-            {% assign current_variant = variant %}
-          {% endif %}
-        {% endif %}
-      {% endfor %}
-      
-      {% assign startingProduct = current_variant %}
-      {% if selected_variant %}
-        {% assign startingProduct = selected_variant %}
-      {% endif %}
+    {%- liquid
+      if is_b2b
+        for variant in product.variants
+          if variant.available
+            if variant.price < current_variant.price
+              assign current_variant = variant
+            endif
+          endif
+        endfor
+        
+        assign startingProduct = current_variant
+        if selected_variant
+          assign startingProduct = selected_variant
+        endif
 
-      {% comment %}
-      Start with the metafields from the first variant. If a variant is already selected these variables will get updated in the next few lines of code.
-      {% endcomment %}
-      {% assign retail_price_string = startingProduct.metafields.b2b_data.retail_price %}
-      {% assign retail_compare_at_price_string = startingProduct.metafields.b2b_data.retail_compare_at %}
-      {% assign retail_price_split = retail_price_string | split: '.' %}
-      {% assign retail_compare_at_price_split = retail_compare_at_price_string | split: '.' %}
+        # Start with the metafields from the first variant. If a variant is already selected these variables will get updated in the next few lines of code.
+        assign retail_price_string = startingProduct.metafields.b2b_data.retail_price
+        assign retail_compare_at_price_string = startingProduct.metafields.b2b_data.retail_compare_at
+        assign retail_price_split = retail_price_string | split: '.'
+        assign retail_compare_at_price_split = retail_compare_at_price_string | split: '.'
 
-      {% if retail_price_split[1].size == 1 %}
-        {% assign retail_price = startingProduct.metafields.b2b_data.retail_price | remove: '.' | append: '0' | times: 1 %}
-      {% else %}
-        {% assign retail_price = startingProduct.metafields.b2b_data.retail_price | remove: '.' | times: 1 %}
-      {% endif %}
+        if retail_price_split[1].size == 1
+          assign retail_price = startingProduct.metafields.b2b_data.retail_price | remove: '.' | append: '0' | times: 1
+        else
+          assign retail_price = startingProduct.metafields.b2b_data.retail_price | remove: '.' | times: 1
+        endif
 
-      {% if retail_compare_at_price_split[1].size == 1 %}
-        {% assign retail_compare_at_price = startingProduct.metafields.b2b_data.retail_compare_at | remove: '.' | append: '0' | times: 1 %}
-      {% else %}
-        {% assign retail_compare_at_price = startingProduct.metafields.b2b_data.retail_compare_at | remove: '.' | times: 1 %}
-      {% endif %}
+        if retail_compare_at_price_split[1].size == 1
+          assign retail_compare_at_price = startingProduct.metafields.b2b_data.retail_compare_at | remove: '.' | append: '0' | times: 1
+        else
+          assign retail_compare_at_price = startingProduct.metafields.b2b_data.retail_compare_at | remove: '.' | times: 1
+        endif
 
-      {% comment %}
-      Find the retail and retail compare at prices of the variant with the lowest price
-      This is for page init state
-      {% endcomment %}
-      {% if selected_variant %}
-        {% assign b2b_price = selected_variant.price %}
-      {% elsif product.price_varies %}
-        {% assign b2b_price = product.price_min %}
-      {% else %}
-        {% assign b2b_price = product.selected_or_first_available_variant.price %}
-      {% endif %}
-    {% endif %}
+        # Find the retail and retail compare at prices of the variant with the lowest price
+        # This is for page init state
+        if selected_variant
+          assign b2b_price = selected_variant.price
+        elsif product.price_varies
+          assign b2b_price = product.price_min
+        else
+          assign b2b_price = product.selected_or_first_available_variant.price
+        endif
+      endif
+    -%}
     
     {% comment %}
     {% if product.has_only_default_variant or product.options.size == 1 %}
@@ -179,11 +180,24 @@ NOTE: See if we should 'handleize' brand_url instead of using replace
     %}
 
     <div class="pdp-price-container">
-      {% if is_b2b %}
-        <div class="pdp-price{% if selected_variant.compare_at_price > selected_variant.price and on_sale or product.compare_at_price_max > product.price and selected_variant == nil and on_sale %} pdp-price--sale{% endif %}{% if gift_card %} pdp-price--giftcard{% endif %}" data-price-wrapper data-product-url="{{ product.url }}">
-      {% else %}
-        <div class="pdp-price{% if selected_variant.compare_at_price > selected_variant.price or product.compare_at_price_max > product.price and selected_variant == nil %} pdp-price--sale{% endif %}{% if gift_card %} pdp-price--giftcard{% endif %}" data-price-wrapper>
-      {% endif %}
+      {%- liquid
+        assign price_classes = 'pdp-price'
+        
+        if is_b2b
+          if selected_variant.compare_at_price > selected_variant.price and on_sale or product.compare_at_price_max > product.price and selected_variant == nil and on_sale
+            assign price_classes = price_classes | append: ' pdp-price--sale'
+          endif
+        else
+          if selected_variant.compare_at_price > selected_variant.price or product.compare_at_price_max > product.price and selected_variant == nil
+            assign price_classes = price_classes | append: ' pdp-price--sale'
+          endif
+        endif
+        
+        if gift_card
+          assign price_classes = price_classes | append: ' pdp-price--giftcard'
+        endif
+      -%}
+      <div class="{{ price_classes }}" data-price-wrapper{% if is_b2b %} data-product-url="{{ product.url }}"{% endif %}>
       {% render 'pdp-buybox-price-block',
         product: product,
         is_b2b: is_b2b,
