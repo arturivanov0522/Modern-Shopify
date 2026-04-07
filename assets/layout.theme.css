@@ -5012,7 +5012,10 @@ body.suggest--open:after {
   top: 0;
   width: 100%;
 }
-body.suggest--open .site-navigation-wrapper {
+body.suggest--open .site-navigation-wrapper,
+body.suggest--open #secondary-navbar,
+body.search-nav--dimmed .site-navigation-wrapper,
+body.search-nav--dimmed #secondary-navbar {
   background-color: rgba(0, 0, 0, 0.2);
   border-color: transparent;
 }
