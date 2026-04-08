@@ -3,7 +3,7 @@
     "name": "theme_info",
     "theme_name": "2Modern - Custom Theme",
     "theme_version": "1.0.0",
-    "theme_author": "Lemonade Creative",
+    "theme_author": "Carve Media, Inc.",
     "theme_documentation_url": "https:\/\/docs.google.com\/document\/d\/15xwcdHsIBZ-1PKPC_D_6XXwKD1iVS6bXGGKL-jEfHzA\/edit?usp=sharing",
     "theme_support_url": "https:\/\/docs.google.com\/document\/d\/15xwcdHsIBZ-1PKPC_D_6XXwKD1iVS6bXGGKL-jEfHzA\/edit?usp=sharing",
     "theme_packaged_with": "@symfony\\\/webpack-encore^1.8.2"
@@ -169,7 +169,7 @@
         "id": "home_preload_mobile",
         "label": "Preload Image (mobile)",
         "info": "This should be exactly the same as first mobile hero"
-      } 
+      }
     ]
   },
   {
@@ -1108,7 +1108,7 @@
   },
   {
     "name": "Cross-sell",
-    "settings": [      
+    "settings": [
       {
         "type": "header",
         "content": "Cross-sell Products"
@@ -1131,9 +1131,9 @@
         "label": "Layout Style",
         "default": "stacked",
         "options": [
-          { "value": "single", "label": "Single Product" },
-          { "value": "stacked", "label": "Stacked Products" },
-          { "value": "carousel", "label": "Carousel" }
+          {"value": "single", "label": "Single Product"},
+          {"value": "stacked", "label": "Stacked Products"},
+          {"value": "carousel", "label": "Carousel"}
         ]
       },
       {
@@ -1142,8 +1142,8 @@
         "label": "Default State",
         "default": "expanded",
         "options": [
-          { "value": "expanded", "label": "Expanded" },
-          { "value": "collapsed", "label": "Collapsed" }
+          {"value": "expanded", "label": "Expanded"},
+          {"value": "collapsed", "label": "Collapsed"}
         ]
       },
       {
@@ -1211,7 +1211,7 @@
         "type": "text",
         "id": "schema_address_state",
         "label": "State",
-        "info":  "Use only two-letter code",
+        "info": "Use only two-letter code",
         "default": "CA"
       },
       {
