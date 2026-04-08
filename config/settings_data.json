@@ -1890,6 +1890,16 @@
         "type": "shopify://apps/stape-conversion-tracking/blocks/gtm/7e13c847-7971-409d-8fe0-29ec14d5f048",
         "disabled": false,
         "settings": {}
+      },
+      "9305562503569750861": {
+        "type": "shopify://apps/route-protection-tracking/blocks/settings/fb8ca446-3fcd-450e-b3b6-e8e3615553e2",
+        "disabled": true,
+        "settings": {
+          "variant": "preferred-checkout",
+          "container_placement": "",
+          "entrypoints": ".cart-checkout-action > button[name=checkout], #CartDrawer-Checkout",
+          "custom_css": "[data-route-widget]:not(:has([data-route-cloned-button])) {\n    display: none !important;\n}\n\n\n\n[data-route-widget] {\n    margin-bottom: 10px !important;\n}\n\n[data-route-widget]  button.pw-info-icon {\n    width: auto !important;\n}\n\n[data-route-cloned-button] {\n    width: 100% !important;\n}\n\n.cart__ctas:has([data-route-cloned-button]) > a {\n    width: 100% !important;\n}\n\n\n/* SNAPPY CART PAGE STYLES */\n.cart-summary .pw-coverage-description {\n    font-size: initial !important;\n}\n/* END SNAPPY CART PAGE STYLES */\n\n\n/* SNAPPY DRAWER CART STYLES */\ncart-drawer .cart__ctas:has([data-route-cloned-button]) {\n    display: flex !important;\n    justify-content: space-between;\n    align-items: center;\n    flex-direction: column !important;\n}\n\ncart-drawer [data-route-widget] button.pw-info-icon, cart-drawer [data-route-widget] button.pw-cashback-see-details {\n    max-height: fit-content;\n    display: block;\n}\n/* END SNAPPY DRAWER CART STYLES */"
+        }
       }
     },
     "color_schemes": {
