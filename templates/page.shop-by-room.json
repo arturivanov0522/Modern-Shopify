@@ -11,7 +11,6 @@
   "sections": {
     "main-page": {
       "type": "main-page",
-<<<<<<< HEAD
       "disabled": true,
       "settings": {}
     },
@@ -138,22 +137,5 @@
     "ss_recommendations_enhanced_tTrnM6",
     "ss_recommendations_enhanced_aBUrUK",
     "ss_recommendations_enhanced_x9LGij"
-=======
-      "settings": {}
-    },
-    "shogun-helper": {
-      "type": "shogun-helper",
-      "settings": {}
-    },
-    "shogun-optimizer": {
-      "type": "shogun-optimizer",
-      "settings": {}
-    }
-  },
-  "order": [
-    "shogun-helper",
-    "main-page",
-    "shogun-optimizer"
->>>>>>> 89e29bf396fd2656606b7308d73b94255fa944bd
   ]
 }
