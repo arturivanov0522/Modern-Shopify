@@ -88,7 +88,7 @@
       "type": "ss-recommendations-enhanced",
       "name": "Searchspring recs",
       "settings": {
-        "collection": "modern-king-bed",
+        "collection": "new",
         "seed_product": "",
         "heading": "Stylish Selections, Curated for You",
         "heading_tag": "h4",
