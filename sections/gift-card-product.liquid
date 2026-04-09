@@ -20,8 +20,8 @@
         </div>
         <div class="grid__item grid-5 grid-md-12 grid-sm-12 buybox-main-container">
           <div class="pdp-product__buybox-container">
-            {% render 'gift-card-buybox', product: product %}
-              {% if product.description != blank %}
+            {% render 'gift-card-buybox', product: product, section_id: section.id %}
+            {% if product.description != blank %}
               <div class="reveal-content-seo">
                 <div class="pdp-buybox__content">
                   <div class="pdp-buybox__title">Overview</div>
@@ -47,7 +47,10 @@
 </section>
 
 {% if settings.ss_enable %}
-  <div id="gclid-recommendations" style="margin-top: 30px; min-height: 300px; border-top: solid 1px #EDEDED;{% unless hide_rec_divider %} border-bottom: solid 1px #EDEDED;{% endunless %}">
+  <div
+    id="gclid-recommendations"
+    style="margin-top: 30px; min-height: 300px; border-top: solid 1px #EDEDED;{% unless hide_rec_divider %} border-bottom: solid 1px #EDEDED;{% endunless %}"
+  >
     <div class="container">
       <script type="searchspring/personalized-recommendations" profile="pdp-top-similar">
         seed = '{{ product.variants[0].sku }}';
