@@ -6,9 +6,9 @@
   assign context_style_collection_id = blank
   assign context_room_collection_id = blank
   
-  if template.suffix == "shop-by-style" and collection != blank
+  if template.suffix == "shop-by-style-collection" and collection != blank
     assign context_style_collection_id = collection.id
-  elsif template.suffix == "shop-by-room" and collection != blank
+  elsif template.suffix == "shop-by-room-collection" and collection != blank
     assign context_room_collection_id = collection.id
   endif
 -%}
