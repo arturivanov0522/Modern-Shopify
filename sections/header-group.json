@@ -63,8 +63,8 @@
           "type": "promotion",
           "settings": {
             "enable": true,
-            "text": "<p>Just In: New Arrivals for Spring</p>",
-            "link": "shopify://collections/new"
+            "text": "<p>It's On: Designer Outdoor Sale</p>",
+            "link": "shopify://collections/outdoor-on-sale"
           }
         },
         "promotion_HJABTh": {
