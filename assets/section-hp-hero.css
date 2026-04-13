@@ -28,6 +28,10 @@
   background: var(--color-background) !important;
 }
 
+.custom-image-banner  .hp-hero__text--overlay {
+  padding: 10px !important;
+}
+
 @media (max-width: 768px) {
   .custom-image-banner .hp-hero__text-inner {
     padding-left: 10px !important;
