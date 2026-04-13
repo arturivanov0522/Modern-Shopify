@@ -15,8 +15,8 @@
       "settings": {
         "image": "{{ collection.metafields.custom.shop_by_room.value.hero_image.value }}",
         "subheading": "",
-        "heading": "",
-        "description": ""
+        "heading": "{{ collection.metafields.custom.shop_by_room.value.name.value }}",
+        "description": "{{ collection.metafields.custom.shop_by_room.value.description | metafield_tag }}"
       }
     },
     "shop_by_grid_JYVF6f": {
@@ -33,6 +33,7 @@
     "main-collection": {
       "type": "main-collection",
       "settings": {
+        "hide_collection_header": false,
         "show_promotion_bar": true,
         "show_breadcrumbs": false,
         "show_recommendations": false,
