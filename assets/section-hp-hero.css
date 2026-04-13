@@ -40,7 +40,7 @@
 }
 
 .custom-image-banner .hp-hero__text-title {
-  background: rgb(var(--color-foreground)) !important;
+  color: rgb(var(--color-foreground)) !important;
 }
 
 @media (min-width: 768px) {  
