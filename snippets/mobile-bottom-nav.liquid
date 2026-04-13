@@ -1,0 +1,17 @@
+<div class="mobile-bottom-nav">
+  <ul class="mobile-bottom-actions">
+    {% if shop.customer_accounts_enabled %}
+      <li class="mobile-bottom-actions__item mobile-bottom-actions__item--user">
+        {% if customer %}
+          <a href="/account" class="Link">{% render 'icon-user' %}<span>My Account</span></a>
+        {% else %}
+          <a href="/account/login" class="Link">{% render 'icon-user' %}<span>Sign In</span></a>
+        {% endif %}
+      </li>
+    {% endif %}
+  </ul>
+  <div class="header-shopinfo">
+    <div class="header-shopinfo__title">{{ settings.shopinfo_title }}</div>
+    <div class="header-shopinfo__phone"><a href="tel:{{ settings.shopinfo_phone }}">{{ settings.shopinfo_phone }}</a></div>
+  </div>
+</div>
