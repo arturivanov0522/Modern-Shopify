@@ -28,6 +28,10 @@
   background: var(--color-background) !important;
 }
 
+.custom-image-banner .hp-hero__text-title {
+  background: var(--color-foreground) !important;
+}
+
 @media (min-width: 768px) {  
   .hp-section--hero .tns-nav,
   .hero-slide__img-mobile{
