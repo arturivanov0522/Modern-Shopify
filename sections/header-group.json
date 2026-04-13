@@ -97,7 +97,7 @@
         "logo": "shopify://shop_images/2Modern_logo_black-400px.png",
         "logo_max_width": 250,
         "menu": "new-navigation-test",
-        "secondary_menu": "testing-menu",
+        "secondary_menu": "",
         "show_tradeprogram": true,
         "show_wishlist": true
       }
