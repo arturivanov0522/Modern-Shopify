@@ -24,6 +24,10 @@
   font-size: inherit;
 }
 
+.custom-image-banner__media .hp-hero__text-inner {
+  background: var(--color-background);
+}
+
 @media (min-width: 768px) {  
   .hp-section--hero .tns-nav,
   .hero-slide__img-mobile{
