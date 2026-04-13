@@ -28,6 +28,13 @@
   background: var(--color-background) !important;
 }
 
+@media (max-width: 768px) {
+  .custom-image-banner .hp-hero__text-inner {
+    padding-left: 10px !important;
+    padding-right: 10px !important;
+  }
+}
+
 .custom-image-banner .hp-hero__text-title {
   background: var(--color-foreground) !important;
 }
