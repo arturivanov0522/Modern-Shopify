@@ -25,7 +25,7 @@
 }
 
 .custom-image-banner .hp-hero__text-inner {
-  background: var(--color-background) !important;
+  background: rgb(var(--color-foreground)) !important;
 }
 
 .custom-image-banner  .hp-hero__text--overlay {
