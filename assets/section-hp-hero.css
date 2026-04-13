@@ -24,7 +24,7 @@
   font-size: inherit;
 }
 
-.custom-image-banner__media .hp-hero__text-inner {
+.custom-image-banner .hp-hero__text-inner {
   background: var(--color-background);
 }
 
