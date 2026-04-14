@@ -46,7 +46,7 @@
         {{ media | external_video_tag }}
       </div>
       <div class="hc-overlay">
-        <img src="{{ 'play_button.png' | asset_img_url:'30x' }}">
+        <img alt src="{{ 'play_button.png' | asset_img_url:'30x' }}">
       </div>
     </div>
   {% when 'video' %}
@@ -66,7 +66,7 @@
         {{ media | video_tag: controls: false,loop:true, muted:true, autoplay:true }}
       </div>
       <div class="hc-overlay">
-        <img src="{{ 'play_button.png' | asset_img_url:'30x' }}">
+        <img alt src="{{ 'play_button.png' | asset_img_url:'30x' }}">
       </div>
     </div>
   {% when 'model' %}
