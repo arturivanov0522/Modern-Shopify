@@ -88,6 +88,7 @@
       "type": "ss-recommendations-enhanced",
       "name": "Searchspring recs",
       "settings": {
+        "profile_id": "24-tier1-decor",
         "collection": "bedroom-furniture",
         "seed_product": "",
         "heading": "Bedroom Essential",
@@ -103,6 +104,7 @@
       "type": "ss-recommendations-enhanced",
       "name": "Searchspring recs",
       "settings": {
+        "profile_id": "",
         "collection": "farmhouse-living-room",
         "seed_product": "",
         "heading": "Living Room Essential",
@@ -118,6 +120,7 @@
       "type": "ss-recommendations-enhanced",
       "name": "Searchspring recs",
       "settings": {
+        "profile_id": "",
         "collection": "dining-room-furniture",
         "seed_product": "",
         "heading": "Dining Room Essential",
