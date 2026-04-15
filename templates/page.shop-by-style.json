@@ -88,6 +88,7 @@
       "type": "ss-recommendations-enhanced",
       "name": "Searchspring recs",
       "settings": {
+        "profile_id": "24-tier1-decor",
         "collection": "new",
         "seed_product": "",
         "heading": "Stylish Selections, Curated for You",
