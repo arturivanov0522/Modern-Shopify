@@ -88,7 +88,7 @@
       "type": "ss-recommendations-enhanced",
       "name": "Searchspring recs",
       "settings": {
-        "profile_id": "24-tier1-decor",
+        "profile_id": "",
         "collection": "bedroom-furniture",
         "seed_product": "",
         "heading": "Bedroom Essential",
