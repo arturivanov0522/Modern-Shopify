@@ -69,7 +69,7 @@ options = {
 
       <script
         type="searchspring/personalized-recommendations"
-        profile="24-collection-trending"
+        profile="{{ section.settings.profile_id }}"
       >
         {{ ss_options }}
       </script>
@@ -88,6 +88,11 @@ options = {
     {
       "type": "header",
       "content": "Recommendation context"
+    },
+    {
+      "type": "text",
+      "id": "profile_id",
+      "label": "Profile ID"
     },
     {
       "type": "collection",
