@@ -88,7 +88,7 @@
       "type": "ss-recommendations-enhanced",
       "name": "Searchspring recs",
       "settings": {
-        "profile_id": "",
+        "profile_id": "24-tier1-decor",
         "collection": "bedroom-furniture",
         "seed_product": "",
         "heading": "Bedroom Essential",
@@ -104,7 +104,7 @@
       "type": "ss-recommendations-enhanced",
       "name": "Searchspring recs",
       "settings": {
-        "profile_id": "",
+        "profile_id": "24-tier1-decor",
         "collection": "farmhouse-living-room",
         "seed_product": "",
         "heading": "Living Room Essential",
@@ -120,7 +120,7 @@
       "type": "ss-recommendations-enhanced",
       "name": "Searchspring recs",
       "settings": {
-        "profile_id": "",
+        "profile_id": "24-tier1-decor",
         "collection": "dining-room-furniture",
         "seed_product": "",
         "heading": "Dining Room Essential",
@@ -131,15 +131,6 @@
         "padding_top": 32,
         "padding_bottom": 20
       }
-    },
-    "ss_recommendations_AyMnaU": {
-      "type": "ss-recommendations",
-      "name": "Searchspring Recommendations",
-      "settings": {
-        "ss_profile_id": "24-tier1-decor",
-        "ss_collection_id": "ethimo",
-        "ss_alternate_title": "Test SS Section"
-      }
     }
   },
   "order": [
@@ -148,7 +139,6 @@
     "shop_by_grid_MXnaQA",
     "ss_recommendations_enhanced_tTrnM6",
     "ss_recommendations_enhanced_aBUrUK",
-    "ss_recommendations_enhanced_x9LGij",
-    "ss_recommendations_AyMnaU"
+    "ss_recommendations_enhanced_x9LGij"
   ]
 }
