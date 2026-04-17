@@ -456,36 +456,36 @@
           "type": "item",
           "disabled": false,
           "settings": {
-            "image": "shopify://shop_images/3-02-26_B2B-Brand-1_Fritz-Hansen.jpg",
-            "url": "shopify://collections/fritz-hansen",
+            "image": "shopify://shop_images/4-03-26_B2B-Brand-1_Audo-Copenhagen.jpg",
+            "url": "shopify://collections/audo-copenhagen",
             "color": "dark",
-            "title": "Fritz Hansen",
-            "text": "Classic silhouettes reimagined for modern living with contemporary lines and considered details.",
-            "link_text": "SHOP THE LOOK"
+            "title": "Audo Copenhagen",
+            "text": "Born from MENU and by Lassen, Audo Copenhagen reimagines Danish craft for pieces that elevate daily life.",
+            "link_text": "SHOP THE BRAND"
           }
         },
         "item_xG8nmz": {
           "type": "item",
           "disabled": false,
           "settings": {
-            "image": "shopify://shop_images/3-02_B2B-Brand-2_Ethnicraft.jpg",
-            "url": "shopify://collections/ethnicraft",
+            "image": "shopify://shop_images/4-03_B2B-Brand-2_Loll-Designs.jpg",
+            "url": "shopify://collections/loll-designs",
             "color": "dark",
-            "title": "Ethnicraft",
-            "text": "Heirloom-quality furniture rooted in sustainability, natural materials, and minimalist Nordic character.",
-            "link_text": "Shop The Look"
+            "title": "Loll Designs",
+            "text": "Innovative outdoor designs and perennial lounging favorites repurposed from recycled milk jugs and bottles.",
+            "link_text": "SHOP THE BRAND"
           }
         },
         "item_Hyndw8": {
           "type": "item",
           "disabled": false,
           "settings": {
-            "image": "shopify://shop_images/3-02-26_B2B-Brand-3_-Four-Hands.jpg",
-            "url": "shopify://collections/four-hands",
+            "image": "shopify://shop_images/4-03-26_B2B-Brand-3_-Heller.jpg",
+            "url": "shopify://collections/heller",
             "color": "dark",
-            "title": "Four Hands",
-            "text": "Trend-forward pieces that blend diverse design eras and unexpected materials for livable luxury.",
-            "link_text": "SHOP THE LOOK"
+            "title": "Heller",
+            "text": "The innovative brand democratizes design through playful, award-winning furniture by celebrated architects.",
+            "link_text": "SHOP THE BRAND"
           }
         }
       },
