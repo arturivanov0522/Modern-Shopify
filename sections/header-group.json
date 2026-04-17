@@ -63,7 +63,7 @@
           "type": "promotion",
           "settings": {
             "enable": true,
-            "text": "<p>It's On: Designer Outdoor Sale</p>",
+            "text": "<p>Last Call: Designer Outdoor Sale</p>",
             "link": "shopify://collections/outdoor-on-sale"
           }
         },
