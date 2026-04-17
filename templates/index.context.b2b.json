@@ -418,22 +418,22 @@
           "type": "column",
           "disabled": false,
           "settings": {
-            "image": "shopify://shop_images/3-02-26_B2B-Project-1_Bend-Goods.jpg",
-            "title": "Black Butte Ranch | Bend Goods",
-            "text": "<p>Bend Goods' Lucy chairs bring contemporary elegance to this Oregon retreat, balancing modern design with the high desert's rugged warmth.</p>",
+            "image": "shopify://shop_images/4-03-26_B2B-Project-1_Vincent-Sheppard.jpg",
+            "title": "Vincent Sheppard | Breakwater Bellagio",
+            "text": "<p>Vincent Sheppard's Mona dining chairs and striking Loop collection enhance this private Lake Como villa with refined comfort and vibrant warmth against breathtaking lakeside views.</p>",
             "link_label": "READ MORE",
-            "link": "https://www.2modern.com/blogs/projects/black-butte-ranch"
+            "link": "https://www.2modern.com/blogs/projects/breakwater-bellagio"
           }
         },
         "column_d9XXyq": {
           "type": "column",
           "disabled": false,
           "settings": {
-            "image": "shopify://shop_images/3-02-26_B2B-Project-2_Point.jpg",
-            "title": "Four Seasons Marrakech | Point",
-            "text": "<p>At the Four Seasons Marrakech, Point's Paralel loungers and Pal sofas enhance lush gardens with casual comfort and sophisticated style.<br/><br/></p>",
+            "image": "shopify://shop_images/4-03-26_B2B_Project_2_Skargaarden.jpg",
+            "title": "Skargaarden | Nobis Hotel, Palma",
+            "text": "<p>At the Nobis Hotel Palma, Skargaarden's Saltholm and Kryss collections bring Scandinavian authenticity and craftsmanship to this five-star Mediterranean retreat's majestic outdoor spaces.</p>",
             "link_label": "READ MORE",
-            "link": "https://www.2modern.com/blogs/projects/four-seasons-marrakech"
+            "link": "https://www.2modern.com/blogs/projects/nobis-hotel-palma"
           }
         }
       },
