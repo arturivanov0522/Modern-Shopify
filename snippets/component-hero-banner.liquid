@@ -1,0 +1,159 @@
+{%- comment -%}
+  Hero Banner component.
+  Renders a full-width banner with a background image and an
+  overlay text box positionable on a 3x3 grid
+{%- endcomment -%}
+
+{% liquid
+  assign s = section.settings
+  assign has_mobile_img = false
+  if s.image_mobile != blank
+    assign has_mobile_img = true
+  endif
+
+  assign overlay_opacity_decimal = s.overlay_opacity | times: 0.01
+  assign heading_tag = s.heading_tag | default: 'h2'
+  assign alt_text = s.heading | default: s.image.alt | default: 'Hero banner'
+  assign button_url = s.button_link | default: 'https://www.2modern.com/'
+%}
+
+{%- style -%}
+  #hero-banner-{{ section.id }} {
+    --hero-heading-color: {{ s.heading_color | default: '#ffffff' }};
+    --hero-description-color: {{ s.description_color | default: '#ffffff' }};
+    --hero-text-shadow: {% if s.text_shadow %}0 1px 4px rgba(0,0,0,0.55){% else %}none{% endif %};
+    --hero-overlay-bg: {% if s.show_overlay %}{{ s.overlay_color | color_modify: 'alpha', overlay_opacity_decimal }}{% else %}transparent{% endif %};
+    --hero-btn-bg: {{ s.button_background_color | default: '#ffffff' }};
+    --hero-btn-color: {{ s.button_text_color | default: '#000000' }};
+    --hero-btn-border: {{ s.button_border_color | default: '#000000' }};
+  }
+
+  /* Desktop height uses aspect-ratio so cover crop stays consistent when the preview width changes */
+  #hero-banner-{{ section.id }} .hero-banner__media {
+    height: {{ s.height_mobile | default: 400 }}px;
+  }
+
+  .section-{{ section.id }}-margin {
+    margin-top: {{ s.margin_top | times: 0.75 | round: 0 }}px;
+    margin-bottom: {{ s.margin_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 768px) {
+    #hero-banner-{{ section.id }} .hero-banner__media {
+      height: auto;
+      aspect-ratio: 1920 / {{ s.height_desktop | default: 500 }};
+    }
+
+    .section-{{ section.id }}-margin {
+      margin-top: {{ s.margin_top }}px;
+      margin-bottom: {{ s.margin_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+<section
+  id="hero-banner-{{ section.id }}"
+  class="hero-banner section-{{ section.id }}-margin"
+  {% if s.heading != blank %}aria-labelledby="hero-heading-{{ section.id }}"{% else %}aria-label="{{ alt_text | escape }}"{% endif %}
+  data-section-id="{{ section.id }}"
+  data-section-type="hero-banner"
+>
+  <div class="hero-banner__wrapper">
+
+    {%- comment -%} Image layer {%- endcomment -%}
+    <div class="hero-banner__media" aria-hidden="true">
+      {% if s.image != blank %}
+
+        {%- if has_mobile_img -%}
+          {%- comment -%} Desktop image — hidden on mobile {%- endcomment -%}
+          <picture class="hidden-mobile">
+            <source srcset="{{ s.image | image_url: width: 1920, format: 'webp' }}" type="image/webp">
+            <source srcset="{{ s.image | image_url: width: 1920, format: 'jpg' }}" type="image/jpeg">
+            <img
+              src="{{ s.image | image_url: width: 1920 }}"
+              alt="{{ alt_text | escape }}"
+              width="{{ s.image.width }}"
+              height="{{ s.image.height }}"
+              loading="eager"
+              fetchpriority="high"
+            >
+          </picture>
+
+          {%- comment -%} Mobile image — hidden on desktop {%- endcomment -%}
+          <picture class="hidden-desktop">
+            <source srcset="{{ s.image_mobile | image_url: width: 900, format: 'webp' }}" type="image/webp">
+            <source srcset="{{ s.image_mobile | image_url: width: 900, format: 'jpg' }}" type="image/jpeg">
+            <img
+              src="{{ s.image_mobile | image_url: width: 900 }}"
+              alt="{{ alt_text | escape }}"
+              width="{{ s.image_mobile.width }}"
+              height="{{ s.image_mobile.height }}"
+              loading="eager"
+              fetchpriority="high"
+            >
+          </picture>
+        {%- else -%}
+          {%- comment -%} Single image with focal-point crop on mobile {%- endcomment -%}
+          {%- assign focal_class = '--focal-' | append: s.mobile_focal_point -%}
+          <picture>
+            <source srcset="{{ s.image | image_url: width: 1920, format: 'webp' }}" type="image/webp">
+            <source srcset="{{ s.image | image_url: width: 1920, format: 'jpg' }}" type="image/jpeg">
+            <img
+              class="{{ focal_class }}"
+              src="{{ s.image | image_url: width: 1920 }}"
+              alt="{{ alt_text | escape }}"
+              width="{{ s.image.width }}"
+              height="{{ s.image.height }}"
+              loading="eager"
+              fetchpriority="high"
+            >
+          </picture>
+        {%- endif -%}
+
+        <noscript>
+          {%- if has_mobile_img -%}
+            {{ s.image | image_url: width: 1920 | image_tag: alt: alt_text, class: 'hidden-mobile' }}
+            {{ s.image_mobile | image_url: width: 900 | image_tag: alt: alt_text, class: 'hidden-desktop' }}
+          {%- else -%}
+            {{ s.image | image_url: width: 1920 | image_tag: alt: alt_text }}
+          {%- endif -%}
+        </noscript>
+
+      {% else %}
+        {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
+      {% endif %}
+    </div>
+
+    {%- comment -%} Text overlay {%- endcomment -%}
+    {%- assign desktop_pos_class = '--pos-' | append: s.content_position_desktop -%}
+    {%- assign mobile_pos_class = '--pos-m-' | append: s.content_position_mobile -%}
+    {%- assign text_align_d = s.content_text_align_desktop | default: 'auto' -%}
+    {%- assign text_align_m = s.content_text_align_mobile | default: 'auto' -%}
+
+    <div class="hero-banner__content {{ desktop_pos_class }} {{ mobile_pos_class }}">
+      <div class="hero-banner__content-inner{% if text_align_d != 'auto' %} hero-banner__text-d-{{ text_align_d }}{% endif %}{% if text_align_m != 'auto' %} hero-banner__text-m-{{ text_align_m }}{% endif %}">
+
+        {% if s.heading != blank %}
+          <{{ heading_tag }} id="hero-heading-{{ section.id }}" class="hero-banner__heading">
+            {{ s.heading | escape }}
+          </{{ heading_tag }}>
+        {% endif %}
+
+        {% if s.description != blank %}
+          <div class="hero-banner__description">{{ s.description }}</div>
+        {% endif %}
+
+        {% if s.button_label != blank %}
+          <a
+            href="{{ button_url }}"
+            class="hero-banner__cta{% if s.button_style == 'outline' %} hero-banner__cta--outline{% endif %}"
+          >
+            {{ s.button_label | escape }}
+          </a>
+        {% endif %}
+
+      </div>
+    </div>
+
+  </div>
+</section>
