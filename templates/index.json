@@ -308,8 +308,8 @@
           "type": "text-with-image",
           "settings": {
             "bg_color": "background-2",
-            "image": "shopify://shop_images/3-02-26_B2C-Hero_Desktop.jpg",
-            "image_mobile": "shopify://shop_images/3-02-26_B2C-Hero_Mobile.jpg",
+            "image": "shopify://shop_images/4-17_B2C_Hero_Desktop.jpg",
+            "image_mobile": "shopify://shop_images/3-17-26_B2C_Hero_Mobile.jpg",
             "align_layout_text": "center",
             "align_text": "center",
             "max_width": "50%",
@@ -319,9 +319,9 @@
             "margins_box_mobile": "auto 0px",
             "paddings_box_mobile": "10px 0px 0px 0px",
             "opacity": 86,
-            "title": "Take It Outside",
+            "title": "Organic Allure",
             "subtitle": "",
-            "text": "<p>Explore our outdoor inspiration for sunny days ahead.</p>",
+            "text": "<p>Discover sustainable designs with an allure as natural as they come. </p>",
             "margins_header_desktop": "10px 10px 2px",
             "heading_font_size": "70",
             "margins_sub_header_desktop": "10px 10px 10px 10px",
@@ -334,8 +334,8 @@
             "sub_heading_font_size_mobile": "14",
             "margins_content_mobile": "8px 6px 10px",
             "content_font_size_mobile": "",
-            "button_label": "Shop Outdoor",
-            "button_link": "shopify://pages/outdoor",
+            "button_label": "shop sustainable design",
+            "button_link": "shopify://collections/sustainable-furniture",
             "button_style": "solid",
             "button_paddings": "11px 20px 11px 20px",
             "button_margins": "8px 10px 8px 10px",
@@ -349,7 +349,6 @@
       "block_order": [
         "text_with_image_Qm4j7x"
       ],
-      "disabled": true,
       "custom_css": [
         "@media only screen and (max-width: 767px) {.hp-hero__text-title {font-size: 32px !important; }}",
         "@media only screen and (max-width: 767px) {.hp-hero__text-text p {font-size: 14px !important; max-width: 90%; margin: 0 auto; }}",
@@ -415,6 +414,7 @@
       "block_order": [
         "text_with_image_D3mQhQ"
       ],
+      "disabled": true,
       "custom_css": [
         ".section__title--small {color: #778e7c;}",
         "@media only screen and (max-width: 767px) {section .hp-hero__text--overlay {background: none; }}",
