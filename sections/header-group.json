@@ -63,8 +63,8 @@
           "type": "promotion",
           "settings": {
             "enable": true,
-            "text": "<p>Last Call: Designer Outdoor Sale</p>",
-            "link": "shopify://collections/outdoor-on-sale"
+            "text": "<p>Shop Most-Wanted Sustainable Designs</p>",
+            "link": "shopify://collections/sustainable-furniture"
           }
         },
         "promotion_HJABTh": {
