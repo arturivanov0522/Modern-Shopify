@@ -143,7 +143,7 @@
             {% endif %}
 
             <li class="header-actions__item">
-              <a href="{{ routes.cart_url }}" aria-labelledby="Cart" class="Link Link--cart{% if cart.item_count > 0 %} Link--cart-active{% endif %}" id="cart-icon-bubble">
+              <a href="{{ routes.cart_url }}"  class="Link Link--cart{% if cart.item_count > 0 %} Link--cart-active{% endif %}" id="cart-icon-bubble">
                 {% render 'icon-cart' %}
                 {%- if cart != empty -%}
                   <div class="cart-count-bubble">
