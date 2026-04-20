@@ -36,7 +36,7 @@
                   data-widths="[180, 360, 540, 720, 900, 1080, 1296, 1512, 1728, 2048]"
                   data-aspectratio="{{ section.settings.image.aspect_ratio }}"
                   data-sizes="auto"
-                  alt="{{ section.settings.title | escape }}"
+                  alt="{{ section.settings.image.alt | escape }}"
                 >
               </picture>
             </div>
@@ -56,7 +56,7 @@
                       data-aspectratio="{{ section.settings.image_mobile.aspect_ratio }}"
                       data-sizes="auto"
                       loading="lazy"
-                      alt="{{ section.settings.title | escape }}">
+                      alt="{{ section.settings.image.alt | escape }}">
               </picture>
             </div>
           {% endif %}

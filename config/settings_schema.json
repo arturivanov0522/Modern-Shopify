@@ -991,7 +991,7 @@
       {
         "type": "checkbox",
         "id": "share_pinterest",
-        "label": "Pin on Pinterest",
+        "label": "Pin it on Pinterest",
         "default": true
       },
       {
