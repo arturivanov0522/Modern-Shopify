@@ -367,6 +367,38 @@
         "margin_bottom": 4
       }
     },
+    "section_hero_banner_dWJrXF": {
+      "type": "section-hero-banner",
+      "name": "Hero Banner",
+      "settings": {
+        "image": "shopify://shop_images/w1900_q65_490b617a-dc7d-4d70-842d-d15c0375155f.jpg",
+        "image_mobile": "shopify://shop_images/w1900_q65_490b617a-dc7d-4d70-842d-d15c0375155f.jpg",
+        "mobile_focal_point": "top-center",
+        "height_desktop": 800,
+        "height_mobile": 490,
+        "content_position_desktop": "middle-center",
+        "content_position_mobile": "bottom-left",
+        "content_text_align_desktop": "auto",
+        "content_text_align_mobile": "auto",
+        "heading_color": "#ffffff",
+        "description_color": "#ffffff",
+        "text_shadow": false,
+        "show_overlay": false,
+        "overlay_color": "#000000",
+        "overlay_opacity": 50,
+        "heading": "Destination: Winter Sun",
+        "heading_tag": "h2",
+        "description": "<p>Build your ultimate vacation wardrobe for a chic escape</p>",
+        "button_label": "Shop the edit",
+        "button_link": "https://www.2modern.com/",
+        "button_style": "solid",
+        "button_background_color": "#ffffff",
+        "button_text_color": "#000000",
+        "button_border_color": "#000000",
+        "margin_top": 0,
+        "margin_bottom": 0
+      }
+    },
     "hc_hero_YpThiL": {
       "type": "hc-hero",
       "blocks": {
@@ -962,6 +994,7 @@
     "hc_hero_P4Vfnm",
     "hc_hero_EQUtAP",
     "hc_hero_4waLib",
+    "section_hero_banner_dWJrXF",
     "hc_hero_YpThiL",
     "searchspring_recs_2_TJ3Pi3",
     "166214587198e7a4a7",
