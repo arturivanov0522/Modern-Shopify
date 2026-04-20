@@ -107,9 +107,9 @@
     {% capture collection_title %}
       <h1 class="collection-title">
         {%- if collection.metafields["category"]["h1_tag"] != blank -%}
-          {{ collection.metafields["category"]["h1_tag"] }}
+          {{- collection.metafields["category"]["h1_tag"] -}}
         {%- else -%}
-          {{ collection.title }}
+          {{- collection.title -}}
         {%- endif -%}
       </h1>
     {% endcapture %}
