@@ -1,4 +1,4 @@
-{% assign current_variant = product.first_available_variant %}
+{% assign current_variant = product.selected_or_first_available_variant %}
 {% capture brand %}{{ product.metafields.duoplane.brand | strip }}{% endcapture %}
 {% capture brand_url %}{{ brand | replace: '+','and' | replace: '.', '-' | replace: ' ','-' | replace:  '&', 'and' | replace: "'", "-" | replace: ':', '-' | downcase | strip }}{% endcapture %}
 
@@ -103,7 +103,7 @@
 
     <span data-qv-product-price>
       {% if has_different_prices %}
-        From {{ min_price | money }}
+        <i>from</i> {{ min_price | money }}
       {% else %}
         {{ current_variant.price | default: '1999' | money }}
       {% endif %}

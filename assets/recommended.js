@@ -76,6 +76,16 @@ class ProductVariantUtils {
     });
   }
 
+  static productHasVariablePrice(product) {
+    if (!product?.variants?.length) return false;
+    const n = (v) => (typeof v.price === "string" ? parseInt(v.price, 10) : v.price) || 0;
+    const p0 = n(product.variants[0]);
+    for (const v of product.variants) {
+      if (n(v) !== p0) return true;
+    }
+    return false;
+  }
+
   static setAddToCartState(isAvailable, form) {
     const btn = form?.querySelector("[data-quick-add-btn]");
     const msg = document.querySelector("#quick-view-unavailable-msg");
@@ -588,7 +598,9 @@ class CrossSellCartProducts extends HTMLElement {
     const currentVariant = product.variants.find((v) => v.id == variantIdInput?.value);
     if (currentVariant) {
       VendorNotesUtils.updateLineItemProperties(currentVariant);
-      ProductVariantUtils.updatePrice(currentVariant, product);
+      if (!ProductVariantUtils.productHasVariablePrice(product)) {
+        ProductVariantUtils.updatePrice(currentVariant, product);
+      }
     }
 
     // Drive availability visuals + gating (without disabling inputs)
@@ -938,7 +950,9 @@ class CrossSellProduct extends HTMLElement {
     const currentVariant = product.variants.find((v) => v.id == variantIdInput?.value);
     if (currentVariant) {
       VendorNotesUtils.updateLineItemProperties(currentVariant);
-      ProductVariantUtils.updatePrice(currentVariant, product);
+      if (!ProductVariantUtils.productHasVariablePrice(product)) {
+        ProductVariantUtils.updatePrice(currentVariant, product);
+      }
     }
 
     // Create custom getSelections for CrossSellProduct (uses different input naming)
