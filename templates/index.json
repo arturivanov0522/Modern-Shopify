@@ -373,7 +373,7 @@
       "settings": {
         "image": "shopify://shop_images/w1900_q65_490b617a-dc7d-4d70-842d-d15c0375155f.jpg",
         "image_mobile": "shopify://shop_images/w1900_q65_490b617a-dc7d-4d70-842d-d15c0375155f.jpg",
-        "mobile_focal_point": "bottom-right",
+        "mobile_focal_point": "top-left",
         "height_desktop": 800,
         "height_mobile": 490,
         "content_position_desktop": "middle-center",
