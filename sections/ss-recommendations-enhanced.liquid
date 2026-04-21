@@ -30,52 +30,59 @@
   if section.settings.heading != blank
     assign theme_heading_class = 'ss-rec-enhanced--theme-heading'
   endif
+  
+  assign collection_id = ''
+  assign collection_size = 0
 
-  assign seed_value = ''
-  if section.settings.seed_product != blank
-    assign seed_value = section.settings.seed_product.selected_or_first_available_variant.sku | default: section.settings.seed_product.id
+  if section.settings.collection != blank and section.settings.collection.products_count > 0
+    assign collection_id = section.settings.collection.id
+    assign collection_size = section.settings.collection.products_count
+  elsif section.settings.backup_collection != blank and section.settings.backup_collection.products_count > 0
+    assign collection_id = section.settings.backup_collection.id
+    assign collection_size = section.settings.backup_collection.products_count
   endif
 -%}
 
 {%- capture ss_options -%}
 options = {
-{%- if section.settings.collection != blank -%}
-  categories: ["{{ section.settings.collection.id }}"]
-  {%- if seed_value != blank -%},{%- endif -%}
+{%- if collection_id != blank and collection_size > 0 -%}
+  categories: ["{{ collection_id }}"],
 {%- endif -%}
-{%- if seed_value != blank -%}
-  products: [{{ seed_value | json }}]
-{%- endif -%}
-{%- if section.settings.products_limit != blank -%},{%- endif -%}
+ 
 {%- if section.settings.products_limit != blank -%}
   limit: {{ section.settings.products_limit }}
 {%- endif -%}
 }
 {%- endcapture -%}
 
-{%- if settings.ss_enable -%}
-  <section
-    id="ss-rec-enhanced-{{ section.id }}"
-    class="ss-rec-enhanced hp-section hp-section--recommend {{ layout_class }} {{ theme_heading_class }}"
-    data-section-id="{{ section.id }}"
-    data-section-type="ss-recommendations-enhanced"
-  >
-    <div class="container section-{{ section.id }}-padding">
-      {%- if section.settings.heading != blank -%}
-        <{{ section.settings.heading_tag }} class="ss-rec-enhanced__heading {{ section.settings.heading_tag }}">
-          {{ section.settings.heading | escape }}
-        </{{ section.settings.heading_tag }}>
-      {%- endif -%}
+{% if collection_id != blank and collection_size > 0  %}
+  
+  {%- if settings.ss_enable -%}
+    <section
+      id="ss-rec-enhanced-{{ section.id }}"
+      class="ss-rec-enhanced hp-section hp-section--recommend {{ layout_class }} {{ theme_heading_class }}"
+      data-section-id="{{ section.id }}"
+      data-section-type="ss-recommendations-enhanced"
+    >
+      <div class="container section-{{ section.id }}-padding">
+        {%- if section.settings.heading != blank -%}
+          <{{ section.settings.heading_tag }} class="ss-rec-enhanced__heading {{ section.settings.heading_tag }}">
+            {{ section.settings.heading | escape }}
+          </{{ section.settings.heading_tag }}>
+        {%- endif -%}
 
-      <script
-        type="searchspring/personalized-recommendations"
-        profile="{{ section.settings.profile_id }}"
-      >
-        {{ ss_options }}
-      </script>
-    </div>
-  </section>
-{%- endif -%}
+        <script
+          type="searchspring/personalized-recommendations"
+          profile="{{ section.settings.profile_id }}"
+        >
+          {{ ss_options }}
+        </script>
+      </div>
+    </section>
+  {%- endif -%}
+
+{% endif %}
+
 
 {% schema %}
 {
@@ -100,9 +107,9 @@ options = {
       "label": "Collection",
     },
     {
-      "type": "product",
-      "id": "seed_product",
-      "label": "Product (seed)",
+      "type": "collection",
+      "id": "backup_collection",
+      "label": "Backup collection",
     },
     {
       "type": "header",
