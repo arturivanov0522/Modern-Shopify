@@ -65,11 +65,9 @@ options = {
       data-section-type="ss-recommendations-enhanced"
     >
       <div class="container section-{{ section.id }}-padding">
-        {%- if section.settings.heading != blank -%}
-          <{{ section.settings.heading_tag }} class="ss-rec-enhanced__heading {{ section.settings.heading_tag }}">
-            {{ section.settings.heading | escape }}
-          </{{ section.settings.heading_tag }}>
-        {%- endif -%}
+        <{{ section.settings.heading_tag }} class="ss-rec-enhanced__heading {{ section.settings.heading_tag }}">
+          {{ section.settings.heading | default: "You May Also Like" }}
+        </{{ section.settings.heading_tag }}>
 
         <script
           type="searchspring/personalized-recommendations"
@@ -118,7 +116,7 @@ options = {
     {
       "type": "text",
       "id": "heading",
-      "label": "Heading",
+      "label": "Alt Title",
     },
     {
       "type": "select",

@@ -64,8 +64,9 @@
       "type": "ss-recommendations-enhanced",
       "name": "Searchspring recs",
       "settings": {
+        "profile_id": "24-collection-trending",
         "collection": "{{ collection }}",
-        "seed_product": "",
+        "backup_collection": "",
         "heading": "Stylish Essential",
         "heading_tag": "h4",
         "heading_alignment": "center",
