@@ -11,7 +11,7 @@
   "current": {
     "font_heading": "Seravek, 'Gill Sans Nova', Ubuntu, Calibri, 'DejaVu Sans', source-sans-pro, sans-serif;",
     "font_body": "system-ui, sans-serif;",
-    "font_accent": "Didot, 'Bodoni MT', 'Noto Serif Display', 'URW Palladio L', P052, Sylfaen, serif;",
+    "font_accent": "miller-banner",
     "shopinfo_title": "Need Help? Contact Us",
     "shopinfo_openhours": "6am - 4pm PST M-F",
     "b2b_login_link": true,
