@@ -1,0 +1,54 @@
+{% comment %} Variant JSON and hidden line-item properties; use render_part to select which block {% endcomment %}
+{%- if render_part == 'variants_json' -%}
+    {%- capture variants_data -%}
+    {%- if variant_json_minimal -%}
+    { {%- for variant in product.variants -%}
+      "{{variant.id}}": {"vendor_notes": {{ variant.metafields.variant_data.vendor_notes | json }}}{%- unless forloop.last -%},{%- endunless -%}
+    {%- endfor -%} }
+    {%- else -%}
+    { {%- for variant in product.variants -%}
+      "{{variant.id}}": {
+        "vendor_notes": {{ variant.metafields.variant_data.vendor_notes | json }},
+        "stock_notes": {{ variant.metafields.variant_shipping.stock_notes | default: '' | json }},
+        "pre_order": {{ pre_order | default: false | json }},
+        "ship_date_begin": {{ variant.metafields.variant_shipping.ship_date_begin | default: 0 | json }},
+        "ship_date_end": {{ variant.metafields.variant_shipping.ship_date_end | default: 0 | json }},
+        "backorder_date": {{ variant.metafields.variant_shipping.backorder_date | default: '' | json }}
+      }{%- unless forloop.last -%},{%- endunless -%}
+    {%- endfor -%} }
+    {%- endif -%}
+    {%- endcapture -%}
+    <script type="application/json" data-variants-data-json>{{ variants_data }}</script>
+{%- elsif render_part == 'line_item_props' -%}
+    <div id="atc-line-item-props" class="line-item-properties hide">
+      {% if promo_codes != '' and promo_codes != ' ' %}
+        <label for="line-item_vendor-promo-code">VENDOR Promo Code</label>
+        <input id="line-item_vendor-promo-code" name="properties[_VENDOR Promo Code]" value="{{ promo_codes }}" />
+      {% endif %}
+      {% if vendor_notes != blank and vendor_notes != '' %}
+        <label for="line-item_vendor-notes">VENDOR Notes</label>
+        <input id="line-item_vendor-notes" name="properties[_VENDOR Notes]" value="{{ vendor_notes }}" />
+      {% endif %}
+      <label for="line-item_promise-date">VENDOR Promise Date</label>
+      {% if include_ship_date_end %}
+        <input id="line-item_promise-date" name="properties[Shipping Time]" value="{{ promise_date }}" data-ship-date-end="{{ ship_date_end }}" />
+      {% else %}
+        <input id="line-item_promise-date" name="properties[Shipping Time]" value="{{ promise_date }}" />
+      {% endif %}
+      {% if tracking_notes != '' and tracking_notes != ' ' %}
+        <label for="line-item_internal-tracking">2M Internal Tracking</label>
+        <input id="line-item_internal-tracking" name="properties[_2M Internal Tracking]" value="{{ tracking_notes }}" />
+      {% endif %}
+      {% if customer.b2b? %}
+        <label for="line-item_order-type">Order Type</label>
+        <input id="line-item_order-type" name="properties[_Order Type]" value="B2B" />
+      {% endif %}
+    </div>
+
+    {% if include_grouped_id %}
+      {%- if enable_product_upsells and upsell_products_count > 0 -%}
+        <input type="hidden" name="properties[_grouped_id]" value="{{ product_handle }}">
+        <input type="hidden" name="properties[_type]" value="base">
+      {%- endif -%}
+    {% endif %}
+{%- endif -%}
