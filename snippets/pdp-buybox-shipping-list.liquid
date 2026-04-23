@@ -1,0 +1,67 @@
+{% comment %} Default Shipping Method Text; conditional checks and variations below {% endcomment %}
+{% assign ship_text = "Ships via 2Modern Standard Delivery" %}
+{% assign shipping_cost_text = "Shipping Cost" %}
+{% comment %} Check if Product ships via method that's not "2Modern Standard Delivery" {% endcomment %}
+{% if ship_idpr or ship_comp_idpr or ship_wgd or ship_comp_wgd or ship_wgd_assembly %}
+  {% assign shipping_nonstandard = true %}
+{% endif %}
+
+
+{% comment %} Shipping Costs {% endcomment %}
+{% if product.metafields.duoplane.shipping_cost %}
+  {% assign shipping_cost = product.metafields.duoplane.shipping_cost | times:100 | money %}
+  {% if shipping_cost == "$0.00" %}{% assign free_shipping = true %}{% endif %}
+{% else %}
+  {% assign free_shipping = false %}
+{% endif %}
+
+{% comment %} If Brand charging mandatory Freight Fee, change Shipping Cost Text to reflect {% endcomment %}
+{% unless free_shipping %}
+  {% if freight_fee %}
+    {% assign shipping_cost_text = brand | append: " Freight Fee" %}
+  {% endif %}
+{% endunless %}
+
+{% if shipping_nonstandard %}
+  {% capture ship_text %}
+    <strong>Ships via:</strong>
+    {% if ship_idpr %}{% if free_shipping %}Free {% endif %}Inside Delivery & Package Removal
+    {% elsif ship_comp_idpr %}Complimentary Inside Delivery & Package Removal
+    {% elsif ship_wgd %}{% if free_shipping %}Free {% endif %} White Glove Delivery
+    {% elsif ship_comp_wgd %}Complimentary White Glove Delivery
+    {% elsif ship_wgd_assembly %}{% if free_shipping %}Free {% endif %} White Glove Delivery with Assembly
+    {% else %} Standard Delivery{% endif %}
+  {% endcapture %}
+{% endif %}
+
+{% comment %} Availability, Shipping Time, Stock Notes Logic {% endcomment %}
+
+{% unless gift_card %}
+  {% if shipping_nonstandard %}
+    <li>{% render 'icon-shipping' %} {{ ship_text }}</li>
+  {% endif %}
+  {% comment %} Shipping Price {% endcomment %}
+  <li>
+      {% render 'icon-file-invoice' %} <strong>{{ shipping_cost_text }}:</strong> {% if free_shipping %}Free Shipping{% else %}{{ shipping_cost }}{% endif %}
+  </li>
+  {% comment %} Shipping Time {% endcomment %}
+  {% render 'pdp-buybox-shipping-ui',
+    selected_variant: selected_variant,
+    shipping_div_classes: shipping_div_classes,
+    promise_date: promise_date,
+    warehouse_stock: warehouse_stock,
+    backorder_date: backorder_date,
+    pre_order: pre_order,
+    stock_notes: stock_notes,
+    ship_date_text: ship_date_text,
+    single_ship_value: single_ship_value,
+    date_beginning: date_beginning,
+    date_ending: date_ending,
+    range_type: range_type,
+    shipping_span_class: shipping_span_class
+  %}
+{% else %}
+  <li>
+    {% render 'icon-clock' %} <strong>Shipping Time:</strong> Immediately via email
+  </li>
+{% endunless %}

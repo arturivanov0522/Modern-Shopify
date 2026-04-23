@@ -1,0 +1,19 @@
+{% comment %} Made-to-order tooltip {% endcomment %}
+{% unless openbox %}
+  {% unless gift_card %}
+    <div class="pdp-buybox__content tooltip-flex-container tooltip__container {% if custom_made != true or selected_variant == nil %} hide{% endif %}" tooltip-watch data-made-to-order="{{ variant_made_to_order }}">
+      <div class="pdp-custom-order__icon">
+        {% render 'icon-custom-order' %}
+      </div>
+      <div class="pdp-custom-order__text tooltip__container--activate">
+        <span class="pdp-buybox__title tooltip-title">This Product is Made to Order</span>
+        <div class="question-placeholder">{% render 'icon-question' %}</div>
+      </div>
+      <div class="tooltip__container--box hidden" tooltip-box>
+        <h3 class="tooltip-title">MADE TO ORDER</h3>
+        <p class="tooltip-message">This product option is made-to-order, non-cancellable, and excluded from our 30-day return policy.</p>
+        <div class="tooltip-close" tooltip-close>{% render 'icon-close' %}</div>
+      </div>
+    </div>
+  {% endunless %}
+{% endunless %}
