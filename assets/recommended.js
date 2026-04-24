@@ -86,6 +86,23 @@ class ProductVariantUtils {
     return false;
   }
 
+  /**
+   * B2B quick view: strikethrough from b2b_data metafields (same priority as pdp-buybox / recommended card).
+   */
+  static getQuickViewB2BCompareCents(variant, variantData) {
+    if (!variant) return null;
+    const b2bPrice = typeof variant.price === "string" ? parseInt(variant.price, 10) : variant.price;
+    const rca = variantData?.b2b_retail_compare_at_cents || 0;
+    const rp = variantData?.b2b_retail_cents || 0;
+    if (rca > b2bPrice) return rca;
+    if (b2bPrice < rp && rp > 0) return rp;
+    const cap = variant.compare_at_price;
+    if (cap && (typeof cap === "string" ? parseInt(cap, 10) : cap) > b2bPrice) {
+      return typeof cap === "string" ? parseInt(cap, 10) : cap;
+    }
+    return null;
+  }
+
   static setAddToCartState(isAvailable, form) {
     const btn = form?.querySelector("[data-quick-add-btn]");
     const msg = document.querySelector("#quick-view-unavailable-msg");
@@ -127,8 +144,25 @@ class ProductVariantUtils {
     priceElement.textContent = fmt(variant.price);
 
     if (comparePriceElement) {
-      if (variant.compare_at_price && variant.compare_at_price > variant.price) {
-        comparePriceElement.textContent = fmt(variant.compare_at_price);
+      const b2bEl = document.querySelector("#quick-view-content .quick-view__price[data-b2b-pricing]");
+      let compareCents = null;
+      if (b2bEl) {
+        let variantsData = null;
+        const vdj = document.querySelector("#quick-view-content [data-variants-data-json]");
+        if (vdj) {
+          try {
+            variantsData = JSON.parse(vdj.textContent);
+          } catch (e) {
+            /* ignore */
+          }
+        }
+        const vd = variantsData && variantsData[variant.id];
+        compareCents = ProductVariantUtils.getQuickViewB2BCompareCents(variant, vd);
+      } else if (variant.compare_at_price && variant.compare_at_price > variant.price) {
+        compareCents = variant.compare_at_price;
+      }
+      if (compareCents != null && compareCents > 0) {
+        comparePriceElement.textContent = fmt(compareCents);
         comparePriceElement.style.display = "inline";
       } else {
         comparePriceElement.style.display = "none";
