@@ -102,6 +102,68 @@ function processBackorderDate(backorderDate) {
 
   return dateOnly;
 }
+
+// Formats shipping range in days or weeks.
+function formatRange(begin, end) {
+  const useWeeks = begin >= 7 && end >= 14;
+  const rangeStart = useWeeks ? Math.floor(begin / 7) : begin;
+  const rangeEnd = useWeeks ? Math.floor(end / 7) : end;
+  const rangeUnit = useWeeks ? "weeks" : rangeEnd === 1 ? "business day" : "business days";
+  return rangeStart === rangeEnd ? `${rangeEnd} ${rangeUnit}` : `${rangeStart}-${rangeEnd} ${rangeUnit}`;
+}
+
+// Builds the shipping message for UI and line item text.
+function buildShippingMessage(variantShippingData) {
+  if (!variantShippingData) {
+    return {html: "Please make a selection.", text: ""};
+  }
+
+  const begin = parseInt(variantShippingData.ship_date_begin, 10) || 0;
+  const end = parseInt(variantShippingData.ship_date_end, 10) || 0;
+  const stockNotes = variantShippingData.stock_notes || "";
+  const rawBackorder = variantShippingData.backorder_date === "-" ? "" : variantShippingData.backorder_date;
+  const backorder = processBackorderDate(rawBackorder);
+  const preOrder = !!variantShippingData.pre_order;
+  const warehouseStock =
+    variantShippingData.in_stock_newyork === "true" ||
+    variantShippingData.in_stock_newyork === true ||
+    variantShippingData.in_stock_florida === "true" ||
+    variantShippingData.in_stock_florida === true ||
+    variantShippingData.in_stock_utah === "true" ||
+    variantShippingData.in_stock_utah === true;
+
+  if (warehouseStock) {
+    return {
+      html: `<span class="pdp-in-stock">In Stock.</span> Ships in 5-7 business days.`,
+      text: `In Stock. Ships in 5-7 business days.`,
+    };
+  }
+
+  if (backorder) {
+    const label = preOrder ? "Available for pre-order" : "Backordered";
+    const legacyLabel = preOrder ? "available for pre-order" : "currently backordered";
+    const lead = begin && end ? ` Usually ships in ${formatRange(begin, end)}.` : "";
+    return {
+      html: `<span class="backorder-date">${label}. Scheduled to ship ${backorder}.</span>${lead}`,
+      text: `This option is ${legacyLabel}. Scheduled to ship by ${backorder}.`,
+    };
+  }
+
+  if (stockNotes) {
+    const lead = begin && end ? ` Usually ships in ${formatRange(begin, end)}.` : "";
+    return {
+      html: `<span class="stock-note">${stockNotes}</span>${lead}`,
+      text: stockNotes,
+    };
+  }
+
+  if (!begin && !end) {
+    return {html: "", text: ""};
+  }
+  const msg = `Ships in ${formatRange(begin, end)}.`;
+  return {html: msg, text: msg};
+}
+
 // Production steps of ECMA-262, Edition 6, 22.1.2.1
 if (!Array.from) {
   Array.from = (function () {
@@ -265,19 +327,8 @@ register("product", {
       this.revealContainer(revealButton);
     }
 
-    const p_shipping_info = this.container.querySelector(".pdp-shipping-info .variant-shipping-time");
-    const promise_date_input = this.container.querySelector("#line-item_promise-date");
-
-    if (p_shipping_info && promise_date_input) {
-      if (
-        p_shipping_info.getAttribute("data-promise-date") != "" &&
-        p_shipping_info.getAttribute("data-promise-date") != null
-      ) {
-        promise_date_input.value = p_shipping_info.getAttribute("data-promise-date");
-      } else {
-        promise_date_input.parentNode.removeChild(promise_date_input);
-      }
-    }
+    // Paint the Shipping Time message on initial load from the variants data JSON.
+    this.renderShipping(variant);
 
     document.querySelectorAll("#contact_swatch_request label.swatchreq-selection").forEach((el) => {
       el.addEventListener("keyup", (e) => {
@@ -633,152 +684,97 @@ register("product", {
     });
   },
 
-  getProductShippingInfo(handle) {
-    return fetch(`/products/${handle}?view=shipping-info`).then((response) => {
-      return response.text();
-    });
+  // Reads variant shipping data from the JSON script tag.
+  getVariantsData() {
+    if (this.variantsData) return this.variantsData;
+    const el = this.container.querySelector("[data-variants-data-json]");
+    this.variantsData = el ? JSON.parse(el.innerHTML) : {};
+    return this.variantsData;
   },
 
-  async updateShippingInfo(variant) {
-    document.querySelector(".pdp-addtocart-container").setAttribute("data-variant-id", variant.id);
+  // Merges base variant shipping data with selected upsells.
+  getEffectiveShippingData(variant) {
+    const variantsData = this.getVariantsData();
+    if (!variant || !variantsData[variant.id]) return null;
 
-    setTimeout(async () => {
-      // Get variants data JSON for base product shipping info
-      let variantsData = {};
-      if (this.container.querySelector("[data-variants-data-json]")) {
-        variantsData = JSON.parse(this.container.querySelector("[data-variants-data-json]").innerHTML);
-      }
+    const base = variantsData[variant.id];
+    const effective = {
+      ship_date_begin: parseInt(base.ship_date_begin, 10) || 0,
+      ship_date_end: parseInt(base.ship_date_end, 10) || 0,
+      backorder_date: base.backorder_date || "",
+      stock_notes: base.stock_notes || "",
+      pre_order: !!base.pre_order,
+      in_stock_newyork: base.in_stock_newyork,
+      in_stock_florida: base.in_stock_florida,
+      in_stock_utah: base.in_stock_utah,
+    };
 
-      let baseShipDateBegin = 0;
-      let baseShipDateEnd = 0;
-      let baseBackorderDate = "";
-      let baseStockNotes = "";
-      let isPreOrder = false;
-      if (variant && variantsData[variant.id]) {
-        baseShipDateBegin = parseInt(variantsData[variant.id].ship_date_begin, 10) || 0;
-        baseShipDateEnd = parseInt(variantsData[variant.id].ship_date_end, 10) || 0;
-        const rawBackorderDate = variantsData[variant.id].backorder_date || "";
-        baseBackorderDate = processBackorderDate(variantsData[variant.id].backorder_date) || "";
-        baseStockNotes = variantsData[variant.id].stock_notes || "";
-        isPreOrder = variantsData[variant.id].pre_order || false;
-        if (rawBackorderDate && rawBackorderDate !== "-" && !baseBackorderDate) {
-          baseStockNotes = "Backordered";
+    const selectedUpsells = document.querySelectorAll(".pdp-upsell__actions.selected");
+    if (!selectedUpsells.length) return effective;
+
+    let effectiveBackorder = processBackorderDate(effective.backorder_date);
+    selectedUpsells.forEach((upsell) => {
+      const begin =
+        parseInt(upsell.dataset.selectedShipDateBegin, 10) || parseInt(upsell.dataset.shipDateBegin, 10) || 0;
+      const end = parseInt(upsell.dataset.selectedShipDateEnd, 10) || parseInt(upsell.dataset.shipDateEnd, 10) || 0;
+      const upsellBackorder = processBackorderDate(
+        upsell.dataset.selectedBackorderDate || upsell.dataset.backorderDate,
+      );
+
+      if (begin > effective.ship_date_begin) effective.ship_date_begin = begin;
+      if (end > effective.ship_date_end) effective.ship_date_end = end;
+
+      if (upsellBackorder) {
+        if (!effectiveBackorder || new Date(upsellBackorder) > new Date(effectiveBackorder)) {
+          effectiveBackorder = upsellBackorder;
+          effective.backorder_date = upsellBackorder;
         }
       }
-      console.log("variants data", variantsData);
+    });
 
-      console.log("baseBackorderDate", baseBackorderDate);
+    return effective;
+  },
 
-      // Collect selected upsell products' shipping data
-      const selectedUpsells = document.querySelectorAll(".pdp-upsell__actions.selected");
-      const upsellShipDates = [];
-      const upsellDetails = [];
+  // Updates Shipping Time in the UI and line item input.
+  renderShipping(variant) {
+    const container = this.container.querySelector(".pdp-shipping-info");
+    const leadTimeEl = this.container.querySelector(".variant-shipping-lead-time");
 
-      if (selectedUpsells.length > 0) {
-        selectedUpsells.forEach((upsell) => {
-          const shipDateBegin =
-            parseInt(upsell.dataset.selectedShipDateBegin, 10) || parseInt(upsell.dataset.shipDateBegin, 10) || 0;
-          const shipDateEnd =
-            parseInt(upsell.dataset.selectedShipDateEnd, 10) || parseInt(upsell.dataset.shipDateEnd, 10) || 0;
-          let backorderDate =
-            processBackorderDate(upsell.dataset.selectedBackorderDate || upsell.dataset.backorderDate) || "";
+    const data = this.getEffectiveShippingData(variant);
+    const {html, text} = buildShippingMessage(data);
 
-          console.log("upsell backorderDate", backorderDate);
-          console.log("upsell baseBackorderDate", new Date(backorderDate));
-          console.log("base baseBackorderDate", new Date(baseBackorderDate));
-          upsellShipDates.push(shipDateEnd);
-          if (shipDateEnd > baseShipDateEnd) {
-            baseShipDateEnd = shipDateEnd;
-          }
-          if (shipDateBegin > baseShipDateBegin) {
-            baseShipDateBegin = shipDateBegin;
-          }
-          if (baseBackorderDate && baseBackorderDate != "") {
-            if (backorderDate && new Date(backorderDate) > new Date(baseBackorderDate)) {
-              baseBackorderDate = backorderDate;
-            }
-          } else if (backorderDate && backorderDate != "") {
-            baseBackorderDate = backorderDate;
-          }
+    if (leadTimeEl) {
+      leadTimeEl.innerHTML = html;
+    } else if (container) {
+      container.innerHTML = `<div class="addtocart-info addtocart-shipping-time variant-shipping-time"><strong>Shipping Time:</strong> <span class="variant-shipping-lead-time">${html}</span></div>`;
+    }
 
-          upsellDetails.push({
-            variantId: upsell.dataset.selectedVariantId,
-            price: upsell.dataset.selectedPrice,
-            shipDateBegin: shipDateBegin,
-            shipDateEnd: shipDateEnd,
-            backorderDate: backorderDate,
-          });
-        });
-      } else {
-      }
-
-      const productFormElement = document.querySelector(selectorsProduct.productForm);
-
-      const shipping_info = await this.getProductShippingInfo(productFormElement.dataset.productHandle);
-      let variant_shipping = null;
-      const pdpShippingInfoEl = this.container.querySelector(".pdp-shipping-info");
-      if (pdpShippingInfoEl) {
-        pdpShippingInfoEl.innerHTML = shipping_info;
-      }
-
-      let promiseDateHTML = "";
-      let promiseDateText = "";
-
-      if (baseBackorderDate) {
-        let statusText = isPreOrder ? "Available for pre-order" : "Backordered";
-        // HTML with spans for display
-        promiseDateHTML = `<span class="backorder-date">${statusText}. Scheduled to ship ${baseBackorderDate}.</span>`;
-        // Plain text for input property
-        let statusTextPlain = isPreOrder ? "available for pre-order" : "currently backordered";
-        promiseDateText = `This option is ${statusTextPlain}. Scheduled to ship by ${baseBackorderDate}.`;
-      } else if (baseStockNotes) {
-        // HTML for display with span class stock-note
-        promiseDateHTML = `<span class="stock-note">${baseStockNotes}</span>`;
-        // Plain text for input
-        promiseDateText = baseStockNotes;
-      } else {
-        const formatted = formatShippingTime(baseShipDateBegin, baseShipDateEnd, baseBackorderDate);
-        promiseDateHTML = formatted;
-        promiseDateText = formatted;
-      }
-
-      console.log("baseBackorderDate 2", baseBackorderDate);
-
-      // Use promiseDateText for input value
-      // Use promiseDateHTML for innerHTML display
-
-      let promise_date_input = this.container.querySelector("#line-item_promise-date");
-      if (variant) {
-        variant_shipping = this.container.querySelector(".pdp-shipping-info #variant-shipping-" + variant.id);
-      } else {
-        variant_shipping = this.container.querySelector(".pdp-shipping-info .shipping-must-select");
-      }
-
-      if (variant_shipping) {
-        const getSiblings = function (elem) {
-          return [...elem.parentNode.children].filter((item) => item !== elem);
-        };
-        variant_shipping.style.display = "block";
-        let siblings = getSiblings(variant_shipping);
-        siblings.forEach((sidbling) => {
-          variant_shipping.parentNode.removeChild(sidbling);
-        });
-        if (!promise_date_input) {
-          let parent_line_properties = this.container.querySelector("#atc-line-item-props");
-          promise_date_input = document.createElement("input");
-          promise_date_input.id = "line-item_promise-date";
-          promise_date_input.name = "properties[Shipping Time]";
-          parent_line_properties.appendChild(promise_date_input);
+    let input = this.container.querySelector("#line-item_promise-date");
+    if (text) {
+      if (!input) {
+        const parent = this.container.querySelector("#atc-line-item-props");
+        if (parent) {
+          input = document.createElement("input");
+          input.id = "line-item_promise-date";
+          input.name = "properties[Shipping Time]";
+          parent.appendChild(input);
         }
+      }
+      if (input) {
+        input.value = text;
+        input.setAttribute("value", text);
+      }
+    } else if (input && input.parentNode) {
+      input.parentNode.removeChild(input);
+    }
+  },
 
-        promise_date_input.value = promiseDateText;
-        promise_date_input.setAttribute("value", promiseDateText);
-      }
-      const leadTimeEl = document.querySelector(".variant-shipping-lead-time");
-      if (leadTimeEl) {
-        leadTimeEl.innerHTML = promiseDateHTML;
-      }
-      // Re-enable add to cart button after shipping info is updated
+  updateShippingInfo(variant) {
+    const atcContainer = document.querySelector(".pdp-addtocart-container");
+    if (atcContainer) atcContainer.setAttribute("data-variant-id", variant ? variant.id : "");
+
+    setTimeout(() => {
+      this.renderShipping(variant);
       this.enableAddToCartButton(variant);
     }, 100);
   },

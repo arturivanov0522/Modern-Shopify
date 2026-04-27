@@ -599,157 +599,18 @@ NOTE: See if we should 'handleize' brand_url instead of using replace
       {% assign vendor_notes = current_variant.metafields.variant_data.vendor_notes %}
     {% endif %}
 
-    {% comment %} 
-    -----------------------------
-    Important Developer Note 
-    -----------------------------
-    Production should always be entering data in at the product's variant level, including for default variants.
-    If Production follows this order, then only the logic commented with PREFERRED: runs. 
-    Everything else is a fallback as some products are still using legacy fields (e.g. product availability).
+    {% comment %}
+      Shipping Time text and the Promise Date value for the line item property
+      are rendered from JavaScript (see assets/sections.product.js).
+      Liquid only exposes the variant data (data-variants-data-json above)
+      and the empty placeholder input below.
     {% endcomment %}
-
-    {% comment %} Sets up the classes we use over and over again in the below divs {% endcomment %}
-    {% capture shipping_div_classes %}addtocart-info addtocart-shipping-time{% endcapture %}
-    {% if selected_variant == nil %}
-      {% assign selected_variant = product.selected_variant %}
-      {% if product.has_only_default_variant %}
-          {% assign selected_variant = product.selected_or_first_available_variant %}
-      {% endif %}
-    {% endif %}
-
-    {% if selected_variant != nil %}
-      {% comment %} Get Variant Level Shipping Data {% endcomment %}
-      {% assign backorder_date = selected_variant.metafields.variant_shipping.backorder_date %}
-      {% assign stock_notes = selected_variant.metafields.variant_shipping.stock_notes %}
-      {% assign ship_date_begin = selected_variant.metafields.variant_shipping.ship_date_begin | plus: 0 %}
-      {% assign ship_date_end = selected_variant.metafields.variant_shipping.ship_date_end | plus: 0 %}
-      {% assign warehouse_florida = false %}
-      {% assign warehouse_utah = false %}
-      {% assign warehouse_newyork = false %}
-      {% assign warehouse_stock = false %}
-      {% assign single_ship_value = false %}
-      
-      {% comment %} Logic to Show User-Friendly Shipping Date Range; uses above variables {% endcomment %}
-      {% comment %}begin shipping day logic{% endcomment %}
-      
-      {% comment %} Set up Stock Notes language {% endcomment %}
-      {% if stock_notes or backorder_date %} 
-        {% assign ship_date_text = "Usually ships in" %}
-      {% else %}
-        {% assign ship_date_text = "Ships in" %}
-      {% endif %}
-
-      {% comment %} Starts here if range is detected to be longer than 7-14 days {% endcomment %}
-      {% if ship_date_begin >= 7 and ship_date_end >= 14 %}
-
-        {% comment %} Captures data so we can determine whether to show shipping range by days or weeks {% endcomment %}
-        {% assign date_beginning = ship_date_begin | divided_by: 7 %}
-        {% assign date_ending = ship_date_end | divided_by: 7 %}
-
-        {% if date_beginning == date_ending %}
-          {% assign single_ship_value = true %}
-        {% endif %}
-
-        {% comment %} Sets the language used for the range type displayed; here its weeks {% endcomment %}
-        {% assign range_type = "weeks" %}
-
-      {% else %}
-      {% comment %} Otherwise range is less than 7-14 days and we can just use basic captured data {% endcomment %}
-        {% assign date_beginning = ship_date_begin %}
-        {% assign date_ending = ship_date_end %}
-
-        {% if date_beginning == date_ending %}
-          {% assign single_ship_value = true %}
-        {% endif %}
-
-        {% assign range_type = "business days" %}
-        {% if date_ending == 1 %}{% assign range_type = "business day" %}{% endif %}
-
-      {% endif %}
-
-      {% comment %} Check Backorder Date contents {% endcomment %}
-      {% if backorder_date == "-" %}
-        {% unless stock_notes %}
-          {% assign backorder_date = false %}
-          {% assign ship_date_text = "Ships in" %}
-        {% endunless %}
-      {% endif %}
-      {% comment %}end shipping day logic{% endcomment %}
-      {% comment %} Check if the backorder date is a timestamp and fix it {% endcomment %}
-      {% if backorder_date.size > 5 %}
-
-        {% if backorder_date contains '-' %}
-            {% assign backorder_date = backorder_date | replace: '-','/' %}
-        {% endif %}
-
-        {% assign check_dates = backorder_date | split: '/' %}
-
-        {% if check_dates[0].size > 2 %}
-          {% capture backorder_date %}{{ backorder_date | date: '%m/%d/%Y' }}{% endcapture %}
-        {% endif %}
-      {% else %}
-        {% assign backorder_date = false %}
-      {% endif %}
-      {% comment %}end backorder date logic{% endcomment %}
-      {% liquid
-        if backorder_date
-          assign backorder_timestamp = backorder_date | date: '%s' | plus: 0
-          assign now_timestamp = 'now' | date: '%s' | plus: 0
-          if backorder_timestamp > 0 and backorder_timestamp < now_timestamp
-            assign backorder_date = false
-            assign stock_notes = 'Backordered'
-          endif
-        endif
-      %}
-
-      {% capture warehouse_ny_check %}{{ selected_variant.metafields.variant_data.in_stock_newyork }}{% endcapture %}
-      {% capture warehouse_fl_check %}{{ selected_variant.metafields.variant_data.in_stock_florida }}{% endcapture %}
-      {% capture warehouse_ut_check %}{{ selected_variant.metafields.variant_data.in_stock_utah }}{% endcapture %}
-
-      {% if warehouse_ny_check == 'true' %}
-        {% assign warehouse_newyork = true %}
-        {% assign warehouse_stock = true %}
-        {% assign date_beginning = 5 %}
-        {% assign date_ending = 7 %}
-        {% assign range_type = 'business days' %}
-        {% assign ship_date_text = 'Ships in ' %}
-        {% assign single_ship_value = false %}
-      {% endif %}
-
-      {% unless warehouse_newyork %}
-        {% if warehouse_fl_check == 'true' %}
-          {% assign warehouse_florida = true %}
-          {% assign warehouse_stock = true %}
-          {% assign date_beginning = 5 %}
-          {% assign date_ending = 7 %}
-          {% assign range_type = 'business days' %}
-          {% assign ship_date_text = 'Ships in ' %}
-          {% assign single_ship_value = false %}
-        {% endif %}
-
-        {% if warehouse_ut_check == 'true' %}
-          {% assign warehouse_utah = true %}
-          {% assign warehouse_stock = true %}
-          {% assign date_beginning = 5 %}
-          {% assign date_ending = 7 %}
-          {% assign range_type = 'business days' %}
-          {% assign ship_date_text = 'Ships in ' %}
-          {% assign single_ship_value = false %}
-        {% endif %}
-      {% endunless %}
-      
-      {% comment %} Set up the Promise Date text for PO Notes {% endcomment %}
-      {% capture promise_date %}{% unless warehouse_stock %}{% if backorder_date %}{% if pre_order %}Pre-Order{% else %}Backordered{% endif %}. Scheduled to ship by {{ backorder_date }}.{% elsif stock_notes %}{{ stock_notes }}{% endif %}{% endunless %} {% if warehouse_stock %}In Stock. {% endif %}{% unless ship_date_text contains 'Usually' %}{{ ship_date_text }} {% unless single_ship_value %}{{ date_beginning }}-{% endunless %}{{ date_ending }} {{ range_type }}.{% endunless %}{% endcapture %}
-    {% endif %}
 
     {% render 'pdp-buybox-form-line-item-props',
       render_part: 'line_item_props',
       promo_codes: promo_codes,
       vendor_notes: vendor_notes,
-      promise_date: promise_date,
-      ship_date_end: ship_date_end,
       tracking_notes: tracking_notes,
-      include_ship_date_end: true,
       include_grouped_id: true,
       enable_product_upsells: section.settings.enable_product_upsells,
       upsell_products_count: product.metafields.bundles_data.up_sell_products.value.count,
@@ -771,21 +632,7 @@ NOTE: See if we should 'handleize' brand_url instead of using replace
     ship_comp_wgd: ship_comp_wgd,
     ship_wgd_assembly: ship_wgd_assembly,
     freight_fee: freight_fee,
-    brand: brand,
-    quickship: quickship,
-    selected_variant: selected_variant,
-    shipping_div_classes: shipping_div_classes,
-    promise_date: promise_date,
-    warehouse_stock: warehouse_stock,
-    backorder_date: backorder_date,
-    pre_order: pre_order,
-    stock_notes: stock_notes,
-    ship_date_text: ship_date_text,
-    single_ship_value: single_ship_value,
-    date_beginning: date_beginning,
-    date_ending: date_ending,
-    range_type: range_type,
-    shipping_span_class: 'variant-shipping-lead-time'
+    brand: brand
   %}
 
   {% comment %} Pre-compute returnable and custom-made state for value-props and tooltip {% endcomment %}

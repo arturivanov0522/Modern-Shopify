@@ -13,7 +13,10 @@
         "pre_order": {{ pre_order | default: false | json }},
         "ship_date_begin": {{ variant.metafields.variant_shipping.ship_date_begin | default: 0 | json }},
         "ship_date_end": {{ variant.metafields.variant_shipping.ship_date_end | default: 0 | json }},
-        "backorder_date": {{ variant.metafields.variant_shipping.backorder_date | default: '' | json }}
+        "backorder_date": {{ variant.metafields.variant_shipping.backorder_date | default: '' | json }},
+        "in_stock_newyork": {{ variant.metafields.variant_data.in_stock_newyork | default: false | json }},
+        "in_stock_florida": {{ variant.metafields.variant_data.in_stock_florida | default: false | json }},
+        "in_stock_utah": {{ variant.metafields.variant_data.in_stock_utah | default: false | json }}
       }{%- unless forloop.last -%},{%- endunless -%}
     {%- endfor -%} }
     {%- endif -%}
@@ -30,11 +33,7 @@
         <input id="line-item_vendor-notes" name="properties[_VENDOR Notes]" value="{{ vendor_notes }}" />
       {% endif %}
       <label for="line-item_promise-date">VENDOR Promise Date</label>
-      {% if include_ship_date_end %}
-        <input id="line-item_promise-date" name="properties[Shipping Time]" value="{{ promise_date }}" data-ship-date-end="{{ ship_date_end }}" />
-      {% else %}
-        <input id="line-item_promise-date" name="properties[Shipping Time]" value="{{ promise_date }}" />
-      {% endif %}
+      <input id="line-item_promise-date" name="properties[Shipping Time]" value="{{ promise_date | default: '' }}" />
       {% if tracking_notes != '' and tracking_notes != ' ' %}
         <label for="line-item_internal-tracking">2M Internal Tracking</label>
         <input id="line-item_internal-tracking" name="properties[_2M Internal Tracking]" value="{{ tracking_notes }}" />

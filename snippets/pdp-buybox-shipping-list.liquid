@@ -45,21 +45,7 @@
       {% render 'icon-file-invoice' %} <strong>{{ shipping_cost_text }}:</strong> {% if free_shipping %}Free Shipping{% else %}{{ shipping_cost }}{% endif %}
   </li>
   {% comment %} Shipping Time {% endcomment %}
-  {% render 'pdp-buybox-shipping-ui',
-    selected_variant: selected_variant,
-    shipping_div_classes: shipping_div_classes,
-    promise_date: promise_date,
-    warehouse_stock: warehouse_stock,
-    backorder_date: backorder_date,
-    pre_order: pre_order,
-    stock_notes: stock_notes,
-    ship_date_text: ship_date_text,
-    single_ship_value: single_ship_value,
-    date_beginning: date_beginning,
-    date_ending: date_ending,
-    range_type: range_type,
-    shipping_span_class: shipping_span_class
-  %}
+  {% render 'pdp-buybox-shipping-ui' %}
 {% else %}
   <li>
     {% render 'icon-clock' %} <strong>Shipping Time:</strong> Immediately via email
