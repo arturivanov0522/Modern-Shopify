@@ -20,7 +20,12 @@
 
 <script src="{{ 'cart-drawer.js' | asset_url }}" defer="defer"></script>
 
-<section data-section-id="{{ section.id }}" data-section-type="header" class="site-header gradient color-{{ section.settings.color_scheme }}" role="banner">
+<section
+  data-section-id="{{ section.id }}"
+  data-section-type="header"
+  class="site-header gradient color-{{ section.settings.color_scheme }}"
+  role="banner"
+>
   <header>
     <div class="container">
       <div class="site-header-wrapper">
@@ -32,90 +37,97 @@
           </div>
         </button>
         {% if template.name == 'index' %}
-        <h1 class="site-header__logo">
+          <h1 class="site-header__logo">
         {% else %}
-        <div class="site-header__logo">
+          <div class="site-header__logo">
         {% endif %}
-          <a href="/" class="logo-image {% if section.settings.logo_color_invert %}logo-invert{% endif %}">
-            {% if section.settings.logo != blank %}
-              {% capture image_size %}{{ section.settings.logo_max_width }}x{% endcapture %}
-              {%- assign logo_height = section.settings.logo_max_width | divided_by: section.settings.logo.aspect_ratio -%}
-              <picture>
-                <source srcset="{{ section.settings.logo | image_url: width: 500, format: 'webp' }}" type="image/webp">
-                <img 
-                  width="{{ section.settings.logo_max_width }}"
-                  height="{{logo_height}}"
-                  src="{{ section.settings.logo | img_url: image_size }}"
-                  srcset="{{ section.settings.logo | img_url: image_size }} 1x, {{ section.settings.logo | img_url: image_size, scale: 2 }} 2x"
-                  alt="{{ section.settings.logo.alt | default: shop.name }}"
-                />
-              </picture>
-              {% if template.name == 'index' %}<span class="visually-hidden">{{ shop.name }}</span>{% endif %}
-            {% else %}
-              {{ shop.name }}
-            {% endif %}
-          </a>
+        <a href="/" class="logo-image {% if section.settings.logo_color_invert %}logo-invert{% endif %}">
+          {% if section.settings.logo != blank %}
+            {% capture image_size %}{{ section.settings.logo_max_width }}x{% endcapture %}
+            {%- assign logo_height = section.settings.logo_max_width
+              | divided_by: section.settings.logo.aspect_ratio
+            -%}
+            <picture>
+              <source srcset="{{ section.settings.logo | image_url: width: 500, format: 'webp' }}" type="image/webp">
+              <img
+                width="{{ section.settings.logo_max_width }}"
+                height="{{logo_height}}"
+                src="{{ section.settings.logo | img_url: image_size }}"
+                srcset="{{ section.settings.logo | img_url: image_size }} 1x, {{ section.settings.logo | img_url: image_size, scale: 2 }} 2x"
+                alt="{{ section.settings.logo.alt | default: shop.name }}"
+              >
+            </picture>
+            {% if template.name == 'index' -%}
+              <span class="visually-hidden">{{ shop.name }}</span>
+            {%- endif %}
+          {% else %}
+            {{ shop.name }}
+          {% endif %}
+        </a>
         {% if template.name == 'index' %}
-        </h1>
+          </h1>
         {% else %}
-        </div>
+          </div>
         {% endif %}
         <div class="header-shopinfo hidden-mobile">
           {% comment %}
-          {% if section.settings.shopinfo_title != blank %}
-          <div class="header-shopinfo__title">{{ section.settings.shopinfo_title }}</div>
-          <div class="header-shopinfo__phone"><a href="tel:{{ section.settings.shopinfo_phone }}">{{ section.settings.shopinfo_phone }}</a></div>
-          <div class="header-shopinfo__openhours">{{ section.settings.shopinfo_openhours }}</div>
-          {% endif %}
+            {% if section.settings.shopinfo_title != blank %}
+            <div class="header-shopinfo__title">{{ section.settings.shopinfo_title }}</div>
+            <div class="header-shopinfo__phone"><a href="tel:{{ section.settings.shopinfo_phone }}">{{ section.settings.shopinfo_phone }}</a></div>
+            <div class="header-shopinfo__openhours">{{ section.settings.shopinfo_openhours }}</div>
+            {% endif %}
           {% endcomment %}
           <form class="header-search-form" action="/search" method="get" role="search">
             <label for="Search-{{ section.id }}-mobile" class="label-hidden">
               {{ 'general.search.placeholder' | t }}
             </label>
             {% if settings.ss_enable %}
-              <input type="hidden" name="type" value="product" /> 
-              <input type="search"
+              <input type="hidden" name="type" value="product">
+              <input
+                type="search"
                 name="q"
                 id="Search-{{ section.id }}-mobile"
-                class="site-header-search__input suggestions__trigger-js" 
+                class="site-header-search__input suggestions__trigger-js"
                 value="{{ search.terms | escape }}"
-                placeholder="{{ 'general.search.placeholder' | t }}" 
+                placeholder="{{ 'general.search.placeholder' | t }}"
                 data-icons=".site-header-search__button"
               >
             {% else %}
-              <input type="search"
+              <input
+                type="search"
                 name="q"
                 id="Search-{{ section.id }}-mobile"
-                class="site-header-search__input suggestions__trigger-js" 
+                class="site-header-search__input suggestions__trigger-js"
                 value="{{ search.terms | escape }}"
                 placeholder="{{ 'general.search.placeholder' | t }}"
                 search-input
-                data-drawer=".suggest__drawer"  
+                data-drawer=".suggest__drawer"
                 data-icons=".site-header-search__button"
               >
             {% endif %}
-            <button type="submit"{% if settings.ss_enable == false %} search-button{% endif %} search-button class="site-header-search__button">
+            <button
+              type="submit"
+              {% if settings.ss_enable == false %}
+                search-button
+              {% endif %}
+              search-button
+              class="site-header-search__button"
+            >
               <span search-icon class="search__icon-js search--search-js active">{% render 'icon-search' %}</span>
               <span search-icon class="search__icon-js search--close-js">{% render 'icon-close' %}</span>
               <span class="visually-hidden">Search</span>
             </button>
           </form>
         </div>
-        
+
         <div class="site-header__actions">
           <ul class="header-actions">
             {% comment %}
-            <li class="header-actions__item hidden-mobile">
-              <a href="/search" class="Link js-toggle-search" data-action="toggle-search">{% render 'icon-search' %}<span class="hidden-mobile hidden-tablet">Search</span></a>
-            </li>{% endcomment %}
-            
-            {% if section.settings.show_tradeprogram %}
-              <li class="header-actions__item header-actions__item--trade">
-                <a href="/pages/trade-program" class="Link header-trade-link" title="Trade">
-                  <span>Trade</span> <span class="desktop-trade-text">Login</span>
-                </a>
+              <li class="header-actions__item hidden-mobile">
+                <a href="/search" class="Link js-toggle-search" data-action="toggle-search">{% render 'icon-search' %}<span class="hidden-mobile hidden-tablet">Search</span></a>
               </li>
-            {% endif %}
+            {% endcomment %}
+
             {% if customer.b2b? %}
               <li class="header-actions__item header-actions__item--design">
                 <a href="/pages/design-services" class="Link header-design-link" title="Design Services">
@@ -129,25 +141,33 @@
               </li>
             {% endif %}
             {% if shop.customer_accounts_enabled %}
-            <li class="header-actions__item header-actions__item--user">
-              {% if customer %}
-                {% if customer.b2b? %}
-                  <a href="https://shopify.com/2650083/account" class="Link"  title="My Account">{% render 'icon-user' %}</a>
+              <li class="header-actions__item header-actions__item--user">
+                {% if customer %}
+                  {% if customer.b2b? %}
+                    <a href="https://shopify.com/2650083/account" class="Link" title="My Account">
+                      {%- render 'icon-user' -%}
+                    </a>
+                  {% else %}
+                    <a href="{{ routes.account_url }}" class="Link" title="My Account">{% render 'icon-user' %}</a>
+                  {% endif %}
                 {% else %}
-                  <a href="/account" class="Link"  title="My Account">{% render 'icon-user' %}</a>
+                  <a href="{{ routes.account_login_url }}" class="Link" title="Sign In">{% render 'icon-user' %}</a>
                 {% endif %}
-              {% else %}
-                <a href="/account/login" class="Link"  title="Sign In">{% render 'icon-user' %}</a>
-              {% endif %}
-            </li>
+              </li>
             {% endif %}
 
             <li class="header-actions__item">
-              <a href="{{ routes.cart_url }}"  class="Link Link--cart{% if cart.item_count > 0 %} Link--cart-active{% endif %}" id="cart-icon-bubble">
+              <a
+                href="{{ routes.cart_url }}"
+                class="Link Link--cart{% if cart.item_count > 0 %} Link--cart-active{% endif %}"
+                id="cart-icon-bubble"
+              >
                 {% render 'icon-cart' %}
                 {%- if cart != empty -%}
                   <div class="cart-count-bubble">
-                    <span class="hidden-mobile hidden-tablet">{% unless cart.item_count == 0 %}({{ cart.item_count }}){% endunless %}</span>
+                    <span class="hidden-mobile hidden-tablet">
+                      {%- unless cart.item_count == 0 %}({{ cart.item_count }}){% endunless -%}
+                    </span>
                   </div>
                 {%- endif -%}
                 <span class="visually-hidden">Cart</span>
@@ -168,37 +188,50 @@
       %}
     {% endif %}
     <div class="site-navigation-wrapper">
-        {% render 'header-navigation-v2', menu_handle: section.settings.menu %}
+      {% render 'header-navigation-v2', menu_handle: section.settings.menu %}
     </div>
     <div id="header-search" class="site-header-search">
       <div class="site-header-search__inner">
         <form action="/search" method="get" role="search" search-form>
-          <!-- <label for="Search-{{ section.id }}" class="label-hidden">
-            {{ 'general.search.placeholder' | t }}
-          </label> -->
+          <!--
+            <label for="Search-{{ section.id }}" class="label-hidden">
+              {{ 'general.search.placeholder' | t }}
+            </label>
+          -->
           {% if settings.ss_enable %}
-            <input type="hidden" name="type" value="product" />
-            <input type="search"
+            <input type="hidden" name="type" value="product">
+            <input
+              type="search"
               name="q"
               id="Search-{{ section.id }}"
-              class="site-header-search__input suggestions__trigger-js" 
+              class="site-header-search__input suggestions__trigger-js"
               value="{{ search.terms | escape }}"
               placeholder="{{ 'general.search.placeholder' | t }}"
-              data-icons=".site-header-search__button" aria-label="search"
+              data-icons=".site-header-search__button"
+              aria-label="search"
             >
           {% else %}
-            <input type="search"
+            <input
+              type="search"
               name="q"
               id="Search-{{ section.id }}"
-              class="site-header-search__input suggestions__trigger-js" 
+              class="site-header-search__input suggestions__trigger-js"
               value="{{ search.terms | escape }}"
               placeholder="{{ 'general.search.placeholder' | t }}"
               search-input
-              data-drawer=".suggest__drawer"  
-              data-icons=".site-header-search__button" aria-label="search"
+              data-drawer=".suggest__drawer"
+              data-icons=".site-header-search__button"
+              aria-label="search"
             >
           {% endif %}
-          <button type="submit"{% if settings.ss_enable == false %} search-button{% endif %} search-button class="site-header-search__button">
+          <button
+            type="submit"
+            {% if settings.ss_enable == false %}
+              search-button
+            {% endif %}
+            search-button
+            class="site-header-search__button"
+          >
             <span search-icon class="search__icon-js mobile--search--search-js active">{% render 'icon-search' %}</span>
             <span search-icon class="search__icon-js mobile--search--close-js ">{% render 'icon-close' %}</span>
             <span class="visually-hidden">Search</span>
@@ -225,64 +258,64 @@
 {% endif %}
 
 {% schema %}
-  {
-    "name": "Header",
-    "settings": [
-      {
-        "type": "header",
-        "content": "Header"
-      },
-      {
+{
+  "name": "Header",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Header"
+    },
+    {
       "type": "color_scheme",
-        "id": "color_scheme",
-        "label": "Background",
-        "default": "background-1"
-      },
-      
-      {
-        "type": "checkbox",
-        "id": "logo_color_invert",
-        "label": "Logo color invert when apply background color dark",
-        "default": false
-      },
-      {
-        "type": "image_picker",
-        "id": "logo",
-        "label": "Logo image"
-      },
-      {
-        "type": "range",
-        "id": "logo_max_width",
-        "min": 50,
-        "max": 300,
-        "step": 10,
-        "unit": "px",
-        "label": "Custom logo width",
-        "default": 200 
-      },
-      {
-        "type": "link_list",
-        "id": "menu",
-        "label": "Menu",
-        "default": "main-menu"
-      },
-      {
-        "type": "link_list",
-        "id": "secondary_menu",
-        "label": "Secondary Navigation Layer"
-      },
-      {
-        "type": "checkbox",
-        "id": "show_tradeprogram",
-        "label": "Show Trade Program",
-        "default": true
-      },
-      {
-        "type": "checkbox",
-        "id": "show_wishlist",
-        "label": "Show Wishlist",
-        "default": true
-      }      
-    ],
-  }
+      "id": "color_scheme",
+      "label": "Background",
+      "default": "background-1"
+    },
+
+    {
+      "type": "checkbox",
+      "id": "logo_color_invert",
+      "label": "Logo color invert when apply background color dark",
+      "default": false
+    },
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo image"
+    },
+    {
+      "type": "range",
+      "id": "logo_max_width",
+      "min": 50,
+      "max": 300,
+      "step": 10,
+      "unit": "px",
+      "label": "Custom logo width",
+      "default": 200
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Menu",
+      "default": "main-menu"
+    },
+    {
+      "type": "link_list",
+      "id": "secondary_menu",
+      "label": "Secondary Navigation Layer"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_tradeprogram",
+      "label": "Show Trade Program",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_wishlist",
+      "label": "Show Wishlist",
+      "default": true
+    }
+  ]
+}
 {% endschema %}
