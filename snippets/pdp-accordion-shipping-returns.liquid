@@ -31,7 +31,7 @@
     
     {% comment %} White Glove Delivery {% endcomment %}
     {% if shipping_complimentary_whiteglove or shipping_whiteglove or shipping_whiteglove_assembly %}
-        <p><strong>Ships via {% if shipping_complimentary_whiteglove %}Complimentary {% endif %}2Modern White Glove Delivery &amp; Assembly.</strong></p>
+        <p><strong>Ships via: {% if shipping_complimentary_whiteglove %}Complimentary {% endif %}Full Service Delivery with Assembly</strong></p>
         <p>
             <ul>
                 <li><strong>Delivery:</strong> This full-service delivery includes inside delivery to room of choice, unpacking, assembly, placement of product(s) in your room of choice, and removal of all packing materials. Please note, customer signature required and returns will not be accepted once successful delivery has been completed.</li>
@@ -42,7 +42,7 @@
 
     {% comment %} Inside Delivery &amp; Package Removal {% endcomment %}
     {% elsif shipping_complimentary_inside_delivery or shipping_inside_delivery %}
-        <p><strong>Ships via {% if shipping_complimentary_inside_delivery %}Complimentary {% endif %}2Modern Inside Delivery &amp; Package Removal.</strong></p>
+        <p><strong>Ships via: {% if shipping_complimentary_inside_delivery %}Complimentary {% endif %}Inside Delivery and Package Removal</strong></p>
         <p>
             <ul>
                 <li><strong>Delivery:</strong> This level of service includes inside delivery to room of choice and package removal. Shipment can be brought up two flights of stairs in a walk-up; please let us know if you have additional stairs, which may incur additional costs. This is the recommended service for customers in multi-unit buildings or offices. Please note, customer signature is required and returns will not be accepted once successful delivery has been completed.</li>
