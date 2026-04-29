@@ -25,12 +25,12 @@
 {% if shipping_nonstandard %}
   {% capture ship_text %}
     <strong>Ships via:</strong>
-    {% if ship_idpr %}{% if free_shipping %}Free {% endif %}Inside Delivery & Package Removal
-    {% elsif ship_comp_idpr %}Complimentary Inside Delivery & Package Removal
-    {% elsif ship_wgd %}{% if free_shipping %}Free {% endif %} White Glove Delivery
-    {% elsif ship_comp_wgd %}Complimentary White Glove Delivery
-    {% elsif ship_wgd_assembly %}{% if free_shipping %}Free {% endif %} White Glove Delivery with Assembly
-    {% else %} Standard Delivery{% endif %}
+    {% if ship_idpr %}Inside Delivery and Package Removal
+    {% elsif ship_comp_idpr %}Complimentary Inside Delivery and Package Removal
+    {% elsif ship_wgd %}Full Service Delivery with Assembly
+    {% elsif ship_comp_wgd %}Complimentary Full Service Delivery with Assembly
+    {% elsif ship_wgd_assembly %}Full Service Delivery with Assembly
+    {% else %}Standard Delivery{% endif %}
   {% endcapture %}
 {% endif %}
 
