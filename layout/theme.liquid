@@ -4,12 +4,17 @@
 <!doctype html>
 <html class="no-js supports-no-cookies" lang="{{ shop.locale }}">
 <head>
+{% render 'visually_io_sdk' %}
+
 {% render 'shogun-optimizer' %}
 
   <meta charset="utf-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="{{ settings.color_accent }}">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), usb=(), accelerometer=(), gyroscope=(), magnetometer=()">
+
   <link rel="canonical" href="{{ canonical_url }}">
 
   {% liquid
@@ -342,5 +347,8 @@
   
   {% render 'quick-view-modal' %}
   <script src="{{ 'recommended.js' | asset_url }}" defer></script>
+
+
+
 </body>
 </html>
