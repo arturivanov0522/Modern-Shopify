@@ -34,13 +34,13 @@
 	window.loomi_ctx.variantId = {{ product.selected_or_first_available_variant.id  }};
 	{%- endif %}
 	{% endif %}
+        {{shop.metafields.visually_io.ttl}}
+        {{shop.metafields.visually_io.embedded_tests}}
+        {{shop.metafields.visually_io.app_bootstrap.value}}
     })()
 </script>
-<link href="https://live.visually-io.com/cf/2MODERN_DEV.js?k=js.50733875407&e=2&s=2MODERN_DEV" rel="preload" as="script" data-em-disable>
-<link href="https://live.visually-io.com/cf/2MODERN_DEV.js?k=js.50733875407&e=2&s=2MODERN_DEV" rel="preload" as="script" data-em-disable>
+<link href="{{shop.metafields.visually_io.sdk_url.value | default: 'https://assets.visually.io/vsly/lib/visually.js'}}?cb=68028bdf" rel="preload" as="script" data-em-disable>
+<script rel="prefetch" type="text/javascript" src="{{shop.metafields.visually_io.sdk_url.value | default: 'https://assets.visually.io/vsly/lib/visually.js'}}?cb=68028bdf" data-em-disable></script>
 <link href="https://assets.visually.io/widgets/vsly-preact.min.js" rel="preload" as="script" data-em-disable>
 <script data-vsly="preact2" type="text/javascript" src="https://assets.visually.io/widgets/vsly-preact.min.js" data-em-disable></script>
-<script type="text/javascript" src="https://live.visually-io.com/cf/2MODERN_DEV.js" data-em-disable></script>
-<script type="text/javascript" src="https://live.visually-io.com/v/visually.js" data-em-disable></script>
-<script defer type="text/javascript" src="https://live.visually-io.com/v/visually-a.js" data-em-disable></script>
 <!--LOOMI SDK-->
