@@ -747,6 +747,16 @@ NOTE: See if we should 'handleize' brand_url instead of using replace
         {% assign backorder_date = false %}
       {% endif %}
       {% comment %}end backorder date logic{% endcomment %}
+      {% liquid
+        if backorder_date
+          assign backorder_timestamp = backorder_date | date: '%s' | plus: 0
+          assign now_timestamp = 'now' | date: '%s' | plus: 0
+          if backorder_timestamp > 0 and backorder_timestamp < now_timestamp
+            assign backorder_date = false
+            assign stock_notes = 'Backordered'
+          endif
+        endif
+      %}
 
       {%- liquid
         assign warehouse_checks = 'in_stock_newyork,in_stock_florida,in_stock_utah' | split: ','
