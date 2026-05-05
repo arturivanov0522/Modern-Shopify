@@ -63,8 +63,8 @@
           "type": "promotion",
           "settings": {
             "enable": true,
-            "text": "<p>Shop Most-Wanted Sustainable Designs</p>",
-            "link": "shopify://collections/sustainable-furniture"
+            "text": "<p>Our 2026 Salone del Mobile Trend Report</p>",
+            "link": "shopify://blogs/trend-report/salone-del-mobile-2026"
           }
         },
         "promotion_HJABTh": {

@@ -308,8 +308,8 @@
           "type": "text-with-image",
           "settings": {
             "bg_color": "background-2",
-            "image": "shopify://shop_images/4-17_B2C_Hero_Desktop.jpg",
-            "image_mobile": "shopify://shop_images/3-17-26_B2C_Hero_Mobile.jpg",
+            "image": "shopify://shop_images/05-05_New-Arrivals_Desktop.jpg",
+            "image_mobile": "shopify://shop_images/05-05_New-Arrivals_Mobile.jpg",
             "align_layout_text": "center",
             "align_text": "center",
             "max_width": "50%",
@@ -319,9 +319,9 @@
             "margins_box_mobile": "auto 0px",
             "paddings_box_mobile": "10px 0px 0px 0px",
             "opacity": 86,
-            "title": "Organic Allure",
+            "title": "New & Now",
             "subtitle": "",
-            "text": "<p>Discover sustainable designs with an allure as natural as they come. </p>",
+            "text": "<p>Major designer pieces just hit the style scene.</p>",
             "margins_header_desktop": "10px 10px 2px",
             "heading_font_size": "70",
             "margins_sub_header_desktop": "10px 10px 10px 10px",
@@ -334,8 +334,8 @@
             "sub_heading_font_size_mobile": "14",
             "margins_content_mobile": "8px 6px 10px",
             "content_font_size_mobile": "",
-            "button_label": "shop sustainable design",
-            "button_link": "shopify://collections/sustainable-furniture",
+            "button_label": "SHOP NEW ARRIVALS",
+            "button_link": "shopify://collections/new",
             "button_style": "solid",
             "button_paddings": "11px 20px 11px 20px",
             "button_margins": "8px 10px 8px 10px",
@@ -448,25 +448,25 @@
         "14bf2146-b669-4865-9caf-e098e816dc46": {
           "type": "cta",
           "settings": {
-            "heading": "Show Her The Love",
-            "sub_heading": "Mother’s Day Gifts",
-            "link": "https://www.2modern.com/collections/mothers-day-gifts"
+            "heading": "NEW ARRIVAL",
+            "sub_heading": "Ethimo",
+            "link": "shopify://collections/ethimo"
           }
         },
         "cff7f64b-c574-420c-aa91-999ddc365b4a": {
           "type": "cta",
           "settings": {
-            "heading": "Trending Now",
-            "sub_heading": "In-Demand Designer Favorites",
-            "link": "shopify://collections/trending-now"
+            "heading": "Top 2026 Trend",
+            "sub_heading": "Into the Woods",
+            "link": "shopify://collections/into-the-woods-trend"
           }
         },
         "0d76f9e8-4a21-4371-a557-b06237cea272": {
           "type": "cta",
           "settings": {
-            "heading": "New Arrival",
-            "sub_heading": "Brdr. Krüger",
-            "link": "shopify://collections/brdr-kruger"
+            "heading": "This Just In",
+            "sub_heading": "100+ One-Of-A-Kind Finds",
+            "link": "shopify://collections/new"
           }
         }
       },
@@ -583,30 +583,6 @@
         "cta_count": "4"
       }
     },
-    "92dd2fb1-81d7-4f1b-b048-112b49ed7ec9": {
-      "type": "image-with-text",
-      "disabled": true,
-      "custom_css": [
-        "@media only screen and (max-width: 767px) {.section__subtitle {font-size: 32px !important; }}",
-        "@media only screen and (max-width: 767px) {.image-with-text__text-inner p {font-size: 14px; }}"
-      ],
-      "settings": {
-        "enable_border_top": false,
-        "color_scheme": "inverse",
-        "paddings_box": "",
-        "image": "shopify://shop_images/12-03_B2C_Feature_1_Pieces.jpg",
-        "video": "",
-        "image_width": "larger",
-        "layout": "right",
-        "text_align": "left",
-        "title": "",
-        "title_size": "",
-        "subtitle": "Pieces",
-        "text": "<p>Bold color, ambitious risk-taking, and thematic storytelling create rugs with fresh perspectives.</p>",
-        "button_label": "Shop the Brand",
-        "button_link": "shopify://collections/pieces"
-      }
-    },
     "image_with_text_W6gBNA": {
       "type": "image-with-text",
       "custom_css": [
@@ -618,17 +594,17 @@
         "enable_border_top": false,
         "color_scheme": "inverse",
         "paddings_box": "",
-        "image": "shopify://shop_images/3-17_26_B2C_Feature_Outdoor.jpg",
+        "image": "shopify://shop_images/05-05_Feature_Salone.jpg",
         "video": "",
         "image_width": "larger",
         "layout": "right",
         "text_align": "left",
-        "title": "",
+        "title": "2026 TREND REPORT",
         "title_size": "",
-        "subtitle": "Your Oasis Awaits",
-        "text": "<p>Sunshine is coming—prep your outdoor oasis with designer’s most-wanted.</p>",
-        "button_label": "Shop Outdoor",
-        "button_link": "shopify://pages/outdoor"
+        "subtitle": "Salone del Mobile",
+        "text": "<p>Just in: Milan’s 7 key trends shaping the future of design.</p>",
+        "button_label": "SHOP NOW",
+        "button_link": "shopify://blogs/trend-report/salone-del-mobile-2026"
       }
     },
     "1654546481fe6f1812": {
@@ -637,30 +613,6 @@
         "ss_profile_id": "24-home-custom-1",
         "ss_collection_id": "",
         "ss_alternate_title": "Designs On Sale Now"
-      }
-    },
-    "f8f7d1e8-601b-4984-9356-d1350b91f640": {
-      "type": "image-with-text",
-      "disabled": true,
-      "custom_css": [
-        "@media only screen and (max-width: 767px) {.section__subtitle {font-size: 32px !important; }}",
-        "@media only screen and (max-width: 767px) {.image-with-text__text-inner p {font-size: 14px; }}"
-      ],
-      "settings": {
-        "enable_border_top": false,
-        "color_scheme": "inverse",
-        "paddings_box": "",
-        "image": "shopify://shop_images/12-03_B2C_Feature_2_BDI.jpg",
-        "video": "",
-        "image_width": "larger",
-        "layout": "left",
-        "text_align": "left",
-        "title": "",
-        "title_size": "",
-        "subtitle": "BDI",
-        "text": "<p>Refined forms blend with discreet innovations for smart styles that work, from form to function.</p>",
-        "button_label": "Shop the Brand",
-        "button_link": "shopify://collections/bdi"
       }
     },
     "image_with_text_qWz6zm": {
@@ -674,17 +626,17 @@
         "enable_border_top": false,
         "color_scheme": "inverse",
         "paddings_box": "",
-        "image": "shopify://shop_images/4-03-26_B2C_Feature-1_Fermob.jpg",
+        "image": "shopify://shop_images/05-05_Spring-Gift-Guide.jpg",
         "video": "",
         "image_width": "larger",
         "layout": "left",
         "text_align": "left",
         "title": "",
         "title_size": "",
-        "subtitle": "Fermob",
-        "text": "<p>French-inspired outdoor furniture in 25 bright and bold hues—color us delighted.</p>",
-        "button_label": "Shop Now",
-        "button_link": "shopify://collections/fermob"
+        "subtitle": "The Perfect Present",
+        "text": "<p>Discover fresh spring finds curated for those with impeccable taste.</p>",
+        "button_label": "Shop Spring Gift Guide",
+        "button_link": "shopify://pages/spring-gift-guide"
       }
     },
     "381585dc-e6c2-49c3-be6c-23d2900145c2": {
@@ -769,17 +721,17 @@
         "enable_border_top": false,
         "color_scheme": "inverse",
         "paddings_box": "",
-        "image": "shopify://shop_images/4-03-26_B2C_Feature-2_Heller.jpg",
+        "image": "shopify://shop_images/05-05_Feature_Vondom.jpg",
         "video": "",
         "image_width": "larger",
         "layout": "right",
         "text_align": "left",
         "title": "",
         "title_size": "",
-        "subtitle": "Heller",
-        "text": "<p>Playful, award-winning furniture on a mission to democratize exceptional design.</p>",
+        "subtitle": "Vondom",
+        "text": "<p>Sculptural silhouettes surprise on high-performance pieces for outdoor furniture with a vanguard spirit.</p>",
         "button_label": "Shop Now",
-        "button_link": "shopify://collections/heller"
+        "button_link": "shopify://collections/vondom"
       }
     },
     "1654546405180948cc": {
@@ -956,6 +908,26 @@
         "enable_border_top": false,
         "color_scheme": "inverse"
       }
+    },
+    "image_with_text_VCfFfh": {
+      "type": "image-with-text",
+      "name": "Feature 4",
+      "settings": {
+        "enable_border_top": false,
+        "color_scheme": "inverse",
+        "paddings_box": "",
+        "image": "shopify://shop_images/05-05_Feature_Ethnicraft.jpg",
+        "video": "",
+        "image_width": "larger",
+        "layout": "left",
+        "text_align": "left",
+        "title": "",
+        "title_size": "",
+        "subtitle": "Ethnicraft",
+        "text": "<p>Nordic-inspired styles that capture the brand’s signature heritage: sustainable, heirloom-quality designs rooted in nature.</p>",
+        "button_label": "Shop Now",
+        "button_link": "shopify://collections/ethnicraft"
+      }
     }
   },
   "order": [
@@ -969,16 +941,15 @@
     "searchspring_recs_2_TJ3Pi3",
     "166214587198e7a4a7",
     "c9726c6f-f795-4ca7-a12f-64c01460db3f",
-    "92dd2fb1-81d7-4f1b-b048-112b49ed7ec9",
     "image_with_text_W6gBNA",
     "1654546481fe6f1812",
-    "f8f7d1e8-601b-4984-9356-d1350b91f640",
     "image_with_text_qWz6zm",
     "381585dc-e6c2-49c3-be6c-23d2900145c2",
     "fb26eaa0-cb48-4218-ab13-b9b736269b9e",
     "1637795202713469c3",
     "image_with_text_f8L3cR",
     "1654546405180948cc",
+    "image_with_text_VCfFfh",
     "163881409754aec715",
     "1654547113204ab473",
     "16388962766afcccaf",

@@ -338,8 +338,8 @@
           "disabled": false,
           "settings": {
             "bg_color": "background-2",
-            "image": "shopify://shop_images/4-17_B2C_Hero_Desktop.jpg",
-            "image_mobile": "shopify://shop_images/3-17-26_B2C_Hero_Mobile.jpg",
+            "image": "shopify://shop_images/05-05_New-Arrivals_Desktop.jpg",
+            "image_mobile": "shopify://shop_images/05-05_New-Arrivals_Mobile.jpg",
             "align_layout_text": "center",
             "align_text": "center",
             "header-7065de3c2a456effecfc6224829502fb": null,
@@ -352,9 +352,9 @@
             "paddings_box_mobile": "21px 10px 0px 10px",
             "header-c08bed787b8831fe9f256df7c0d8c384": null,
             "opacity": 90,
-            "title": "Organic Allure",
+            "title": "New & Now",
             "subtitle": "",
-            "text": "<p>Discover sustainable designs with an allure as natural as they come. </p>",
+            "text": "<p>Major designer pieces just hit the style scene.</p>",
             "header-4e80b08e5ed92fbc32b122472405a744": null,
             "margins_header_desktop": "10px 20px 2px 20px",
             "heading_font_size": "70",
@@ -370,8 +370,8 @@
             "margins_content_mobile": "0px 0px 10px 0px",
             "content_font_size_mobile": "",
             "header-914a732c6ed73cd32d4842bc65528c49": null,
-            "button_label": "Shop Sustainable Designs",
-            "button_link": "shopify://collections/sustainable-furniture",
+            "button_label": "Shop New Arrivals",
+            "button_link": "shopify://collections/new",
             "button_style": "solid",
             "header-42f3941029b4d18830beef7d2ba47f2a": null,
             "button_paddings": "11px 20px 11px 20px",
@@ -418,22 +418,22 @@
           "type": "column",
           "disabled": false,
           "settings": {
-            "image": "shopify://shop_images/4-03-26_B2B-Project-1_Vincent-Sheppard.jpg",
-            "title": "Vincent Sheppard | Breakwater Bellagio",
-            "text": "<p>Vincent Sheppard's Mona dining chairs and striking Loop collection enhance this private Lake Como villa with refined comfort and vibrant warmth against breathtaking lakeside views.</p>",
+            "image": "shopify://shop_images/05-05_Project_Petite-Friture.jpg",
+            "title": "Petite Friture | Hotel Bleu",
+            "text": "<p>Situated along the stunning Mediterranean coast, Hôtel Bleu is a true homage to the sea, incorporating rich materials and varying shades of blue.</p>",
             "link_label": "READ MORE",
-            "link": "https://www.2modern.com/blogs/projects/breakwater-bellagio"
+            "link": "https://www.2modern.com/blogs/projects/hotel-bleu"
           }
         },
         "column_d9XXyq": {
           "type": "column",
           "disabled": false,
           "settings": {
-            "image": "shopify://shop_images/4-03-26_B2B_Project_2_Skargaarden.jpg",
-            "title": "Skargaarden | Nobis Hotel, Palma",
-            "text": "<p>At the Nobis Hotel Palma, Skargaarden's Saltholm and Kryss collections bring Scandinavian authenticity and craftsmanship to this five-star Mediterranean retreat's majestic outdoor spaces.</p>",
+            "image": "shopify://shop_images/05-05_Project_Sika.jpg",
+            "title": "Sika Design | Quinta da Comporta",
+            "text": "<p>Sika Design's striking seats bring Danish elegance to Portugal’s Quinta da Comporta, complementing the wellness retreat’s pristine beauty with modern craftsmanship.</p>",
             "link_label": "READ MORE",
-            "link": "https://www.2modern.com/blogs/projects/nobis-hotel-palma"
+            "link": "https://www.2modern.com/blogs/projects/quinta-da-comporta"
           }
         }
       },
@@ -456,11 +456,11 @@
           "type": "item",
           "disabled": false,
           "settings": {
-            "image": "shopify://shop_images/4-03-26_B2B-Brand-1_Audo-Copenhagen.jpg",
-            "url": "shopify://collections/audo-copenhagen",
+            "image": "shopify://shop_images/05-05_Feature_Vincent-Sheppard.jpg",
+            "url": "shopify://collections/vincent-sheppard",
             "color": "dark",
-            "title": "Audo Copenhagen",
-            "text": "Born from MENU and by Lassen, Audo Copenhagen reimagines Danish craft for pieces that elevate daily life.",
+            "title": "Vincent Sheppard",
+            "text": "Combining craftsmanship and contemporary design as the market leader of the Paper Loom technique.",
             "link_text": "SHOP THE BRAND"
           }
         },
@@ -468,11 +468,11 @@
           "type": "item",
           "disabled": false,
           "settings": {
-            "image": "shopify://shop_images/4-03_B2B-Brand-2_Loll-Designs.jpg",
-            "url": "shopify://collections/loll-designs",
+            "image": "shopify://shop_images/05-05_Feature_Houe.jpg",
+            "url": "shopify://collections/houe",
             "color": "dark",
-            "title": "Loll Designs",
-            "text": "Innovative outdoor designs and perennial lounging favorites repurposed from recycled milk jugs and bottles.",
+            "title": "Houe",
+            "text": "All-natural, heirloom-quality furniture designed for the health and beauty of our homes and planet.",
             "link_text": "SHOP THE BRAND"
           }
         },
@@ -480,11 +480,11 @@
           "type": "item",
           "disabled": false,
           "settings": {
-            "image": "shopify://shop_images/4-03-26_B2B-Brand-3_-Heller.jpg",
-            "url": "shopify://collections/heller",
+            "image": "shopify://shop_images/05-05_Feature_Vondom_1.jpg",
+            "url": "shopify://collections/vondom",
             "color": "dark",
-            "title": "Heller",
-            "text": "The innovative brand democratizes design through playful, award-winning furniture by celebrated architects.",
+            "title": "Vondom",
+            "text": "Sculptural silhouettes surprise on high-performance pieces for outdoor furniture with a vanguard spirit.",
             "link_text": "SHOP THE BRAND"
           }
         }
