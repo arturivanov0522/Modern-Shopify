@@ -1,0 +1,94 @@
+.b2b-trade-popup {
+  --b2b-popup-bg: #000000;
+  --b2b-popup-fg: #ffffff;
+  --b2b-popup-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+  --b2b-popup-radius: 0;
+  --b2b-popup-padding-block: 14px;
+  --b2b-popup-padding-inline: 20px;
+  --b2b-popup-offset-right: 20px;
+  --b2b-popup-offset-bottom: 90px;
+  --b2b-popup-close-size: 26px;
+  --b2b-popup-close-bg: #ffffff;
+  --b2b-popup-close-border: #000000;
+  --b2b-popup-close-fg: #000000;
+
+  position: fixed;
+  right: var(--b2b-popup-offset-right);
+  bottom: var(--b2b-popup-offset-bottom);
+  z-index: 2147483000;
+  max-width: calc(100vw - 32px);
+  padding: var(--b2b-popup-padding-block) var(--b2b-popup-padding-inline);
+  background-color: var(--b2b-popup-bg);
+  color: var(--b2b-popup-fg);
+  border-radius: var(--b2b-popup-radius);
+  box-shadow: var(--b2b-popup-shadow);
+  font-family: "Open Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+}
+
+.b2b-trade-popup[hidden] {
+  display: none;
+}
+
+.b2b-trade-popup__text {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.3;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.b2b-trade-popup__login {
+  color: var(--b2b-popup-fg);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  font-weight: 700;
+}
+
+.b2b-trade-popup__login:hover,
+.b2b-trade-popup__login:focus-visible {
+  color: var(--b2b-popup-fg);
+  text-decoration: underline;
+}
+
+.b2b-trade-popup__login:focus-visible {
+  outline: 2px solid var(--b2b-popup-fg);
+  outline-offset: 2px;
+}
+
+.b2b-trade-popup__close {
+  position: absolute;
+  top: calc(var(--b2b-popup-close-size) / -2);
+  right: calc(var(--b2b-popup-close-size) / -2);
+  width: var(--b2b-popup-close-size);
+  height: var(--b2b-popup-close-size);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  background-color: var(--b2b-popup-close-bg);
+  color: var(--b2b-popup-close-fg);
+  border: 1px solid var(--b2b-popup-close-border);
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1;
+  font-family: inherit;
+}
+
+.b2b-trade-popup__close:focus-visible {
+  outline: 2px solid var(--b2b-popup-fg);
+  outline-offset: 2px;
+}
+
+@media screen and (max-width: 767px) {
+  .b2b-trade-popup {
+    --b2b-popup-offset-right: 16px;
+    --b2b-popup-offset-bottom: calc(152px + env(safe-area-inset-bottom, 0px));
+    --b2b-popup-padding-inline: 16px;
+  }
+
+  .b2b-trade-popup__text {
+    white-space: normal;
+    font-size: 14px;
+  }
+}
