@@ -721,7 +721,7 @@
         "enable_border_top": false,
         "color_scheme": "inverse",
         "paddings_box": "",
-        "image": "shopify://shop_images/05-05_Feature_Vondom.jpg",
+        "image": "shopify://shop_images/05-05_Feature_Vondom_aab41935-8f97-4905-9e9c-ea8892d21b00.jpg",
         "video": "",
         "image_width": "larger",
         "layout": "right",
@@ -740,6 +740,26 @@
         "ss_profile_id": "24-home-trending",
         "ss_collection_id": "\"205729349\"",
         "ss_alternate_title": "Customers Also Liked"
+      }
+    },
+    "image_with_text_VCfFfh": {
+      "type": "image-with-text",
+      "name": "Feature 4",
+      "settings": {
+        "enable_border_top": false,
+        "color_scheme": "inverse",
+        "paddings_box": "",
+        "image": "shopify://shop_images/05-05_Feature_Ethnicraft.jpg",
+        "video": "",
+        "image_width": "larger",
+        "layout": "left",
+        "text_align": "left",
+        "title": "",
+        "title_size": "",
+        "subtitle": "Ethnicraft",
+        "text": "<p>Nordic-inspired styles that capture the brand’s signature heritage: sustainable, heirloom-quality designs rooted in nature.</p>",
+        "button_label": "Shop Now",
+        "button_link": "shopify://collections/ethnicraft"
       }
     },
     "163881409754aec715": {
@@ -907,26 +927,6 @@
         "title": "As Seen In",
         "enable_border_top": false,
         "color_scheme": "inverse"
-      }
-    },
-    "image_with_text_VCfFfh": {
-      "type": "image-with-text",
-      "name": "Feature 4",
-      "settings": {
-        "enable_border_top": false,
-        "color_scheme": "inverse",
-        "paddings_box": "",
-        "image": "shopify://shop_images/05-05_Feature_Ethnicraft.jpg",
-        "video": "",
-        "image_width": "larger",
-        "layout": "left",
-        "text_align": "left",
-        "title": "",
-        "title_size": "",
-        "subtitle": "Ethnicraft",
-        "text": "<p>Nordic-inspired styles that capture the brand’s signature heritage: sustainable, heirloom-quality designs rooted in nature.</p>",
-        "button_label": "Shop Now",
-        "button_link": "shopify://collections/ethnicraft"
       }
     }
   },
