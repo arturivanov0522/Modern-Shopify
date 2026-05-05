@@ -1,0 +1,34 @@
+{% comment %}
+  Renders the Trade login pop-up for visitors who are not logged into B2B.
+{% endcomment %}
+
+{% unless customer.b2b? %}
+  {{ 'b2b-trade-popup.css' | asset_url | stylesheet_tag }}
+
+  <aside
+    id="b2b-trade-popup"
+    class="b2b-trade-popup"
+    role="dialog"
+    aria-label="Login to view Trade pricing"
+    hidden
+  >
+    <button
+      type="button"
+      class="b2b-trade-popup__close"
+      aria-label="Close"
+      data-b2b-trade-popup-close
+    >
+      &times;
+    </button>
+    <p class="b2b-trade-popup__text">
+      <a
+        href="https://2modern.com/customer_identity/login?return_to=/"
+        rel="nofollow"
+        class="b2b-trade-popup__login"
+        data-b2b-trade-popup-login
+      >Login</a> <span>to view Trade pricing</span>
+    </p>
+  </aside>
+
+  <script src="{{ 'b2b-trade-popup.js' | asset_url }}" defer></script>
+{% endunless %}
