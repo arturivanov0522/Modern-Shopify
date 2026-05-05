@@ -393,46 +393,31 @@
         "margin_bottom": 36
       }
     },
-    "1637795202713469c3": {
-      "type": "image-with-text",
-      "custom_css": [
-        "{margin-bottom: 30px;}"
-      ],
-      "settings": {
-        "enable_border_top": false,
-        "color_scheme": "background-2",
-        "paddings_box": "",
-        "image": "shopify://shop_images/11-14_Mashup_Editors-Picks.jpg",
-        "image_mobile": "shopify://shop_images/11-14_Mashup_Editors-Picks.jpg",
-        "video": "",
-        "image_width": "larger",
-        "layout": "right",
-        "text_align": "left",
-        "title": "Up To 30% Off",
-        "title_size": "",
-        "subtitle": "Black Friday Editor's Picks",
-        "text": "<p>All eyes on this best-of Black Friday roundup hand-picked by our editors and <em>rarely </em>on sale.</p>",
-        "button_label": "Shop now",
-        "button_link": "https://www.2modern.com/collections/black-friday-editors-picks"
-      }
-    },
     "ss_recommendations_fm7LhF": {
       "type": "ss-recommendations",
       "custom_css": [],
       "settings": {
-        "ss_profile_id": "black-friday-editor-s-picks",
+        "ss_profile_id": "24-home-custom-1",
         "ss_collection_id": "",
-        "ss_alternate_title": "Black Friday Editor’s Picks"
+        "ss_alternate_title": "Designs On Sale Now"
       }
     },
     "c9726c6f-f795-4ca7-a12f-64c01460db3f": {
       "type": "section-categories",
       "blocks": {
+        "38f0083c-eb30-4330-8e3c-64632d521dbc": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/11-14_Category_Outdoor.jpg",
+            "text": "Outdoor Sale",
+            "url": "shopify://collections/outdoor-on-sale"
+          }
+        },
         "a3a6909e-f8a6-4a62-9f44-4e200557357b": {
           "type": "item",
           "settings": {
             "image": "shopify://shop_images/11-14_Category_Living-Room.jpg",
-            "text": "Living Room Furniture",
+            "text": "Living Room Sale",
             "url": "shopify://collections/modern-living-room-furniture-on-sale"
           }
         },
@@ -440,68 +425,60 @@
           "type": "item",
           "settings": {
             "image": "shopify://shop_images/11-14_Category_Dining-Room.jpg",
-            "text": "Dining Room Furniture",
+            "text": "Dining Room Sale",
             "url": "shopify://collections/modern-dining-room-furniture-on-sale"
-          }
-        },
-        "e48ac208-d501-452a-9b4a-b5da60bdbf78": {
-          "type": "item",
-          "settings": {
-            "image": "shopify://shop_images/11-14_Category_Bedroom.jpg",
-            "text": "Bedroom Furniture",
-            "url": "shopify://collections/modern-bedroom-furniture-on-sale"
           }
         },
         "663e47ef-9682-4ef5-86f6-dcb4d20e1d1d": {
           "type": "item",
           "settings": {
             "image": "shopify://shop_images/11-14_Category_Lighting.jpg",
-            "text": "Lighting",
+            "text": "Lighting Sale",
             "url": "shopify://collections/modern-lighting-on-sale"
+          }
+        },
+        "e48ac208-d501-452a-9b4a-b5da60bdbf78": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/11-14_Category_Bedroom.jpg",
+            "text": "Bedroom Sale",
+            "url": "shopify://collections/modern-bedroom-furniture-on-sale"
           }
         },
         "54b76b48-2458-42cb-add3-95d15c4c4b16": {
           "type": "item",
           "settings": {
             "image": "shopify://shop_images/11-14_Category_Kitchen-Table.jpg",
-            "text": "Kitchen & Table",
-            "url": "shopify://collections/modern-tabletop-on-sale"
-          }
-        },
-        "d36ac1da-902a-4384-9dfa-def928766b0f": {
-          "type": "item",
-          "settings": {
-            "image": "shopify://shop_images/11-14_Category_Rugs.jpg",
-            "text": "Rugs",
-            "url": "shopify://collections/modern-rugs-on-sale"
+            "text": "Office Sale",
+            "url": "shopify://collections/modern-office-on-sale"
           }
         },
         "992663f5-61a5-4b3a-901a-6ba638da7274": {
           "type": "item",
           "settings": {
             "image": "shopify://shop_images/11-14_Category_Decor.jpg",
-            "text": "Decor",
+            "text": "Decor Sale",
             "url": "shopify://collections/modern-decor-on-sale"
           }
         },
-        "38f0083c-eb30-4330-8e3c-64632d521dbc": {
+        "d36ac1da-902a-4384-9dfa-def928766b0f": {
           "type": "item",
           "settings": {
-            "image": "shopify://shop_images/11-14_Category_Outdoor.jpg",
-            "text": "Outdoor",
-            "url": "shopify://collections/outdoor-on-sale"
+            "image": "shopify://shop_images/11-14_Category_Rugs.jpg",
+            "text": "Rugs sale",
+            "url": "shopify://collections/modern-rugs-on-sale"
           }
         }
       },
       "block_order": [
+        "38f0083c-eb30-4330-8e3c-64632d521dbc",
         "a3a6909e-f8a6-4a62-9f44-4e200557357b",
         "fbdde56a-691e-4ab6-bfb5-535d2a568986",
-        "e48ac208-d501-452a-9b4a-b5da60bdbf78",
         "663e47ef-9682-4ef5-86f6-dcb4d20e1d1d",
+        "e48ac208-d501-452a-9b4a-b5da60bdbf78",
         "54b76b48-2458-42cb-add3-95d15c4c4b16",
-        "d36ac1da-902a-4384-9dfa-def928766b0f",
         "992663f5-61a5-4b3a-901a-6ba638da7274",
-        "38f0083c-eb30-4330-8e3c-64632d521dbc"
+        "d36ac1da-902a-4384-9dfa-def928766b0f"
       ],
       "custom_css": [
         "{text-align: center;}",
@@ -522,9 +499,9 @@
           "type": "item",
           "settings": {
             "image": "shopify://shop_images/11-22_Brand_Four-Hands.jpg",
-            "url": "shopify://collections/four-hands",
+            "url": "shopify://collections/urbia",
             "color": "dark",
-            "title": "Four Hands",
+            "title": "Urbia",
             "text": "Trend-forward pieces that span diverse design eras through luxury, livability, and unexpected materials.",
             "link_text": "SHOP NOW"
           }
@@ -533,9 +510,9 @@
           "type": "item",
           "settings": {
             "image": "shopify://shop_images/11-22_Brand_Ethnicraft.jpg",
-            "url": "shopify://collections/ethnicraft",
+            "url": "shopify://collections/sunpan",
             "color": "dark",
-            "title": "Ethnicraft",
+            "title": "Sunpan",
             "text": "Heirloom-quality furniture rooted in sustainability, natural materials, and minimalist Nordic character.",
             "link_text": "SHOP NOW"
           }
@@ -544,9 +521,9 @@
           "type": "item",
           "settings": {
             "image": "shopify://shop_images/11-22_Brand_Louis-Poulsen.jpg",
-            "url": "shopify://collections/louis-poulsen",
+            "url": "shopify://collections/santa-cole",
             "color": "dark",
-            "title": "Louis Poulsen",
+            "title": "Santa & Cole",
             "text": "Danish heritage meets iconic mid-century designs to define over a century of lighting excellence.",
             "link_text": "SHOP NOW"
           }
@@ -575,7 +552,7 @@
             "image": "shopify://shop_images/11-22_Brand_BDI.jpg",
             "url": "shopify://collections/bdi",
             "color": "dark",
-            "title": "BDI",
+            "title": "Flos",
             "text": "BDI seamlessly blends refined forms with discreet innovations for smart styles that work, from form to function.",
             "link_text": "SHOP NOW"
           }
@@ -584,9 +561,9 @@
           "type": "item",
           "settings": {
             "image": "shopify://shop_images/11-22_Brand_Moooi.jpg",
-            "url": "shopify://collections/moooi",
+            "url": "shopify://collections/exquisite-rugs",
             "color": "dark",
-            "title": "Moooi",
+            "title": "Exquisite Rugs",
             "text": "Bold designs balance originality, rebellion, and sophistication for a collection defined by creative expression.",
             "link_text": "SHOP NOW"
           }
@@ -595,9 +572,9 @@
           "type": "item",
           "settings": {
             "image": "shopify://shop_images/11-22_Brand_Audo-Copenhagen.jpg",
-            "url": "shopify://collections/audo-copenhagen",
+            "url": "shopify://collections/loll-designs",
             "color": "dark",
-            "title": "Audo Copenhagen",
+            "title": "Loll Designs",
             "text": "Born from MENU and by Lassen, Audo Copenhagen reimagines Danish craft for pieces that elevate daily life.",
             "link_text": "SHOP NOW"
           }
@@ -691,7 +668,6 @@
     "hc_hero_4iQ9rr",
     "hc_hero_ndGJi9",
     "hc_hero_LBanaM",
-    "1637795202713469c3",
     "ss_recommendations_fm7LhF",
     "c9726c6f-f795-4ca7-a12f-64c01460db3f",
     "163881409754aec715",
