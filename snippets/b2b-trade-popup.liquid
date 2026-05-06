@@ -1,8 +1,8 @@
 {% comment %}
-  Renders the Trade login pop-up for visitors who are not logged into B2B.
+  Renders the Trade login pop-up for visitors who are not logged in.
 {% endcomment %}
 
-{% unless customer.b2b? %}
+{% unless customer %}
   {{ 'b2b-trade-popup.css' | asset_url | stylesheet_tag }}
 
   <aside
