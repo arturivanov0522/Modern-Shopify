@@ -2114,10 +2114,10 @@
       },
       "scheme-39dcba06-059f-496a-9dc2-2518a8b4ca4b": {
         "settings": {
-          "background": "#ded6d0",
+          "background": "#f8f6ec",
           "background_gradient": "",
           "text": "#121212",
-          "button": "#121212",
+          "button": "#506233",
           "button_label": "#ffffff",
           "secondary_button_label": "#121212",
           "shadow": "#121212"
