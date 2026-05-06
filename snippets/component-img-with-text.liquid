@@ -99,7 +99,7 @@
             {% endif %}
             {% if section.settings.button_label != blank and section.settings.button_link != blank %}
               <a class="btn btn--readmore" href="{{ section.settings.button_link }}">
-                {{ section.settings.button_label | escape }}
+                {{ section.settings.button_label | escape }}<span class="sr-only"> {{ section.settings.subtitle }}</span>
               </a>
             {% endif %}
           </div>
