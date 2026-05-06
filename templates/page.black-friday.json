@@ -505,17 +505,6 @@
             "link_text": "SHOP NOW"
           }
         },
-        "a81926e3-4008-451a-9a7f-330c06946e54": {
-          "type": "item",
-          "settings": {
-            "image": "shopify://shop_images/Brand_Loll_Designs.jpg",
-            "url": "shopify://collections/loll-designs",
-            "color": "dark",
-            "title": "Loll Designs",
-            "text": "Innovative outdoor designs and perennial lounging favorites repurposed from recycled milk jugs and bottles.",
-            "link_text": "SHOP NOW"
-          }
-        },
         "dc7270d6-6e9f-49b0-8e4c-2ecfd803148e": {
           "type": "item",
           "settings": {
@@ -526,12 +515,23 @@
             "text": "Designed by over 80 artists, Santa & Cole's lighting is on a mission to master mood and ambiance. ",
             "link_text": "SHOP NOW"
           }
+        },
+        "a81926e3-4008-451a-9a7f-330c06946e54": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Brand_Loll_Designs.jpg",
+            "url": "shopify://collections/loll-designs",
+            "color": "dark",
+            "title": "Loll Designs",
+            "text": "Innovative outdoor designs and perennial lounging favorites repurposed from recycled milk jugs and bottles.",
+            "link_text": "SHOP NOW"
+          }
         }
       },
       "block_order": [
         "ca669149-be29-47a1-aca0-d995dd93b08d",
-        "a81926e3-4008-451a-9a7f-330c06946e54",
-        "dc7270d6-6e9f-49b0-8e4c-2ecfd803148e"
+        "dc7270d6-6e9f-49b0-8e4c-2ecfd803148e",
+        "a81926e3-4008-451a-9a7f-330c06946e54"
       ],
       "custom_css": [
         "{margin-bottom: 0px;}"
@@ -545,6 +545,17 @@
     "hp_3up_9czzFp": {
       "type": "hp-3up",
       "blocks": {
+        "item_Q7QVXq": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/Brand_Sunpan.jpg",
+            "url": "shopify://collections/sunpan",
+            "color": "dark",
+            "title": "Sunpan",
+            "text": "BDI seamlessly blends refined forms with discreet innovations for smart styles that work, from form to function.",
+            "link_text": "SHOP NOW"
+          }
+        },
         "item_taTWiL": {
           "type": "item",
           "settings": {
@@ -566,23 +577,12 @@
             "text": "Bold designs balance originality, rebellion, and sophistication for a collection defined by creative expression.",
             "link_text": "SHOP NOW"
           }
-        },
-        "item_Q7QVXq": {
-          "type": "item",
-          "settings": {
-            "image": "shopify://shop_images/Brand_Sunpan.jpg",
-            "url": "shopify://collections/sunpan",
-            "color": "dark",
-            "title": "Sunpan",
-            "text": "BDI seamlessly blends refined forms with discreet innovations for smart styles that work, from form to function.",
-            "link_text": "SHOP NOW"
-          }
         }
       },
       "block_order": [
+        "item_Q7QVXq",
         "item_taTWiL",
-        "item_iHRynm",
-        "item_Q7QVXq"
+        "item_iHRynm"
       ],
       "custom_css": [
         "{margin-top: 0px; margin-bottom: 15px; padding: 0px;}",
