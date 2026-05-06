@@ -334,9 +334,8 @@
         "text_with_image_dienRd": {
           "type": "text-with-image",
           "settings": {
-            "bg_color": "accent-1",
-            "image": "shopify://shop_images/Hero_b06b611e-6cf0-48ca-892b-21c3566538bb.jpg",
-            "image_mobile": "shopify://shop_images/Mobile_11_25_Update.jpg",
+            "bg_color": "scheme-39dcba06-059f-496a-9dc2-2518a8b4ca4b",
+            "image": "shopify://shop_images/Hero_Stripes.jpg",
             "align_layout_text": "center",
             "align_text": "center",
             "max_width": "850px",
@@ -345,10 +344,10 @@
             "max_width_mobile": "500px",
             "margins_box_mobile": "10px 2px 10px 2px",
             "paddings_box_mobile": "21px 10px 0px 10px",
-            "opacity": 0,
-            "title": "Final Hours",
-            "subtitle": "Up to 30% Off",
-            "text": "<p>The clock is ticking on our Black Friday event—time to score your most coveted pieces, all on sale.</p>",
+            "opacity": 100,
+            "title": "Memorial Day Sale",
+            "subtitle": "Up to 25% Off",
+            "text": "<p>Be the first to shop summer’s hottest finds.</p>",
             "margins_header_desktop": "10px 20px 2px",
             "heading_font_size": "70",
             "margins_sub_header_desktop": "10px 30px 10px 30px",
@@ -377,7 +376,7 @@
         "text_with_image_dienRd"
       ],
       "custom_css": [
-        ".section__title--small {color: #ffffff;}",
+        ".section__title--small {color: #506233;}",
         "@media only screen and (max-width: 767px) {.hp-hero__text-text p {font-size: 14px !important; padding: 0 8%; max-width: 90%; margin: 0 auto; }}",
         "@media only screen and (max-width: 767px) {.hp-hero__text-title.h2 {padding: 0 12%; }}",
         "@media only screen and (max-width: 767px) {section .hp-hero__text--overlay {background: none; }}"
@@ -408,7 +407,7 @@
         "38f0083c-eb30-4330-8e3c-64632d521dbc": {
           "type": "item",
           "settings": {
-            "image": "shopify://shop_images/11-14_Category_Outdoor.jpg",
+            "image": "shopify://shop_images/Category_Outdoor_Sale.jpg",
             "text": "Outdoor Sale",
             "url": "shopify://collections/outdoor-on-sale"
           }
@@ -416,7 +415,7 @@
         "a3a6909e-f8a6-4a62-9f44-4e200557357b": {
           "type": "item",
           "settings": {
-            "image": "shopify://shop_images/11-14_Category_Living-Room.jpg",
+            "image": "shopify://shop_images/Category_Living_Room_Sale.jpg",
             "text": "Living Room Sale",
             "url": "shopify://collections/modern-living-room-furniture-on-sale"
           }
@@ -424,7 +423,7 @@
         "fbdde56a-691e-4ab6-bfb5-535d2a568986": {
           "type": "item",
           "settings": {
-            "image": "shopify://shop_images/11-14_Category_Dining-Room.jpg",
+            "image": "shopify://shop_images/Category_Dining_Room_Sale.jpg",
             "text": "Dining Room Sale",
             "url": "shopify://collections/modern-dining-room-furniture-on-sale"
           }
@@ -432,7 +431,7 @@
         "663e47ef-9682-4ef5-86f6-dcb4d20e1d1d": {
           "type": "item",
           "settings": {
-            "image": "shopify://shop_images/11-14_Category_Lighting.jpg",
+            "image": "shopify://shop_images/Category_Lighting_Sale.jpg",
             "text": "Lighting Sale",
             "url": "shopify://collections/modern-lighting-on-sale"
           }
@@ -440,7 +439,7 @@
         "e48ac208-d501-452a-9b4a-b5da60bdbf78": {
           "type": "item",
           "settings": {
-            "image": "shopify://shop_images/11-14_Category_Bedroom.jpg",
+            "image": "shopify://shop_images/Category_Bedroom_Sale.jpg",
             "text": "Bedroom Sale",
             "url": "shopify://collections/modern-bedroom-furniture-on-sale"
           }
@@ -448,7 +447,7 @@
         "54b76b48-2458-42cb-add3-95d15c4c4b16": {
           "type": "item",
           "settings": {
-            "image": "shopify://shop_images/11-14_Category_Kitchen-Table.jpg",
+            "image": "shopify://shop_images/Category_Office_Sale.jpg",
             "text": "Office Sale",
             "url": "shopify://collections/modern-office-on-sale"
           }
@@ -456,7 +455,7 @@
         "992663f5-61a5-4b3a-901a-6ba638da7274": {
           "type": "item",
           "settings": {
-            "image": "shopify://shop_images/11-14_Category_Decor.jpg",
+            "image": "shopify://shop_images/Category_Decor_Sale.jpg",
             "text": "Decor Sale",
             "url": "shopify://collections/modern-decor-on-sale"
           }
@@ -464,8 +463,8 @@
         "d36ac1da-902a-4384-9dfa-def928766b0f": {
           "type": "item",
           "settings": {
-            "image": "shopify://shop_images/11-14_Category_Rugs.jpg",
-            "text": "Rugs sale",
+            "image": "shopify://shop_images/Category_Rugs_Sale.jpg",
+            "text": "Rugs Sale",
             "url": "shopify://collections/modern-rugs-on-sale"
           }
         }
