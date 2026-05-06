@@ -336,6 +336,7 @@
           "settings": {
             "bg_color": "scheme-39dcba06-059f-496a-9dc2-2518a8b4ca4b",
             "image": "shopify://shop_images/Hero_Stripes.jpg",
+            "image_mobile": "shopify://shop_images/05-08_MDS_Mobile.jpg",
             "align_layout_text": "center",
             "align_text": "center",
             "max_width": "850px",
@@ -386,7 +387,7 @@
         "hero_type": "full",
         "slide_min_height": 526,
         "slide_max_height": 526,
-        "text_container_overlay": true,
+        "text_container_overlay": false,
         "overhang": false,
         "margin_top": 0,
         "margin_bottom": 36
