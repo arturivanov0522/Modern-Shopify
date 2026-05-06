@@ -497,33 +497,33 @@
         "ca669149-be29-47a1-aca0-d995dd93b08d": {
           "type": "item",
           "settings": {
-            "image": "shopify://shop_images/11-22_Brand_Four-Hands.jpg",
-            "url": "shopify://collections/urbia",
+            "image": "shopify://shop_images/Brand_FLOS.jpg",
+            "url": "shopify://collections/flos",
             "color": "dark",
-            "title": "Urbia",
-            "text": "Trend-forward pieces that span diverse design eras through luxury, livability, and unexpected materials.",
+            "title": "FLOS",
+            "text": "Revolutionary fixtures that honor creative freedom and avante-garde thinking for modern day bright ideas.",
             "link_text": "SHOP NOW"
           }
         },
         "a81926e3-4008-451a-9a7f-330c06946e54": {
           "type": "item",
           "settings": {
-            "image": "shopify://shop_images/11-22_Brand_Ethnicraft.jpg",
-            "url": "shopify://collections/sunpan",
+            "image": "shopify://shop_images/Brand_Loll_Designs.jpg",
+            "url": "shopify://collections/loll-designs",
             "color": "dark",
-            "title": "Sunpan",
-            "text": "Heirloom-quality furniture rooted in sustainability, natural materials, and minimalist Nordic character.",
+            "title": "Loll Designs",
+            "text": "Innovative outdoor designs and perennial lounging favorites repurposed from recycled milk jugs and bottles.",
             "link_text": "SHOP NOW"
           }
         },
         "dc7270d6-6e9f-49b0-8e4c-2ecfd803148e": {
           "type": "item",
           "settings": {
-            "image": "shopify://shop_images/11-22_Brand_Louis-Poulsen.jpg",
+            "image": "shopify://shop_images/Brand_Santa_Cole.jpg",
             "url": "shopify://collections/santa-cole",
             "color": "dark",
             "title": "Santa & Cole",
-            "text": "Danish heritage meets iconic mid-century designs to define over a century of lighting excellence.",
+            "text": "Designed by over 80 artists, Santa & Cole's lighting is on a mission to master mood and ambiance. ",
             "link_text": "SHOP NOW"
           }
         }
