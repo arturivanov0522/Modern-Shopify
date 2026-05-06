@@ -545,21 +545,21 @@
     "hp_3up_9czzFp": {
       "type": "hp-3up",
       "blocks": {
-        "item_Q7QVXq": {
+        "item_taTWiL": {
           "type": "item",
           "settings": {
-            "image": "shopify://shop_images/11-22_Brand_BDI.jpg",
-            "url": "shopify://collections/bdi",
+            "image": "shopify://shop_images/Brand_Urbia.jpg",
+            "url": "shopify://collections/urbia",
             "color": "dark",
-            "title": "Flos",
-            "text": "BDI seamlessly blends refined forms with discreet innovations for smart styles that work, from form to function.",
+            "title": "Urbia",
+            "text": "Born from MENU and by Lassen, Audo Copenhagen reimagines Danish craft for pieces that elevate daily life.",
             "link_text": "SHOP NOW"
           }
         },
         "item_iHRynm": {
           "type": "item",
           "settings": {
-            "image": "shopify://shop_images/11-22_Brand_Moooi.jpg",
+            "image": "shopify://shop_images/Brand_Exquisite_Rugs.jpg",
             "url": "shopify://collections/exquisite-rugs",
             "color": "dark",
             "title": "Exquisite Rugs",
@@ -567,22 +567,22 @@
             "link_text": "SHOP NOW"
           }
         },
-        "item_taTWiL": {
+        "item_Q7QVXq": {
           "type": "item",
           "settings": {
-            "image": "shopify://shop_images/11-22_Brand_Audo-Copenhagen.jpg",
-            "url": "shopify://collections/loll-designs",
+            "image": "shopify://shop_images/Brand_Sunpan.jpg",
+            "url": "shopify://collections/sunpan",
             "color": "dark",
-            "title": "Loll Designs",
-            "text": "Born from MENU and by Lassen, Audo Copenhagen reimagines Danish craft for pieces that elevate daily life.",
+            "title": "Sunpan",
+            "text": "BDI seamlessly blends refined forms with discreet innovations for smart styles that work, from form to function.",
             "link_text": "SHOP NOW"
           }
         }
       },
       "block_order": [
-        "item_Q7QVXq",
+        "item_taTWiL",
         "item_iHRynm",
-        "item_taTWiL"
+        "item_Q7QVXq"
       ],
       "custom_css": [
         "{margin-top: 0px; margin-bottom: 15px; padding: 0px;}",
