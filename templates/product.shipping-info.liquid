@@ -100,6 +100,16 @@
         {% assign backorder_date = false %}
       {% endif %}
       {% comment %}end backorder date logic{% endcomment %}
+      {% liquid
+        if backorder_date
+          assign backorder_timestamp = backorder_date | date: '%s' | plus: 0
+          assign now_timestamp = 'now' | date: '%s' | plus: 0
+          if backorder_timestamp > 0 and backorder_timestamp < now_timestamp
+            assign backorder_date = false
+            assign stock_notes = 'Backordered'
+          endif
+        endif
+      %}
 
 {% capture warehouse_ny_check %}{{ variant.metafields.variant_data.in_stock_newyork }}{% endcapture %}
 {% capture warehouse_fl_check %}{{ variant.metafields.variant_data.in_stock_florida }}{% endcapture %}
@@ -234,6 +244,16 @@
           {% assign backorder_date = false %}
         {% endif %}
         {% comment %}end backorder date logic{% endcomment %}
+        {% liquid
+          if backorder_date
+            assign backorder_timestamp = backorder_date | date: '%s' | plus: 0
+            assign now_timestamp = 'now' | date: '%s' | plus: 0
+            if backorder_timestamp > 0 and backorder_timestamp < now_timestamp
+              assign backorder_date = false
+              assign stock_notes = 'Backordered'
+            endif
+          endif
+        %}
 
 {% capture warehouse_fl_check %}{{ variant.metafields.variant_data.in_stock_florida }}{% endcapture %}
 {% capture warehouse_ut_check %}{{ variant.metafields.variant_data.in_stock_utah }}{% endcapture %}
@@ -372,6 +392,16 @@
     {% assign backorder_date = false %}
   {% endif %}
   {% comment %}end backorder date logic{% endcomment %}
+  {% liquid
+    if backorder_date
+      assign backorder_timestamp = backorder_date | date: '%s' | plus: 0
+      assign now_timestamp = 'now' | date: '%s' | plus: 0
+      if backorder_timestamp > 0 and backorder_timestamp < now_timestamp
+        assign backorder_date = false
+        assign stock_notes = 'Backordered'
+      endif
+    endif
+  %}
 
   {% comment %} Now display the shipping data {% endcomment %}
 
