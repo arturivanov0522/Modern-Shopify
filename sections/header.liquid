@@ -124,9 +124,7 @@
               </li>
             {% endif %}
             {% if section.settings.show_wishlist %}
-              <li class="header-actions__item">
-                <a href="/pages/wishlist" class="Link" title="Wishlist">{% render 'icon-heart' %}</a>
-              </li>
+              {% render 'header-wishlist-link' %}
             {% endif %}
             {% if shop.customer_accounts_enabled %}
             <li class="header-actions__item header-actions__item--user">
