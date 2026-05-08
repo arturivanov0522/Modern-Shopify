@@ -313,7 +313,7 @@
     },
     "hc_hero_JHp8tm": {
       "type": "hc-hero",
-      "disabled": false,
+      "disabled": true,
       "custom_css": [
         ".section__title--small {color: #778e7c;}",
         "@media only screen and (max-width: 767px) {section .hp-hero__text--overlay {background: none; }}",
@@ -639,11 +639,87 @@
       "disabled": true,
       "settings": {},
       "blocks": {}
+    },
+    "hc_hero_etBkB6": {
+      "type": "hc-hero",
+      "disabled": false,
+      "custom_css": [
+        ".section__title--small {color: #506233;}",
+        "@media only screen and (max-width: 767px) {.hp-hero__text-title {font-size: 32px !important; }}",
+        "@media only screen and (max-width: 767px) {.hp-hero__text-text p {font-size: 14px !important; max-width: 90%; margin: 0 auto; }}"
+      ],
+      "settings": {
+        "hero_type": "grid",
+        "slide_min_height": 526,
+        "slide_max_height": 800,
+        "text_container_overlay": false,
+        "overhang": false,
+        "header-b6152e470241b8b79456d14ba247477b": null,
+        "margin_top": 0,
+        "margin_bottom": 4
+      },
+      "blocks": {
+        "text_with_image_N9m9jx": {
+          "type": "text-with-image",
+          "disabled": false,
+          "settings": {
+            "bg_color": "scheme-39dcba06-059f-496a-9dc2-2518a8b4ca4b",
+            "image": "shopify://shop_images/05-08_MDS_Desktop.jpg",
+            "image_mobile": "shopify://shop_images/05-08_MDS_Mobile.jpg",
+            "align_layout_text": "center",
+            "align_text": "center",
+            "header-455ffbbe0ed3579ef12ea1c916c38552": null,
+            "max_width": "660px",
+            "margins_box_desktop": "20px 10px",
+            "paddings_box_desktop": "38px 2px 38px",
+            "header-ba82908ffcbd245b46d22bb83efa574d": null,
+            "max_width_mobile": "500px",
+            "margins_box_mobile": "0px 2px 0px 2px",
+            "paddings_box_mobile": "21px 10px 0px 10px",
+            "header-8f69427ea96f1dcb7ab41f357f5146ba": null,
+            "opacity": 96,
+            "title": "Memorial Day Sale",
+            "subtitle": "Up to 25% Off",
+            "text": "<p>Be the first to shop summer’s hottest finds.</p><p></p>",
+            "header-7e31efc7b2d304ce88173ae6e9688f49": null,
+            "margins_header_desktop": "10px 10px 20px",
+            "heading_font_size": "70",
+            "margins_sub_header_desktop": "10px 30px 10px 30px",
+            "sub_heading_font_size": "16",
+            "margins_content_desktop": "px 90px 12px",
+            "content_font_size": "18",
+            "header-f39a560899cf87eca8a8757848a05d63": null,
+            "margins_header_mobile": "2px 1px 10px 1px",
+            "heading_font_size_mobile": "50",
+            "margins_sub_header_mobile": "2px 2px 8px 2px",
+            "sub_heading_font_size_mobile": "14",
+            "margins_content_mobile": "10px 6px 10px",
+            "content_font_size_mobile": "12",
+            "header-4e2e0bd5df9e8f3ccb714b44aa79b91a": null,
+            "button_label": "shop the sale",
+            "button_link": "shopify://pages/memorial-day-sale",
+            "button_style": "solid",
+            "header-dfa27d75b71c21e07169d8d28aeb3f8a": null,
+            "button_paddings": "11px 20px 11px 20px",
+            "button_margins": "8px 10px 8px 10px",
+            "button_font_size": "12",
+            "header-aa68db60e1eddeef4927b837307284b9": null,
+            "button_paddings_mobile": "10px 20px 10px 20px",
+            "button_margins_mobile": "0px 10px 30px 10px",
+            "button_font_size_mobile": "12"
+          }
+        }
+      },
+      "block_order": [
+        "text_with_image_N9m9jx"
+      ],
+      "name": "Hero_Split_Light background"
     }
   },
   "order": [
     "1b0a1951-c550-460c-b4d8-af01fde57fab",
     "hc_hero_kd63Ee",
+    "hc_hero_etBkB6",
     "1657299170d2af1a5d",
     "hc_hero_zHUR6g",
     "hc_hero_Dka4TF",

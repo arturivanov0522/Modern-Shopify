@@ -178,8 +178,8 @@
           "type": "text-with-image",
           "settings": {
             "bg_color": "scheme-39dcba06-059f-496a-9dc2-2518a8b4ca4b",
-            "image": "shopify://shop_images/2-20_B2C-Hero_Desktop.jpg",
-            "image_mobile": "shopify://shop_images/2-20_B2C-Hero_Mobile.jpg",
+            "image": "shopify://shop_images/05-08_MDS_Desktop.jpg",
+            "image_mobile": "shopify://shop_images/05-08_MDS_Mobile.jpg",
             "align_layout_text": "center",
             "align_text": "center",
             "max_width": "660px",
@@ -189,9 +189,9 @@
             "margins_box_mobile": "0px 2px 0px 2px",
             "paddings_box_mobile": "21px 10px 0px 10px",
             "opacity": 96,
-            "title": "Spring Design Sale",
-            "subtitle": "Up to 20% Off",
-            "text": "<p>Bring home spring’s most wanted.<br/><br/></p>",
+            "title": "Memorial Day Sale",
+            "subtitle": "Up to 25% Off",
+            "text": "<p>Be the first to shop summer’s hottest finds.</p><p></p>",
             "margins_header_desktop": "10px 10px 20px",
             "heading_font_size": "70",
             "margins_sub_header_desktop": "10px 30px 10px 30px",
@@ -205,7 +205,7 @@
             "margins_content_mobile": "10px 6px 0px",
             "content_font_size_mobile": "12",
             "button_label": "shop the sale",
-            "button_link": "shopify://collections/on-sale",
+            "button_link": "shopify://pages/memorial-day-sale",
             "button_style": "solid",
             "button_paddings": "11px 20px 11px 20px",
             "button_margins": "8px 10px 8px 10px",
@@ -219,9 +219,8 @@
       "block_order": [
         "text_with_image_ndXm8i"
       ],
-      "disabled": true,
       "custom_css": [
-        ".section__title--small {color: #b17651;}",
+        ".section__title--small {color: #506233;}",
         "@media only screen and (max-width: 767px) {.hp-hero__text-title {font-size: 32px !important; }}",
         "@media only screen and (max-width: 767px) {.hp-hero__text-text p {font-size: 14px !important; max-width: 90%; margin: 0 auto; }}",
         "#template--19400475803693__hc_hero_P4Vfnm .text-with-image {display: flex; align-items: center;}",
@@ -349,6 +348,7 @@
       "block_order": [
         "text_with_image_Qm4j7x"
       ],
+      "disabled": true,
       "custom_css": [
         "@media only screen and (max-width: 767px) {.hp-hero__text-title {font-size: 32px !important; }}",
         "@media only screen and (max-width: 767px) {.hp-hero__text-text p {font-size: 14px !important; max-width: 90%; margin: 0 auto; }}",
