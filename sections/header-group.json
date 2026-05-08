@@ -63,8 +63,8 @@
           "type": "promotion",
           "settings": {
             "enable": true,
-            "text": "<p>Our 2026 Salone del Mobile Trend Report</p>",
-            "link": "shopify://blogs/trend-report/salone-del-mobile-2026"
+            "text": "<p>Early Access Granted: Shop Memorial Day Sale</p>",
+            "link": "shopify://pages/memorial-day-sale"
           }
         },
         "promotion_HJABTh": {
