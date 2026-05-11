@@ -4,7 +4,7 @@
 
   const params = new URLSearchParams(window.location.search);
   const campaign = (params.get('utm_campaign') ?? '').toLowerCase();
-  const shouldShow = campaign.includes('b2b') || campaign.includes('trade');
+  const shouldShow = campaign === 'b2b' || campaign === 'trade';
   if (!shouldShow) return;
 
   const loginLink = popup.querySelector('[data-b2b-trade-popup-login]');
