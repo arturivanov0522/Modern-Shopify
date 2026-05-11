@@ -2,6 +2,8 @@
   position: relative;
   width: 100%;
   overflow: hidden;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 .hero-banner__wrapper {
@@ -54,9 +56,35 @@
   text-align: left;
 }
 
+.hero-banner__eyebrow {
+  display: block;
+  font-family: var(--font-body);
+  font-size: max(12px, 12px);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin: 0 0 8px;
+  color: var(--hero-eyebrow-color, #fff);
+}
+
+.hero-banner__copy--m {
+  display: none;
+}
+
+@media screen and (max-width: 767px) {
+  .hero-banner__copy--d {
+    display: none;
+  }
+
+  .hero-banner__copy--m {
+    display: revert;
+  }
+}
+
 .hero-banner__heading {
   font-family: "miller-banner", serif;
-  font-size: 27px;
+  font-size: max(12px, 27px);
   font-weight: 400;
   line-height: 1.12;
   margin: 0 0 10px;
@@ -66,7 +94,7 @@
 
 .hero-banner__description {
   font-family: "miller-banner", serif;
-  font-size: 15px;
+  font-size: max(12px, 15px);
   font-weight: 400;
   line-height: 1.5;
   margin: 0 0 28px;
@@ -110,7 +138,7 @@
   text-decoration: none;
   -webkit-text-decoration: none;
   font-family: var(--font-body);
-  font-size: 11px;
+  font-size: max(12px, 12px);
   font-weight: 600;
   line-height: 1.35;
   letter-spacing: 0;
@@ -119,6 +147,7 @@
   border: 1px solid var(--hero-btn-border, #000);
   background: var(--hero-btn-bg, #fff);
   color: var(--hero-btn-color, #000);
+  text-shadow: none;
   box-shadow: none;
   -webkit-font-smoothing: antialiased;
   cursor: pointer;
@@ -306,7 +335,7 @@ a.hero-banner__cta--outline:focus-visible {
 
   .hero-banner__heading {
     font-family: miller-banner, serif;
-    font-size: 21px;
+    font-size: max(12px, 21px);
     font-weight: 600;
   }
 
@@ -315,7 +344,7 @@ a.hero-banner__cta--outline:focus-visible {
   }
 
   .hero-banner__cta {
-    font-size: 13px;
+    font-size: max(12px, 13px);
   }
 }
 
@@ -329,20 +358,25 @@ a.hero-banner__cta--outline:focus-visible {
     padding: 20px 28px;
   }
 
+  .hero-banner__eyebrow {
+    font-size: max(12px, 13px);
+    margin-bottom: 12px;
+  }
+
   .hero-banner__heading {
-    font-size: 40px;
+    font-size: max(12px, 40px);
     margin-bottom: 12px;
   }
 
   .hero-banner__description {
-    font-size: 21px;
+    font-size: max(12px, 21px);
     margin-bottom: 20px;
   }
 
   .hero-banner__cta {
     display: inline-block;
     width: auto;
-    font-size: 17px;
+    font-size: max(12px, 17px);
     font-weight: 600;
     padding: 14px 80px;
     text-align: center;
