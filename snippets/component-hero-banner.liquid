@@ -13,7 +13,17 @@
 
   assign overlay_opacity_decimal = s.overlay_opacity | times: 0.01
   assign heading_tag = s.heading_tag | default: 'h2'
-  assign alt_text = s.heading | default: s.image.alt | default: 'Hero banner'
+
+  assign eyebrow_d  = s.eyebrow        | default: s.eyebrow_mobile
+  assign eyebrow_m  = s.eyebrow_mobile | default: s.eyebrow
+  assign heading_d  = s.heading        | default: s.heading_mobile
+  assign heading_m  = s.heading_mobile | default: s.heading
+  assign desc_d     = s.description        | default: s.description_mobile
+  assign desc_m     = s.description_mobile | default: s.description
+  assign btn_d      = s.button_label        | default: s.button_label_mobile
+  assign btn_m      = s.button_label_mobile | default: s.button_label
+
+  assign alt_text = heading_d | default: s.image.alt | default: 'Hero banner'
   assign button_url = s.button_link | default: 'https://www.2modern.com/'
 %}
 
@@ -21,6 +31,7 @@
   #hero-banner-{{ section.id }} {
     --hero-heading-color: {{ s.heading_color | default: '#ffffff' }};
     --hero-description-color: {{ s.description_color | default: '#ffffff' }};
+    --hero-eyebrow-color: {{ s.eyebrow_color | default: '#ffffff' }};
     --hero-text-shadow: {% if s.text_shadow %}0 1px 4px rgba(0,0,0,0.55){% else %}none{% endif %};
     --hero-overlay-bg: {% if s.show_overlay %}{{ s.overlay_color | color_modify: 'alpha', overlay_opacity_decimal }}{% else %}transparent{% endif %};
     --hero-btn-bg: {{ s.button_background_color | default: '#ffffff' }};
@@ -54,7 +65,7 @@
 <section
   id="hero-banner-{{ section.id }}"
   class="hero-banner section-{{ section.id }}-margin"
-  {% if s.heading != blank %}aria-labelledby="hero-heading-{{ section.id }}"{% else %}aria-label="{{ alt_text | escape }}"{% endif %}
+  {% if heading_d != blank %}aria-labelledby="hero-heading-{{ section.id }}"{% else %}aria-label="{{ alt_text | escape }}"{% endif %}
   data-section-id="{{ section.id }}"
   data-section-type="hero-banner"
 >
@@ -133,22 +144,47 @@
     <div class="hero-banner__content {{ desktop_pos_class }} {{ mobile_pos_class }}">
       <div class="hero-banner__content-inner{% if text_align_d != 'auto' %} hero-banner__text-d-{{ text_align_d }}{% endif %}{% if text_align_m != 'auto' %} hero-banner__text-m-{{ text_align_m }}{% endif %}">
 
-        {% if s.heading != blank %}
+        {% if eyebrow_d != blank %}
+          <span class="hero-banner__eyebrow">
+            {% if eyebrow_d == eyebrow_m %}
+              {{ eyebrow_d | escape }}
+            {% else %}
+              <span class="hero-banner__copy--d">{{ eyebrow_d | escape }}</span><span class="hero-banner__copy--m">{{ eyebrow_m | escape }}</span>
+            {% endif %}
+          </span>
+        {% endif %}
+
+        {% if heading_d != blank %}
           <{{ heading_tag }} id="hero-heading-{{ section.id }}" class="hero-banner__heading">
-            {{ s.heading | escape }}
+            {% if heading_d == heading_m %}
+              {{ heading_d | escape }}
+            {% else %}
+              <span class="hero-banner__copy--d">{{ heading_d | escape }}</span><span class="hero-banner__copy--m">{{ heading_m | escape }}</span>
+            {% endif %}
           </{{ heading_tag }}>
         {% endif %}
 
-        {% if s.description != blank %}
-          <div class="hero-banner__description">{{ s.description }}</div>
+        {% if desc_d != blank %}
+          <div class="hero-banner__description">
+            {% if desc_d == desc_m %}
+              {{ desc_d }}
+            {% else %}
+              <div class="hero-banner__copy--d">{{ desc_d }}</div>
+              <div class="hero-banner__copy--m">{{ desc_m }}</div>
+            {% endif %}
+          </div>
         {% endif %}
 
-        {% if s.button_label != blank %}
+        {% if btn_d != blank %}
           <a
             href="{{ button_url }}"
             class="hero-banner__cta{% if s.button_style == 'outline' %} hero-banner__cta--outline{% endif %}"
           >
-            {{ s.button_label | escape }}
+            {% if btn_d == btn_m %}
+              {{ btn_d | escape }}
+            {% else %}
+              <span class="hero-banner__copy--d">{{ btn_d | escape }}</span><span class="hero-banner__copy--m">{{ btn_m | escape }}</span>
+            {% endif %}
           </a>
         {% endif %}
 
