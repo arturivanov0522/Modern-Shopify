@@ -370,7 +370,42 @@ a.hero-banner__cta--outline:focus-visible {
   }
 }
 
-@media screen and (min-width: 768px) {
+@media screen and (min-width: 768px) and (max-width: 1023px) {
+  .hero-banner__content {
+    padding: 28px 28px;
+  }
+
+  .hero-banner__content-inner {
+    max-width: 420px;
+    padding: 16px 20px;
+  }
+
+  .hero-banner__eyebrow {
+    font-size: max(12px, 12px);
+    margin-bottom: 8px;
+  }
+
+  .hero-banner__heading {
+    font-size: max(12px, 30px);
+    margin-bottom: 8px;
+  }
+
+  .hero-banner__description {
+    font-size: max(12px, 17px);
+    margin-bottom: 16px;
+  }
+
+  .hero-banner__cta {
+    display: inline-block;
+    width: auto;
+    font-size: max(12px, 14px);
+    font-weight: 600;
+    padding: 12px 40px;
+    text-align: center;
+  }
+}
+
+@media screen and (min-width: 1024px) {
   .hero-banner__content {
     padding: 36px 44px;
   }

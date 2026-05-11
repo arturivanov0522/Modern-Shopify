@@ -49,7 +49,20 @@
     margin-bottom: {{ s.margin_bottom | times: 0.75 | round: 0 }}px;
   }
 
-  @media screen and (min-width: 768px) {
+  @media screen and (min-width: 768px) and (max-width: 1023px) {
+    #hero-banner-{{ section.id }} .hero-banner__media {
+      height: auto;
+      aspect-ratio: 1920 / {{ s.height_desktop | default: 500 }};
+      min-height: {{ s.height_mobile | default: 400 | times: 0.75 | round: 0 }}px;
+    }
+
+    .section-{{ section.id }}-margin {
+      margin-top: {{ s.margin_top | times: 0.75 | round: 0 }}px;
+      margin-bottom: {{ s.margin_bottom | times: 0.75 | round: 0 }}px;
+    }
+  }
+
+  @media screen and (min-width: 1024px) {
     #hero-banner-{{ section.id }} .hero-banner__media {
       height: auto;
       aspect-ratio: 1920 / {{ s.height_desktop | default: 500 }};
