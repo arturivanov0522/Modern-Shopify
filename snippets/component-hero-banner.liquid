@@ -64,7 +64,7 @@
 
 <section
   id="hero-banner-{{ section.id }}"
-  class="hero-banner section-{{ section.id }}-margin"
+  class="hero-banner section-{{ section.id }}-margin{% if s.mobile_layout == 'stacked' %} hero-banner--m-stacked{% endif %}"
   {% if heading_d != blank %}aria-labelledby="hero-heading-{{ section.id }}"{% else %}aria-label="{{ alt_text | escape }}"{% endif %}
   data-section-id="{{ section.id }}"
   data-section-type="hero-banner"

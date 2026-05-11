@@ -346,6 +346,28 @@ a.hero-banner__cta--outline:focus-visible {
   .hero-banner__cta {
     font-size: max(12px, 13px);
   }
+
+  .hero-banner--m-stacked .hero-banner__wrapper {
+    display: block;
+  }
+
+  .hero-banner--m-stacked .hero-banner__media {
+    grid-area: auto;
+  }
+
+  .hero-banner--m-stacked .hero-banner__content {
+    grid-area: auto;
+    position: relative;
+    align-items: stretch;
+    justify-content: flex-start;
+    padding: 0;
+  }
+
+  .hero-banner--m-stacked .hero-banner__content-inner {
+    width: 100%;
+    max-width: none;
+    padding: 24px 20px;
+  }
 }
 
 @media screen and (min-width: 768px) {
