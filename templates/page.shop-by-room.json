@@ -18,14 +18,13 @@
       "type": "custom-image-banner",
       "name": "Custom image banner",
       "settings": {
-        "color_scheme": "",
-        "layout": "full_bleed",
-        "split_content_side": "text_right",
-        "text_container_opacity": 100,
-        "image": "shopify://shop_images/caracole-overlap-bumper-sectional-sofa-view-add01.jpg",
-        "subheading": "Editable Text",
-        "heading": "Shop By Room",
-        "description": "<p>Configurable text in theme settings template &gt; Hero Slideshow</p>"
+        "hero_type": "full",
+        "slide_min_height": 526,
+        "slide_max_height": 526,
+        "text_container_overlay": false,
+        "overhang": true,
+        "margin_top": 36,
+        "margin_bottom": 0
       }
     },
     "shop_by_grid_MXnaQA": {
