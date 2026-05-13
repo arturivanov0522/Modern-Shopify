@@ -67,7 +67,7 @@
         "hero_type": "full",
         "slide_min_height": 526,
         "slide_max_height": 526,
-        "text_container_overlay": true,
+        "text_container_overlay": false,
         "overhang": true,
         "margin_top": 36,
         "margin_bottom": 0
@@ -90,7 +90,7 @@
       "settings": {
         "profile_id": "24-tier1-decor",
         "collection": "bedroom-furniture",
-        "seed_product": "",
+        "backup_collection": "",
         "heading": "Bedroom Essential",
         "heading_tag": "h4",
         "heading_alignment": "center",
@@ -106,7 +106,7 @@
       "settings": {
         "profile_id": "24-tier1-decor",
         "collection": "farmhouse-living-room",
-        "seed_product": "",
+        "backup_collection": "",
         "heading": "Living Room Essential",
         "heading_tag": "h4",
         "heading_alignment": "center",
@@ -122,7 +122,7 @@
       "settings": {
         "profile_id": "24-tier1-decor",
         "collection": "dining-room-furniture",
-        "seed_product": "",
+        "backup_collection": "",
         "heading": "Dining Room Essential",
         "heading_tag": "h4",
         "heading_alignment": "center",
