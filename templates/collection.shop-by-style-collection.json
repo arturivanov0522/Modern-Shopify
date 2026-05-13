@@ -19,7 +19,7 @@
         "text_container_opacity": 100,
         "image": "{{ collection.metafields.custom.shop_by_style.value.hero_image.value }}",
         "subheading": "",
-        "heading": "",
+        "heading": "{{ collection.metafields.custom.shop_by_style.value.name.value }}",
         "description": "{{ collection.metafields.custom.shop_by_style.value.description | metafield_tag }}"
       }
     },
@@ -37,13 +37,13 @@
     "main-collection": {
       "type": "main-collection",
       "settings": {
-        "hide_collection_header": false,
+        "hide_collection_header": true,
         "show_promotion_bar": true,
         "show_breadcrumbs": false,
-        "show_recommendations": true,
-        "show_plp_seo": true,
-        "show_related_faqs": true,
-        "show_related_searchs": true
+        "show_recommendations": false,
+        "show_plp_seo": false,
+        "show_related_faqs": false,
+        "show_related_searchs": false
       }
     }
   },
