@@ -19,8 +19,8 @@
         "text_container_opacity": 100,
         "image": "{{ collection.metafields.custom.shop_by_room.value.hero_image.value }}",
         "subheading": "",
-        "heading": "",
-        "description": "{{ collection.metafields.custom.shop_by_room.value.description | metafield_tag }}"
+        "heading": "{{ collection.metafields.custom.shop_by_room.value.name.value }}",
+        "description": "<p>{{ collection.metafields.custom.shop_by_room.value.description | metafield_tag }}</p>"
       }
     },
     "shop_by_grid_JYVF6f": {
@@ -37,7 +37,7 @@
     "main-collection": {
       "type": "main-collection",
       "settings": {
-        "hide_collection_header": false,
+        "hide_collection_header": true,
         "show_promotion_bar": true,
         "show_breadcrumbs": false,
         "show_recommendations": false,
