@@ -1246,12 +1246,8 @@
     ]
   },
   {
-    "name": "Google Merchant widget",
+    "name": "Google Store Quality widget",
     "settings": [
-      {
-        "type": "header",
-        "content": "Google Store Quality widget"
-      },
       {
         "type": "paragraph",
         "content": "Shows the Google Store Quality badge when your Merchant Center account is eligible. "
