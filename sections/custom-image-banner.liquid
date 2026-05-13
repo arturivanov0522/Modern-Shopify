@@ -4,65 +4,122 @@
   if banner_alt == blank
     assign banner_alt = section.settings.image.alt | default: 'Banner'
   endif
--%}
-{%- style -%}
-  {% if section.settings.image != blank %}
-  @media only screen and (max-width: 767px) {
-    #shopify-section-{{ section.id }} .custom-image-banner__media {
-      aspect-ratio: {{ section.settings.image.aspect_ratio }};
-    }
-  }
-  {% endif %}
 
-  .hp-hero__media svg {
-    height: auto;
-  }
-{%- endstyle -%}
+  assign layout_split = false
+  if section.settings.layout == 'split'
+    assign layout_split = true
+  endif
+
+  assign text_opacity = section.settings.text_container_opacity | default: 100
+  if text_opacity > 100
+    assign text_opacity = 100
+  elsif text_opacity < 0
+    assign text_opacity = 0
+  endif
+
+  assign split_text_layout = 'left'
+  if section.settings.split_content_side == 'text_right'
+    assign split_text_layout = 'right'
+  endif
+
+  assign color_scheme = section.settings.color_scheme | default: 'background-1'
+-%}
 
 {%- if section.settings.image != blank or section.settings.subheading != blank or section.settings.heading != blank or section.settings.description != blank -%}
 <section
   data-section-id="{{ section.id }}"
   data-section-type="hero-slider"
-  class="hp-hero hp-hero--full custom-image-banner"
+  class="gradient color-{{ color_scheme }} hp-hero {% if layout_split %}hp-hero--grid{% else %}hp-hero--full{% endif %} custom-image-banner{% unless layout_split %} custom-image-banner--full-content-height{% endunless %}{% if layout_split %} custom-image-banner--split{% endif %}{% if layout_split and section.settings.image != blank %} custom-image-banner--split-media{% endif %}"
+  style="--custom-banner-text-opacity: {{ text_opacity }};{% if layout_split and section.settings.image != blank %} --custom-banner-media-aspect: {{ section.settings.image.aspect_ratio }};{% endif %}"
 >
   <div
-    class="hp-hero-slide text-layout-left hero-type-full hp-hero-text-overlayed"
+    class="hp-hero-slide text-layout-{{ split_text_layout }} {% if layout_split %}hero-type-grid{% else %}hero-type-full hp-hero-text-overlayed{% endif %}"
     data-slide="0"
     data-block-id="{{ section.id }}"
   >
-    <div class="hp-hero__media custom-image-banner__media js-auto-height">
-      {% if section.settings.image != blank %}
-        <div class="hp-hero__image-wrapper js">
-          <picture>
-            <source srcset="{{ section.settings.image | image_url: width: 1440, format: 'webp' }}" type="image/webp">
-            <source srcset="{{ section.settings.image | image_url: width: 1440, format: 'jpg' }}" type="image/jpeg">
-            <img
-              src="{{ section.settings.image | image_url: width: 1440, format: 'jpg' }}"
-              data-src="{{ section.settings.image | image_url: width: 1440, format: 'webp' }}"
-              data-widths="[180, 360, 540, 720, 900, 1080, 1296, 1512, 1728, 2048, 2880]"
-              data-aspectratio="{{ section.settings.image.aspect_ratio }}"
-              data-sizes="auto"
-              loading="lazy"
-              alt="{{ banner_alt | escape }}"
-            >
-          </picture>
+    {% if layout_split %}
+      <div class="hp-hero-type-grid text-layout-{{ split_text_layout }}">
+        <div class="hp-hero__media custom-image-banner__media js-auto-height">
+          {% if section.settings.image != blank %}
+            <div class="hp-hero__image-wrapper js">
+              <picture>
+                <source srcset="{{ section.settings.image | image_url: width: 1440, format: 'webp' }}" type="image/webp">
+                <source srcset="{{ section.settings.image | image_url: width: 1440, format: 'jpg' }}" type="image/jpeg">
+                <img
+                  src="{{ section.settings.image | image_url: width: 1440, format: 'jpg' }}"
+                  data-src="{{ section.settings.image | image_url: width: 1440, format: 'webp' }}"
+                  data-widths="[180, 360, 540, 720, 900, 1080, 1296, 1512, 1728, 2048, 2880]"
+                  data-aspectratio="{{ section.settings.image.aspect_ratio }}"
+                  data-sizes="auto"
+                  loading="lazy"
+                  alt="{{ banner_alt | escape }}"
+                >
+              </picture>
+            </div>
+            <noscript>
+              {{
+                section.settings.image
+                | image_url: width: 1440, height: 526, crop: 'center'
+                | image_tag: class: 'hp-hero__image', alt: banner_alt
+              }}
+            </noscript>
+          {% else %}
+            {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
+          {% endif %}
         </div>
-        <noscript>
-          {{
-            section.settings.image
-            | image_url: width: 1440, height: 526, crop: 'center'
-            | image_tag: class: 'hp-hero__image', alt: banner_alt
-          }}
-        </noscript>
-      {% else %}
-        {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
-      {% endif %}
-    </div>
-    <div class="container">
+        {%- if section.settings.subheading != blank or section.settings.heading != blank or section.settings.description != blank -%}
+          <div class="hp-hero__text hp-hero__text--below text-layout-{{ split_text_layout }} js-auto-height">
+            <div class="grid-flex">
+              <div class="gradient color-{{ color_scheme }} hp-hero__text-inner custom-image-banner__text-inner text-width-wide text-layout-{{ split_text_layout }} text-align-center">
+                {% if section.settings.subheading != blank %}
+                  <div class="section__title--small">{{ section.settings.subheading | escape }}</div>
+                {% endif %}
+                {% if section.settings.heading != blank %}
+                  <div class="hp-hero__text-title h2">
+                    {{ section.settings.heading }}
+                  </div>
+                {% endif %}
+                {% if section.settings.description != blank %}
+                  <div class="hp-hero__text-text">{{ section.settings.description }}</div>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+        {%- endif -%}
+      </div>
+    {% else %}
+      <div class="hp-hero__media custom-image-banner__media">
+        {% if section.settings.image != blank %}
+          <div class="hp-hero__image-wrapper js">
+            <picture>
+              <source srcset="{{ section.settings.image | image_url: width: 1440, format: 'webp' }}" type="image/webp">
+              <source srcset="{{ section.settings.image | image_url: width: 1440, format: 'jpg' }}" type="image/jpeg">
+              <img
+                src="{{ section.settings.image | image_url: width: 1440, format: 'jpg' }}"
+                data-src="{{ section.settings.image | image_url: width: 1440, format: 'webp' }}"
+                data-widths="[180, 360, 540, 720, 900, 1080, 1296, 1512, 1728, 2048, 2880]"
+                data-aspectratio="{{ section.settings.image.aspect_ratio }}"
+                data-sizes="auto"
+                loading="lazy"
+                alt="{{ banner_alt | escape }}"
+              >
+            </picture>
+          </div>
+          <noscript>
+            {{
+              section.settings.image
+              | image_url: width: 1440, height: 526, crop: 'center'
+              | image_tag: class: 'hp-hero__image', alt: banner_alt
+            }}
+          </noscript>
+        {% else %}
+          {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
+        {% endif %}
+      </div>
       {%- if section.settings.subheading != blank or section.settings.heading != blank or section.settings.description != blank -%}
-        <div class="hp-hero__text hp-hero__text--overlay text-layout-left js-auto-height">
+        <div class="hp-hero__text hp-hero__text--overlay text-layout-left">
           <div class="grid-flex">
-            <div class="gradient color-background-1 hp-hero__text-inner text-width-wide text-layout-left text-align-center">
+            <div class="gradient color-{{ color_scheme }} hp-hero__text-inner custom-image-banner__text-inner text-width-wide text-layout-left text-align-center">
               {% if section.settings.subheading != blank %}
                 <div class="section__title--small">{{ section.settings.subheading | escape }}</div>
               {% endif %}
@@ -78,18 +135,9 @@
           </div>
         </div>
       {%- endif -%}
-    </div>
+    {% endif %}
   </div>
 
-  <style type="text/css">
-    @media only screen and (min-width: 768px) {
-      #shopify-section-{{ section.id }} .hp-hero__media,
-      #shopify-section-{{ section.id }} .hp-hero__text {
-        min-height: 526px;
-        max-height: 526px;
-      }
-    }
-  </style>
 </section>
 {%- endif -%}
 
@@ -99,14 +147,62 @@
   "class": "hp-section hp-section--hero",
   "settings": [
     {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "background-1"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Layout",
+      "options": [
+        {
+          "value": "full_bleed",
+          "label": "Full width image with overlay text"
+        },
+        {
+          "value": "split",
+          "label": "Split hero (text and image side by side)"
+        }
+      ],
+      "default": "full_bleed"
+    },
+    {
+      "type": "select",
+      "id": "split_content_side",
+      "label": "Split hero — text position",
+      "options": [
+        {
+          "value": "text_left",
+          "label": "Text left, image right"
+        },
+        {
+          "value": "text_right",
+          "label": "Text right, image left"
+        }
+      ],
+      "default": "text_left",
+      "visible_if": "{{ section.settings.layout == 'split' }}"
+    },
+    {
+      "type": "range",
+      "id": "text_container_opacity",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "label": "Text panel background opacity",
+      "default": 100
+    },
+    {
       "type": "image_picker",
       "id": "image",
-      "label": "Image",
-      "info": "Use the same proportions as Hero Slideshow “Text with image”: 2880 × 1052 (full width). Desktop display height matches the hero at 526px."
+      "label": "Image"
     },
     {
       "type": "header",
-      "content": "Overlay text"
+      "content": "Text"
     },
     {
       "type": "text",

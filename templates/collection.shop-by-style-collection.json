@@ -13,9 +13,13 @@
       "type": "custom-image-banner",
       "name": "Custom image banner",
       "settings": {
+        "color_scheme": "",
+        "layout": "full_bleed",
+        "split_content_side": "text_left",
+        "text_container_opacity": 100,
         "image": "{{ collection.metafields.custom.shop_by_style.value.hero_image.value }}",
         "subheading": "",
-        "heading": "{{ collection.metafields.custom.shop_by_style.value.name.value }}",
+        "heading": "",
         "description": "{{ collection.metafields.custom.shop_by_style.value.description | metafield_tag }}"
       }
     },
