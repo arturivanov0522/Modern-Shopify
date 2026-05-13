@@ -6,7 +6,7 @@
       <a href="//www.facebook.com/sharer.php?u={{ shop.url | append: share_permalink }}" class="fb-xfbml-parse-ignore">
         {% comment %}
         {% include 'icon-facebook' %}{% endcomment %}
-        <span aria-hidden="true">{{ 'general.social.share_on_facebook' | t }}</span>
+        <span>{{ 'general.social.share_on_facebook' | t }}</span>
         <span class="visually-hidden">{{ 'general.social.alt_text.share_on_facebook' | t }}</span>
       </a>
     </div>
@@ -16,7 +16,7 @@
   <div class="twitter-share-button">
     <a href="//twitter.com/share?text={{ share_title | url_param_escape }}&amp;url={{ shop.url | append: share_permalink }}" class="twitter-share-button" data-text="text" data-via="2Modern" data-show-count="false">
       {% include 'icon-twitter' %}
-      <span aria-hidden="true">{{ 'general.social.share_on_twitter' | t }}</span>
+      <span >{{ 'general.social.share_on_twitter' | t }}</span>
       <span class="visually-hidden">{{ 'general.social.alt_text.share_on_twitter' | t }}</span>
     </a>
     <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
@@ -27,7 +27,7 @@
   <div class="pinterest-share-button">
     <a href="//pinterest.com/pin/create/button/?url={{ shop.url | append: share_permalink }}&amp;media={{ share_image | img_url: '1024x1024' }}&amp;description={{ share_title | url_param_escape }}">
       {% include 'icon-pinterest' %}
-      <span aria-hidden="true">{{ 'general.social.share_on_pinterest' | t }}</span>
+      <span>{{ 'general.social.share_on_pinterest' | t }}</span>
       <span class="visually-hidden">{{ 'general.social.alt_text.share_on_pinterest' | t }}</span>
     </a>
     <script type="text/javascript" async defer src="//assets.pinterest.com/js/pinit.js"
