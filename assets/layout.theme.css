@@ -6878,7 +6878,7 @@ body.suggest--open .site-navigation-wrapper {
     position: absolute;
     top: 0;
   }
-  .hp-hero__text--overlay .hp-hero__text-inner {
+  .hp-hero__text--overlay .hp-hero__text-inner:not(.custom-image-banner__text-inner) {
     background-color: transparent !important;
   }
   .hp-hero__text--overlay.text-layout-center .grid-flex {
@@ -6903,7 +6903,7 @@ body.suggest--open .site-navigation-wrapper {
 .hp-hero__text-inner {
   margin: 76px 0;
   max-width: 592px;
-  padding: 40px 96px;
+  padding: 40px 90px;
   width: 100%;
 }
 .hp-hero__text-inner.text-width-small {

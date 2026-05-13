@@ -19,6 +19,12 @@
   height: auto;
 }
 
+.shop-by-meta-grid__grid-item-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 .shop-by-meta-grid__grid-item-name {
   text-align: center;
   font-size: 14px;
@@ -34,4 +40,10 @@
   left: 0;
   bottom: 0;
   right: 0;
+}
+
+@media (max-width: 767px) {
+  .shop-by-meta-grid__listing {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }

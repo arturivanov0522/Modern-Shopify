@@ -17,6 +17,7 @@
   {%- liquid
     assign shop_items = shop.metaobjects.shop_by_index.values
     assign shop_item_link = item.collection.value.url
+    assign shop_item_image = item.hero_image.value
 
     if context_room_collection_id != blank
       for shop_item in shop_items
@@ -25,6 +26,7 @@
 
         if feature_room.collection.value.id == context_room_collection_id and item.collection.value.id == feature_style.collection.value.id
           assign shop_item_link = shop_item.collection.value.url
+          assign shop_item_image = shop_item.hero_image.value
           break
         endif
       endfor
@@ -35,6 +37,7 @@
         
         if feature_style.collection.value.id == context_style_collection_id and item.collection.value.id == feature_room.collection.value.id
           assign shop_item_link = shop_item.collection.value.url
+          assign shop_item_image = shop_item.hero_image.value
           break
         endif
       endfor
@@ -43,7 +46,7 @@
 
   <div class="shop-by-meta-grid__grid-item">
     <div class="shop-by-meta-grid__grid-item-image">
-      <img src="{{ item.hero_image.value | image_url: width: 760 }}" width="" height="" alt="">
+      <img src="{{ shop_item_image | image_url: width: 1260 }}" width="" height="" alt="">
     </div>
     <div class="shop-by-meta-grid__grid-item-content">
       <a href="{{ shop_item_link }}" class="shop-by-meta-grid__grid-item-name">

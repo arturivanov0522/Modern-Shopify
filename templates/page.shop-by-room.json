@@ -14,63 +14,18 @@
       "disabled": true,
       "settings": {}
     },
-    "section_bg_img_with_text_tfQPbH": {
-      "type": "section-bg-img-with-text",
-      "blocks": {
-        "text_with_image_PP3JHg": {
-          "type": "text-with-image",
-          "settings": {
-            "bg_color": "background-1",
-            "image": "shopify://shop_images/caracole-overlap-bumper-sectional-sofa-view-add01.jpg",
-            "image_mobile": "shopify://shop_images/caracole-overlap-bumper-sectional-sofa-view-add01.jpg",
-            "align_layout_text": "center",
-            "align_text": "center",
-            "max_width": "600px",
-            "margins_box_desktop": "10px 10px 10px 10px",
-            "paddings_box_desktop": "10px 10px 10px 10px",
-            "max_width_mobile": "600px",
-            "margins_box_mobile": "10px 10px 10px 10px",
-            "paddings_box_mobile": "10px 10px 10px 10px",
-            "opacity": 100,
-            "title": "Shop By Room",
-            "subtitle": "Editable Text",
-            "text": "<p>Configurable text in theme settings template &gt; Hero Slideshow</p>",
-            "margins_header_desktop": "10px 10px 10px 10px",
-            "heading_font_size": "50",
-            "margins_sub_header_desktop": "10px 10px 10px 10px",
-            "sub_heading_font_size": "13",
-            "margins_content_desktop": "10px 45px 10px 45px",
-            "content_font_size": "15",
-            "margins_header_mobile": "10px 10px 10px 10px",
-            "heading_font_size_mobile": "30",
-            "margins_sub_header_mobile": "10px 10px 10px 10px",
-            "sub_heading_font_size_mobile": "10",
-            "margins_content_mobile": "10px 10px 10px 10px",
-            "content_font_size_mobile": "10",
-            "button_label": "",
-            "button_link": "",
-            "button_style": "solid",
-            "button_paddings": "10px 10px 10px 10px",
-            "button_margins": "10px 10px 10px 10px",
-            "button_font_size": "10",
-            "button_paddings_mobile": "10px 10px 10px 10px",
-            "button_margins_mobile": "10px 10px 10px 10px",
-            "button_font_size_mobile": "10"
-          }
-        }
-      },
-      "block_order": [
-        "text_with_image_PP3JHg"
-      ],
-      "name": "Hero Slideshow",
+    "custom_image_banner_xWFjbM": {
+      "type": "custom-image-banner",
+      "name": "Custom image banner",
       "settings": {
-        "hero_type": "full",
-        "slide_min_height": 526,
-        "slide_max_height": 526,
-        "text_container_overlay": true,
-        "overhang": true,
-        "margin_top": 36,
-        "margin_bottom": 0
+        "color_scheme": "",
+        "layout": "full_bleed",
+        "split_content_side": "text_right",
+        "text_container_opacity": 100,
+        "image": "shopify://shop_images/caracole-overlap-bumper-sectional-sofa-view-add01.jpg",
+        "subheading": "Editable Text",
+        "heading": "Shop By Room",
+        "description": "<p>Configurable text in theme settings template &gt; Hero Slideshow</p>"
       }
     },
     "shop_by_grid_MXnaQA": {
@@ -90,7 +45,7 @@
       "settings": {
         "profile_id": "24-tier1-decor",
         "collection": "bedroom-furniture",
-        "seed_product": "",
+        "backup_collection": "",
         "heading": "Bedroom Essential",
         "heading_tag": "h4",
         "heading_alignment": "center",
@@ -106,7 +61,7 @@
       "settings": {
         "profile_id": "24-tier1-decor",
         "collection": "farmhouse-living-room",
-        "seed_product": "",
+        "backup_collection": "",
         "heading": "Living Room Essential",
         "heading_tag": "h4",
         "heading_alignment": "center",
@@ -122,7 +77,7 @@
       "settings": {
         "profile_id": "24-tier1-decor",
         "collection": "dining-room-furniture",
-        "seed_product": "",
+        "backup_collection": "",
         "heading": "Dining Room Essential",
         "heading_tag": "h4",
         "heading_alignment": "center",
@@ -135,7 +90,7 @@
   },
   "order": [
     "main-page",
-    "section_bg_img_with_text_tfQPbH",
+    "custom_image_banner_xWFjbM",
     "shop_by_grid_MXnaQA",
     "ss_recommendations_enhanced_tTrnM6",
     "ss_recommendations_enhanced_aBUrUK",

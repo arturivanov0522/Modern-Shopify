@@ -81,15 +81,6 @@
       },
       "header": {
         "type": "header",
-        "block_order": [
-          "9d749ba3-a3a0-442a-9fb1-b9c76f4d3bf6",
-          "25233dc3-f3a3-4980-a4b0-c76c8789ca95",
-          "7eda4c13-d2e4-46d6-8cbb-725e07affc07",
-          "abb346c9-c2c0-4c4b-a8c8-2c2236c4d1b2",
-          "daff4795-916b-416e-a67c-5d36abdde1b6",
-          "de16c789-5845-4359-8624-018e4f1b021a",
-          "9dcc14ee-9c29-404e-89ec-e75eca79269b"
-        ],
         "settings": {
           "logo": "shopify://shop_images/2Modern_logo_tagline_black_ecf8c85a-8b1d-4c15-a86b-6409b956b1a5.png",
           "logo_max_width": 250,
