@@ -7,9 +7,12 @@
 <script type="text/javascript" class="osano-cm-essential">
   merchantWidgetScript.addEventListener('load', function () {
     merchantwidget.start({
-      position: 'LEFT_BOTTOM',
-      region: 'US',
-      bottomMargin: 1,
+      position: {{ settings.gmc_store_widget_position | default: 'LEFT_BOTTOM' | json }},
+      sideMargin: {{ settings.gmc_store_widget_side_margin | default: 36 }},
+      bottomMargin: {{ settings.gmc_store_widget_bottom_margin | default: 36 }},
+      mobileSideMargin: {{ settings.gmc_store_widget_mobile_side_margin | default: 16 }},
+      mobileBottomMargin: {{ settings.gmc_store_widget_mobile_bottom_margin | default: 46 }}{% assign gmc_region = settings.gmc_store_widget_region | default: 'US' %}{% unless gmc_region == 'auto' %}
+      ,region: {{ gmc_region | json }}{% endunless %}
     });
   });
 </script>

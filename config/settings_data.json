@@ -33,6 +33,13 @@
     "checkout_logo_image": "shopify://shop_images/logo_400_200x_2x_1999cb28-a4ef-4d50-9e6b-ff176bb1385b.png",
     "checkout_accent_color": "#6d5e68",
     "checkout_button_color": "#6d5e68",
+    "gmc_store_widget_enable": true,
+    "gmc_store_widget_position": "LEFT_BOTTOM",
+    "gmc_store_widget_region": "US",
+    "gmc_store_widget_side_margin": 36,
+    "gmc_store_widget_bottom_margin": 36,
+    "gmc_store_widget_mobile_side_margin": 16,
+    "gmc_store_widget_mobile_bottom_margin": 46,
     "sections": {
       "collection-list": {
         "type": "collection-list",
