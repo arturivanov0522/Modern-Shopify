@@ -23,7 +23,7 @@
       "type": "shop-by-grid",
       "name": "Shop by grid",
       "settings": {
-        "heading": "Modern Styles for Every Room",
+        "heading": "",
         "list_source": "room",
         "padding_top": 52,
         "padding_bottom": 52,
