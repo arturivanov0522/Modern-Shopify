@@ -14,7 +14,7 @@
       "name": "Custom image banner",
       "settings": {
         "color_scheme": "",
-        "layout": "full_bleed",
+        "layout": "split",
         "split_content_side": "text_left",
         "text_container_opacity": 100,
         "image": "{{ collection.metafields.custom.shop_by_style.value.hero_image.value }}",
