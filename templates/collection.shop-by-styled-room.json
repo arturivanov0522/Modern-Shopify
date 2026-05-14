@@ -13,10 +13,14 @@
       "type": "custom-image-banner",
       "name": "Custom image banner",
       "settings": {
+        "color_scheme": "background-2",
+        "layout": "split",
+        "split_content_side": "text_left",
+        "text_container_opacity": 100,
         "image": "{{ collection.metafields.custom.shop_by_index.value.hero_image.value }}",
-        "subheading": "",
-        "heading": "",
-        "description": ""
+        "subheading": "KAd",
+        "heading": "dfjd",
+        "description": "<p>jedju</p>"
       }
     },
     "shogun-helper": {
@@ -29,6 +33,7 @@
     },
     "section_centered_heading_text_xkQqH8": {
       "type": "section-centered-heading-text",
+      "disabled": true,
       "name": "Centered heading & text",
       "settings": {
         "heading": "{{ collection.metafields.custom.shop_by_index.value.styled_room_name.value }}",
