@@ -18,13 +18,13 @@
       "type": "custom-image-banner",
       "name": "Custom image banner",
       "settings": {
-        "hero_type": "full",
-        "slide_min_height": 526,
-        "slide_max_height": 526,
-        "text_container_overlay": false,
-        "overhang": true,
-        "margin_top": 36,
-        "margin_bottom": 0
+        "color_scheme": "",
+        "layout": "split",
+        "split_content_side": "text_left",
+        "text_container_opacity": 100,
+        "subheading": "Subheading",
+        "heading": "Image banner heading",
+        "description": "<p>Add supporting copy for this banner.</p>"
       }
     },
     "shop_by_grid_MXnaQA": {
