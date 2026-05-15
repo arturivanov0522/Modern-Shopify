@@ -54,47 +54,12 @@
                     required 
                     data-pristine-minlength="10"
                   >
+                </div>
               {% endif %}
-              </div>
               <input type="submit" class="button accounts-submit-btn" value="{{ 'customer.login.sign_in' | t }}">
 
               <!-- <a href="/" class="accounts-textlink">{{ 'customer.login.cancel' | t }}</a> -->
-
-              {% if form.password_needed %}
-                <!-- <a class="accounts-textlink" href="/account/login#recover" data-recover-toggle>{{ 'customer.login.forgot_password' | t }}</a> -->
-                <a class="accounts-textlink" href="#recover" data-recover-toggle>FORGOT PASSWORD</a>
-              {% endif %}
             {% endform %}
-
-            <div class="signup-box" style="">
-              <p class="accounts-subheader">Don't have an account yet?</p>
-              <a class="" href="/account/register">Create an account</a>
-            </div>
-
-            <style>
-              .signup-box {
-                display:flex;
-                align-items:center;
-                justify-content: center;
-                background: #e1e1e1;
-                padding: 10px 5px;
-                margin-top: 25px;
-              }
-              .signup-box p {
-                margin: 0;
-                color: #252525;
-              }
-              .signup-box a {
-                display: inline-block;
-                margin-left: 10px;
-                color: #252525;
-                text-decoration: underline;
-              }
-              .signup-box a:hover {
-                color: #368090;
-              }
-            </style>
-
 
           </div>
         </div>
@@ -115,53 +80,6 @@
       {% endif %}
     </div>
 
-
-
-
-
-    <div class="accounts-page-wrapper hide" data-recover-form>
-      <div class="accounts-column">
-        <div class="column-wrapper">
-          <div class="accounts-form-wrapper">
-            {% form 'recover_customer_password', class: 'data-validate-form' %}
-              <div class="single-column-wrapper mobile-account-spacing">
-                <div class="accounts-form-info-wrap">
-                  <h1 class="accounts-header">Reset Password</h1>
-                  <p class="accounts-subheader">Please enter your email address below. You will receive a link to reset your password.</p>
-                  {% comment %}<h2>{{ 'customer.recover_password.title' | t }}</h2>
-                  <p>{{ 'customer.recover_password.subtext' | t }}</p>{% endcomment %}
-                  {{ form.errors | default_errors }}
-                </div>
-
-                  {% if form.posted_successfully? %}
-                      <span class="hide" data-form-state></span>
-                  {% endif %}
-                  <div class="form-group">
-                  <label for="RecoverEmail" class="accounts-form-label">
-                      {{ 'customer.recover_password.email' | t }}:
-                  </label>
-                  <input type="email"
-                      name="email"
-                      id="RecoverEmail"
-                      class="form-control accounts-form-field"
-                      placeholder="{{ 'customer.recover_password.email' | t }}"
-                      spellcheck="false"
-                      autocomplete="off"
-                      autocapitalize="off"
-                      required>
-                  </div>
-                  <input type="submit" class="button accounts-submit-btn" value="{{ 'customer.recover_password.submit' | t }}">
-
-                  <!-- <button type="button" data-recover-toggle>
-                      {{ 'customer.recover_password.cancel' | t }}
-                  </button> -->
-                  <a class="accounts-textlink" href="#" data-recover-toggle>CANCEL</a>
-              </div>
-            {% endform %}
-          </div>
-        </div>
-      </div>
-    </div>
     {% comment %}
         {% if shop.checkout.guest_login %}
             <h2>{{ 'customer.login.guest_title' | t }}</h2>
