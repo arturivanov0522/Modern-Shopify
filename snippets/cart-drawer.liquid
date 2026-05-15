@@ -109,7 +109,7 @@
               {%- if shop.customer_accounts_enabled and customer == null -%}
                 <p class="cart__login-title h3">Have an account?</p>
                 <p class="cart__login-paragraph">
-                  <a href="/account/login">Log in</a> to check out faster.
+                  <a href="{{ routes.account_url }}">Log in</a> to check out faster.
                 </p>
               {%- endif -%}
             </div>

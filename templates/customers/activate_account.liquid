@@ -6,7 +6,7 @@
             <div class="accounts-form-info-wrap">
               <h1 class="accounts-header">{{ 'customer.activate_account.title' | t }}</h1>
               <p class="accounts-subheader">{{ 'customer.activate_account.subtext' | t }}</p>
-              <a href="/account/login" class="accounts-textlink">SIGN IN</a>
+              <a href="{{ routes.account_url }}" class="accounts-textlink">SIGN IN</a>
             </div>
 
             {% form 'activate_customer_password', class: 'data-validate-form' %}
