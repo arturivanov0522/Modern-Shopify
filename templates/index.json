@@ -202,7 +202,7 @@
             "heading_font_size_mobile": "50",
             "margins_sub_header_mobile": "2px 2px 8px 2px",
             "sub_heading_font_size_mobile": "14",
-            "margins_content_mobile": "10px 6px 0px",
+            "margins_content_mobile": "10px 6px 10px",
             "content_font_size_mobile": "12",
             "button_label": "shop the sale",
             "button_link": "shopify://pages/memorial-day-sale",
