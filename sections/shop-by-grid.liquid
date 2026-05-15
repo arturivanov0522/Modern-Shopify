@@ -29,7 +29,8 @@
     {%- endif -%}
 
     {% liquid
-      if section.settings.list_source == 'room'
+      assign source = section.settings.list_source
+      if source == 'room'
         assign object = shop.metaobjects.shop_by_room.values
       else
         assign object = shop.metaobjects.shop_by_style.values
@@ -38,7 +39,7 @@
 
     {%- if object != blank -%}
       <div class="grid-flex shop-by-meta-grid__listing" data="{{ template.name }}" data-a="{{ col_template }}">
-        {% render 'shop-by-meta-grid-items', object: object %}
+        {% render 'shop-by-meta-grid-items', object: object, source: source %}
       </div>
     {%- endif -%}
   </div>
