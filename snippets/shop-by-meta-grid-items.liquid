@@ -11,6 +11,13 @@
   elsif template.suffix == "shop-by-room-collection" and collection != blank
     assign context_room_collection_id = collection.id
   endif
+
+  assign stl_value = blank
+  if template.suffix contains "room"
+    assign stl_value = "room"
+  elsif template.suffix contains "style"
+    assign stl_value = "style"
+  endif
 -%}
 
 {% for item in object %}
@@ -44,12 +51,33 @@
     endif
   -%}
 
+  {%- liquid
+    assign final_link = shop_item_link
+    assign encoded_item_name = item.name | url_encode
+    if stl_value != blank and final_link != blank
+      if final_link contains '?'
+        assign final_link = final_link | append: '&stl=' | append: stl_value | append: '&title=' | append: encoded_item_name
+      else
+        assign final_link = final_link | append: '?stl=' | append: stl_value | append: '&title=' | append: encoded_item_name
+      endif
+    endif
+
+    if template.name == 'collection'
+      assign encoded_title = collection.title | url_encode
+      if template.suffix contains 'room'
+        assign final_link = final_link | append: '&room=' | append: collection.handle | append: '&room_title=' | append: encoded_title
+      elsif template.suffix contains 'style'
+        assign final_link = final_link | append: '&style=' | append: collection.handle | append: '&style_title=' | append: encoded_title
+      endif
+    endif
+  -%}
+
   <div class="shop-by-meta-grid__grid-item">
     <div class="shop-by-meta-grid__grid-item-image">
       <img src="{{ shop_item_image | image_url: width: 1260 }}" width="" height="" alt="">
     </div>
     <div class="shop-by-meta-grid__grid-item-content">
-      <a href="{{ shop_item_link }}" class="shop-by-meta-grid__grid-item-name">
+      <a href="{{ final_link }}" class="shop-by-meta-grid__grid-item-name">
         <p>{{ item.name }}</p>
       </a>
     </div>
