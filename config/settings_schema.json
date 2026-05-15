@@ -1244,5 +1244,91 @@
         "default": "https://www.linkedin.com/in/greg-finney-a827a59"
       }
     ]
+  },
+  {
+    "name": "Google Store Quality widget",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Shows the Google Store Quality badge when your Merchant Center account is eligible. "
+      },
+      {
+        "type": "checkbox",
+        "id": "gmc_store_widget_enable",
+        "label": "Enable Google Store Quality widget",
+        "default": true
+      },
+      {
+        "type": "select",
+        "id": "gmc_store_widget_position",
+        "label": "Corner position (desktop)",
+        "default": "LEFT_BOTTOM",
+        "options": [
+          { "value": "LEFT_BOTTOM", "label": "Bottom left" },
+          { "value": "RIGHT_BOTTOM", "label": "Bottom right" }
+        ],
+        "info": "Google only supports bottom-left or bottom-right."
+      },
+      {
+        "type": "select",
+        "id": "gmc_store_widget_region",
+        "label": "Store insights region",
+        "default": "US",
+        "options": [
+          { "value": "auto", "label": "Auto (shopper location)" },
+          { "value": "US", "label": "United States (US)" },
+          { "value": "CA", "label": "Canada (CA)" },
+          { "value": "AU", "label": "Australia (AU)" },
+          { "value": "GB", "label": "United Kingdom (GB)" },
+          { "value": "JP", "label": "Japan (JP)" },
+          { "value": "IN", "label": "India (IN)" }
+        ],
+        "info": "Default is US. Choose Auto only if you want Google to pick the region from the shopper."
+      },
+      {
+        "type": "range",
+        "id": "gmc_store_widget_side_margin",
+        "label": "Side margin (desktop)",
+        "min": 0,
+        "max": 80,
+        "step": 1,
+        "unit": "px",
+        "default": 36,
+        "info": "Pixels from the left or right edge, depending on corner. Google default is 36."
+      },
+      {
+        "type": "range",
+        "id": "gmc_store_widget_bottom_margin",
+        "label": "Bottom margin (desktop)",
+        "min": 0,
+        "max": 80,
+        "step": 1,
+        "unit": "px",
+        "default": 36,
+        "info": "Pixels from the bottom edge. Google default is 36."
+      },
+      {
+        "type": "range",
+        "id": "gmc_store_widget_mobile_side_margin",
+        "label": "Side margin (mobile)",
+        "min": 0,
+        "max": 48,
+        "step": 1,
+        "unit": "px",
+        "default": 16,
+        "info": "Google default is 16."
+      },
+      {
+        "type": "range",
+        "id": "gmc_store_widget_mobile_bottom_margin",
+        "label": "Bottom margin (mobile)",
+        "min": 0,
+        "max": 80,
+        "step": 1,
+        "unit": "px",
+        "default": 46,
+        "info": "Google default is 46."
+      }
+    ]
   }
 ]
