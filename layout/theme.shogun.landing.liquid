@@ -144,6 +144,9 @@ This file can be re-written at any time.
   {% endif %}
 
   {% render 'schema-markup', page_type: request.page_type %}
+  {% if settings.gmc_store_widget_enable %}
+    {% render 'google-merchant-widget' %}
+  {% endif %}
 </head>
   <body id="{{ page_title | handle }}" class="template-{{ template.name | handle }} template-{{ template.name | handle }}-{{ template.suffix | handle }} {% if settings.ss_enable and template == 'search' %} ss-search{% endif %}">
     {% include 'shogun-content-handler' %}
