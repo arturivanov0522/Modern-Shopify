@@ -331,6 +331,7 @@
               {% endif %}
               <script>
                 function swymCallbackFn(swat) {
+                  swat.initializeActionButtons('.product-card');
                   swat.evtLayer.addEventListener(swat.JSEvents.removedFromWishlist, function(evt) {
                     swat.initializeActionButtons(".product-card");
                     let productid = evt.detail.d.empi;

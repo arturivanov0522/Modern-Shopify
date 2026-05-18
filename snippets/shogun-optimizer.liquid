@@ -1022,7 +1022,7 @@ This file can be re-written at any time.
       return;
     }
 
-    const shopMetafieldConfig = {{ shop.metafields.shgabc.optimizations }} || {};
+    const shopMetafieldConfig = {{ shop.metafields.shgabc.optimizations.value | default: nil | json | default: 'null' }} || {};
     const optimizationsData = shopMetafieldConfig.expires_at > Date.now() ? (shopMetafieldConfig.optimizations || []) : [];
 
     const optimizerConfig = {
