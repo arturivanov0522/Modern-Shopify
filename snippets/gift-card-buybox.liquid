@@ -185,31 +185,7 @@ NOTE: See if we should 'handleize' brand_url instead of using replace
     {% unless gift_card %}
       {% unless remove_addtocart %}
         {% unless is_b2b %}
-          <div class="pdp-wishlist-heart">{% render 'swym-product-view', product: product %}
-            <a href="javascript:void(0);" aria-label="Add to Wishlist" class="btn--wishlist wishlist-pdp-heart product_{{product.id}}  swym-add-to-wishlist" productid="{{ product.id }}" data-swaction="addToWishlist" data-product-id="{{ product.id | json }}">
-              {% render 'icon-heart' %}
-            </a>
-          </div>
-          <script>
-            function swymCallbackFn(swat) {
-              const wishlistBtn = document.querySelector('.pdp-wishlist-heart [data-swaction="addToWishlist"]');
-              swat.evtLayer.addEventListener(swat.JSEvents.removedFromWishlist, function(evt){
-                swat.initializeActionButtons(".pdp-wishlist-heart");
-                if (wishlistBtn) {
-                  wishlistBtn.classList.remove('swym-added');
-                }
-              });
-              swat.evtLayer.addEventListener(swat.JSEvents.addedToWishlist, function(evt){
-                if (wishlistBtn) {
-                  wishlistBtn.classList.add('swym-added');
-                }
-              });
-            }
-            if (!window.SwymCallbacks) {
-              window.SwymCallbacks = [];
-            }
-            window.SwymCallbacks.push(swymCallbackFn);
-          </script>
+          {% render 'pdp-wishlist', product: product %}
         {% endunless %}
       {% endunless %}
     {% endunless %}
