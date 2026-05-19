@@ -1264,8 +1264,8 @@
         "label": "Corner position (desktop)",
         "default": "LEFT_BOTTOM",
         "options": [
-          { "value": "LEFT_BOTTOM", "label": "Bottom left" },
-          { "value": "RIGHT_BOTTOM", "label": "Bottom right" }
+          {"value": "LEFT_BOTTOM", "label": "Bottom left"},
+          {"value": "RIGHT_BOTTOM", "label": "Bottom right"}
         ],
         "info": "Google only supports bottom-left or bottom-right."
       },
@@ -1275,13 +1275,13 @@
         "label": "Store insights region",
         "default": "US",
         "options": [
-          { "value": "auto", "label": "Auto (shopper location)" },
-          { "value": "US", "label": "United States (US)" },
-          { "value": "CA", "label": "Canada (CA)" },
-          { "value": "AU", "label": "Australia (AU)" },
-          { "value": "GB", "label": "United Kingdom (GB)" },
-          { "value": "JP", "label": "Japan (JP)" },
-          { "value": "IN", "label": "India (IN)" }
+          {"value": "auto", "label": "Auto (shopper location)"},
+          {"value": "US", "label": "United States (US)"},
+          {"value": "CA", "label": "Canada (CA)"},
+          {"value": "AU", "label": "Australia (AU)"},
+          {"value": "GB", "label": "United Kingdom (GB)"},
+          {"value": "JP", "label": "Japan (JP)"},
+          {"value": "IN", "label": "India (IN)"}
         ],
         "info": "Default is US. Choose Auto only if you want Google to pick the region from the shopper."
       },
@@ -1328,6 +1328,17 @@
         "unit": "px",
         "default": 46,
         "info": "Google default is 46."
+      }
+    ]
+  },
+  {
+    "name": "Osano",
+    "settings": [
+      {
+        "type": "text",
+        "id": "osano_url",
+        "label": "Osano URL",
+        "info": "URL for the Osano script. Example: https://cmp.osano.com/..."
       }
     ]
   }
