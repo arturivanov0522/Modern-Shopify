@@ -672,18 +672,15 @@
     observer.observe(plpContainer, { childList: true, subtree: true });
 
     if (document.head) {
+      const headPaginationSelector = 'link[rel="next"], link[rel="prev"], meta[name="robots"], meta[name="googlebot"]';
       const headObserver = new MutationObserver(mutations => {
         const shouldSanitize = mutations.some(mutation => {
           if (mutation.type === 'attributes') {
-            return mutation.target.matches && mutation.target.matches(
-              'link[rel="next"], link[rel="prev"], meta[name="robots"], meta[name="googlebot"]'
-            );
+            return mutation.target.matches && mutation.target.matches(headPaginationSelector);
           }
 
           return Array.from(mutation.addedNodes).some(node => {
-            return node.matches && node.matches(
-              'link[rel="next"], link[rel="prev"], meta[name="robots"], meta[name="googlebot"]'
-            );
+            return node.matches && node.matches(headPaginationSelector);
           });
         });
 
