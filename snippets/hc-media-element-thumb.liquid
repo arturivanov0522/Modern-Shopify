@@ -12,21 +12,19 @@
       />
     </picture>
     <div class="product-single__media hide" data-media="{{ media.id }}" data-image="{{ media | img_url: '580x' }}">
-      <picture>
-        <source srcset="{{ media | image_url: width: 1024, format: 'webp' }}" type="image/webp">
-        <img 
-          alt="{{ media.alt | escape}}" 
-          src="{{ media | img_url: '580x' }}"      
-          srcset="
-            {{ media | img_url: '480x' }} 480w,
-            {{ media | img_url: '768x' }} 768w,
-            {{ media | img_url: '800x' }} 1024w,
-            {{ media | img_url: '1000x' }} 1280w"
-          sizes="(max-width: 768px) 100vw, 50vw"
-          width="580"
-          height="580"
-        >        
-      </picture>
+      {% assign media_sizes = '(max-width: 768px) 100vw, 50vw' %}
+      {% assign media_widths = '480, 768, 800, 1000' %}
+      {{
+        media
+        | image_url: width: 1000
+        | image_tag:
+          alt: media.alt | escape,
+          widths: media_widths,
+          sizes: media_sizes,
+          width: 580,
+          height: 580,
+          loading: 'lazy'
+      }}
     </div>
   {% when 'external_video' %}
     <!-- HC adding play icon on thumbs images 30 Sep '22 -->
