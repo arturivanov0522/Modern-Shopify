@@ -322,7 +322,7 @@
                     {% for linked_collection in top_internal_links %}
                       {% if linked_collection.title != blank %}
                         <li class="collection-internal-links__item">
-                          <a class="collection-internal-links__link" href="{{ linked_collection.url }}">
+                          <a class="collection-internal-links__link" href="{{ linked_collection.url | escape }}">
                             {{ linked_collection.title }}
                           </a>
                         </li>
