@@ -560,22 +560,22 @@
         "item_taTWiL": {
           "type": "item",
           "settings": {
-            "image": "shopify://shop_images/Brand_Urbia.jpg",
-            "url": "shopify://collections/urbia",
+            "image": "shopify://shop_images/Brand_Kartell_1.jpg",
+            "url": "shopify://collections/kartell",
             "color": "dark",
-            "title": "Urbia",
-            "text": "Streamlined silhouettes with organic textures and quality craftsmanship for soulful designs rooted in artistry. ",
+            "title": "Kartell",
+            "text": "Synonymous with innovation, Kartell transforms eco-friendly plastics into iconic furniture with inventive style.",
             "link_text": "SHOP NOW"
           }
         },
         "item_iHRynm": {
           "type": "item",
           "settings": {
-            "image": "shopify://shop_images/Brand_Exquisite_Rugs.jpg",
-            "url": "shopify://collections/exquisite-rugs",
+            "image": "shopify://shop_images/Brand_Ethnicraft_1.jpg",
+            "url": "shopify://collections/ethnicraft",
             "color": "dark",
-            "title": "Exquisite Rugs",
-            "text": "Rugs hand-knotted by master artisans across the globe for heritage craftsmanship underfoot.",
+            "title": "Ethnicraft",
+            "text": "Heirloom-quality furniture rooted in sustainability, natural materials, and minimalist Nordic character.",
             "link_text": "SHOP NOW"
           }
         }
