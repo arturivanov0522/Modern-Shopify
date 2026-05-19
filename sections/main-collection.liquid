@@ -55,8 +55,8 @@
 {% assign hero_type = collection.metafields.global['hero-type'] | default: 'container' %}
 {% assign button_text = collection.metafields.global['hero-button-label'] %}
 {% assign button_url = collection.metafields.global['hero-button-url'] %}
+{% include 'collection-products-per-page' %}
 {% liquid
-  assign collection_products_per_page = 96
   assign collection_requested_page = 1
   assign collection_total_pages = collection.all_products_count | plus: collection_products_per_page | minus: 1 | divided_by: collection_products_per_page
   if collection_total_pages < 1
@@ -341,7 +341,7 @@
                   {% render 'plp-noscript', product: product, imagesize: imagesize, pdp_grid_class: pdp_grid_class %}
                   <div id="searchspring-content">&nbsp;</div>
                 {% else %}
-                {% paginate collection.products by 9 %}
+                {% paginate collection.products by collection_products_per_page %}
                   {% render 'colection-toolbar', paginate: paginate %}
                   <div class="plp-products">
                     <div class="grid grid-flex">
@@ -692,9 +692,6 @@
 
     processSaleBanners();
     sanitizeSearchspringPagination();
-    window.requestAnimationFrame(sanitizeSearchspringPagination);
-    window.setTimeout(sanitizeSearchspringPagination, 500);
-    window.setTimeout(sanitizeSearchspringPagination, 1500);
   }
 </script>
 

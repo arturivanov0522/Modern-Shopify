@@ -5,12 +5,8 @@
   {% endif %}
 
   {% if template contains 'collection' and collection.handle and canonical_url contains 'page=' %}
+    {% include 'collection-products-per-page' %}
     {% liquid
-      assign collection_products_per_page = 9
-      if settings.ss_enable
-        assign collection_products_per_page = 96
-      endif
-
       assign collection_requested_page = canonical_url | split: 'page=' | last | split: '&' | first | plus: 0
       if collection_requested_page < 1
         assign collection_requested_page = 1
