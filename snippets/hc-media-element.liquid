@@ -1,28 +1,35 @@
 {% case media.media_type %}
   {% when 'image' %}
     <div class="product-single__media" data-media="{{ media.id }}">
-      <picture>
-        <source srcset="{{ media | image_url: width: 1024, format: 'webp' }}" type="image/webp">
-        <img 
-          class="{% if index > 1 %}lazyload{% endif %}" 
-          alt="{{ media.alt | escape}}" 
-          {% if priority %}
-            src="{{ media | img_url: '580x' }}"
-            fetchpriority="{{ priority }}"
-          {% else %}
-            data-lazy="{{ media | img_url: '580x'}}" 
-          {% endif %}        
-          srcset="
-            {{ media | img_url: '480x' }} 480w,
-            {{ media | img_url: '768x' }} 768w,
-            {{ media | img_url: '800x' }} 1024w,
-            {{ media | img_url: '1000x' }} 1280w"
-          sizes="(max-width: 768px) 100vw, 50vw"
-          width="580"
-          height="580"
-        >        
-      </picture>
-     </div>
+      {% assign media_sizes = '(max-width: 768px) 100vw, 50vw' %}
+      {% assign media_widths = '480, 768, 800, 1000' %}
+      {% if priority %}
+        {{
+          media
+          | image_url: width: 1000
+          | image_tag:
+            alt: media.alt | escape,
+            widths: media_widths,
+            sizes: media_sizes,
+            width: 580,
+            height: 580,
+            loading: 'eager',
+            fetchpriority: priority
+        }}
+      {% else %}
+        {{
+          media
+          | image_url: width: 1000
+          | image_tag:
+            alt: media.alt | escape,
+            widths: media_widths,
+            sizes: media_sizes,
+            width: 580,
+            height: 580,
+            loading: 'lazy'
+        }}
+      {% endif %}
+    </div>
   {% when 'external_video' %}
     <div class="product-single__media-thumb product-single__media" data-media="{{ media.id }}">
       {{ media | external_video_tag }}
