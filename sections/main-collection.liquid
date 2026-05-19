@@ -596,7 +596,7 @@
     const className = typeof link.className === 'string' ? link.className.toLowerCase() : '';
     const text = (link.textContent || '').trim().toLowerCase();
 
-    return (
+    if (
       rel.includes('next')
       || rel.includes('prev')
       || ariaLabel.includes('next')
@@ -604,8 +604,11 @@
       || className.includes('pagination')
       || text === 'next'
       || text === 'prev'
-      || !!link.closest('.pagination, [class*="pagination"]')
-    );
+    ) {
+      return true;
+    }
+
+    return !!link.closest('.pagination, [class*="pagination"]');
   }
 
   function sanitizeSearchspringPagination() {
@@ -669,7 +672,25 @@
     observer.observe(plpContainer, { childList: true, subtree: true });
 
     if (document.head) {
-      const headObserver = new MutationObserver(sanitizeSearchspringPagination);
+      const headObserver = new MutationObserver(mutations => {
+        const shouldSanitize = mutations.some(mutation => {
+          if (mutation.type === 'attributes') {
+            return mutation.target.matches(
+              'link[rel="next"], link[rel="prev"], meta[name="robots"], meta[name="googlebot"]'
+            );
+          }
+
+          return Array.from(mutation.addedNodes).some(node => {
+            return node.matches && node.matches(
+              'link[rel="next"], link[rel="prev"], meta[name="robots"], meta[name="googlebot"]'
+            );
+          });
+        });
+
+        if (shouldSanitize) {
+          sanitizeSearchspringPagination();
+        }
+      });
       headObserver.observe(document.head, {
         childList: true,
         subtree: true,
