@@ -675,7 +675,7 @@
       const headObserver = new MutationObserver(mutations => {
         const shouldSanitize = mutations.some(mutation => {
           if (mutation.type === 'attributes') {
-            return mutation.target.matches(
+            return mutation.target.matches && mutation.target.matches(
               'link[rel="next"], link[rel="prev"], meta[name="robots"], meta[name="googlebot"]'
             );
           }
