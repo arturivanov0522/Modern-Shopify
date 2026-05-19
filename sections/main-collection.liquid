@@ -55,21 +55,7 @@
 {% assign hero_type = collection.metafields.global['hero-type'] | default: 'container' %}
 {% assign button_text = collection.metafields.global['hero-button-label'] %}
 {% assign button_url = collection.metafields.global['hero-button-url'] %}
-{% include 'collection-products-per-page' %}
-{% liquid
-  assign collection_requested_page = 1
-  assign collection_total_pages = collection.all_products_count | plus: collection_products_per_page | minus: 1 | divided_by: collection_products_per_page
-  if collection_total_pages < 1
-    assign collection_total_pages = 1
-  endif
-
-  if canonical_url contains 'page='
-    assign collection_requested_page = canonical_url | split: 'page=' | last | split: '&' | first | plus: 0
-    if collection_requested_page < 1
-      assign collection_requested_page = 1
-    endif
-  endif
-%}
+{% include 'collection-pagination-state' %}
 {% assign empty_collection = false %}
 {% if collection.products.size == 0 %}
   {% assign empty_collection = true %}
@@ -662,8 +648,10 @@
       }
 
       const linkPage = getLinkPage(link);
+      const isInvalidPageTarget = linkPage < 1 || linkPage > totalPages;
+      const isForwardLinkPastLastPage = requestedPage >= totalPages && linkPage > requestedPage;
 
-      if (linkPage && (linkPage < 1 || linkPage > totalPages || (requestedPage >= totalPages && linkPage > requestedPage))) {
+      if (linkPage && (isInvalidPageTarget || isForwardLinkPastLastPage)) {
         disablePaginationLink(link);
       }
     });
