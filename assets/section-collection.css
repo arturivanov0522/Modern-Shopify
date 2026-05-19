@@ -169,6 +169,15 @@
   text-decoration: underline;
 }
 
+.collection-internal-links__link:hover {
+  text-decoration-thickness: 2px;
+}
+
+.collection-internal-links__link:focus-visible {
+  outline: 1px solid currentColor;
+  outline-offset: 2px;
+}
+
 .template-collection .half-page-ads {
   display: grid;
   grid-template-columns: 1fr;
