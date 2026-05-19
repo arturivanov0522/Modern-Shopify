@@ -327,7 +327,7 @@
                   {% render 'plp-noscript', product: product, imagesize: imagesize, pdp_grid_class: pdp_grid_class %}
                   <div id="searchspring-content">&nbsp;</div>
                 {% else %}
-                {% paginate collection.products by collection_products_per_page %}
+                {% paginate collection.products by 9 %}
                   {% render 'colection-toolbar', paginate: paginate %}
                   <div class="plp-products">
                     <div class="grid grid-flex">
