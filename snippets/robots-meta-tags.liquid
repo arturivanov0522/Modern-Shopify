@@ -5,18 +5,7 @@
   {% endif %}
 
   {% if template contains 'collection' and collection.handle and canonical_url contains 'page=' %}
-    {% include 'collection-products-per-page' %}
-    {% liquid
-      assign collection_requested_page = canonical_url | split: 'page=' | last | split: '&' | first | plus: 0
-      if collection_requested_page < 1
-        assign collection_requested_page = 1
-      endif
-
-      assign collection_total_pages = collection.all_products_count | plus: collection_products_per_page | minus: 1 | divided_by: collection_products_per_page
-      if collection_total_pages < 1
-        assign collection_total_pages = 1
-      endif
-    %}
+    {% include 'collection-pagination-state' %}
 
     {% if collection_requested_page > collection_total_pages %}
       <meta name="robots" content="noindex,follow">
