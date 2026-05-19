@@ -62,7 +62,6 @@
 
 {% liquid
   assign cta_grid_html = collection.metafields.global['4-up-buttons'] | strip
-  assign top_internal_links = blank
   assign has_sbc = false
   assign empty_sbc = true
   assign header_border = true
@@ -320,24 +319,19 @@
           <div class="grid__item grid-9 grid-sm-12">
             <div class="collection-content">
               {% if top_internal_links != blank %}
-                {% capture top_internal_links_markup %}
-                  {% for linked_collection in top_internal_links %}
-                    {% if linked_collection != blank and linked_collection.url != blank and linked_collection.title != blank %}
-                      <li class="collection-internal-links__item">
-                        <a class="collection-internal-links__link" href="{{ linked_collection.url }}">
-                          {{ linked_collection.title }}
-                        </a>
-                      </li>
-                    {% endif %}
-                  {% endfor %}
-                {% endcapture %}
-                {% if top_internal_links_markup != blank %}
-                  <nav class="collection-internal-links" aria-label="Related collections">
-                    <ul class="collection-internal-links__list" role="list">
-                      {{ top_internal_links_markup }}
-                    </ul>
-                  </nav>
-                {% endif %}
+                <nav class="collection-internal-links" aria-label="Related collections">
+                  <ul class="collection-internal-links__list" role="list">
+                    {% for linked_collection in top_internal_links %}
+                      {% if linked_collection != blank and linked_collection.url != blank and linked_collection.title != blank %}
+                        <li class="collection-internal-links__item">
+                          <a class="collection-internal-links__link" href="{{ linked_collection.url }}">
+                            {{ linked_collection.title }}
+                          </a>
+                        </li>
+                      {% endif %}
+                    {% endfor %}
+                  </ul>
+                </nav>
               {% endif %}
               {% if settings.ss_enable %}
                 {% render 'plp-noscript', product: product, imagesize: imagesize, pdp_grid_class: pdp_grid_class %}
