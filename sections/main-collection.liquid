@@ -55,6 +55,21 @@
 {% assign hero_type = collection.metafields.global['hero-type'] | default: 'container' %}
 {% assign button_text = collection.metafields.global['hero-button-label'] %}
 {% assign button_url = collection.metafields.global['hero-button-url'] %}
+{% liquid
+  assign collection_products_per_page = 96
+  assign collection_requested_page = 1
+  assign collection_total_pages = collection.all_products_count | plus: collection_products_per_page | minus: 1 | divided_by: collection_products_per_page
+  if collection_total_pages < 1
+    assign collection_total_pages = 1
+  endif
+
+  if canonical_url contains 'page='
+    assign collection_requested_page = canonical_url | split: 'page=' | last | split: '&' | first | plus: 0
+    if collection_requested_page < 1
+      assign collection_requested_page = 1
+    endif
+  endif
+%}
 {% assign empty_collection = false %}
 {% if collection.products.size == 0 %}
   {% assign empty_collection = true %}
@@ -314,11 +329,18 @@
             </div>
           </div>
           <div class="grid__item grid-9 grid-sm-12">
-            <div class="collection-content">
-              {% if settings.ss_enable %}
-                {% render 'plp-noscript', product: product, imagesize: imagesize, pdp_grid_class: pdp_grid_class %}
-                <div id="searchspring-content">&nbsp;</div>
-              {% else %}
+              <div class="collection-content">
+                {% if settings.ss_enable %}
+                  <div
+                    id="searchspring-pagination-data"
+                    hidden
+                    data-current-page="{{ collection_requested_page }}"
+                    data-total-pages="{{ collection_total_pages }}"
+                    data-out-of-range="{% if collection_requested_page > collection_total_pages %}true{% else %}false{% endif %}"
+                  ></div>
+                  {% render 'plp-noscript', product: product, imagesize: imagesize, pdp_grid_class: pdp_grid_class %}
+                  <div id="searchspring-content">&nbsp;</div>
+                {% else %}
                 {% paginate collection.products by 9 %}
                   {% render 'colection-toolbar', paginate: paginate %}
                   <div class="plp-products">
@@ -461,6 +483,7 @@
 <script>
   // check which template is being used
   const onBvariant = {% if template.suffix == 'ab-test-red-sale-text' %}true{% else %}false{% endif %};
+  const paginationState = document.querySelector('#searchspring-pagination-data');
 
   function processSaleBanners() {
     // find all labels that havent been processed yet
@@ -481,14 +504,197 @@
     });
   }
 
+  function getPositivePageNumber(value) {
+    const pageNumber = Number(value);
+
+    if (Number.isFinite(pageNumber) && pageNumber > 0) {
+      return pageNumber;
+    }
+
+    return 0;
+  }
+
+  function getSearchspringTotalPages() {
+    if (!paginationState) {
+      return 1;
+    }
+
+    const runtimePageCounts = [
+      window.searchspring && window.searchspring.state && window.searchspring.state.pagination && window.searchspring.state.pagination.totalPages,
+      window.searchspring && window.searchspring.controller && window.searchspring.controller.store && window.searchspring.controller.store.state && window.searchspring.controller.store.state.pagination && window.searchspring.controller.store.state.pagination.totalPages,
+      window.Searchspring && window.Searchspring.state && window.Searchspring.state.pagination && window.Searchspring.state.pagination.totalPages,
+      window.Searchspring && window.Searchspring.controller && window.Searchspring.controller.store && window.Searchspring.controller.store.state && window.Searchspring.controller.store.state.pagination && window.Searchspring.controller.store.state.pagination.totalPages,
+      window.__SEARCHSPRING__ && window.__SEARCHSPRING__.pagination && window.__SEARCHSPRING__.pagination.totalPages,
+    ];
+
+    for (const pageCount of runtimePageCounts) {
+      const totalPages = getPositivePageNumber(pageCount);
+
+      if (totalPages) {
+        return totalPages;
+      }
+    }
+
+    return getPositivePageNumber(paginationState.dataset.totalPages) || 1;
+  }
+
+  function getRequestedPage() {
+    if (!paginationState) {
+      return 1;
+    }
+
+    const searchParams = new URLSearchParams(window.location.search);
+
+    return (
+      getPositivePageNumber(searchParams.get('page'))
+      || getPositivePageNumber(paginationState.dataset.currentPage)
+      || 1
+    );
+  }
+
+  function getLinkPage(link) {
+    const href = link && link.getAttribute('href');
+
+    if (!href) {
+      return 0;
+    }
+
+    try {
+      const url = new URL(href, window.location.origin);
+      const linkPage = getPositivePageNumber(url.searchParams.get('page'));
+
+      if (linkPage) {
+        return linkPage;
+      }
+
+      if (url.pathname === window.location.pathname) {
+        return 1;
+      }
+    } catch (error) {
+      return 0;
+    }
+
+    return 0;
+  }
+
+  function ensureRobotsMeta(name, content) {
+    let meta = document.head.querySelector(`meta[name="${name}"]`);
+
+    if (!meta) {
+      meta = document.createElement('meta');
+      meta.setAttribute('name', name);
+      document.head.appendChild(meta);
+    }
+
+    if (meta.getAttribute('content') !== content) {
+      meta.setAttribute('content', content);
+    }
+  }
+
+  function disablePaginationLink(link) {
+    if (link.tagName === 'LINK') {
+      link.remove();
+      return;
+    }
+
+    link.removeAttribute('href');
+    link.removeAttribute('rel');
+    link.setAttribute('aria-disabled', 'true');
+    link.setAttribute('tabindex', '-1');
+    link.classList.add('disabled');
+  }
+
+  function isPaginationLink(link) {
+    const rel = (link.getAttribute('rel') || '').toLowerCase();
+    const ariaLabel = (link.getAttribute('aria-label') || '').toLowerCase();
+    const className = typeof link.className === 'string' ? link.className.toLowerCase() : '';
+    const text = (link.textContent || '').trim().toLowerCase();
+
+    return (
+      rel.includes('next')
+      || rel.includes('prev')
+      || ariaLabel.includes('next')
+      || ariaLabel.includes('previous')
+      || className.includes('pagination')
+      || text === 'next'
+      || text === 'prev'
+      || !!link.closest('.pagination, [class*="pagination"]')
+    );
+  }
+
+  function sanitizeSearchspringPagination() {
+    if (!paginationState) {
+      return;
+    }
+
+    const requestedPage = getRequestedPage();
+    const totalPages = getSearchspringTotalPages();
+    const isOutOfRange = requestedPage > totalPages;
+
+    paginationState.dataset.currentPage = requestedPage;
+    paginationState.dataset.totalPages = totalPages;
+    paginationState.dataset.outOfRange = isOutOfRange ? 'true' : 'false';
+
+    if (isOutOfRange) {
+      ensureRobotsMeta('robots', 'noindex,follow');
+      ensureRobotsMeta('googlebot', 'noindex,follow');
+    }
+
+    document.querySelectorAll('link[rel="next"], a[rel="next"]').forEach(link => {
+      const linkPage = getLinkPage(link);
+
+      if (requestedPage >= totalPages || (linkPage && linkPage > totalPages)) {
+        disablePaginationLink(link);
+      }
+    });
+
+    document.querySelectorAll('link[rel="prev"], a[rel="prev"]').forEach(link => {
+      const linkPage = getLinkPage(link);
+
+      if (requestedPage <= 1 || (linkPage && (linkPage < 1 || linkPage > totalPages))) {
+        disablePaginationLink(link);
+      }
+    });
+
+    document.querySelectorAll('#searchspring-content a[href]').forEach(link => {
+      if (!isPaginationLink(link)) {
+        return;
+      }
+
+      const linkPage = getLinkPage(link);
+
+      if (linkPage && (linkPage < 1 || linkPage > totalPages || (requestedPage >= totalPages && linkPage > requestedPage))) {
+        disablePaginationLink(link);
+      }
+    });
+  }
+
   // check for SearchSpring container
   const plpContainer = document.querySelector('#searchspring-content');
 
   // run logic
   if (plpContainer) {
-    const observer = new MutationObserver(processSaleBanners);
+    const observer = new MutationObserver(() => {
+      processSaleBanners();
+      sanitizeSearchspringPagination();
+    });
     observer.observe(plpContainer, { childList: true, subtree: true });
+
+    if (document.head) {
+      const headObserver = new MutationObserver(sanitizeSearchspringPagination);
+      headObserver.observe(document.head, {
+        childList: true,
+        subtree: true,
+        attributes: true,
+        attributeFilter: ['href', 'rel', 'content'],
+      });
+    }
+
     processSaleBanners();
+    sanitizeSearchspringPagination();
+    window.requestAnimationFrame(sanitizeSearchspringPagination);
+    window.setTimeout(sanitizeSearchspringPagination, 500);
+    window.setTimeout(sanitizeSearchspringPagination, 1500);
   }
 </script>
 
