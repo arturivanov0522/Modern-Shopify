@@ -1,4 +1,41 @@
-{% assign current_variant = product.first_available_variant %}
+{% assign current_variant = product.selected_or_first_available_variant %}
+{% if customer.b2b? %}
+  {% assign b2b_variant = current_variant %}
+  {% for variant in product.variants %}
+    {% if variant.available %}
+      {% if variant.price < b2b_variant.price %}
+        {% assign b2b_variant = variant %}
+      {% endif %}
+    {% endif %}
+  {% endfor %}
+  {% assign retail_price_string = b2b_variant.metafields.b2b_data.retail_price %}
+  {% assign retail_price_split = retail_price_string | split: '.' %}
+  {% if retail_price_string != blank %}
+    {% if retail_price_split[1].size == 1 %}
+      {% assign retail_price = b2b_variant.metafields.b2b_data.retail_price | remove: '.' | append: '0' | times: 1 %}
+    {% else %}
+      {% assign retail_price = b2b_variant.metafields.b2b_data.retail_price | remove: '.' | times: 1 %}
+    {% endif %}
+  {% else %}
+    {% assign retail_price = 0 %}
+  {% endif %}
+  {% assign retail_compare_at_price_string = b2b_variant.metafields.b2b_data.retail_compare_at %}
+  {% assign retail_compare_at_price_split = retail_compare_at_price_string | split: '.' %}
+  {% if retail_compare_at_price_string != blank %}
+    {% if retail_compare_at_price_split[1].size == 1 %}
+      {% assign retail_compare_at_price = b2b_variant.metafields.b2b_data.retail_compare_at | remove: '.' | append: '0' | times: 1 %}
+    {% else %}
+      {% assign retail_compare_at_price = b2b_variant.metafields.b2b_data.retail_compare_at | remove: '.' | times: 1 %}
+    {% endif %}
+  {% else %}
+    {% assign retail_compare_at_price = 0 %}
+  {% endif %}
+  {% if product.price_varies %}
+    {% assign b2b_qv_price = product.price_min %}
+  {% else %}
+    {% assign b2b_qv_price = b2b_variant.price %}
+  {% endif %}
+{% endif %}
 {% capture brand %}{{ product.metafields.duoplane.brand | strip }}{% endcapture %}
 {% capture brand_url %}{{ brand | replace: '+','and' | replace: '.', '-' | replace: ' ','-' | replace:  '&', 'and' | replace: "'", "-" | replace: ':', '-' | downcase | strip }}{% endcapture %}
 
@@ -92,7 +129,7 @@
     {% endif %}
   </div>
 
-  <div class="quick-view__price">
+  <div class="quick-view__price"{% if customer.b2b? %} data-b2b-pricing="true"{% endif %}>
     {% comment %} Check if variants have different prices {% endcomment %}
     {% assign min_price = product.price_min %}
     {% assign max_price = product.price_max %}
@@ -103,13 +140,24 @@
 
     <span data-qv-product-price>
       {% if has_different_prices %}
-        From {{ min_price | money }}
+        <i>from</i> {{ min_price | money }}
       {% else %}
         {{ current_variant.price | default: '1999' | money }}
       {% endif %}
     </span>
 
-    {% if product.compare_at_price_max > product.price %}
+    {% if customer.b2b? %}
+      {% if retail_compare_at_price and retail_compare_at_price > b2b_qv_price %}
+        <span class="visually-hidden" data-compare-text>{{ 'products.product.regular_price' | t }}</span>
+        <s data-qv-compare-price data-compare-price>{{ retail_compare_at_price | money }}</s>
+      {% elsif b2b_qv_price < retail_price and retail_price > 0 %}
+        <span class="visually-hidden" data-compare-text>{{ 'products.product.regular_price' | t }}</span>
+        <s data-qv-compare-price data-compare-price>{{ retail_price | money }}</s>
+      {% elsif product.compare_at_price_max > product.price and current_variant.compare_at_price > current_variant.price %}
+        <span class="visually-hidden" data-compare-text>{{ 'products.product.regular_price' | t }}</span>
+        <s data-qv-compare-price data-compare-price>{{ current_variant.compare_at_price | money }}</s>
+      {% endif %}
+    {% elsif product.compare_at_price_max > product.price %}
       <span class="visually-hidden" data-compare-text>{{ 'products.product.regular_price' | t }}</span>
       <s data-qv-compare-price>
         {% if current_variant.compare_at_price > current_variant.price %}
@@ -277,8 +325,30 @@
 {% comment %} Variants data for dynamic vendor notes and shipping data {% endcomment %}
 {%- capture variants_data -%}
 { {%- for variant in product.variants -%}
+  {% assign qv_b2b_retail = 0 %}
+  {% assign qv_b2b_rcmp = 0 %}
+  {% assign qv_rps = variant.metafields.b2b_data.retail_price %}
+  {% assign qv_racs = variant.metafields.b2b_data.retail_compare_at %}
+  {% if qv_rps != blank %}
+    {% assign qv_rps_split = qv_rps | split: '.' %}
+    {% if qv_rps_split[1].size == 1 %}
+      {% assign qv_b2b_retail = variant.metafields.b2b_data.retail_price | remove: '.' | append: '0' | times: 1 %}
+    {% else %}
+      {% assign qv_b2b_retail = variant.metafields.b2b_data.retail_price | remove: '.' | times: 1 %}
+    {% endif %}
+  {% endif %}
+  {% if qv_racs != blank %}
+    {% assign qv_racs_split = qv_racs | split: '.' %}
+    {% if qv_racs_split[1].size == 1 %}
+      {% assign qv_b2b_rcmp = variant.metafields.b2b_data.retail_compare_at | remove: '.' | append: '0' | times: 1 %}
+    {% else %}
+      {% assign qv_b2b_rcmp = variant.metafields.b2b_data.retail_compare_at | remove: '.' | times: 1 %}
+    {% endif %}
+  {% endif %}
   "{{variant.id}}": {
     "vendor_notes": {{ variant.metafields.variant_data.vendor_notes | json }},
+    "b2b_retail_cents": {{ qv_b2b_retail | json }},
+    "b2b_retail_compare_at_cents": {{ qv_b2b_rcmp | json }},
     "variant_shipping": {
       "backorder_date": {{ variant.metafields.variant_shipping.backorder_date | json }},
       "stock_notes": {{ variant.metafields.variant_shipping.stock_notes | json }},

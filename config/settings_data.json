@@ -14,8 +14,8 @@
     "shopinfo_openhours": "6am - 4pm PST M-F",
     "b2b_login_link": true,
     "b2b_login_url": "https://accounts.2modern.com",
-    "home_preload": "shopify://shop_images/3-17-26_B2C-Hero_Desktop.jpg",
-    "home_preload_mobile": "shopify://shop_images/3-17_26_B2C_Feature-Outdoor.jpg",
+    "home_preload": "shopify://shop_images/05-14_MDS_Desktop.jpg",
+    "home_preload_mobile": "shopify://shop_images/05-14_MDS_Mobile.jpg",
     "card_style": "standard",
     "text_boxes_border_thickness": 0,
     "share_image": "shopify://shop_images/2modern_og_2024.jpg",
@@ -30,6 +30,13 @@
     "favicon": "shopify://shop_images/2Modern_favicon.png",
     "ss_enable": true,
     "ss_site_id": "dja4ih",
+    "gmc_store_widget_enable": false,
+    "gmc_store_widget_position": "LEFT_BOTTOM",
+    "gmc_store_widget_region": "US",
+    "gmc_store_widget_side_margin": 36,
+    "gmc_store_widget_bottom_margin": 36,
+    "gmc_store_widget_mobile_side_margin": 16,
+    "gmc_store_widget_mobile_bottom_margin": 46,
     "checkout_logo_image": "shopify://shop_images/logo_400_200x_2x_1999cb28-a4ef-4d50-9e6b-ff176bb1385b.png",
     "checkout_accent_color": "#6d5e68",
     "checkout_button_color": "#6d5e68",
@@ -56,11 +63,7 @@
             }
           }
         },
-        "block_order": [
-          "collection-list-0",
-          "collection-list-1",
-          "collection-list-2"
-        ],
+        "block_order": ["collection-list-0", "collection-list-1", "collection-list-2"],
         "settings": {
           "title": "Collection list"
         }
@@ -105,10 +108,7 @@
             }
           }
         },
-        "block_order": [
-          "e86454dd-1667-4506-8146-14490e965547",
-          "fcf794db-8848-47fd-960c-f059e616e3b5"
-        ],
+        "block_order": ["e86454dd-1667-4506-8146-14490e965547", "fcf794db-8848-47fd-960c-f059e616e3b5"],
         "settings": {
           "contact_title": "",
           "contact_copy": "<p>1-888-222-4410 | 6am-4pm PT M-F</p>",
@@ -179,10 +179,7 @@
             }
           }
         },
-        "block_order": [
-          "7e10c67c-724e-4eb0-b739-863571f7d5fc",
-          "6e36b369-f3c5-40f5-995e-fb7f526beb52"
-        ],
+        "block_order": ["7e10c67c-724e-4eb0-b739-863571f7d5fc", "6e36b369-f3c5-40f5-995e-fb7f526beb52"],
         "settings": {
           "home_page_only": false
         }
@@ -573,10 +570,7 @@
             }
           }
         },
-        "block_order": [
-          "ef35c6f4-4442-461e-a687-0da7faa2d20f",
-          "060771bc-8d93-413f-a6d6-4b0541050314"
-        ],
+        "block_order": ["ef35c6f4-4442-461e-a687-0da7faa2d20f", "060771bc-8d93-413f-a6d6-4b0541050314"],
         "settings": {
           "header": ""
         }
@@ -599,10 +593,7 @@
             }
           }
         },
-        "block_order": [
-          "8fbb30d0-75fc-4bea-bc01-4282cc1d6cb7",
-          "e99ff381-c67f-4e94-abe9-6de9be1bbf52"
-        ],
+        "block_order": ["8fbb30d0-75fc-4bea-bc01-4282cc1d6cb7", "e99ff381-c67f-4e94-abe9-6de9be1bbf52"],
         "settings": {}
       },
       "lp-sidebar": {
@@ -762,9 +753,7 @@
             }
           }
         },
-        "block_order": [
-          "a6c5d1cf-5617-4629-b907-8523409298a5"
-        ],
+        "block_order": ["a6c5d1cf-5617-4629-b907-8523409298a5"],
         "settings": {
           "page_header": "Ordering"
         }
@@ -842,9 +831,7 @@
             }
           }
         },
-        "block_order": [
-          "e41096df-874d-4e65-b10e-8d88eab5cdc4"
-        ],
+        "block_order": ["e41096df-874d-4e65-b10e-8d88eab5cdc4"],
         "settings": {
           "page_header": "Safety and Security"
         }
@@ -942,10 +929,7 @@
             }
           }
         },
-        "block_order": [
-          "1b055d68-629a-4e9e-a2b4-51c60926cb59",
-          "04be46fc-96a2-40a4-8447-157ed7953c2a"
-        ],
+        "block_order": ["1b055d68-629a-4e9e-a2b4-51c60926cb59", "04be46fc-96a2-40a4-8447-157ed7953c2a"],
         "settings": {
           "blog": "editors-picks",
           "title": "Editor's Picks",
@@ -1181,10 +1165,7 @@
             }
           }
         },
-        "block_order": [
-          "2d019ae6-d6ee-4efe-89d5-d9f5e92051ba",
-          "49876a08-52c3-4759-9247-97d2f4f62062"
-        ],
+        "block_order": ["2d019ae6-d6ee-4efe-89d5-d9f5e92051ba", "49876a08-52c3-4759-9247-97d2f4f62062"],
         "settings": {}
       },
       "ptp-our-team": {
@@ -1209,10 +1190,7 @@
             }
           }
         },
-        "block_order": [
-          "3576759a-2bf0-431f-964a-5f8f92077403",
-          "4ee37940-4da3-46ee-8c74-18bf6c72ec7b"
-        ],
+        "block_order": ["3576759a-2bf0-431f-964a-5f8f92077403", "4ee37940-4da3-46ee-8c74-18bf6c72ec7b"],
         "settings": {
           "title": "Meet Our Trade Team"
         }
@@ -1459,10 +1437,7 @@
             }
           }
         },
-        "block_order": [
-          "d1c003a5-ce33-4271-a5db-dfca6f53c859",
-          "078f9adf-f41b-40da-9f62-0a851c3e10b4"
-        ],
+        "block_order": ["d1c003a5-ce33-4271-a5db-dfca6f53c859", "078f9adf-f41b-40da-9f62-0a851c3e10b4"],
         "settings": {
           "enable_border_top": false,
           "color_scheme": "background-1"
@@ -1545,9 +1520,7 @@
             }
           }
         },
-        "block_order": [
-          "d7f238cb-8739-4ee8-abb2-6b5405d540ef"
-        ],
+        "block_order": ["d7f238cb-8739-4ee8-abb2-6b5405d540ef"],
         "settings": {
           "hero_type": "full",
           "slide_min_height": 526,
@@ -1617,9 +1590,7 @@
             }
           }
         },
-        "block_order": [
-          "3c8697b6-18ae-41d8-b672-cfde3cb5c31a"
-        ],
+        "block_order": ["3c8697b6-18ae-41d8-b672-cfde3cb5c31a"],
         "disabled": true,
         "settings": {
           "image": "shopify://shop_images/06-26_AmericanMade_Desktop_720x_jpg_75e7a05f-8cf4-4c77-9127-2ecc66ff9002.png",
@@ -2117,10 +2088,10 @@
       },
       "scheme-39dcba06-059f-496a-9dc2-2518a8b4ca4b": {
         "settings": {
-          "background": "#ded6d0",
+          "background": "#f8f6ec",
           "background_gradient": "",
           "text": "#121212",
-          "button": "#121212",
+          "button": "#506233",
           "button_label": "#ffffff",
           "secondary_button_label": "#121212",
           "shadow": "#121212"
@@ -2128,11 +2099,11 @@
       },
       "scheme-38ff33d4-b9cc-4fe2-95b4-5f6208ee9727": {
         "settings": {
-          "background": "#022e4c",
+          "background": "#ffffff",
           "background_gradient": "",
-          "text": "#ffffff",
-          "button": "#ffffff",
-          "button_label": "#121212",
+          "text": "#121212",
+          "button": "#778e7c",
+          "button_label": "#ffffff",
           "secondary_button_label": "#121212",
           "shadow": "#121212"
         }
@@ -2158,11 +2129,7 @@
               "settings": {}
             }
           },
-          "block_order": [
-            "collection-list-0",
-            "collection-list-1",
-            "collection-list-2"
-          ],
+          "block_order": ["collection-list-0", "collection-list-1", "collection-list-2"],
           "settings": {}
         },
         "featured-collection": {
@@ -2176,11 +2143,7 @@
           "settings": {}
         }
       },
-      "content_for_index": [
-        "collection-list",
-        "featured-collection",
-        "featured-product"
-      ]
+      "content_for_index": ["collection-list", "featured-collection", "featured-product"]
     }
   }
 }

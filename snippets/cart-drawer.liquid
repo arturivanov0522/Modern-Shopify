@@ -102,7 +102,7 @@
                 {% render 'icon-close' %}
               </button>
 
-              <button type="button" onclick="this.closest('cart-drawer').close()" aria-label="Close" class="button continue-shopping-btn">
+              <button type="button" onclick="this.closest('cart-drawer').close()" class="button continue-shopping-btn">
                 Continue Shopping
               </button>
 
@@ -270,7 +270,7 @@
                               {% assign retail_compare_at_price = item.variant.metafields.b2b_data.retail_compare_at | remove: '.' | times: 1 %}
                             {% endif %}
 
-                            <div class="cart-item__price{% if b2b_price < retail_price and on_sale or b2b_price < retail_compare_at_price and on_sale %} cart-item__price--sale{% elsif b2b_price == retail_price and retail_compare_at_price > b2b_price and on_sale %} cart-item__price--sale{% endif %} hidden-mobile">
+                            <div class="cart-item__price{% if b2b_price < retail_price and on_sale or b2b_price < retail_compare_at_price and on_sale %} cart-item__price--sale{% elsif b2b_price == retail_price and retail_compare_at_price > b2b_price and on_sale %} cart-item__price--sale{% endif %}">
                               {% if item.price < retail_price %}
                                 {% if on_sale %}
                                   {% if retail_compare_at_price and retail_compare_at_price > b2b_price %}
