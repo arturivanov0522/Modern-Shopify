@@ -1,0 +1,89 @@
+{% comment %} Klaviyo B2B: reload once after login when sessionStorage flag is set (Trade/OAuth + legacy login). {% endcomment %}
+<script>
+  (function () {
+    var TAG = '2MODERN_KLAVIYO_B2B_RELOAD';
+    var FLAG_KEY = 'klaviyo_post_login_reload';
+    var B2B_ACCOUNTS_HOST = 'accounts.2modern.com';
+    var isB2b = {{ customer.b2b? | json }};
+    {% if settings.b2b_login_url != blank %}
+    var b2bLoginUrl = {{ settings.b2b_login_url | json }};
+    {% else %}
+    var b2bLoginUrl = '';
+    {% endif %}
+
+    function klaviyoB2bLog(step, message, detail) {
+      if (detail !== undefined) {
+        console.info(TAG, step, message, detail);
+      } else {
+        console.info(TAG, step, message);
+      }
+    }
+
+    function setPostLoginFlag(source) {
+      try {
+        sessionStorage.setItem(FLAG_KEY, '1');
+        klaviyoB2bLog('FLAG_SET', source, { key: FLAG_KEY, value: sessionStorage.getItem(FLAG_KEY) });
+      } catch (e) {
+        console.warn(TAG, 'ERROR', e);
+      }
+    }
+
+    function isTradeOrCustomerAccountsLogin(href) {
+      if (!href) return false;
+      try {
+        var url = new URL(href, window.location.origin);
+        if (url.hostname === B2B_ACCOUNTS_HOST) return true;
+        if (url.pathname.indexOf('/customer_identity/login') === 0) return true;
+        if (url.pathname.indexOf('/customer_authentication/login') === 0) return true;
+        if (b2bLoginUrl && url.href.indexOf(b2bLoginUrl) === 0) return true;
+      } catch (e) {}
+      return false;
+    }
+
+    if (!isB2b) {
+      document.addEventListener(
+        'click',
+        function (event) {
+          var link = event.target.closest('a[href]');
+          if (!link) return;
+          var href = link.getAttribute('href');
+          if (!isTradeOrCustomerAccountsLogin(href)) return;
+          setPostLoginFlag('trade-or-accounts-login-link');
+        },
+        true
+      );
+    }
+
+    try {
+      var flag = sessionStorage.getItem(FLAG_KEY);
+      klaviyoB2bLog('HEAD', 'Page load — checking sessionStorage flag', {
+        customerB2b: isB2b,
+        flag: flag,
+        path: window.location.pathname
+      });
+
+      if (isB2b && flag === '1') {
+        sessionStorage.removeItem(FLAG_KEY);
+        klaviyoB2bLog('RELOAD', 'B2B + flag found — clearing flag and reloading now', {
+          flagAfterClear: sessionStorage.getItem(FLAG_KEY)
+        });
+        window.location.reload();
+        return;
+      }
+
+      if (isB2b) {
+        klaviyoB2bLog('SKIP', 'B2B customer — no reload (flag missing or not "1")');
+        return;
+      }
+
+      if (flag) {
+        sessionStorage.removeItem(FLAG_KEY);
+        klaviyoB2bLog('CLEANUP', 'Non-B2B — removed stale flag from sessionStorage', { removedFlag: flag });
+      } else {
+        klaviyoB2bLog('SKIP', 'Non-B2B — nothing to do');
+      }
+    } catch (e) {
+      console.warn(TAG, 'ERROR', e);
+    }
+  })();
+</script>

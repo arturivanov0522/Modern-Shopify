@@ -174,44 +174,22 @@
     {% endcomment %}
 </section>
 
-{% comment %} Klaviyo B2B: set sessionStorage flag on login submit (reload runs in theme.liquid). {% endcomment %}
+{% comment %} Klaviyo B2B: set reload flag on legacy /account/login submit. {% endcomment %}
 <script>
   (function () {
     var TAG = '2MODERN_KLAVIYO_B2B_RELOAD';
-
-    function klaviyoB2bLog(step, message, detail) {
-      if (detail !== undefined) {
-        console.info(TAG, step, message, detail);
-      } else {
-        console.info(TAG, step, message);
-      }
-    }
+    var FLAG_KEY = 'klaviyo_post_login_reload';
 
     var loginForms = document.querySelectorAll('form[action$="/account/login"]');
-    klaviyoB2bLog('LOGIN_PAGE', 'Login template loaded — wiring submit handlers', {
-      loginFormsFound: loginForms.length,
-      path: window.location.pathname
-    });
-
-    if (!loginForms.length) {
-      klaviyoB2bLog('LOGIN_PAGE', 'No login forms found — fix script will not run on submit');
-      return;
-    }
+    console.info(TAG, 'LOGIN_PAGE', 'Wiring legacy login submit', { loginFormsFound: loginForms.length });
 
     loginForms.forEach(function (form) {
-      var passwordField = form.querySelector('input[name="customer[password]"]');
-      if (!passwordField) {
-        klaviyoB2bLog('LOGIN_PAGE', 'Skipped form (no password field — likely recover password)');
-        return;
-      }
+      if (!form.querySelector('input[name="customer[password]"]')) return;
 
       form.addEventListener('submit', function () {
         try {
-          sessionStorage.setItem('klaviyo_post_login_reload', '1');
-          klaviyoB2bLog('LOGIN_SUBMIT', 'Flag set in sessionStorage — next B2B page load should reload', {
-            key: 'klaviyo_post_login_reload',
-            value: sessionStorage.getItem('klaviyo_post_login_reload')
-          });
+          sessionStorage.setItem(FLAG_KEY, '1');
+          console.info(TAG, 'LOGIN_SUBMIT', 'Flag set', { value: sessionStorage.getItem(FLAG_KEY) });
         } catch (e) {
           console.warn(TAG, 'ERROR', e);
         }
