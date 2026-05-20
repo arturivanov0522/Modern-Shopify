@@ -318,7 +318,7 @@ a.hero-banner__cta--outline:focus-visible {
   }
 
   .hero-banner__content-inner {
-    padding: 0;
+    padding: 16px 20px;
   }
 
   .hero-banner__content .hero-banner__content-inner.hero-banner__text-m-left {
@@ -341,6 +341,7 @@ a.hero-banner__cta--outline:focus-visible {
 
   .hero-banner__description {
     font-weight: 400;
+    margin-bottom: 16px;
   }
 
   .hero-banner__cta {
