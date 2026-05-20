@@ -46,7 +46,11 @@
           }
         }
       },
-      "block_order": ["7e10c67c-724e-4eb0-b739-863571f7d5fc", "6e36b369-f3c5-40f5-995e-fb7f526beb52", "announcement_CpyHTb"],
+      "block_order": [
+        "7e10c67c-724e-4eb0-b739-863571f7d5fc",
+        "6e36b369-f3c5-40f5-995e-fb7f526beb52",
+        "announcement_CpyHTb"
+      ],
       "settings": {
         "home_page_only": false,
         "bar_background": "accent-1"
@@ -73,7 +77,10 @@
           }
         }
       },
-      "block_order": ["2255a452-b3c7-4c11-a560-53f37453dea5", "promotion_HJABTh"],
+      "block_order": [
+        "2255a452-b3c7-4c11-a560-53f37453dea5",
+        "promotion_HJABTh"
+      ],
       "settings": {
         "home_page_only": false,
         "background_color": "scheme-d8271645-7d36-49cc-860b-256525ddbf02"
@@ -81,18 +88,25 @@
     },
     "header": {
       "type": "header",
-      "custom_css": ["/* Target just Sale */li[data-handle=\"sale\"] a.main-navbar__link {color: #b30f0f;}"],
+      "custom_css": [
+        "/* Target just Sale */li[data-handle=\"sale\"] a.main-navbar__link {color: #b30f0f;}"
+      ],
       "settings": {
         "color_scheme": "background-1",
         "logo_color_invert": false,
         "logo": "shopify://shop_images/2Modern_logo_black-400px.png",
         "logo_max_width": 250,
-        "menu": "",
+        "menu": "main-menu",
         "secondary_menu": "",
         "show_tradeprogram": true,
         "show_wishlist": true
       }
     }
   },
-  "order": ["cart-drawer", "announcement", "promotions", "header"]
+  "order": [
+    "cart-drawer",
+    "announcement",
+    "promotions",
+    "header"
+  ]
 }
