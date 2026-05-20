@@ -4,6 +4,54 @@
 <!doctype html>
 <html class="no-js supports-no-cookies" lang="{{ shop.locale }}">
 <head>
+{%- comment -%} Klaviyo B2B: one reload after login if sessionStorage flag is set (see login.liquid). {%- endcomment -%}
+  <script>
+    (function () {
+      var TAG = '2MODERN_KLAVIYO_B2B_RELOAD';
+      var isB2b = {{ customer.b2b? | json }};
+
+      function klaviyoB2bLog(step, message, detail) {
+        if (detail !== undefined) {
+          console.info(TAG, step, message, detail);
+        } else {
+          console.info(TAG, step, message);
+        }
+      }
+
+      try {
+        var flag = sessionStorage.getItem('klaviyo_post_login_reload');
+        klaviyoB2bLog('HEAD', 'Page load — checking sessionStorage flag', {
+          customerB2b: isB2b,
+          flag: flag,
+          path: window.location.pathname
+        });
+
+        if (isB2b && flag === '1') {
+          sessionStorage.removeItem('klaviyo_post_login_reload');
+          klaviyoB2bLog('RELOAD', 'B2B + flag found — clearing flag and reloading now', {
+            flagAfterClear: sessionStorage.getItem('klaviyo_post_login_reload')
+          });
+          window.location.reload();
+          return;
+        }
+
+        if (isB2b) {
+          klaviyoB2bLog('SKIP', 'B2B customer — no reload (flag missing or not "1")');
+          return;
+        }
+
+        if (flag) {
+          sessionStorage.removeItem('klaviyo_post_login_reload');
+          klaviyoB2bLog('CLEANUP', 'Non-B2B — removed stale flag from sessionStorage', { removedFlag: flag });
+        } else {
+          klaviyoB2bLog('SKIP', 'Non-B2B — nothing to do');
+        }
+      } catch (e) {
+        console.warn(TAG, 'ERROR', e);
+      }
+    })();
+  </script>
+
 {% render 'visually_io_sdk' %}
 
 {% render 'shogun-optimizer' %}
