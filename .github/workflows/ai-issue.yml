@@ -1,0 +1,186 @@
+name: Issue to PR via Codex
+
+on:
+  issues:
+    types: [opened, labeled]
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: issue-codex-${{ github.event.issue.number }}
+  cancel-in-progress: false
+
+jobs:
+  implement-issue:
+    if: |
+      github.event.issue.pull_request == null &&
+      contains(join(github.event.issue.labels.*.name, ','), 'codex')
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout test branch
+        uses: actions/checkout@v4
+        with:
+          ref: test
+          fetch-depth: 0
+
+      - name: Set branch name
+        id: branch
+        run: |
+          ISSUE_NUMBER="${{ github.event.issue.number }}"
+          SAFE_TITLE=$(echo "${{ github.event.issue.title }}" | tr '[:upper:]' '[:lower:]' | sed 's/[^a-z0-9]/-/g' | sed 's/-\+/-/g' | sed 's/^-//' | sed 's/-$//' | cut -c1-40)
+          BRANCH_NAME="issue/${ISSUE_NUMBER}-${SAFE_TITLE}"
+          echo "branch_name=$BRANCH_NAME" >> "$GITHUB_OUTPUT"
+
+      - name: Create branch
+        run: git switch -c "${{ steps.branch.outputs.branch_name }}"
+
+      - name: Collect repo context
+        run: |
+          {
+            echo "Repository: ${{ github.repository }}"
+            echo "Issue #${{ github.event.issue.number }}: ${{ github.event.issue.title }}"
+            echo
+            echo "Issue body:"
+            echo "${{ github.event.issue.body }}"
+            echo
+            echo "Top-level files:"
+            find . -maxdepth 2 -type f | sort | head -200
+            echo
+            echo "Theme config files:"
+            find . -type f \( -path "./templates/*" -o -path "./sections/*" -o -path "./snippets/*" -o -path "./layout/*" -o -path "./assets/*" -o -name "settings_schema.json" -o -name "settings_data.json" \) | sort | head -200
+          } > codex-context.txt
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install OpenAI client
+        run: npm install openai
+
+      - name: Generate patch with OpenAI
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          REPO_NAME: ${{ github.repository }}
+        run: |
+          cat > codex-runner.mjs <<'EOF'
+          import fs from "fs";
+          import OpenAI from "openai";
+
+          const client = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
+          const context = fs.readFileSync("codex-context.txt", "utf8");
+
+          const prompt = `
+          You are modifying a Shopify theme repository.
+
+          Repository: ${process.env.REPO_NAME}
+          Issue #${process.env.ISSUE_NUMBER}: ${process.env.ISSUE_TITLE}
+
+          Issue body:
+          ${process.env.ISSUE_BODY || "(no body provided)"}
+
+          Repository context:
+          ${context}
+
+          Requirements:
+          - Make the smallest safe change that resolves the issue.
+          - Prefer editing existing theme files over introducing new dependencies.
+          - Return ONLY a valid unified diff patch against the current repository contents.
+          - Do not wrap output in markdown fences.
+          - Do not include explanations.
+          `;
+
+          const response = await client.responses.create({
+            model: "gpt-4.1",
+            input: prompt
+          });
+
+          const text = response.output_text?.trim();
+          if (!text) throw new Error("No patch returned from OpenAI.");
+
+          fs.writeFileSync("codex.patch", text);
+          EOF
+
+          node codex-runner.mjs
+
+      - name: Apply patch
+        run: |
+          test -s codex.patch
+          git apply --reject --whitespace=fix codex.patch
+
+      - name: Commit changes
+        id: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          git commit -m "Fix issue #${{ github.event.issue.number }}: ${{ github.event.issue.title }}"
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Push branch
+        if: steps.commit.outputs.changed == 'true'
+        run: git push origin "${{ steps.branch.outputs.branch_name }}"
+
+      - name: Create pull request
+        if: steps.commit.outputs.changed == 'true'
+        id: cpr
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          base: test
+          branch: ${{ steps.branch.outputs.branch_name }}
+          title: "Fix issue #${{ github.event.issue.number }}: ${{ github.event.issue.title }}"
+          body: |
+            Automated PR for issue #${{ github.event.issue.number }}.
+
+            Generated from labeled issue using OpenAI.
+
+      - name: Comment on success
+        if: steps.commit.outputs.changed == 'true'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const prUrl = "${{ steps.cpr.outputs.pull-request-url }}";
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body: `✅ A PR has been created for this issue: ${prUrl}`
+            });
+
+      - name: Comment when no changes were produced
+        if: steps.commit.outputs.changed != 'true'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body: "⚠️ Codex ran, but no changes were produced for this issue."
+            });
+
+      - name: Comment on failure
+        if: failure()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body: "❌ Automated implementation failed. Check the Actions run logs for details."
+            });

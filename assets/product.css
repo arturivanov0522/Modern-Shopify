@@ -171,11 +171,11 @@
 }
 
 .pdp-addtocart-container .pdp-price.red {
-  color: #c3423f;
+  color: #b30f0f;
 }
 
 .b2b_sale-price.red {
-  color: #c3423f;
+  color: #b30f0f;
 }
 
 .pdp-quantity {
@@ -523,7 +523,7 @@
   .accordion__panel {
     display: none;
   }
-  
+
   .main-product-images img {
     object-fit: contain;
   }
@@ -531,7 +531,7 @@
   .main-product-images video {
     max-height: 517px;
   }
-  
+
   .main-product-images video {
     object-fit: contain;
   }
@@ -1276,7 +1276,6 @@
     right: 0;
     width: calc(100% - 43px);
   }
-  
 }
 
 .hc-thumbnail-slider .hc-thumbnail-wrap img {
