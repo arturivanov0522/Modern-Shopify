@@ -336,11 +336,11 @@ a.hero-banner__cta--outline:focus-visible {
   .hero-banner__heading {
     font-family: miller-banner, serif;
     font-size: max(12px, 21px);
-    font-weight: 600;
+    font-weight: 400;
   }
 
   .hero-banner__description {
-    font-weight: 600;
+    font-weight: 400;
   }
 
   .hero-banner__cta {
