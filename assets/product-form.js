@@ -212,11 +212,19 @@ if (!customElements.get("product-form")) {
         if (sp) payload.append("items[0][selling_plan]", sp);
 
         // properties[...] on the base item
+        let hasOrderTypeProperty = false;
         for (const [k, v] of base.entries()) {
           const m = k.match(/^properties\[(.+?)\]$/);
           if (m && v !== undefined && v !== null && String(v).trim() !== "") {
             payload.append(`items[0][properties][${m[1]}]`, v);
+            if (m[1] === "_Order Type") {
+              hasOrderTypeProperty = true;
+            }
           }
+        }
+
+        if (window.theme?.isB2B && !hasOrderTypeProperty) {
+          payload.append("items[0][properties][_Order Type]", "B2B");
         }
 
         // Add _type = base and _ts properties if there are upsell items

@@ -399,6 +399,7 @@ class CartUtils {
     formData.append("items[0][quantity]", crosssellQty);
 
     const lineItemProps = form.querySelector("#atc-line-item-props");
+    let hasOrderTypeProperty = false;
     if (lineItemProps) {
       const propertyInputs = lineItemProps.querySelectorAll('input[name^="properties["]');
       propertyInputs.forEach((input) => {
@@ -406,8 +407,15 @@ class CartUtils {
         const propertyName = m && m[1] ? m[1] : null;
         if (propertyName && input.value && input.value.trim() !== "") {
           formData.append(`items[0][properties][${propertyName}]`, input.value);
+          if (propertyName === "_Order Type") {
+            hasOrderTypeProperty = true;
+          }
         }
       });
+    }
+
+    if (window.theme?.isB2B && !hasOrderTypeProperty) {
+      formData.append("items[0][properties][_Order Type]", "B2B");
     }
 
     formData.append("items[0][properties][_type]", "crosssell");

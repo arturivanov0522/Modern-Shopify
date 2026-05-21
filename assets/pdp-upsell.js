@@ -223,6 +223,7 @@ class UpsellProducts extends HTMLElement {
     // Get line item properties from quick view form
     const lineItemProps = form.querySelector("#atc-line-item-props");
     let promiseDate = "";
+    let hasOrderTypeProperty = false;
     
     if (lineItemProps) {
       const propertyInputs = lineItemProps.querySelectorAll('input[name^="properties["]');
@@ -231,12 +232,19 @@ class UpsellProducts extends HTMLElement {
         const propertyName = m && m[1] ? m[1] : null;
         if (propertyName && input.value && input.value.trim() !== "") {
           formData.append(`items[0][properties][${propertyName}]`, input.value);
+          if (propertyName === "_Order Type") {
+            hasOrderTypeProperty = true;
+          }
           
           if (propertyName === "Shipping Time") {
             promiseDate = input.value;
           }
         }
       });
+    }
+
+    if (window.theme?.isB2B && !hasOrderTypeProperty) {
+      formData.append("items[0][properties][_Order Type]", "B2B");
     }
 
     // Tag as upsell
@@ -581,6 +589,7 @@ class UpsellProducts extends HTMLElement {
 
     // Line item properties
     const lineItemProps = form.querySelector("#atc-line-item-props");
+    let hasOrderTypeProperty = false;
     if (lineItemProps) {
       const propertyInputs = lineItemProps.querySelectorAll(
         'input[name^="properties["]'
@@ -590,6 +599,9 @@ class UpsellProducts extends HTMLElement {
         const propertyName = m && m[1] ? m[1] : null;
         if (propertyName && input.value && input.value.trim() !== "") {
           formData.append(`items[0][properties][${propertyName}]`, input.value);
+          if (propertyName === "_Order Type") {
+            hasOrderTypeProperty = true;
+          }
 
           // Capture ship_date_end and promise_date for synchronization
           if (propertyName === "Shipping Time") {
@@ -598,6 +610,10 @@ class UpsellProducts extends HTMLElement {
           }
         }
       });
+    }
+
+    if (window.theme?.isB2B && !hasOrderTypeProperty) {
+      formData.append("items[0][properties][_Order Type]", "B2B");
     }
 
     // Use override ship date end if provided (from quick view)
