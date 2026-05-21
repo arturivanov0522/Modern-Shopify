@@ -48,19 +48,17 @@
 
       if (isB2b && flag === '1') {
         sessionStorage.removeItem(FLAG_KEY);
-        console.info(TAG, 'RELOAD', 'Page reload triggered for B2B post-login');
+        console.info(TAG, 'RELOAD', 'Reloading once for B2B post-login');
         window.location.reload();
         return;
       }
 
       if (isB2b) {
-        console.info(TAG, 'SKIP', 'No reload');
         return;
       }
 
       if (flag) {
         sessionStorage.removeItem(FLAG_KEY);
-        console.info(TAG, 'SKIP', 'No reload');
       }
     } catch (e) {}
   })();
