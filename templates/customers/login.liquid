@@ -177,11 +177,8 @@
 {% comment %} Klaviyo B2B: set reload flag on legacy /account/login submit. {% endcomment %}
 <script>
   (function () {
-    var TAG = '2MODERN_KLAVIYO_B2B_RELOAD';
     var FLAG_KEY = 'klaviyo_post_login_reload';
-
     var loginForms = document.querySelectorAll('form[action$="/account/login"]');
-    console.info(TAG, 'LOGIN_PAGE', 'Wiring legacy login submit', { loginFormsFound: loginForms.length });
 
     loginForms.forEach(function (form) {
       if (!form.querySelector('input[name="customer[password]"]')) return;
@@ -189,10 +186,7 @@
       form.addEventListener('submit', function () {
         try {
           sessionStorage.setItem(FLAG_KEY, '1');
-          console.info(TAG, 'LOGIN_SUBMIT', 'Flag set', { value: sessionStorage.getItem(FLAG_KEY) });
-        } catch (e) {
-          console.warn(TAG, 'ERROR', e);
-        }
+        } catch (e) {}
       });
     });
   })();

@@ -11,21 +11,10 @@
     var b2bLoginUrl = '';
     {% endif %}
 
-    function klaviyoB2bLog(step, message, detail) {
-      if (detail !== undefined) {
-        console.info(TAG, step, message, detail);
-      } else {
-        console.info(TAG, step, message);
-      }
-    }
-
-    function setPostLoginFlag(source) {
+    function setPostLoginFlag() {
       try {
         sessionStorage.setItem(FLAG_KEY, '1');
-        klaviyoB2bLog('FLAG_SET', source, { key: FLAG_KEY, value: sessionStorage.getItem(FLAG_KEY) });
-      } catch (e) {
-        console.warn(TAG, 'ERROR', e);
-      }
+      } catch (e) {}
     }
 
     function isTradeOrCustomerAccountsLogin(href) {
@@ -48,7 +37,7 @@
           if (!link) return;
           var href = link.getAttribute('href');
           if (!isTradeOrCustomerAccountsLogin(href)) return;
-          setPostLoginFlag('trade-or-accounts-login-link');
+          setPostLoginFlag();
         },
         true
       );
@@ -56,34 +45,23 @@
 
     try {
       var flag = sessionStorage.getItem(FLAG_KEY);
-      klaviyoB2bLog('HEAD', 'Page load — checking sessionStorage flag', {
-        customerB2b: isB2b,
-        flag: flag,
-        path: window.location.pathname
-      });
 
       if (isB2b && flag === '1') {
         sessionStorage.removeItem(FLAG_KEY);
-        klaviyoB2bLog('RELOAD', 'B2B + flag found — clearing flag and reloading now', {
-          flagAfterClear: sessionStorage.getItem(FLAG_KEY)
-        });
+        console.info(TAG, 'RELOAD', 'Page reload triggered for B2B post-login');
         window.location.reload();
         return;
       }
 
       if (isB2b) {
-        klaviyoB2bLog('SKIP', 'B2B customer — no reload (flag missing or not "1")');
+        console.info(TAG, 'SKIP', 'No reload');
         return;
       }
 
       if (flag) {
         sessionStorage.removeItem(FLAG_KEY);
-        klaviyoB2bLog('CLEANUP', 'Non-B2B — removed stale flag from sessionStorage', { removedFlag: flag });
-      } else {
-        klaviyoB2bLog('SKIP', 'Non-B2B — nothing to do');
+        console.info(TAG, 'SKIP', 'No reload');
       }
-    } catch (e) {
-      console.warn(TAG, 'ERROR', e);
-    }
+    } catch (e) {}
   })();
 </script>
