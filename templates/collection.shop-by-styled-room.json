@@ -18,9 +18,9 @@
         "split_content_side": "text_left",
         "text_container_opacity": 100,
         "image": "{{ collection.metafields.custom.shop_by_index.value.hero_image.value }}",
-        "subheading": "KAd",
-        "heading": "dfjd",
-        "description": "<p>jedju</p>"
+        "subheading": "SHOP THE LOOK",
+        "heading": "Coastal Modern Living Room",
+        "description": "<p>Evoke the effortless serenity of high-end seaside living through a sophisticated palette of sun-bleached neutrals and understated, organic luxury.</p>"
       }
     },
     "shogun-helper": {
