@@ -25,6 +25,11 @@
 
   assign alt_text = heading_d | default: s.image.alt | default: 'Hero banner'
   assign button_url = s.button_link | default: 'https://www.2modern.com/'
+
+  assign text_shadow_strength = 0
+  if s.text_shadow
+    assign text_shadow_strength = s.text_shadow_strength | default: 35
+  endif
 %}
 
 {%- style -%}
@@ -32,7 +37,7 @@
     --hero-heading-color: {{ s.heading_color | default: '#ffffff' }};
     --hero-description-color: {{ s.description_color | default: '#ffffff' }};
     --hero-eyebrow-color: {{ s.eyebrow_color | default: '#ffffff' }};
-    --hero-text-shadow: {% if s.text_shadow %}0 1px 4px rgba(0,0,0,0.55){% else %}none{% endif %};
+    --hero-text-shadow: {% if text_shadow_strength > 0 %}0 {{ text_shadow_strength | times: 0.02 }}px {{ text_shadow_strength | times: 0.08 }}px rgba(0, 0, 0, {{ text_shadow_strength | times: 0.0055 }}){% else %}none{% endif %};
     --hero-overlay-bg: {% if s.show_overlay %}{{ s.overlay_color | color_modify: 'alpha', overlay_opacity_decimal }}{% else %}transparent{% endif %};
     --hero-btn-bg: {{ s.button_background_color | default: '#ffffff' }};
     --hero-btn-color: {{ s.button_text_color | default: '#000000' }};
