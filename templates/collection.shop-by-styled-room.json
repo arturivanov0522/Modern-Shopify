@@ -33,6 +33,7 @@
     },
     "section_centered_heading_text_xkQqH8": {
       "type": "section-centered-heading-text",
+      "disabled": true,
       "name": "Centered heading & text",
       "settings": {
         "heading": "{{ collection.metafields.custom.shop_by_index.value.styled_room_name.value }}",
@@ -40,6 +41,22 @@
         "description": "{{ collection.metafields.custom.shop_by_index.value.description | metafield_tag }}",
         "padding_top": 32,
         "padding_bottom": 32
+      }
+    },
+    "ss_recommendations_enhanced_EcVYwA": {
+      "type": "ss-recommendations-enhanced",
+      "name": "Searchspring recs",
+      "settings": {
+        "profile_id": "wip-stl-coastal-modern-living-room",
+        "collection": "{{ collection }}",
+        "backup_collection": "",
+        "heading": "Shop the Look",
+        "heading_tag": "h4",
+        "heading_alignment": "center",
+        "products_limit": 12,
+        "layout_type": "slider",
+        "padding_top": 52,
+        "padding_bottom": 52
       }
     },
     "main-collection": {
@@ -63,22 +80,6 @@
       "type": "shogun-optimizer",
       "disabled": true,
       "settings": {}
-    },
-    "ss_recommendations_enhanced_EcVYwA": {
-      "type": "ss-recommendations-enhanced",
-      "name": "Searchspring recs",
-      "settings": {
-        "profile_id": "24-collection-trending",
-        "collection": "{{ collection }}",
-        "backup_collection": "",
-        "heading": "Stylish Essential",
-        "heading_tag": "h4",
-        "heading_alignment": "center",
-        "products_limit": 12,
-        "layout_type": "slider",
-        "padding_top": 52,
-        "padding_bottom": 52
-      }
     }
   },
   "order": [
@@ -86,9 +87,9 @@
     "shogun-helper",
     "shogun-above",
     "section_centered_heading_text_xkQqH8",
+    "ss_recommendations_enhanced_EcVYwA",
     "main-collection",
     "shogun-below",
-    "shogun-optimizer",
-    "ss_recommendations_enhanced_EcVYwA"
+    "shogun-optimizer"
   ]
 }
