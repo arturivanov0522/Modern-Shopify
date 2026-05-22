@@ -14,8 +14,8 @@
     "shopinfo_openhours": "6am - 4pm PST M-F",
     "b2b_login_link": true,
     "b2b_login_url": "https://accounts.2modern.com",
-    "home_preload": "shopify://shop_images/3-17-26_B2C-Hero_Desktop.jpg",
-    "home_preload_mobile": "shopify://shop_images/3-17_26_B2C_Feature-Outdoor.jpg",
+    "home_preload": "shopify://shop_images/05-14_MDS_Desktop.jpg",
+    "home_preload_mobile": "shopify://shop_images/05-14_MDS_Mobile.jpg",
     "card_style": "standard",
     "text_boxes_border_thickness": 0,
     "share_image": "shopify://shop_images/2modern_og_2024.jpg",
@@ -30,6 +30,14 @@
     "favicon": "shopify://shop_images/2Modern_favicon.png",
     "ss_enable": true,
     "ss_site_id": "dja4ih",
+    "gmc_store_widget_enable": false,
+    "gmc_store_widget_position": "LEFT_BOTTOM",
+    "gmc_store_widget_region": "US",
+    "gmc_store_widget_side_margin": 36,
+    "gmc_store_widget_bottom_margin": 36,
+    "gmc_store_widget_mobile_side_margin": 16,
+    "gmc_store_widget_mobile_bottom_margin": 46,
+    "osano_url": "https://cmp.osano.com/Azyfk9TNZPt4q2DvV/5bb89ca7-0486-40a9-bd4c-0445170a5385/osano.js",
     "checkout_logo_image": "shopify://shop_images/logo_400_200x_2x_1999cb28-a4ef-4d50-9e6b-ff176bb1385b.png",
     "checkout_accent_color": "#6d5e68",
     "checkout_button_color": "#6d5e68",
@@ -1890,6 +1898,16 @@
         "type": "shopify://apps/stape-conversion-tracking/blocks/gtm/7e13c847-7971-409d-8fe0-29ec14d5f048",
         "disabled": false,
         "settings": {}
+      },
+      "9305562503569750861": {
+        "type": "shopify://apps/route-protection-tracking/blocks/settings/fb8ca446-3fcd-450e-b3b6-e8e3615553e2",
+        "disabled": false,
+        "settings": {
+          "variant": "preferred-checkout",
+          "container_placement": "",
+          "entrypoints": ".cart-checkout-action > button[name=checkout], #CartDrawer-Checkout",
+          "custom_css": "[data-route-widget]:not(:has([data-route-cloned-button])) {\n    display: none !important;\n}\n\n\n\n[data-route-widget] {\n    margin-bottom: 10px !important;\n}\n\n[data-route-widget]  button.pw-info-icon {\n    width: auto !important;\n}\n\n[data-route-cloned-button] {\n    width: 100% !important;\n}\n\n.cart__ctas:has([data-route-cloned-button]) > a {\n    width: 100% !important;\n}\n\n\n/* SNAPPY CART PAGE STYLES */\n.cart-summary .pw-coverage-description {\n    font-size: initial !important;\n}\n/* END SNAPPY CART PAGE STYLES */\n\n\n/* SNAPPY DRAWER CART STYLES */\ncart-drawer .cart__ctas:has([data-route-cloned-button]) {\n    display: flex !important;\n    justify-content: space-between;\n    align-items: center;\n    flex-direction: column !important;\n}\n\ncart-drawer [data-route-widget] button.pw-info-icon, cart-drawer [data-route-widget] button.pw-cashback-see-details {\n    max-height: fit-content;\n    display: block;\n}\n/* END SNAPPY DRAWER CART STYLES */"
+        }
       }
     },
     "color_schemes": {
@@ -2104,10 +2122,10 @@
       },
       "scheme-39dcba06-059f-496a-9dc2-2518a8b4ca4b": {
         "settings": {
-          "background": "#ded6d0",
+          "background": "#f8f6ec",
           "background_gradient": "",
           "text": "#121212",
-          "button": "#121212",
+          "button": "#506233",
           "button_label": "#ffffff",
           "secondary_button_label": "#121212",
           "shadow": "#121212"
@@ -2115,11 +2133,11 @@
       },
       "scheme-38ff33d4-b9cc-4fe2-95b4-5f6208ee9727": {
         "settings": {
-          "background": "#022e4c",
+          "background": "#ffffff",
           "background_gradient": "",
-          "text": "#ffffff",
-          "button": "#ffffff",
-          "button_label": "#121212",
+          "text": "#121212",
+          "button": "#778e7c",
+          "button_label": "#ffffff",
           "secondary_button_label": "#121212",
           "shadow": "#121212"
         }
