@@ -59,9 +59,9 @@
 .hero-banner__eyebrow {
   display: block;
   font-family: "Brandon Grotesque", sans-serif;
-  font-size: max(12px, 14px);
+  font-size: max(12px, 16px);
   font-weight: 550;
-  line-height: 14px;
+  line-height: 16px;
   letter-spacing: 2px;
   text-transform: uppercase;
   margin: 0 0 8px;
@@ -95,8 +95,8 @@
 }
 
 .hero-banner__description {
-  font-family: var(--font-body);
-  font-size: max(12px, 14px);
+  font-family: "Open Sans", sans-serif;
+  font-size: max(12px, 18px);
   font-weight: 400;
   font-style: normal;
   line-height: 1.5;
@@ -366,7 +366,7 @@ a.hero-banner__cta--outline:focus-visible {
 
   .hero-banner__description,
   .hero-banner__description p {
-    font-family: var(--font-body);
+    font-family: "Open Sans", sans-serif;
     font-size: max(12px, 14px);
     font-weight: 400;
     line-height: 20px;
