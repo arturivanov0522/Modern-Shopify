@@ -33,12 +33,11 @@
     },
     "section_centered_heading_text_xkQqH8": {
       "type": "section-centered-heading-text",
-      "disabled": true,
       "name": "Centered heading & text",
       "settings": {
         "heading": "{{ collection.metafields.custom.shop_by_index.value.styled_room_name.value }}",
-        "background_color": "#ebe1d9",
-        "description": "<p>{{ collection.metafields.custom.shop_by_index.value.description | metafield_tag }}</p>",
+        "background_color": "#fff",
+        "description": "{{ collection.metafields.custom.shop_by_index.value.description | metafield_tag }}",
         "padding_top": 32,
         "padding_bottom": 32
       }
