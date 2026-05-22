@@ -18,24 +18,24 @@
       "type": "custom-image-banner",
       "name": "Custom image banner",
       "settings": {
-        "hero_type": "full",
-        "slide_min_height": 526,
-        "slide_max_height": 526,
-        "text_container_overlay": false,
-        "overhang": true,
-        "margin_top": 36,
-        "margin_bottom": 0
+        "color_scheme": "",
+        "layout": "full_bleed",
+        "split_content_side": "text_left",
+        "text_container_opacity": 100,
+        "subheading": "Subheading",
+        "heading": "Image banner heading",
+        "description": "<p>Add supporting copy for this banner.</p>"
       }
     },
     "shop_by_grid_MXnaQA": {
       "type": "shop-by-grid",
       "name": "Shop by grid",
       "settings": {
-        "heading": "Modern Styles for Every Room",
+        "heading": "Shop More Styles",
         "list_source": "style",
         "padding_top": 44,
         "padding_bottom": 44,
-        "background_color": "#ebe2da"
+        "background_color": "#f3f3f3"
       }
     },
     "ss_recommendations_enhanced_x9LGij": {
@@ -55,5 +55,10 @@
       }
     }
   },
-  "order": ["main-page", "custom_image_banner_axwyt9", "shop_by_grid_MXnaQA", "ss_recommendations_enhanced_x9LGij"]
+  "order": [
+    "main-page",
+    "custom_image_banner_axwyt9",
+    "shop_by_grid_MXnaQA",
+    "ss_recommendations_enhanced_x9LGij"
+  ]
 }
