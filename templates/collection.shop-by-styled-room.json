@@ -48,7 +48,7 @@
       "name": "Searchspring recs",
       "settings": {
         "profile_id": "wip-stl-coastal-modern-living-room",
-        "collection": "{{ collection }}",
+        "collection": "coastal-modern-living-room",
         "backup_collection": "",
         "heading": "Shop the Look",
         "heading_tag": "h4",
