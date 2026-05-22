@@ -3,7 +3,7 @@
     "name": "theme_info",
     "theme_name": "2Modern - Custom Theme",
     "theme_version": "1.0.0",
-    "theme_author": "Lemonade Creative",
+    "theme_author": "Carve Media, Inc.",
     "theme_documentation_url": "https:\/\/docs.google.com\/document\/d\/15xwcdHsIBZ-1PKPC_D_6XXwKD1iVS6bXGGKL-jEfHzA\/edit?usp=sharing",
     "theme_support_url": "https:\/\/docs.google.com\/document\/d\/15xwcdHsIBZ-1PKPC_D_6XXwKD1iVS6bXGGKL-jEfHzA\/edit?usp=sharing",
     "theme_packaged_with": "@symfony\\\/webpack-encore^1.8.2"
@@ -169,7 +169,7 @@
         "id": "home_preload_mobile",
         "label": "Preload Image (mobile)",
         "info": "This should be exactly the same as first mobile hero"
-      } 
+      }
     ]
   },
   {
@@ -991,7 +991,7 @@
       {
         "type": "checkbox",
         "id": "share_pinterest",
-        "label": "Pin on Pinterest",
+        "label": "Pin it on Pinterest",
         "default": true
       },
       {
@@ -1108,7 +1108,7 @@
   },
   {
     "name": "Cross-sell",
-    "settings": [      
+    "settings": [
       {
         "type": "header",
         "content": "Cross-sell Products"
@@ -1131,9 +1131,9 @@
         "label": "Layout Style",
         "default": "stacked",
         "options": [
-          { "value": "single", "label": "Single Product" },
-          { "value": "stacked", "label": "Stacked Products" },
-          { "value": "carousel", "label": "Carousel" }
+          {"value": "single", "label": "Single Product"},
+          {"value": "stacked", "label": "Stacked Products"},
+          {"value": "carousel", "label": "Carousel"}
         ]
       },
       {
@@ -1142,8 +1142,8 @@
         "label": "Default State",
         "default": "expanded",
         "options": [
-          { "value": "expanded", "label": "Expanded" },
-          { "value": "collapsed", "label": "Collapsed" }
+          {"value": "expanded", "label": "Expanded"},
+          {"value": "collapsed", "label": "Collapsed"}
         ]
       },
       {
@@ -1211,7 +1211,7 @@
         "type": "text",
         "id": "schema_address_state",
         "label": "State",
-        "info":  "Use only two-letter code",
+        "info": "Use only two-letter code",
         "default": "CA"
       },
       {
@@ -1242,6 +1242,103 @@
         "id": "schema_founder_linkedin",
         "label": "Founder LinkedIn",
         "default": "https://www.linkedin.com/in/greg-finney-a827a59"
+      }
+    ]
+  },
+  {
+    "name": "Google Store Quality widget",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Shows the Google Store Quality badge when your Merchant Center account is eligible. "
+      },
+      {
+        "type": "checkbox",
+        "id": "gmc_store_widget_enable",
+        "label": "Enable Google Store Quality widget",
+        "default": true
+      },
+      {
+        "type": "select",
+        "id": "gmc_store_widget_position",
+        "label": "Corner position (desktop)",
+        "default": "LEFT_BOTTOM",
+        "options": [
+          {"value": "LEFT_BOTTOM", "label": "Bottom left"},
+          {"value": "RIGHT_BOTTOM", "label": "Bottom right"}
+        ],
+        "info": "Google only supports bottom-left or bottom-right."
+      },
+      {
+        "type": "select",
+        "id": "gmc_store_widget_region",
+        "label": "Store insights region",
+        "default": "US",
+        "options": [
+          {"value": "auto", "label": "Auto (shopper location)"},
+          {"value": "US", "label": "United States (US)"},
+          {"value": "CA", "label": "Canada (CA)"},
+          {"value": "AU", "label": "Australia (AU)"},
+          {"value": "GB", "label": "United Kingdom (GB)"},
+          {"value": "JP", "label": "Japan (JP)"},
+          {"value": "IN", "label": "India (IN)"}
+        ],
+        "info": "Default is US. Choose Auto only if you want Google to pick the region from the shopper."
+      },
+      {
+        "type": "range",
+        "id": "gmc_store_widget_side_margin",
+        "label": "Side margin (desktop)",
+        "min": 0,
+        "max": 80,
+        "step": 1,
+        "unit": "px",
+        "default": 36,
+        "info": "Pixels from the left or right edge, depending on corner. Google default is 36."
+      },
+      {
+        "type": "range",
+        "id": "gmc_store_widget_bottom_margin",
+        "label": "Bottom margin (desktop)",
+        "min": 0,
+        "max": 80,
+        "step": 1,
+        "unit": "px",
+        "default": 36,
+        "info": "Pixels from the bottom edge. Google default is 36."
+      },
+      {
+        "type": "range",
+        "id": "gmc_store_widget_mobile_side_margin",
+        "label": "Side margin (mobile)",
+        "min": 0,
+        "max": 48,
+        "step": 1,
+        "unit": "px",
+        "default": 16,
+        "info": "Google default is 16."
+      },
+      {
+        "type": "range",
+        "id": "gmc_store_widget_mobile_bottom_margin",
+        "label": "Bottom margin (mobile)",
+        "min": 0,
+        "max": 80,
+        "step": 1,
+        "unit": "px",
+        "default": 46,
+        "info": "Google default is 46."
+      }
+    ]
+  },
+  {
+    "name": "Osano",
+    "settings": [
+      {
+        "type": "text",
+        "id": "osano_url",
+        "label": "Osano URL",
+        "info": "URL for the Osano script. Example: https://cmp.osano.com/..."
       }
     ]
   }

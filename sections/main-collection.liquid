@@ -6,14 +6,14 @@
       text-align: left;
       padding: 18px 0;
     }
-  {% else %} 
+  {% else %}
     .collection-desc-inner{
       text-align: center;
       padding: 18px 0;
     }
     .collection-desc-inner.tall-header {
       padding: 54px 0 70px;
-    } 
+    }
     .bb {
       border-bottom: 1px solid #EAEAEA;
     }
@@ -36,12 +36,12 @@
     .collection-desc-inner.tall-header {
       padding: 30px 40px;
     }
-    {% endif %} 
+    {% endif %}
   }
   @media (min-width: 768px) {
     {% if collection.metafields["global"]["hero-image"] %}
     {% else %}
-    {% endif %}     
+    {% endif %}
   }
   {%- if customer.b2b? -%}
     .product-card__wishlist { display: none; }
@@ -119,34 +119,34 @@
   });
 </script>
 
-{% assign hero_type = collection.metafields["global"]["hero-type"] | default: 'container' %}
-{% assign button_text = collection.metafields["global"]["hero-button-label"] %}
-{% assign button_url = collection.metafields["global"]["hero-button-url"] %}
+{% assign hero_type = collection.metafields.global['hero-type'] | default: 'container' %}
+{% assign button_text = collection.metafields.global['hero-button-label'] %}
+{% assign button_url = collection.metafields.global['hero-button-url'] %}
 {% assign empty_collection = false %}
 {% if collection.products.size == 0 %}
   {% assign empty_collection = true %}
 {% endif %}
 
-{% liquid 
-  assign cta_grid_html = collection.metafields["global"]["4-up-buttons"] | strip
+{% liquid
+  assign cta_grid_html = collection.metafields.global['4-up-buttons'] | strip
   assign has_sbc = false
   assign empty_sbc = true
   assign header_border = true
   assign tall_header = true
   assign has_hero_img = false
   for i in (1..12)
-    assign sbc_image = "shop-by-category-image" | append: i
-    assign sbc_image = collection.metafields["global"][sbc_image]
+    assign sbc_image = 'shop-by-category-image' | append: i
+    assign sbc_image = collection.metafields.global[sbc_image]
     if sbc_image != blank
       assign has_sbc = true
       break
     endif
-  endfor  
-  if collection.metafields["global"]["promotion-text"] != blank or cta_grid_html != blank or has_sbc
+  endfor
+  if collection.metafields.global['promotion-text'] != blank or cta_grid_html != blank or has_sbc
     assign header_border = false
     assign tall_header = false
   endif
-  if collection.metafields["global"]["hero-image"]
+  if collection.metafields.global['hero-image']
     assign has_hero_img = true
   endif
 %}
@@ -154,44 +154,47 @@
 <section
   class="template-{{ template.name }}"
   data-section-id="{{ section.id }}"
-  data-section-type="collection">
+  data-section-type="collection"
+>
   {% if empty_collection %}
     {% include 'collection-empty' %}
   {% else %}
-    {%- assign background_image = collection.metafields["global"]["hero-image"] -%}
+    {%- assign background_image = collection.metafields.global['hero-image'] -%}
     {% assign imagesize = '480x480' %}
     {% assign product_per_row = 3 %}
     {% assign pdp_grid_class = 'grid-4 grid-md-6 grid-sm-6' %}
-    {% if collection.metafields["global"]["product-per-row"] == 2 or collection.metafields["global"]["product-per-row"] == '2' %}
+    {% if collection.metafields.global['product-per-row'] == 2
+      or collection.metafields.global['product-per-row'] == '2'
+    %}
       {% assign pdp_grid_class = 'grid-6 grid-sm-12' %}
       {% assign product_per_row = 2 %}
     {% endif %}
 
-    {% if collection.metafields["global"]["product-image-size"] != blank %}
-      {% assign imagesize = collection.metafields["global"]["product-image-size"] %}
+    {% if collection.metafields.global['product-image-size'] != blank %}
+      {% assign imagesize = collection.metafields.global['product-image-size'] %}
     {% endif %}
 
     {% capture collection_title %}
       <h1 class="collection-title">
         {%- if collection.metafields["category"]["h1_tag"] != blank -%}
-          {{ collection.metafields["category"]["h1_tag"] }}
+          {{- collection.metafields["category"]["h1_tag"] -}}
         {%- else -%}
-          {{ collection.title }}
+          {{- collection.title -}}
         {%- endif -%}
       </h1>
     {% endcapture %}
 
-    {%- if collection.metafields["category"]["breadcrumb_type"] == 'brand' -%}
+    {%- if collection.metafields.category.breadcrumb_type == 'brand' -%}
       <div class="lg-container">
         <div class="collection-header{% if hero_type != 'full' %} container{% endif %}{% if background_image %} has-hero{% endif %}">
           <div class="brand-header-wrapper collection-header-inner{% if hero_type == 'grid' %} grid{% endif %}">
             <div class="collection-desc{% if hero_type == 'full' %} container{% endif %} brand-header">
               <div class="collection-desc-inner">
                 {{ collection_title }}
-                {% if collection.metafields["global"]["collection-faqs"] != blank %}
+                {% if collection.metafields.global['collection-faqs'] != blank %}
                   <div class="collection-desc__text">
                     <div class="read-more js-see-more" data-rm-words="69">
-                      {{ collection.metafields["global"]["collection-faqs"] }}
+                      {{ collection.metafields.global['collection-faqs'] }}
                     </div>
                   </div>
                 {% endif %}
@@ -203,7 +206,11 @@
       </div>
     {%- elsif section.settings.hide_collection_header != true -%}
       <div class="collection-header container">
-        <div {% if header_border and has_sbc == false %}class="bb"{% endif %}>
+        <div
+          {% if header_border and has_sbc == false %}
+            class="bb"
+          {% endif %}
+        >
           <div class="collection-desc-inner center-text {% if tall_header %}tall-header{% endif %} {% if has_hero_img %}has-img{% endif %}">
             {{ collection_title }}
           </div>
@@ -218,13 +225,13 @@
       {% endif %}
 
       {% assign ctas_html = '' %}
-      {% assign cta_position = collection.metafields["global"]["cta-position"] %}
+      {% assign cta_position = collection.metafields.global['cta-position'] %}
       {% if cta_position == blank %}
         {% assign cta_position = 7 %}
       {% endif %}
       {% assign cta_position = cta_position | times: 1 %}
       {% assign ctas_count = 0 %}
-      {% if collection.metafields["global"]["cta-image1"] != blank %}
+      {% if collection.metafields.global['cta-image1'] != blank %}
         {% assign ctas_count = 0 %}
         {% capture ctas_html %}
           {% assign cta_image = "cta-image1" %}
@@ -261,8 +268,10 @@
       {% endif %}
 
       {% assign cat_per_row = 4 %}
-      {% if collection.metafields["global"]["category-per-row"] == 2 or collection.metafields["global"]["category-per-row"] == 3 %}
-        {% assign cat_per_row = collection.metafields["global"]["category-per-row"] %}
+      {% if collection.metafields.global['category-per-row'] == 2
+        or collection.metafields.global['category-per-row'] == 3
+      %}
+        {% assign cat_per_row = collection.metafields.global['category-per-row'] %}
       {% endif %}
 
       {% assign column_class = 'grid-3' %}
@@ -338,9 +347,9 @@
 
       {% unless empty_sbc %}
         <div class="plp-sbc">
-          {% if collection.metafields["global"]["shop-by-category-heading"] != blank %}
+          {% if collection.metafields.global['shop-by-category-heading'] != blank %}
             <div class="plp-sbc__title h4">
-              {{ collection.metafields["global"]["shop-by-category-heading"] }}
+              {{ collection.metafields.global['shop-by-category-heading'] }}
             </div>
           {% endif %}
           <div class="grid plp-sbc__listing" tiny-slider>
@@ -355,7 +364,12 @@
         </div>
       {% endif %}
 
-      <div class="collection-wrapper" {% if settings.ss_enable %}style="min-height: 3000px;"{% endif %}>
+      <div
+        class="collection-wrapper"
+        {% if settings.ss_enable %}
+          style="min-height: 3000px;"
+        {% endif %}
+      >
         <div class="grid">
           <div class="grid__item grid-3 grid-sm-12">
             <div class="collection-sidebar">
@@ -398,13 +412,15 @@
               {% endif %}
               <script>
                 function swymCallbackFn(swat) {
-                  swat.evtLayer.addEventListener(swat.JSEvents.removedFromWishlist, function(evt) {
-                    swat.initializeActionButtons(".product-card");
+                  swat.evtLayer.addEventListener(swat.JSEvents.removedFromWishlist, function (evt) {
+                    swat.initializeActionButtons('.product-card');
                     let productid = evt.detail.d.empi;
                     if (parseInt(productid) > 0) {
-                      let wishlistBtn = document.querySelector('.product-card__wishlist[productid="' + productid + '"]');
+                      let wishlistBtn = document.querySelector(
+                        '.product-card__wishlist[productid="' + productid + '"]'
+                      );
                       if (wishlistBtn) {
-                        var t = window.setTimeout(function() {
+                        var t = window.setTimeout(function () {
                           clearTimeout(t);
                           wishlistBtn.classList.remove('swym-added');
                         }, 200);
@@ -425,28 +441,28 @@
           {% if collection.all_products_count > 0 %}
             <script type="searchspring/personalized-recommendations" profile="24-collection-trending">
               options = {
-              categories : ["{{ collection.id }}"],
-              title: "You May Also Like"
-                                              };
+                categories: ['{{ collection.id }}'],
+                title: 'You May Also Like',
+              };
             </script>
             <script type="searchspring/personalized-recommendations" profile="24-collection-session">
-              options = { title: "Recommended For You" };            
+              options = { title: 'Recommended For You' };
             </script>
           {% else %}
             <script type="searchspring/personalized-recommendations" profile="24-collection-trending">
               options = {
-              categories : ["205729349"],
-                                                  title: "You May Also Like"
-                                              };
+                categories: ['205729349'],
+                title: 'You May Also Like',
+              };
             </script>
             <script type="searchspring/personalized-recommendations" profile="24-collection-session">
-              options = { title: "Recommended For You" };
+              options = { title: 'Recommended For You' };
             </script>
           {% endif %}
         {% endif %}
       </div>
 
-      {% assign plp_popular_styles_title = collection.metafields["global"]["popular-styles-title"] %}
+      {% assign plp_popular_styles_title = collection.metafields.global['popular-styles-title'] %}
       {% if plp_popular_styles_title != blank %}
         <div class="plp-shop-popular">
           <div class="plp-shop-popular__title h4">
@@ -454,9 +470,9 @@
           </div>
           <div class="plp-shop-popular__listing" tiny-slider>
             {% for i in (1..16) %}
-              {% assign popular_mf = "popular-style" | append: i %}
-              {% if collection.metafields["global"][popular_mf] != blank %}
-                {% assign popular_style = collection.metafields["global"][popular_mf] %}
+              {% assign popular_mf = 'popular-style' | append: i %}
+              {% if collection.metafields.global[popular_mf] != blank %}
+                {% assign popular_style = collection.metafields.global[popular_mf] %}
                 <div class="plp-shop-popular__item">
                   {{ popular_style }}
                 </div>
@@ -466,7 +482,7 @@
         </div>
       {% endif %}
 
-      {% assign plp_populars_colors_title = collection.metafields["global"]["popular-colors-title"] %}
+      {% assign plp_populars_colors_title = collection.metafields.global['popular-colors-title'] %}
       {% if plp_populars_colors_title != blank %}
         <div class="plp-shop-popular">
           <div class="plp-shop-popular__title h4">
@@ -474,9 +490,9 @@
           </div>
           <div class="plp-shop-popular__listing" tiny-slider>
             {% for i in (1..16) %}
-              {% assign popular_mf = "popular-color" | append: i %}
-              {% if collection.metafields["global"][popular_mf] != blank %}
-                {% assign popular_color = collection.metafields["global"][popular_mf] %}
+              {% assign popular_mf = 'popular-color' | append: i %}
+              {% if collection.metafields.global[popular_mf] != blank %}
+                {% assign popular_color = collection.metafields.global[popular_mf] %}
                 <div class="plp-shop-popular__item">
                   {{ popular_color }}
                 </div>
@@ -547,25 +563,26 @@
 </script>
 
 {% style %}
-/* hides 'on sale' text from default label */
-#searchspring-content .change-sale-text {
-  font-size: 0 !important;
-}
-/* adds 'sale' text using pseudo class content */
-#searchspring-content .change-sale-text::before {
-  content: "SALE";
-  display: block;
-  font-family: 'Brandon Grotesque', sans-serif;
-  font-size: 8px;
-  font-weight: 700;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  color: #252525;
-}
-/* swaps label color to red for any applicable (determined by js) */
-#searchspring-content .change-sale-red, #searchspring-content .change-sale-red::before {
-  color: #c3423f !important;
-}
+  /* hides 'on sale' text from default label */
+  #searchspring-content .change-sale-text {
+    font-size: 0 !important;
+  }
+  /* adds 'sale' text using pseudo class content */
+  #searchspring-content .change-sale-text::before {
+    content: 'SALE';
+    display: block;
+    font-family: 'Brandon Grotesque', sans-serif;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #252525;
+  }
+  /* swaps label color to red for any applicable (determined by js) */
+  #searchspring-content .change-sale-red,
+  #searchspring-content .change-sale-red::before {
+    color: #b30f0f !important;
+  }
 {% endstyle %}
 
 {% schema %}

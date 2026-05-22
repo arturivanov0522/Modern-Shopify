@@ -38,7 +38,7 @@
                             data-aspectratio="{{ block.settings.image.aspect_ratio }}"
                             data-sizes="auto"
                             loading="lazy"
-                            alt="{{ block.settings.title | escape }}">
+                            alt="{{ block.settings.image.alt | escape }}">
                     </picture>
                     {% if block.settings.image_mobile != blank %}
                       {%- assign img_url_webp = block.settings.image_mobile | img_url: '1x1' | replace: '_1x1.', '_{width}x.webp' -%}
