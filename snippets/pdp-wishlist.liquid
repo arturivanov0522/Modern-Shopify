@@ -1,12 +1,14 @@
 {% assign wishlist_variant = product.selected_or_first_available_variant %}
 <div class="pdp-wishlist-heart">{% render 'swym-product-view', product: product %}
   <a
-    href="javascript:void(0);"
+    href="#"
+    role="button"
     aria-label="Add to Wishlist"
     class="btn--wishlist wishlist-pdp-heart product_{{ product.id }} swym-button swym-add-to-wishlist"
     productid="{{ product.id }}"
     data-swaction="addToWishlist"
-    data-product-id="{{ product.id | json }}"
+    data-with-epi="true"
+    data-product-id="{{ product.id }}"
     data-variant-id="{{ wishlist_variant.id }}"
     data-product-url="{{ shop.url }}{{ product.url }}"
   >
@@ -14,37 +16,94 @@
   </a>
 </div>
 <script>
-  function swymPdpWishlistCallbackFn(swat) {
-    const containerSelector = '.pdp-wishlist-heart';
-    const wishlistBtn = document.querySelector(containerSelector + ' [data-swaction="addToWishlist"]');
+  (function () {
+    var containerSelector = '.pdp-wishlist-heart';
+    var buttonSelector = '[data-swaction="addToWishlist"][data-with-epi]';
 
-    function initPdpWishlistButton() {
-      swat.initializeActionButtons(containerSelector);
+    function swymPdpWishlistCallbackFn(swat) {
+      if (!swat || typeof swat.initializeActionButtons !== 'function') {
+        return;
+      }
+
+      var wishlistBtn = document.querySelector(containerSelector + ' ' + buttonSelector);
+
+      function initPdpWishlistButton() {
+        swat.initializeActionButtons(containerSelector);
+      }
+
+      initPdpWishlistButton();
+
+      document.addEventListener('variant:changed', function (evt) {
+        if (!wishlistBtn || !evt.detail || !evt.detail.variantId) {
+          return;
+        }
+        wishlistBtn.setAttribute('data-variant-id', evt.detail.variantId);
+        wishlistBtn.classList.remove('swym-added', 'swym-loaded');
+        initPdpWishlistButton();
+      });
+
+      if (swat.evtLayer && swat.JSEvents) {
+        swat.evtLayer.addEventListener(swat.JSEvents.removedFromWishlist, function () {
+          initPdpWishlistButton();
+          if (wishlistBtn) {
+            wishlistBtn.classList.remove('swym-added');
+          }
+        });
+        swat.evtLayer.addEventListener(swat.JSEvents.addedToWishlist, function () {
+          if (wishlistBtn) {
+            wishlistBtn.classList.add('swym-added');
+          }
+        });
+      }
     }
 
-    initPdpWishlistButton();
+    window.SwymCallbacks = window.SwymCallbacks || [];
+    window.SwymCallbacks.push(swymPdpWishlistCallbackFn);
 
-    document.addEventListener('variant:changed', function(evt) {
-      if (!wishlistBtn || !evt.detail || !evt.detail.variantId) return;
-      wishlistBtn.setAttribute('data-variant-id', evt.detail.variantId);
-      wishlistBtn.classList.remove('swym-added');
-      initPdpWishlistButton();
-    });
+    if (window._swat && typeof window._swat.initializeActionButtons === 'function') {
+      swymPdpWishlistCallbackFn(window._swat);
+    }
 
-    swat.evtLayer.addEventListener(swat.JSEvents.removedFromWishlist, function(evt) {
-      initPdpWishlistButton();
-      if (wishlistBtn) {
-        wishlistBtn.classList.remove('swym-added');
+    function bindPdpWishlistFallback() {
+      var btn = document.querySelector(containerSelector + ' ' + buttonSelector);
+      if (!btn || btn.dataset.pdpWishlistFallbackBound === 'true') {
+        return;
       }
-    });
-    swat.evtLayer.addEventListener(swat.JSEvents.addedToWishlist, function(evt) {
-      if (wishlistBtn) {
-        wishlistBtn.classList.add('swym-added');
+      if (btn.classList.contains('swym-loaded')) {
+        return;
       }
-    });
-  }
-  if (!window.SwymCallbacks) {
-    window.SwymCallbacks = [];
-  }
-  window.SwymCallbacks.push(swymPdpWishlistCallbackFn);
+
+      btn.dataset.pdpWishlistFallbackBound = 'true';
+      btn.addEventListener('click', function (evt) {
+        if (!window._swat || typeof window._swat.addToWishList !== 'function') {
+          return;
+        }
+        evt.preventDefault();
+
+        var empi = parseInt(btn.getAttribute('data-product-id'), 10);
+        var epi = parseInt(btn.getAttribute('data-variant-id'), 10);
+        var du = btn.getAttribute('data-product-url');
+        var variantData = window.SwymProductVariants && window.SwymProductVariants[epi];
+        var payload = variantData || {empi: empi, epi: epi, du: du, type: 1};
+
+        if (!variantData) {
+          payload.empi = empi;
+          payload.epi = epi;
+          payload.du = du;
+        }
+
+        window._swat.addToWishList(
+          payload,
+          function () {
+            btn.classList.add('swym-added', 'swym-loaded');
+          },
+          function (err) {
+            console.warn('Wishlist add failed', err);
+          }
+        );
+      });
+    }
+
+    window.setTimeout(bindPdpWishlistFallback, 2500);
+  })();
 </script>

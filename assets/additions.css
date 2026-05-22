@@ -63,6 +63,15 @@
 .pdp-wishlist-heart a.wishlist-pdp-heart {
   color: #000000 !important;
 }
+/* Custom icon-heart PDP button: stay visible before Swym adds swym-loaded (theme dev / slow SDK) */
+.pdp-wishlist-heart .wishlist-pdp-heart.swym-button.swym-add-to-wishlist {
+  display: inline-block !important;
+  visibility: visible !important;
+}
+.pdp-wishlist-heart .wishlist-pdp-heart.swym-add-to-wishlist:after {
+  display: none !important;
+  content: none !important;
+}
 /* March 2022 Quick Fix - Font Consistencies */
 body {
   font-size: 14px;
