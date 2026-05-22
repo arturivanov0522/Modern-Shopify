@@ -41,13 +41,13 @@
   background: #b87333;
 }
 #ss-tags_finish .facet-palette-color--aluminum {
-  background: #CCCCCC;
+  background: #cccccc;
 }
 #ss-tags_finish .facet-palette-color--polished-aluminum {
-  background: linear-gradient(70deg, #CCCCCC 40%, white);
+  background: linear-gradient(70deg, #cccccc 40%, white);
 }
 #ss-tags_finish .facet-palette-color--brushed-aluminum {
-  background: linear-gradient(70deg, #CCCCCC 40%, #AAAAAA);
+  background: linear-gradient(70deg, #cccccc 40%, #aaaaaa);
 }
 #ss-tags_finish .facet-palette-color--gold {
   background: linear-gradient(70deg, #e6b800 40%, white);
@@ -158,7 +158,9 @@ body {
 .product-card__sale-treatment--eco-friendly {
   /* color: #368090; */
   color: #295e6a;
-  font-family: Brandon Grotesque, sans-serif;
+  font-family:
+    Brandon Grotesque,
+    sans-serif;
   font-size: 9px;
   font-weight: 550;
   letter-spacing: 1px;
@@ -166,7 +168,9 @@ body {
 /* April 2022 */
 .designed_by_title {
   color: #252525;
-  font-family: Open Sans, sans-serif;
+  font-family:
+    Open Sans,
+    sans-serif;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 2px;
@@ -452,7 +456,9 @@ a.footer-badge img {
 
 /* PDP Last Call */
 .pdp_lastcall {
-  font-family: Brandon Grotesque, sans-serif;
+  font-family:
+    Brandon Grotesque,
+    sans-serif;
   font-size: 11px;
   font-weight: 700;
   text-transform: uppercase;
@@ -460,14 +466,14 @@ a.footer-badge img {
   letter-spacing: 2px;
   line-height: 2;
   margin: 0 0 8px;
-  color: #c3423f;
+  color: #b30f0f;
   text-align: center;
 }
 /* HC Adjusting content heading on checkout page 27 may '22 */
 .hc-mobile-checkout {
   display: none;
 }
-@media screen and (max-width:767px) {
+@media screen and (max-width: 767px) {
   .cart__header {
     display: flex;
     flex-direction: column-reverse;
@@ -480,13 +486,12 @@ a.footer-badge img {
     display: block;
     margin-top: 2rem;
   }
-
 }
 /* HC Adjusting content heading on checkout page 27 may '22 */
 .hc-only-mobile {
   display: none;
 }
-@media screen and (max-width:1000px) {
+@media screen and (max-width: 1000px) {
   .checkout-badges {
     display: flex;
   }
@@ -517,7 +522,7 @@ a.footer-badge img {
   color: #fff;
 }
 /* HC changes heading section mobile version 04 Jul '22 */
-@media screen and (max-width:480px) {
+@media screen and (max-width: 480px) {
   .site-header__logo {
     max-width: 200px;
   }
@@ -568,11 +573,13 @@ a.footer-badge img {
   width: 27px;
 }
 /* Update Styles of Out of Stock Option Images */
-.pdp-option-with-image input[type=radio].disabled + label img {
-  opacity: 0.4; filter: alpha(opacity=40); /* msie */
+.pdp-option-with-image input[type="radio"].disabled + label img {
+  opacity: 0.4;
+  filter: alpha(opacity=40); /* msie */
 }
-.pdp-option-with-image input[type=radio].disabled + label:after {
-  background: url('//www.2modern.com/cdn/shop/t/679/assets/swatch-crossed.svg?v=89825890411073275521693422745') no-repeat 100%;
+.pdp-option-with-image input[type="radio"].disabled + label:after {
+  background: url("//www.2modern.com/cdn/shop/t/679/assets/swatch-crossed.svg?v=89825890411073275521693422745") no-repeat
+    100%;
 }
 /* July 27 2022 HC Fix for Checkout small screens */
 @media screen and (max-width: 374px) {
@@ -588,13 +595,13 @@ a.footer-badge img {
   font-weight: bold;
 }
 /* Dexter Winner -- Make Site Search more Prominent on Mobile */
-@media(max-width: 767px) {
+@media (max-width: 767px) {
   .site-header-search__input {
-    border: 1px solid #6D5E68;
+    border: 1px solid #6d5e68;
   }
   .product-single__media img {
     width: 100%;
-  }  
+  }
 }
 /* HC New Image Player Updates */
 .product-single__media video {
@@ -649,7 +656,7 @@ a.footer-badge img {
   cursor: pointer;
 }
 /* Gift Guide Red */
-[data-handle=gifts] a {
+[data-handle="gifts"] a {
   /* color: #BA1212; */
   color: #b30f0f;
 }
@@ -658,7 +665,7 @@ a.footer-badge img {
   min-height: 540px;
   max-height: 600px;
 }
-@media(max-width: 767px) {
+@media (max-width: 767px) {
   .searchspring-recs {
     min-height: 450px;
   }
@@ -686,7 +693,7 @@ a.footer-badge img {
   margin-top: 2px;
   margin-right: 3px;
 }
-@media(max-width: 1000px) {
+@media (max-width: 1000px) {
   .checkout-desktop {
     display: none;
   }
@@ -706,7 +713,9 @@ a.footer-badge img {
   font-family: miller-banner;
   font-style: normal;
   font-weight: normal;
-  src: url('https://cdn.shopify.com/s/files/1/0265/0083/files/miller-banner.woff2') format("woff2"), url('https://cdn.shopify.com/s/files/1/0265/0083/files/miller-banner.woff') format("woff");
+  src:
+    url("https://cdn.shopify.com/s/files/1/0265/0083/files/miller-banner.woff2") format("woff2"),
+    url("https://cdn.shopify.com/s/files/1/0265/0083/files/miller-banner.woff") format("woff");
   font-display: swap;
 }
 /* .section__title, .section__subtitle, .content-box .heading-2, .content-box h2, .heading-2, .h1, .h2, .h3, .h4, .h5, .h6, h1, h2, h3, h4, h5, h6, 
@@ -719,7 +728,7 @@ a.footer-badge img {
 .breadcrumbs li a,
 .breadcrumbs ol a,
 .hp-section--feature-slider .hp-feature-row__subtext p {
-  font-family: 'Open Sans';
+  font-family: "Open Sans";
 }
 
 .breadcrumbs li,
@@ -783,7 +792,7 @@ a.footer-badge img {
   .lp-menu__title,
   .shop-feature-row .feature-row-item .feature-item-title,
   .product-card__brand,
-  .plp-tiles-wrapper a>span,
+  .plp-tiles-wrapper a > span,
   .plp-facet__title,
   .product-card__brand,
   .pdp-option-label--container,
@@ -792,7 +801,7 @@ a.footer-badge img {
   .details-accordion .pdp-details__content .accordion__panel .accordion__title .pdp-details__title,
   .reveal-content .pdp-read-more-btn,
   .reveal-content-seo .pdp-read-more-btn,
-  .cart-content__header>span,
+  .cart-content__header > span,
   .cart__notes label,
   .cart-summary-row,
   .floating-labels .sidebar .edit_checkout .field__label,
@@ -879,26 +888,37 @@ a.footer-badge img {
   }
 }
 /* SearchSpring Product Card fixes */
-.plp-products .ss__results.grid-flex .product-card .product-info .product-card__brand, .plp-products .ss__results.grid-flex .product-card .product-card__price {
+.plp-products .ss__results.grid-flex .product-card .product-info .product-card__brand,
+.plp-products .ss__results.grid-flex .product-card .product-card__price {
   font-size: 10px !important;
 }
 .plp-products .ss__results.grid-flex .product-card .product-card__sale-treatment {
-    color: #368090 !important;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 1px;
-    line-height: 1.5 !important;
+  color: #368090 !important;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  line-height: 1.5 !important;
 }
 /* TRADE TEXT */
-.header-actions li.header-actions__item--trade a.header-trade-link, .header-actions li.header-actions__item--design a.header-design-link {
+.header-actions li.header-actions__item--trade a.header-trade-link,
+.header-actions li.header-actions__item--design a.header-design-link {
   font-size: 11px;
   border-bottom: solid 1px black;
 }
 /* Apply this to anything that is desktop only */
-.desktop-trade-text, .desktop-design-text { display: none; }
+.desktop-trade-text,
+.desktop-design-text {
+  display: none;
+}
 @media (min-width: 900px) {
-  .desktop-trade-text { display: inline; margin-left: 5px; }
-  .desktop-design-text { display: inline; margin-right: 5px; }
+  .desktop-trade-text {
+    display: inline;
+    margin-left: 5px;
+  }
+  .desktop-design-text {
+    display: inline;
+    margin-right: 5px;
+  }
 }
 div.pdp-login-trade {
   font-size: 13px;

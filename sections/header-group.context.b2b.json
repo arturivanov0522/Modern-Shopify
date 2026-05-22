@@ -10,7 +10,7 @@
 {
   "parent": "header-group.json",
   "context": {
-    "b2b": true
+    "market": "all-b2b"
   },
   "sections": {
     "cart-drawer": {
@@ -30,7 +30,7 @@
         "announcement_CpyHTb": {
           "disabled": false,
           "settings": {
-            "text": "<p>Sign Up for 2MTrade Texts</p>"
+            "text": "<p>Sign Up for 2Modern Trade Texts</p>"
           }
         }
       }
@@ -54,7 +54,7 @@
     },
     "header": {
       "settings": {
-        "menu": "b2b-header",
+        "menu": "new-navigation-b2b",
         "show_tradeprogram": false,
         "show_wishlist": false
       },
