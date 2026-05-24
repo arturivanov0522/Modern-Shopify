@@ -63,7 +63,7 @@
           "type": "promotion",
           "settings": {
             "enable": true,
-            "text": "<p>It’s On: Shop Memorial Day Sale</p>",
+            "text": "<p>Last Chance: Memorial Day Sale</p>",
             "link": "shopify://pages/memorial-day-sale"
           }
         },
