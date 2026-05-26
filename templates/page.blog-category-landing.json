@@ -66,12 +66,12 @@
       "settings": {
         "hero-image": "shopify://shop_images/Trends-_-Inspiration-desktop.jpg",
         "hero-image-mobile": "shopify://shop_images/Trends-_-Inspiration-mobile.jpg",
-        "image": "shopify://shop_images/2025_Trend_Report.jpg",
+        "image": "shopify://shop_images/the-pacha-collection-image.jpg",
         "sub-title": "Trend Reports",
-        "title": "2025 Interior Design Trends",
-        "text": "<p>From spa-worthy bathrooms to deep sea living, we've composed a list of the most coveted design trends poised to take over in 2025. </p>",
+        "title": "2026 Interior Design Trends",
+        "text": "<p>Our latest trend report explores how pattern, material, and lifestyle converge to reveal interiors shaped by expression and craftsmanship, where beauty meets intention and 'home' becomes a place of style and restoration.</p>",
         "button_label1": "Read More",
-        "button_link1": "shopify://blogs/trend-report/interior-design-trends-2025",
+        "button_link1": "shopify://blogs/trend-report/interior-design-trends-2026",
         "button_label2": "More Trends",
         "button_link2": "https://www.2modern.com/blogs/trend-report"
       }
