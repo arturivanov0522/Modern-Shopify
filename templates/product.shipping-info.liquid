@@ -12,6 +12,14 @@
     assign variant = product.selected_or_first_available_variant
   else
     assign variant = product.selected_variant
+    if variant == nil and request.parameters.variant != blank
+      assign url_variant_id = request.parameters.variant | plus: 0
+      for v in product.variants
+        if v.id == url_variant_id
+          assign variant = v
+        endif
+      endfor
+    endif
   endif
 %}
 
