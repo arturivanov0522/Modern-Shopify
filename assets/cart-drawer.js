@@ -62,7 +62,7 @@ class CartDrawer extends HTMLElement {
           ? this.querySelector('.drawer__inner-empty')
           : document.getElementById('CartDrawer');
         const focusElement = this.querySelector('.drawer__inner') || this.querySelector('.drawer__close');
-        trapFocus(containerToTrapFocusOn, focusElement);
+        trapFocus(containerToTrapFocusOn, { elementToFocus: focusElement });
       },
       { once: true }
     );
@@ -763,7 +763,11 @@ class CartDrawerUpsellItem extends HTMLElement {
         const cartDrawer = document.querySelector('cart-drawer');
         const newCartDrawer = newDoc.querySelector('cart-drawer');
         if (cartDrawer && newCartDrawer) {
-          cartDrawer.classList.toggle('is-empty', newCartDrawer.classList.contains('is-empty'));
+          const isEmpty = newCartDrawer.classList.contains('is-empty');
+          cartDrawer.classList.toggle('is-empty', isEmpty);
+          if (isEmpty) {
+            cartDrawer.classList.remove('drawer__close');
+          }
         }
         
         // Re-initialize upsell and cross-sell sections after cart refresh
