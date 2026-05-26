@@ -80,12 +80,13 @@
     {% break %}
   {% endif %}
 {% endfor %}
+{% assign stl_seed_sku = product.selected_or_first_available_variant.sku | default: product.variants.first.sku %}
 
 {% if settings.ss_enable %}
-  {% if settings.ss_stl_enable and settings.ss_stl_profile_id != blank and stl_recommendation_tag != blank %}
+  {% if settings.ss_stl_enable and settings.ss_stl_profile_id != blank and stl_recommendation_tag != blank and stl_seed_sku != blank %}
     <div class="container">
       <script type="searchspring/personalized-recommendations" profile="{{ settings.ss_stl_profile_id | escape }}">
-        seed = '{{ product.variants[0].sku }}';
+        seed = '{{ stl_seed_sku }}';
         options = {
           title: {{ settings.ss_stl_title | default: 'Shop The Look' | json }},
           filters: [
