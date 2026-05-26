@@ -1,4 +1,5 @@
-.drawer {
+.drawer,
+cart-drawer {
   position: fixed;
   z-index: 1000000;
   left: 0;
@@ -12,7 +13,8 @@
   transform: translateX(100%);
 }
 
-.drawer.active {
+.drawer.active,
+cart-drawer.active {
   visibility: visible;
   transform: translateX(0);
 }
@@ -65,7 +67,8 @@ cart-drawer:not(.is-empty) .cart-drawer__collection {
   margin-top: 2.5rem;
 }
 
-.drawer.active .drawer__inner {
+.drawer.active .drawer__inner,
+cart-drawer.active .drawer__inner {
   transform: translateX(0);
 }
 
