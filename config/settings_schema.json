@@ -1103,6 +1103,38 @@
         "id": "ss_site_id",
         "label": "Site ID",
         "default": "9lj7hb"
+      },
+      {
+        "type": "checkbox",
+        "id": "ss_stl_enable",
+        "label": "Enable Shop The Look recommendations",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "ss_stl_profile_id",
+        "label": "Shop The Look profile ID",
+        "default": "pdp-shop-the-look"
+      },
+      {
+        "type": "text",
+        "id": "ss_stl_filter_field",
+        "label": "Shop The Look filter field",
+        "default": "tags",
+        "info": "Searchspring field used for dynamic style filtering."
+      },
+      {
+        "type": "text",
+        "id": "ss_stl_tag_prefix",
+        "label": "Shop The Look tag prefix",
+        "default": "STL:",
+        "info": "Product tags beginning with this prefix trigger the STL recommendation module."
+      },
+      {
+        "type": "text",
+        "id": "ss_stl_title",
+        "label": "Shop The Look title",
+        "default": "Shop The Look"
       }
     ]
   },
