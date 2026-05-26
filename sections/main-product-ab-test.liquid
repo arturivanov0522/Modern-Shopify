@@ -67,8 +67,38 @@
 {% if pdp_features_list contains '<li><svg' and feature_list_li_count > 1 %}
   {% assign hide_rec_divider = true %}
 {% endif %}
+{% assign stl_tag_prefix = settings.ss_stl_tag_prefix | strip %}
+{% if stl_tag_prefix == blank %}
+  {% assign stl_tag_prefix = 'STL:' %}
+{% endif %}
+{% assign stl_prefix_length = stl_tag_prefix | size %}
+{% assign stl_recommendation_tag = '' %}
+{% for product_tag in product.tags %}
+  {% assign product_tag_prefix = product_tag | slice: 0, stl_prefix_length %}
+  {% if product_tag_prefix == stl_tag_prefix %}
+    {% assign stl_recommendation_tag = product_tag | strip %}
+    {% break %}
+  {% endif %}
+{% endfor %}
 
 {% if settings.ss_enable %}
+  {% if settings.ss_stl_enable and settings.ss_stl_profile_id != blank and stl_recommendation_tag != blank %}
+    <div class="container">
+      <script type="searchspring/personalized-recommendations" profile="{{ settings.ss_stl_profile_id | escape }}">
+        seed = '{{ product.variants[0].sku }}';
+        options = {
+          title: {{ settings.ss_stl_title | default: 'Shop The Look' | json }},
+          filters: [
+            {
+              type: 'value',
+              field: {{ settings.ss_stl_filter_field | default: 'tags' | json }},
+              value: {{ stl_recommendation_tag | json }}
+            }
+          ]
+        };
+      </script>
+    </div>
+  {% endif %}
   <div id="gclid-recommendations" style="margin-top: 30px; min-height: 300px; border-top: solid 1px #EDEDED;{% unless hide_rec_divider %} border-bottom: solid 1px #EDEDED;{% endunless %}">
     <div class="container">
       <script type="searchspring/personalized-recommendations" profile="pdp-top-similar">
