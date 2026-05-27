@@ -82,6 +82,14 @@ async function removeUpsellsForGroupId(groupId) {
 }
 
 /** Optional: clean up any upsells left without a base (covers qty edits, etc.) */
+function syncCartDrawerEmptyState(cartDrawer, isEmpty) {
+  if (!cartDrawer) return;
+  cartDrawer.classList.toggle('is-empty', isEmpty);
+  if (isEmpty) {
+    cartDrawer.classList.remove('drawer__close');
+  }
+}
+
 async function purgeOrphanBundles() {
   const cart = await getCart();
   
@@ -193,7 +201,7 @@ class CartItems extends HTMLElement {
     const cartDrawerWrapper = document.querySelector('cart-drawer');
     const cartFooter = document.getElementById('main-cart-footer');
     if (cartFooter) cartFooter.classList.toggle('is-empty', cart.item_count === 0);
-    if (cartDrawerWrapper) cartDrawerWrapper.classList.toggle('is-empty', cart.item_count === 0);
+    syncCartDrawerEmptyState(cartDrawerWrapper, cart.item_count === 0);
 
     return cart;
   }
@@ -219,8 +227,13 @@ class CartItems extends HTMLElement {
     if (!target && isEmpty) {
       const emptyWrap = drawer.querySelector('.drawer__inner-empty');
       const anchor = drawer.querySelector('.drawer__inner-empty a, .drawer__inner-empty [href]');
+      const closeBtn = drawer.querySelector('.drawer__inner-empty .drawer__close');
       if (emptyWrap && anchor) {
-        try { trapFocus(emptyWrap, anchor); } catch (_) {}
+        try { trapFocus(emptyWrap, { elementToFocus: anchor }); } catch (_) {}
+        return;
+      }
+      if (emptyWrap && closeBtn) {
+        try { trapFocus(emptyWrap, { elementToFocus: closeBtn }); } catch (_) {}
         return;
       }
     }
@@ -233,7 +246,7 @@ class CartItems extends HTMLElement {
     }
 
     if (target) {
-      try { trapFocus(drawer, target); } catch (_) {}
+      try { trapFocus(drawer, { elementToFocus: target }); } catch (_) {}
     }
   }
 
@@ -285,7 +298,7 @@ class CartItems extends HTMLElement {
       const cartDrawerWrapper = document.querySelector('cart-drawer');
       const cartFooter = document.getElementById('main-cart-footer');
       if (cartFooter) cartFooter.classList.toggle('is-empty', parsedState.item_count === 0);
-      if (cartDrawerWrapper) cartDrawerWrapper.classList.toggle('is-empty', parsedState.item_count === 0);
+      syncCartDrawerEmptyState(cartDrawerWrapper, parsedState.item_count === 0);
 
       this.getSectionsToRender().forEach((section) => {
         const el =
