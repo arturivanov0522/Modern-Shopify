@@ -63,8 +63,8 @@
           "type": "promotion",
           "settings": {
             "enable": true,
-            "text": "<p>Last Call: Memorial Day Sale</p>",
-            "link": "shopify://pages/memorial-day-sale"
+            "text": "<p>Our 2026 Salone del Mobile Trend Report</p>",
+            "link": "shopify://blogs/trend-report/salone-del-mobile-2026"
           }
         },
         "promotion_HJABTh": {
