@@ -24,7 +24,7 @@
           <div class="btn-apply-wrapper btn-wrapper"><a href="#trade-signup-form" class="btn btn--primary btn-apply">{{ section.settings.apply_title }}</a></div>
         {%- endif -%}
         {%- if section.settings.login_title != blank -%}
-          <div class="btn-login-wrapper btn-wrapper"><a href="{{ section.settings.login_url }}" class="btn btn--primary btn-login">{{ section.settings.login_title }}</a></div>
+          <div class="btn-login-wrapper btn-wrapper"><a href="{% render 'customer-storefront-sign-in-url' %}" class="btn btn--primary btn-login" data-klaviyo-post-login-sign-in>{{ section.settings.login_title }}</a></div>
         {%- endif -%}
       </div>
       <div class="ptp-phone">

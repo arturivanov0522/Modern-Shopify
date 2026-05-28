@@ -12,6 +12,10 @@
         <div class="column-wrapper">
           <div class="accounts-form-wrapper">
             {% form 'customer_login', class: 'data-validate-form' %}
+              {%- liquid
+                assign login_return_path = request.query_params.return_to | default: '/'
+              -%}
+              <input type="hidden" name="return_url" value="{{ login_return_path }}">
               <div class="accounts-form-info-wrap">
                 <!-- <h1>{{ 'customer.login.title' | t }}</h1> -->
                 <div class="form-success hide reset-form-success-message" data-reset-success>
@@ -19,7 +23,7 @@
                 </div>
                 <h1 class="accounts-header">{{ 'customer.login.sign_in' | t }}</h1>
                 {% if settings.b2b_login_link and settings.b2b_login_url != blank %}
-                  <p>{{ 'customer.login.b2b_login' | t }} <a href="{{ settings.b2b_login_url }}">{{ 'customer.login.sign_in_here' | t }}</a></p>
+                  <p>{{ 'customer.login.b2b_login' | t }} <a href="{{ settings.b2b_login_url }}" data-klaviyo-post-login-sign-in>{{ 'customer.login.sign_in_here' | t }}</a></p>
                 {% endif %}
                 {{ form.errors | default_errors }}
               </div>
