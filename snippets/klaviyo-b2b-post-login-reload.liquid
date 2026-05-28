@@ -17,13 +17,15 @@
       } catch (e) {}
     }
 
-    function isTradeOrCustomerAccountsLogin(href) {
+    function isSignInLink(link, href) {
       if (!href) return false;
+      if (link && link.hasAttribute('data-klaviyo-post-login-sign-in')) return true;
       try {
         var url = new URL(href, window.location.origin);
         if (url.hostname === B2B_ACCOUNTS_HOST) return true;
         if (url.pathname.indexOf('/customer_identity/login') === 0) return true;
         if (url.pathname.indexOf('/customer_authentication/login') === 0) return true;
+        if (url.pathname.indexOf('/account/login') === 0) return true;
         if (b2bLoginUrl && url.href.indexOf(b2bLoginUrl) === 0) return true;
       } catch (e) {}
       return false;
@@ -36,7 +38,7 @@
           var link = event.target.closest('a[href]');
           if (!link) return;
           var href = link.getAttribute('href');
-          if (!isTradeOrCustomerAccountsLogin(href)) return;
+          if (!isSignInLink(link, href)) return;
           setPostLoginFlag();
         },
         true
