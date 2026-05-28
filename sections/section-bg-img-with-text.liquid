@@ -113,6 +113,16 @@
 		  {% endcapture %}
 
 		  <div class="hp-hero-slide text-layout-{% if section.settings.hero_type == 'collage' and block.settings.align_layout_text == 'center' %}left{% else %}{{ block.settings.align_layout_text }}{% endif %} hero-type-{{ section.settings.hero_type }} {% if section.settings.text_container_overlay %}hp-hero-text-overlayed{% endif %}" data-slide="{{ forloop.index0 }}" data-block-id="{{block.id}}" >
+        {%- liquid
+          assign block_button_is_sign_in = false
+          if block.settings.button_link contains 'customer_identity/login' or block.settings.button_link contains 'customer_authentication/login' or block.settings.button_link contains 'accounts.2modern.com'
+            assign block_button_is_sign_in = true
+          endif
+        -%}
+        {%- capture block_button_href -%}
+          {%- render 'resolve-customer-sign-in-href', url: block.settings.button_link -%}
+        {%- endcapture -%}
+        {%- assign block_button_href = block_button_href | strip -%}
         <style type="text/css">
           [data-block-id="{{ block.id }}"] .hp-hero__text-inner{
           	margin: {{ block.settings.margins_box_desktop }};
@@ -210,7 +220,7 @@
   			    <div class="container">
                   <!-- HC - 14 Apr '22 - link -->
                     {% if block.settings.button_link != blank %}
-                      <a class="hc-hero-link" href="{{  block.settings.button_link }}"><span class="sr-only">{{  block.settings.title }}</span></a>
+                      <a class="hc-hero-link" href="{{ block_button_href }}"{% if block_button_is_sign_in %} data-klaviyo-post-login-sign-in{% endif %}><span class="sr-only">{{ block.settings.title }}</span></a>
                     {% endif %}
   			      <div class="grid-flex">
   			          <div class="gradient color-{{ block.settings.bg_color }} hp-hero__text-inner text-layout-{% if section.settings.hero_type == 'collage' and block.settings.align_layout_text == 'center' %}left{% else %}{{ block.settings.align_layout_text }}{% endif %} text-align-{{ block.settings.align_text }}">
@@ -232,7 +242,7 @@
                     {% endif %}
   						      <div class="hp-hero__actions{{ action_class }}">
   						      {% if block.settings.button_label != blank and block.settings.button_link != blank %}
-                  <a href="{{ block.settings.button_link }}" class="btn hp-hero__cta1 {% if block.settings.button_style == 'outline' %} btn--secondary {% else %} btn--primary {% endif %}">
+                  <a href="{{ block_button_href }}" class="btn hp-hero__cta1 {% if block.settings.button_style == 'outline' %} btn--secondary {% else %} btn--primary {% endif %}"{% if block_button_is_sign_in %} data-klaviyo-post-login-sign-in{% endif %}>
   						          {{ block.settings.button_label | escape }}
   						        </a>
   						      {% endif %}
