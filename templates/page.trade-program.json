@@ -518,13 +518,22 @@
           "settings": {
             "experience": "<ul><li>Enterprise Sales Executive</li><li>Expertise in Large, Complex Accounts</li><li>Specializes in Property Management & Hospitality</li><li>Skilled in Short-Term Rentals & Upscale Hotels</li><li>Strong Relationships with Industry Manufacturers</li></ul>",
             "name": "Casey McDonald",
-            "job-title": "Business Account Executive"
+            "job-title": "Account Executive"
+          }
+        },
+        "member_X8hkEJ": {
+          "type": "member",
+          "settings": {
+            "experience": "<ul><li>20+ Years in Commercial Sales</li><li>Specializes in Working with Electrical Distributors</li><li>Strong Relationships with Manufacturers</li><li>Deep Knowledge of Lighting & Fixtures</li><li>Dedicated to Customer's Success</li></ul>",
+            "name": "Pondi Sottile",
+            "job-title": "Account Executive"
           }
         }
       },
       "block_order": [
         "member_LiWCgD",
-        "member_cFdkbJ"
+        "member_cFdkbJ",
+        "member_X8hkEJ"
       ],
       "custom_css": [
         ".ptp-section {margin-top: 50px;}"
@@ -536,11 +545,11 @@
     "our_team_kzJi7f": {
       "type": "our-team",
       "blocks": {
-        "member_nw7PWN": {
+        "member_MDaPrV": {
           "type": "member",
           "settings": {
-            "experience": "<ul><li>20+ Years in Commercial Sales</li><li>Specializes in Working with Electrical Distributors</li><li>Strong Relationships with Manufacturers</li><li>Deep Knowledge of Lighting & Fixtures</li><li>Dedicated to Customer's Success</li></ul>",
-            "name": "Pondi Sottile",
+            "experience": "<ul><li>13+ Years in Trade & Commercial Sales</li><li>Expert in Fabrication  & Upholstery Construction</li><li>Guides Complex, Multi-Stakeholder Projects</li><li>Trusted Partner to Designers & Dealers</li><li>BA in Art History and Architectural Studies</li></ul>",
+            "name": "Rachael VanDalen",
             "job-title": "Account Executive"
           }
         },
@@ -551,11 +560,20 @@
             "name": "Kayla Kolacinski",
             "job-title": "Senior Interior Designer"
           }
+        },
+        "member_DVUVx8": {
+          "type": "member",
+          "settings": {
+            "experience": "",
+            "name": "",
+            "job-title": ""
+          }
         }
       },
       "block_order": [
-        "member_nw7PWN",
-        "member_BH8xLj"
+        "member_MDaPrV",
+        "member_BH8xLj",
+        "member_DVUVx8"
       ],
       "settings": {
         "title": ""
