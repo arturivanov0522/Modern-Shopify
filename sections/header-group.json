@@ -63,8 +63,8 @@
           "type": "promotion",
           "settings": {
             "enable": true,
-            "text": "<p>Our 2026 Salone del Mobile Trend Report</p>",
-            "link": "shopify://blogs/trend-report/salone-del-mobile-2026"
+            "text": "<p>In With The New: Shop Just-Landed Designs</p>",
+            "link": "shopify://collections/new"
           }
         },
         "promotion_HJABTh": {
