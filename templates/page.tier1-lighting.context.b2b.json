@@ -10,7 +10,7 @@
 {
   "parent": "page.tier1-lighting.json",
   "context": {
-    "market": "all-b2b"
+    "b2b": true
   },
   "sections": {
     "homepage_value_prop_PUUQf8": {

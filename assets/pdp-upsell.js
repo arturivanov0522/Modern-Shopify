@@ -397,30 +397,14 @@ class UpsellProducts extends HTMLElement {
   updateQuickViewPrice(variant, product) {
     const priceEl = document.querySelector("#quick-view-content [data-qv-product-price]");
     const comparePriceEl = document.querySelector("#quick-view-content [data-qv-compare-price]");
-    const b2bEl = document.querySelector("#quick-view-content .quick-view__price[data-b2b-pricing]");
-    let variantsData = null;
-    const vdj = document.querySelector("#quick-view-content [data-variants-data-json]");
-    if (vdj) {
-      try {
-        variantsData = JSON.parse(vdj.textContent);
-      } catch (e) {
-        /* ignore */
-      }
-    }
-
+    
     if (priceEl && variant.price) {
       priceEl.textContent = this.formatMoney(variant.price);
     }
-
+    
     if (comparePriceEl) {
-      let compareCents = null;
-      if (b2bEl && typeof ProductVariantUtils !== "undefined" && ProductVariantUtils.getQuickViewB2BCompareCents) {
-        compareCents = ProductVariantUtils.getQuickViewB2BCompareCents(variant, variantsData && variantsData[variant.id]);
-      } else if (variant.compare_at_price && variant.compare_at_price > variant.price) {
-        compareCents = variant.compare_at_price;
-      }
-      if (compareCents != null && compareCents > 0) {
-        comparePriceEl.textContent = this.formatMoney(compareCents);
+      if (variant.compare_at_price && variant.compare_at_price > variant.price) {
+        comparePriceEl.textContent = this.formatMoney(variant.compare_at_price);
         comparePriceEl.style.display = "";
       } else {
         comparePriceEl.textContent = "";

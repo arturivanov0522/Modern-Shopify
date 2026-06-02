@@ -74,12 +74,6 @@ function processBackorderDate(backorderDate) {
   if (checkDates[0] && checkDates[0].length > 2) {
     const date = new Date(dateOnly);
     if (!isNaN(date.getTime())) {
-      const today = new Date();
-      today.setHours(0, 0, 0, 0);
-      date.setHours(0, 0, 0, 0);
-      if (date < today) {
-        return "";
-      }
       return (
         (date.getMonth() + 1).toString().padStart(2, "0") +
         "/" +
@@ -87,16 +81,6 @@ function processBackorderDate(backorderDate) {
         "/" +
         date.getFullYear()
       );
-    }
-  }
-
-  const parsedDate = new Date(dateOnly);
-  if (!isNaN(parsedDate.getTime())) {
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
-    parsedDate.setHours(0, 0, 0, 0);
-    if (parsedDate < today) {
-      return "";
     }
   }
 
@@ -657,14 +641,11 @@ register("product", {
       if (variant && variantsData[variant.id]) {
         baseShipDateBegin = parseInt(variantsData[variant.id].ship_date_begin, 10) || 0;
         baseShipDateEnd = parseInt(variantsData[variant.id].ship_date_end, 10) || 0;
-        const rawBackorderDate = variantsData[variant.id].backorder_date || "";
         baseBackorderDate = processBackorderDate(variantsData[variant.id].backorder_date) || "";
         baseStockNotes = variantsData[variant.id].stock_notes || "";
         isPreOrder = variantsData[variant.id].pre_order || false;
-        if (rawBackorderDate && rawBackorderDate !== "-" && !baseBackorderDate) {
-          baseStockNotes = "Backordered";
-        }
       }
+
       console.log("variants data", variantsData);
 
       console.log("baseBackorderDate", baseBackorderDate);

@@ -1,41 +1,4 @@
 {%- assign current_variant = item.selected_or_first_available_variant -%}
-{% if customer.b2b? %}
-  {% assign b2b_variant = current_variant %}
-  {% for variant in item.variants %}
-    {% if variant.available %}
-      {% if variant.price < b2b_variant.price %}
-        {% assign b2b_variant = variant %}
-      {% endif %}
-    {% endif %}
-  {% endfor %}
-  {% assign retail_price_string = b2b_variant.metafields.b2b_data.retail_price %}
-  {% assign retail_compare_at_price_string = b2b_variant.metafields.b2b_data.retail_compare_at %}
-  {% assign retail_price_split = retail_price_string | split: '.' %}
-  {% assign retail_compare_at_price_split = retail_compare_at_price_string | split: '.' %}
-  {% if retail_price_string != blank %}
-    {% if retail_price_split[1].size == 1 %}
-      {% assign retail_price = b2b_variant.metafields.b2b_data.retail_price | remove: '.' | append: '0' | times: 1 %}
-    {% else %}
-      {% assign retail_price = b2b_variant.metafields.b2b_data.retail_price | remove: '.' | times: 1 %}
-    {% endif %}
-  {% else %}
-    {% assign retail_price = 0 %}
-  {% endif %}
-  {% if retail_compare_at_price_string != blank %}
-    {% if retail_compare_at_price_split[1].size == 1 %}
-      {% assign retail_compare_at_price = b2b_variant.metafields.b2b_data.retail_compare_at | remove: '.' | append: '0' | times: 1 %}
-    {% else %}
-      {% assign retail_compare_at_price = b2b_variant.metafields.b2b_data.retail_compare_at | remove: '.' | times: 1 %}
-    {% endif %}
-  {% else %}
-    {% assign retail_compare_at_price = 0 %}
-  {% endif %}
-  {% if item.price_varies %}
-    {% assign b2b_card_price = item.price_min %}
-  {% else %}
-    {% assign b2b_card_price = b2b_variant.price %}
-  {% endif %}
-{% endif %}
 {% assign image = current_variant.featured_image | default: item.featured_image %}
 
 {% comment %} Line Item Properties Setup - matching PDP logic {% endcomment %}
@@ -174,18 +137,7 @@
         {% endif %}
       </span>
 
-      {% if customer.b2b? %}
-        {% if retail_compare_at_price and retail_compare_at_price > b2b_card_price %}
-          <span class="visually-hidden" data-compare-text>{{ 'products.product.regular_price' | t }}</span>
-          <s data-compare-price>{{ retail_compare_at_price | money }}</s>
-        {% elsif b2b_card_price < retail_price and retail_price > 0 %}
-          <span class="visually-hidden" data-compare-text>{{ 'products.product.regular_price' | t }}</span>
-          <s data-compare-price>{{ retail_price | money }}</s>
-        {% elsif item.compare_at_price_max > item.price and current_variant.compare_at_price > current_variant.price %}
-          <span class="visually-hidden" data-compare-text>{{ 'products.product.regular_price' | t }}</span>
-          <s data-compare-price>{{ current_variant.compare_at_price | money }}</s>
-        {% endif %}
-      {% elsif item.compare_at_price_max > item.price %}
+      {% if item.compare_at_price_max > item.price %}
         <span class="visually-hidden" data-compare-text>{{ 'products.product.regular_price' | t }}</span>
         <s>
           {% if current_variant.compare_at_price > current_variant.price %}

@@ -63,8 +63,8 @@
           "type": "promotion",
           "settings": {
             "enable": true,
-            "text": "<p>It’s On: Shop Memorial Day Sale</p>",
-            "link": "shopify://pages/memorial-day-sale"
+            "text": "<p>Just In: New Arrivals for Spring</p>",
+            "link": "shopify://collections/new"
           }
         },
         "promotion_HJABTh": {
@@ -97,7 +97,6 @@
         "logo": "shopify://shop_images/2Modern_logo_black-400px.png",
         "logo_max_width": 250,
         "menu": "new-navigation-test",
-        "secondary_menu": "",
         "show_tradeprogram": true,
         "show_wishlist": true
       }
