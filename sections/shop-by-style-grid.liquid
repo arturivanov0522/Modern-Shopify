@@ -1,0 +1,115 @@
+{{ 'section-shop-by-meta-grid.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 768px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+
+  #shop-by-meta-grid-{{ section.id }} {
+    background-color: {{ section.settings.background_color }};
+  }
+{%- endstyle -%}
+
+<section
+  id="shop-by-meta-grid-{{ section.id }}"
+  class="shop-by-meta-grid section-wrapper"
+  data-section-id="{{ section.id }}"
+>
+  <div class="container section-{{ section.id }}-padding">
+    {%- if section.settings.heading != blank -%}
+      <h2 class="shop-by-meta-grid__heading h4">{{ section.settings.heading | escape }}</h2>
+    {%- endif -%}
+
+    {% liquid
+      assign source = 'style'
+      assign object = blank
+      assign use_blocks = false
+
+      if page != blank and page.metafields.custom.shop_by_grid_order.value != blank
+        assign object = page.metafields.custom.shop_by_grid_order.value
+      elsif section.blocks.size > 0
+        assign use_blocks = true
+      else
+        assign object = shop.metaobjects.shop_by_style.values
+      endif
+    %}
+
+    {%- if object != blank or use_blocks -%}
+      <div class="grid-flex shop-by-meta-grid__listing" data="{{ template.name }}">
+        {% render 'shop-by-meta-grid-items',
+          object: object,
+          source: source,
+          use_blocks: use_blocks,
+          blocks: section.blocks
+        %}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Shop by Style grid",
+  "class": "shop-by-meta-grid-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Modern Styles for Every Room"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding top",
+      "default": 52
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding bottom",
+      "default": 52
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background",
+      "default": "#f5f2eb"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Style item",
+      "settings": [
+        {
+          "type": "metaobject",
+          "id": "shop_by_style",
+          "label": "Shop by Style item",
+          "metaobject_type": "shop_by_style"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

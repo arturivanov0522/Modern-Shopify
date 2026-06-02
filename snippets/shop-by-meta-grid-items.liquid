@@ -20,7 +20,29 @@
   endif
 -%}
 
-{% for item in object %}
+{% if use_blocks %}
+  {% assign grid_items = blocks %}
+{% else %}
+  {% assign grid_items = object %}
+{% endif %}
+
+{% for grid_item in grid_items %}
+  {%- liquid
+    assign item = grid_item
+
+    if use_blocks
+      if source == 'room'
+        assign item = grid_item.settings.shop_by_room
+      else
+        assign item = grid_item.settings.shop_by_style
+      endif
+    endif
+
+    if item == blank
+      continue
+    endif
+  -%}
+
   {%- liquid
     assign shop_items = shop.metaobjects.shop_by_index.values
     assign shop_item_link = item.collection.value.url
@@ -72,7 +94,7 @@
     endif
   -%}
 
-  <div class="shop-by-meta-grid__grid-item">
+  <div class="shop-by-meta-grid__grid-item" {% if use_blocks %}{{ grid_item.shopify_attributes }}{% endif %}>
     <div class="shop-by-meta-grid__grid-item-image">
       <img src="{{ shop_item_image | image_url: width: 1260 }}" width="" height="" alt="">
     </div>
