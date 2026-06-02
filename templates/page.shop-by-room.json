@@ -28,11 +28,10 @@
       }
     },
     "shop_by_grid_MXnaQA": {
-      "type": "shop-by-grid",
-      "name": "Shop by grid",
+      "type": "shop-by-room-grid",
+      "name": "Shop by Room grid",
       "settings": {
         "heading": "Modern Rooms with Style",
-        "list_source": "room",
         "padding_top": 44,
         "padding_bottom": 44,
         "background_color": "#ebe2da"

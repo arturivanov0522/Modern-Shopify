@@ -30,16 +30,30 @@
 
     {% liquid
       assign source = section.settings.list_source
-      if source == 'room'
+      assign object = blank
+      assign use_blocks = false
+
+      if collection != blank and collection.metafields.custom.shop_by_grid_order.value != blank
+        assign object = collection.metafields.custom.shop_by_grid_order.value
+      elsif page != blank and page.metafields.custom.shop_by_grid_order.value != blank
+        assign object = page.metafields.custom.shop_by_grid_order.value
+      elsif section.blocks.size > 0
+        assign use_blocks = true
+      elsif source == 'room'
         assign object = shop.metaobjects.shop_by_room.values
       else
         assign object = shop.metaobjects.shop_by_style.values
       endif
     %}
 
-    {%- if object != blank -%}
+    {%- if object != blank or use_blocks -%}
       <div class="grid-flex shop-by-meta-grid__listing" data="{{ template.name }}" data-a="{{ col_template }}">
-        {% render 'shop-by-meta-grid-items', object: object, source: source %}
+        {% render 'shop-by-meta-grid-items',
+          object: object,
+          source: source,
+          use_blocks: use_blocks,
+          blocks: section.blocks
+        %}
       </div>
     {%- endif -%}
   </div>
@@ -49,6 +63,9 @@
 {
   "name": "Shop by grid",
   "class": "shop-by-meta-grid-section",
+  "enabled_on": {
+    "templates": ["collection"]
+  },
   "settings": [
     {
       "type": "text",
@@ -95,6 +112,28 @@
       "id": "background_color",
       "label": "Background",
       "default": "#f5f2eb"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Grid item",
+      "settings": [
+        {
+          "type": "metaobject",
+          "id": "shop_by_room",
+          "label": "Shop by Room item",
+          "metaobject_type": "shop_by_room",
+          "info": "Used when Show entries from is set to Shop by Room."
+        },
+        {
+          "type": "metaobject",
+          "id": "shop_by_style",
+          "label": "Shop by Style item",
+          "metaobject_type": "shop_by_style",
+          "info": "Used when Show entries from is set to Shop by Style."
+        }
+      ]
     }
   ],
   "presets": [
