@@ -31,18 +31,19 @@
     {% liquid
       assign source = section.settings.list_source
       assign object = blank
-      assign use_blocks = false
 
-      if collection != blank and collection.metafields.custom.shop_by_grid_order.value != blank
-        assign object = collection.metafields.custom.shop_by_grid_order.value
-      elsif page != blank and page.metafields.custom.shop_by_grid_order.value != blank
-        assign object = page.metafields.custom.shop_by_grid_order.value
-      elsif section.blocks.size > 0
-        assign use_blocks = true
-      elsif source == 'room'
-        assign object = shop.metaobjects.shop_by_room.values
+      if source == 'room'
+        if collection != blank and collection.metafields.custom.shop_by_room_grid_order.value != blank
+          assign object = collection.metafields.custom.shop_by_room_grid_order.value
+        else
+          assign object = shop.metaobjects.shop_by_room.values
+        endif
       else
-        assign object = shop.metaobjects.shop_by_style.values
+        if collection != blank and collection.metafields.custom.shop_by_style_grid_order.value != blank
+          assign object = collection.metafields.custom.shop_by_style_grid_order.value
+        else
+          assign object = shop.metaobjects.shop_by_style.values
+        endif
       endif
     %}
 
