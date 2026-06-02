@@ -3982,7 +3982,7 @@ body.filter-open:after {
   letter-spacing: 2px;
 }
 .product-card__price .sale-price {
-  color: #b30f0f;
+  color: #c3423f;
 }
 .product-card__price s {
   color: #252525;
@@ -4279,7 +4279,7 @@ body.filter-open:after {
   line-height: 1.75;
 }
 .pdp-price--sale {
-  color: #b30f0f;
+  color: #c3423f;
 }
 .pdp-price--sale > s {
   color: #252525;
@@ -4469,7 +4469,7 @@ body.filter-open:after {
 }
 .pdp-option-no-image label span.low-stock:after {
   border: none;
-  color: #b30f0f;
+  color: #c3423f;
   content: "Low Stock";
   flex-grow: 1;
   float: right;
@@ -5012,10 +5012,7 @@ body.suggest--open:after {
   top: 0;
   width: 100%;
 }
-body.suggest--open .site-navigation-wrapper,
-body.suggest--open #secondary-navbar,
-body.search-nav--dimmed .site-navigation-wrapper,
-body.search-nav--dimmed #secondary-navbar {
+body.suggest--open .site-navigation-wrapper {
   background-color: rgba(0, 0, 0, 0.2);
   border-color: transparent;
 }
@@ -10560,7 +10557,7 @@ body.overlay-bg:after {
 }
 .collection-slider .collection-slide .col-slide-inner .slide-description .slide-eco-notice,
 .recommendations-slider .collection-slide .col-slide-inner .slide-description .slide-eco-notice {
-  color: #b30f0f;
+  color: #c3423f;
   font-size: 12px;
   letter-spacing: 0;
   line-height: 24px;
@@ -10581,7 +10578,7 @@ body.overlay-bg:after {
 }
 .collection-slider .collection-slide .col-slide-inner .slide-description .slide-priced-from .sale-price,
 .recommendations-slider .collection-slide .col-slide-inner .slide-description .slide-priced-from .sale-price {
-  color: #b30f0f;
+  color: #c3423f;
 }
 .collection-slider .collection-slide .col-slide-inner .slide-description .slide-priced-from s,
 .recommendations-slider .collection-slide .col-slide-inner .slide-description .slide-priced-from s {
@@ -13323,7 +13320,7 @@ div[id^="searchpage-nosto-"] {
   line-height: 2;
 }
 .cart-item__price .red {
-  color: #b30f0f;
+  color: #c3423f;
 }
 @media only screen and (max-width: 767px) {
   .cart-item__price {
@@ -13333,7 +13330,7 @@ div[id^="searchpage-nosto-"] {
   }
 }
 .cart-item__price--sale {
-  color: #b30f0f;
+  color: #c3423f;
 }
 .cart-item__price--sale s {
   color: #252525;

@@ -78,7 +78,7 @@
     </div>
   {% endif %}
   
-  <div tabindex="0" role="button" class="wishlist-btn product-card__wishlist" productid="{{ product.id }}"  data-swaction="addToWishlist" data-product-id="{{product.id | json}}">
+  <div class="wishlist-btn product-card__wishlist" productid="{{ product.id }}"  data-swaction="addToWishlist" data-product-id="{{product.id | json}}">
     <span aria-hidden="true">
       {% render 'icon-wishlist' %}
     </span>
