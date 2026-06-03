@@ -1,1 +1,902 @@
-{"sections":{"ptp-hero":{"type":"ptp-hero","disabled":true,"settings":{"hero-image":"shopify:\/\/shop_images\/trade-program-header_desktop.jpg","hero-image-mobile":"shopify:\/\/shop_images\/trade-program-header_mobile_eafc8a66-5a20-4f7c-9285-acb5ae49653a.jpg"}},"section_bg_img_with_text_Mj6Wyp":{"type":"section-bg-img-with-text","blocks":{"text_with_image_n7dzNJ":{"type":"text-with-image","settings":{"bg_color":"background-1","image":"shopify:\/\/shop_images\/trade-application-hero.jpg","image_mobile":"shopify:\/\/shop_images\/trade-hero-mobile.jpg","align_layout_text":"center","align_text":"center","max_width":"600px","margins_box_desktop":"10px 30px 10px 30px","paddings_box_desktop":"30px 10px 40px 10px","max_width_mobile":"600px","margins_box_mobile":"10px 10px 10px 10px","paddings_box_mobile":"10px 10px 10px 10px","opacity":100,"title":"2Modern Trade Program","subtitle":"welcome to the","text":"","margins_header_desktop":"20px 10px 10px 10px","heading_font_size":"50","margins_sub_header_desktop":"10px 10px 10px 10px","sub_heading_font_size":"16","margins_content_desktop":"10px 10px 10px 10px","content_font_size":"16","margins_header_mobile":"10px 4px 4px 4px","heading_font_size_mobile":"36","margins_sub_header_mobile":"10px 10px 10px 10px","sub_heading_font_size_mobile":"12","margins_content_mobile":"10px 10px 10px 10px","content_font_size_mobile":"10","button_label":"Log In to your account","button_link":"http:\/\/2modern.com\/customer_identity\/login?return_to=\/","button_style":"solid","button_paddings":"10px 20px 10px 20px","button_margins":"10px 10px 10px 10px","button_font_size":"14","button_paddings_mobile":"10px 20px 10px 20px","button_margins_mobile":"10px 10px 20px 10px","button_font_size_mobile":"10"}}},"block_order":["text_with_image_n7dzNJ"],"settings":{"hero_type":"full","slide_min_height":526,"slide_max_height":526,"text_container_overlay":true,"overhang":true,"margin_top":36,"margin_bottom":24}},"section_multicolumn_MFkFVY":{"type":"section-multicolumn","blocks":{"column_fD3VAq":{"type":"column","settings":{"title":"","text":"<p><strong>Join Trade Program<\/strong><\/p>","link_label":"APPLY NOW","link":"#trade-signup-form"}},"column_7KXjt7":{"type":"column","settings":{"title":"","text":"<p><strong>Trade Line Sheet<\/strong><\/p>","link_label":"VIEW NOW","link":"https:\/\/cdn.shopify.com\/s\/files\/1\/0265\/0083\/files\/Line_Card_General_Trade_Contact.pdf"}}},"block_order":["column_fD3VAq","column_7KXjt7"],"custom_css":["strong {font-size: 30px; font-family: \"miller-banner\", serif; letter-spacing: 1px; font-weight: 400;}"],"settings":{"title":"","heading_size":"h2","image_width":"full","image_ratio":"adapt","columns_desktop":2,"column_alignment":"center","background_style":"primary","button_label":"","button_link":"","color_scheme":"","columns_mobile":"1","swipe_on_mobile":false,"padding_top":0,"padding_bottom":16}},"lp-breadcrumbs":{"type":"lp-breadcrumbs","disabled":true,"settings":{}},"ptp-custom-title":{"type":"ptp-custom-title","disabled":true,"settings":{"title":"2MTrade Program","description":"<p>Our knowledgeable Trade Team is comprised of experienced, certified account executives dedicated to excellent customer support. They are available to offer valuable recommendations to help ensure the success of your projects, big or small.<\/p><p>View our <a href=\"https:\/\/cdn.shopify.com\/s\/files\/1\/0265\/0083\/files\/Line_Card_General_Trade_Contact.pdf\" target=\"_blank\" title=\"Trade Line Sheet\">Trade Line Sheet.<\/a> <\/p>","apply_title":"Apply","login_title":"Login","login_url":"\/customer_identity\/login?return_to=\/","phone_title":"<p>Have a question?<br\/>Contact our Trade Professionals<\/p>","phone_description":"<p><a href=\"mailto:trade@2modern.com\" title=\"email trade@2modern.com\">trade@2modern.com<\/a><br\/><a href=\"tel:1-888-222-4410\" title=\"tel:1-888-222-4410\">1-888-222-4410<\/a> 6am-4pm PT M-F<\/p>"}},"section_richtext_nbha7T":{"type":"section-richtext","blocks":{"text_GEHjVK":{"type":"text","settings":{"text":"<p>Our knowledgeable Trade Team is comprised of experienced account executives dedicated to concierge-level client support. From planning to installation, they're here to ensure the success of your projects, big and small.<\/p>"}}},"block_order":["text_GEHjVK"],"custom_css":[],"settings":{"desktop_content_position":"center","content_alignment":"center","color_scheme":"background-1","full_width":true,"padding_top":16,"padding_bottom":0}},"ptp-icon-with-text":{"type":"ptp-icon-with-text","blocks":{"ef45c7bf-2075-4341-9627-6c801cc119b1":{"type":"icon","settings":{"svg_image":"https:\/\/cdn.shopify.com\/s\/files\/1\/0265\/0083\/files\/trade_specialized_trade_pricing.svg?v=1711668658","title":"Exclusive Trade Pricing"}},"9c395b9b-5a82-4905-88ec-522f89f22708":{"type":"icon","settings":{"svg_image":"https:\/\/cdn.shopify.com\/s\/files\/1\/0265\/0083\/files\/trade_30_day_returns.svg?v=1722952325","title":"30 day returns*"}},"icon_PViHqN":{"type":"icon","settings":{"svg_image":"https:\/\/cdn.shopify.com\/s\/files\/1\/0265\/0083\/files\/trade_interior_design_services.svg?v=1722952326","title":"Interior Design Services"}},"20282da2-84ee-4811-903a-dbe86513141d":{"type":"icon","settings":{"svg_image":"https:\/\/cdn.shopify.com\/s\/files\/1\/0265\/0083\/files\/trade_dedicated_account_executive.svg?v=1711668658","title":"Dedicated Account Executive"}},"73c26aa5-4a3c-4f1f-8349-cfb813bc1e54":{"type":"icon","settings":{"svg_image":"https:\/\/cdn.shopify.com\/s\/files\/1\/0265\/0083\/files\/trade_commercial_grade_expertise.svg?v=1711668658","title":"Commercial Expertise"}},"icon_bFT3im":{"type":"icon","settings":{"svg_image":"https:\/\/cdn.shopify.com\/s\/files\/1\/0265\/0083\/files\/trade_concierge_level_service.svg?v=1711668658","title":"Concierge Level Service"}}},"block_order":["ef45c7bf-2075-4341-9627-6c801cc119b1","9c395b9b-5a82-4905-88ec-522f89f22708","icon_PViHqN","20282da2-84ee-4811-903a-dbe86513141d","73c26aa5-4a3c-4f1f-8349-cfb813bc1e54","icon_bFT3im"],"custom_css":[".ptp-section--icon-with-text {border: 0; padding: 0; margin-top: 40px;}","@media screen and (max-width: 767px) {.ptp-section--icon-with-text {border: 0; padding: 0; margin-top: 60px; }}"],"settings":{"button_label":"","button_link":"#trade-signup-form"}},"section_multicolumn_7QKTU7":{"type":"section-multicolumn","blocks":{"column_h97fTQ":{"type":"column","settings":{"image":"shopify:\/\/shop_images\/trade-eikund.jpg","title":"","text":"<p>\"I love that 2Modern is really a team member. Once we order from them, we know that they are on top of the delivery. They will make sure there aren’t problems in the process.\"<\/p><p><strong>___<\/strong><\/p><p><strong>Elena Calabrese<\/strong><\/p><p>Elena Calabrese Design & Decor<\/p>","link_label":"","link":""}},"column_43AKwz":{"type":"column","settings":{"image":"shopify:\/\/shop_images\/trade-gandia-blasco.jpg","title":"","text":"<p>\"We pursue partnerships with companies like 2Modern for their high end luxury products and their ability to source those materials on time and on budget.\"<\/p><p><strong>___<\/strong><\/p><p><strong>Kristoffer Koster<\/strong><\/p><p>SB Architects<\/p>","link_label":"","link":""}},"column_6wfeT6":{"type":"column","settings":{"image":"shopify:\/\/shop_images\/trade-fritz-hansen.jpg","title":"","text":"<p>\"Very satisfied with the great and fast customer service they provide! Definitely would recommend using their products and services.\"<\/p><p><strong>___<\/strong><\/p><p><strong>M. Herrera Interior Design Inc.<\/strong><\/p>","link_label":"","link":""}}},"block_order":["column_h97fTQ","column_43AKwz","column_6wfeT6"],"settings":{"title":"","heading_size":"h1","image_width":"full","image_ratio":"square","columns_desktop":3,"column_alignment":"left","background_style":"primary","button_label":"","button_link":"","color_scheme":"","columns_mobile":"1","swipe_on_mobile":true,"padding_top":16,"padding_bottom":24}},"section_richtext_WmVzFz":{"type":"section-richtext","blocks":{"text_kPiXEd":{"type":"text","settings":{"text":"<h2>More Than 300+ Premium Brands To Source From<\/h2>"}}},"block_order":["text_kPiXEd"],"custom_css":["h2 {font-size: 24px;}"],"settings":{"desktop_content_position":"center","content_alignment":"center","color_scheme":"scheme-6248e4af-e66f-4a45-8291-677c7416bef2","full_width":true,"padding_top":56,"padding_bottom":0}},"ptp-image-with-text":{"type":"ptp-image-with-text","blocks":{"2d019ae6-d6ee-4efe-89d5-d9f5e92051ba":{"type":"text-with-image","settings":{"image":"shopify:\/\/shop_images\/wishbone_trade_program_1ca9e1eb-1e5c-432b-a769-06eecf4eb1c6.png","align_image":"right","title":"Elena Calabrese \/ Elena Calabrese Design & Decor","text":"<p>\"I love that 2Modern is really a team member. Once we order from them, we know that they are on top of the delivery. They will make sure there aren’t problems in the process.\"<\/p>","button_label":"","button_link":"#"}},"6646b683-1b40-4773-af41-b5567b43f6f2":{"type":"text-with-image","settings":{"image":"shopify:\/\/shop_images\/vertigo_325c70a8-6457-47bf-8d8b-70933e038d9e.png","align_image":"right","title":"Kristoffer Koster \/ SB Architects","text":"<p>\"We pursue partnerships with companies like 2Modern for their high end luxury products and their ability to source those materials on time and on budget. Which really makes the collaboration a great one.\"<\/p>","button_label":"","button_link":""}},"text_with_image_qHLbrf":{"type":"text-with-image","settings":{"image":"shopify:\/\/shop_images\/reviews_odeon_table.png","align_image":"right","title":"Form Architects","text":"<p>\"Responsive and knowledgeable team, plus they have a great selection of products.\"<\/p>","button_label":"","button_link":""}},"text_with_image_tqVQ9p":{"type":"text-with-image","settings":{"image":"shopify:\/\/shop_images\/reviews_sirocco_rug.png","align_image":"right","title":"Michael Matsil","text":"<p>\"First of all, the sales manager, Pondi, was able to procure a sample of the rug I purchased, which was important since this rug was made-to-order. No other online sellers of this particular rug offered to do that. In the end, we approved the sample, purchased the rug, and are very happy with both Pondi’s personalized service and the rug!\"<\/p>","button_label":"","button_link":""}},"text_with_image_y9a9ii":{"type":"text-with-image","settings":{"image":"shopify:\/\/shop_images\/reviews_swirl_pendant.png","align_image":"right","title":"M. Herrera Interior Design Inc.","text":"<p>\"Very satisfied with the great and fast customer service they provide! Definitely would recommend using their products and services. \"<\/p>","button_label":"","button_link":""}}},"block_order":["2d019ae6-d6ee-4efe-89d5-d9f5e92051ba","6646b683-1b40-4773-af41-b5567b43f6f2","text_with_image_qHLbrf","text_with_image_tqVQ9p","text_with_image_y9a9ii"],"disabled":true,"settings":{}},"ptp-our-team":{"type":"ptp-our-team","blocks":{"3576759a-2bf0-431f-964a-5f8f92077403":{"type":"member","settings":{"experience":"<p>20+ Years in Commercial Sales<\/p><p>Specializes in Working with Electrical Distributors<\/p><p>Strong Relationships with Manufacturers<\/p><p>Deep Knowledge of Lighting & Fixtures<\/p><p>Dedicated to Customer's Success<\/p>","name":"Pondi Sottile","job-title":""}},"4ee37940-4da3-46ee-8c74-18bf6c72ec7b":{"type":"member","settings":{"experience":"<p>20+ Years in Sales & Management<\/p><p>ALA Lighting Specialist<\/p><p>Lighting Specialties: Commercial & Residential<\/p><p>Tailored Project Management<\/p><p>Space Planning Specialist<\/p>","name":"Jeff Jones","job-title":""}},"644f6a3b-1183-4cd2-b571-fbfd1523d6d0":{"type":"member","settings":{"experience":"<p>6+ years in Commercial Furniture Sales<\/p><p>Specializing in Proving Ancillary Options<\/p><p>Dedicated to Prompt Customer Service & Satisfaction<\/p><p>Strong Relationship with Manufacturers, Furniture Dealers and Procurement Companies<\/p>","name":"Angelica Montesano","job-title":""}}},"block_order":["3576759a-2bf0-431f-964a-5f8f92077403","4ee37940-4da3-46ee-8c74-18bf6c72ec7b","644f6a3b-1183-4cd2-b571-fbfd1523d6d0"],"disabled":true,"settings":{"title":"Meet Our Account Executives"}},"section_multicolumn_JgWwJG":{"type":"section-multicolumn","blocks":{"column_cQe4Gx":{"type":"column","settings":{"image":"shopify:\/\/shop_images\/Black_Moooi_logo.png","title":"","text":"","link_label":"","link":""}},"column_KTxGT7":{"type":"column","settings":{"image":"shopify:\/\/shop_images\/Black_Gubi_logo_d88bad71-d301-4204-8dc6-9157c5f19454.png","title":"","text":"","link_label":"","link":""}},"column_BXfxAR":{"type":"column","settings":{"image":"shopify:\/\/shop_images\/Black_Fritz_Hansen_logo_22557353-020c-4ef9-a038-502e383b3402.png","title":"","text":"","link_label":"","link":""}},"column_Kgr7EJ":{"type":"column","settings":{"image":"shopify:\/\/shop_images\/Black_Audo_logo_44e369ec-f3b5-4bfa-8eee-f915302079e9.png","title":"","text":"","link_label":"","link":""}},"column_jrmHdK":{"type":"column","settings":{"image":"shopify:\/\/shop_images\/Black_Ethnicraft_logo_e791a66c-64d0-4489-90da-1d505f380644.png","title":"","text":"","link_label":"","link":""}},"column_RTcBRA":{"type":"column","settings":{"image":"shopify:\/\/shop_images\/Black_FLOS_logo_c64548dc-56cf-4880-8bc4-c3410b21b4b3.png","title":"","text":"","link_label":"","link":""}}},"block_order":["column_cQe4Gx","column_KTxGT7","column_BXfxAR","column_Kgr7EJ","column_jrmHdK","column_RTcBRA"],"settings":{"title":"","heading_size":"h2","image_width":"full","image_ratio":"adapt","columns_desktop":6,"column_alignment":"center","background_style":"none","button_label":"","button_link":"","color_scheme":"scheme-6248e4af-e66f-4a45-8291-677c7416bef2","columns_mobile":"2","swipe_on_mobile":false,"padding_top":0,"padding_bottom":4}},"our_team_AUJBCp":{"type":"our-team","blocks":{"member_LiWCgD":{"type":"member","settings":{"experience":"<ul><li>20+ Years in Communications & Sales<\/li><li>Specializes in Proving Ancillary Options<\/li><li>Dedicated to Prompt Customer Service & Satisfaction<\/li><li>Strong Industry Knowledge, Experience & Relationships<\/li><li>Direct Professional Experience with Furniture Dealers<\/li><\/ul>","name":"Angelica Montesano","job-title":"Account Executive"}},"member_cFdkbJ":{"type":"member","settings":{"experience":"<ul><li>Enterprise Sales Executive<\/li><li>Expertise in Large, Complex Accounts<\/li><li>Specializes in Property Management & Hospitality<\/li><li>Skilled in Short-Term Rentals & Upscale Hotels<\/li><li>Strong Relationships with Industry Manufacturers<\/li><\/ul>","name":"Casey McDonald","job-title":"Business Account Executive"}}},"block_order":["member_LiWCgD","member_cFdkbJ"],"custom_css":[".ptp-section {margin-top: 50px;}"],"settings":{"title":"Meet Our Account Executives & Design Team"}},"our_team_kzJi7f":{"type":"our-team","blocks":{"member_nw7PWN":{"type":"member","settings":{"experience":"<ul><li>20+ Years in Commercial Sales<\/li><li>Specializes in Working with Electrical Distributors<\/li><li>Strong Relationships with Manufacturers<\/li><li>Deep Knowledge of Lighting & Fixtures<\/li><li>Dedicated to Customer's Success<\/li><\/ul>","name":"Pondi Sottile","job-title":"Account Executive"}},"member_BH8xLj":{"type":"member","settings":{"experience":"<ul><li>2Modern Interior Design Lead<\/li><li>Specializes in Complex, Multi-Phased Projects<\/li><li>Expert in AutoCAD, Space Planning, & InDesign<\/li><li>Extensive Experience Designing Premium Spaces<\/li><li>Bachelor of Fine Arts (B.F.A.) in Interior Design<\/li><\/ul>","name":"Kayla Kolacinski","job-title":"Senior Interior Designer"}}},"block_order":["member_nw7PWN","member_BH8xLj"],"settings":{"title":""}},"section_richtext_QRMN7b":{"type":"section-richtext","blocks":{"text_9EeXrx":{"type":"text","settings":{"text":"<h4>More Than 300+ Premium Brands To Source From<\/h4>"}}},"block_order":["text_9EeXrx"],"disabled":true,"custom_css":[],"settings":{"desktop_content_position":"center","content_alignment":"center","color_scheme":"background-1","full_width":true,"padding_top":68,"padding_bottom":0}},"ptp-featured-icons":{"type":"ptp-featured-icons","blocks":{"8493f795-5edf-4fe5-a42c-add41bd8a262":{"type":"icon","settings":{"image":"shopify:\/\/shop_images\/moooi_logo.jpg","svg_image":"","text":"Moooi"}},"9d8b2ad3-b157-4c1a-bb56-d2d68d9f84f1":{"type":"icon","settings":{"image":"shopify:\/\/shop_images\/gubi_logo.jpg","svg_image":"","text":"Gubi"}},"a089be2d-a6aa-4546-b2e5-fbbea841a568":{"type":"icon","settings":{"image":"shopify:\/\/shop_images\/fritz_hansen_furniture_821fcdad-922b-4a80-baec-ef61f5893280.jpg","svg_image":"","text":"Fritz Hansen"}},"124fc6ec-529e-4261-b4ca-e6a4f695b9d6":{"type":"icon","settings":{"image":"shopify:\/\/shop_images\/audo_copenhagen_furniture_9531c09c-0d1a-4f61-9364-bbe9ac8bf986.jpg","svg_image":"","text":"Audo Copenhagen"}},"1b6ca212-a412-4ecf-8b9b-f80831a7dd32":{"type":"icon","settings":{"image":"shopify:\/\/shop_images\/ethnicraft_logo.jpg","svg_image":"","text":"Ethnicraft"}},"5e418d88-75e3-42c3-802c-190de952ebcf":{"type":"icon","settings":{"image":"shopify:\/\/shop_images\/flos_logo.jpg","svg_image":"","text":"Flos"}}},"block_order":["8493f795-5edf-4fe5-a42c-add41bd8a262","9d8b2ad3-b157-4c1a-bb56-d2d68d9f84f1","a089be2d-a6aa-4546-b2e5-fbbea841a568","124fc6ec-529e-4261-b4ca-e6a4f695b9d6","1b6ca212-a412-4ecf-8b9b-f80831a7dd32","5e418d88-75e3-42c3-802c-190de952ebcf"],"disabled":true,"custom_css":[".ptp-section--featured-icons {margin-top: 0; padding-top: 0;}",".ptp-section--featured-icons .container::before {border: 0; padding: 0; margin: 0;}"],"settings":{}},"section_richtext_GbQiDd":{"type":"section-richtext","blocks":{"button_XTF7Lm":{"type":"button","settings":{"button_label":"View Trade Line Sheet","button_link":"https:\/\/cdn.shopify.com\/s\/files\/1\/0265\/0083\/files\/Line_Card_General_Trade_Contact.pdf?v=1725416491","button_style_secondary":false,"button_label_2":"","button_link_2":"","button_style_secondary_2":false}}},"block_order":["button_XTF7Lm"],"disabled":true,"custom_css":[".btn--primary {padding-left: 10%; padding-right: 10%;}"],"settings":{"desktop_content_position":"center","content_alignment":"center","color_scheme":"","full_width":true,"padding_top":16,"padding_bottom":0}},"ptp-signup-form":{"type":"ptp-signup-form","disabled":true,"settings":{"title":"2Modern Trade Program","success_title":"Thank you for contacting us!","success_text":"For urgent matters, please contact our Customer Care team by phone."}},"ptp-featured-brands":{"type":"ptp-featured-brands","blocks":{"85428770-1fbe-4777-a85a-124ed2bdd342":{"type":"brand","settings":{"image":"shopify:\/\/shop_images\/brand-kartell.jpg","text":"Kartell","url":"#"}},"28bdf14e-c087-4dac-9755-8423d9d36cd9":{"type":"brand","settings":{"image":"shopify:\/\/shop_images\/brand-blu-dot.jpg","text":"Blu Dot","url":"#"}},"227d62eb-94a3-4ce8-bca7-dbc5d06009e1":{"type":"brand","settings":{"image":"shopify:\/\/shop_images\/brand-calligaris.jpg","text":"Calligaris","url":"#"}},"0b6ebdcc-c0da-4f6c-8615-25580f0bcadc":{"type":"brand","settings":{"image":"shopify:\/\/shop_images\/brand-gus.jpg","text":"Gus","url":"#"}},"85c91888-347a-46f0-8c0a-69eb81203f29":{"type":"brand","settings":{"image":"shopify:\/\/shop_images\/brand-kartell.jpg","text":"Kartell 2","url":"#"}},"0e1e7262-3f4e-4c47-af74-677e52f4d011":{"type":"brand","settings":{"image":"shopify:\/\/shop_images\/brand-blu-dot.jpg","text":"Blu Dot 2","url":"#"}},"41a98808-f051-441b-82a1-c10c7c0fdcf4":{"type":"brand","settings":{"image":"shopify:\/\/shop_images\/brand-calligaris.jpg","text":"Calligaris 2","url":"#"}},"b29bd2d4-d028-46d0-974b-3937f8ec7be7":{"type":"brand","settings":{"image":"shopify:\/\/shop_images\/scandinavian-modern.jpg","text":"Testing","url":"#"}}},"block_order":["85428770-1fbe-4777-a85a-124ed2bdd342","28bdf14e-c087-4dac-9755-8423d9d36cd9","227d62eb-94a3-4ce8-bca7-dbc5d06009e1","0b6ebdcc-c0da-4f6c-8615-25580f0bcadc","85c91888-347a-46f0-8c0a-69eb81203f29","0e1e7262-3f4e-4c47-af74-677e52f4d011","41a98808-f051-441b-82a1-c10c7c0fdcf4","b29bd2d4-d028-46d0-974b-3937f8ec7be7"],"disabled":true,"settings":{"title":"Featured Brands"}},"ptp-video":{"type":"ptp-video","disabled":true,"settings":{"video_link":"https:\/\/www.youtube.com\/embed\/6s8DIbqiPCE","image_link":"shopify:\/\/shop_images\/trading-program-hero-image-mobile.jpg"}},"ptp_trade_anchor_c9Tb4Q":{"type":"ptp-trade-anchor","custom_css":[],"settings":{}},"section_richtext_wNwagd":{"type":"section-richtext","blocks":{"heading_V9Rkt9":{"type":"heading","disabled":true,"settings":{"heading":"Apply to 2Modern Trade Program","heading_size":"h2"}}},"block_order":["heading_V9Rkt9"],"custom_css":[".rich-text {margin: 60px auto 0 auto;}","h2 {font-size: 30px;}"],"settings":{"desktop_content_position":"center","content_alignment":"center","color_scheme":"scheme-6248e4af-e66f-4a45-8291-677c7416bef2","full_width":true,"padding_top":40,"padding_bottom":0}},"1724873446c43c1607":{"type":"apps","blocks":{"forms_inline_Fjbk7t":{"type":"shopify:\/\/apps\/forms\/blocks\/inline\/8744a304-fcb1-4347-b211-bb6b4759a76a","settings":{"form_id":"103998","text_color":"#202020","button_background_color":"#202020","button_label_color":"#ffffff","links_color":"#121212","errors_color":"#e02229","text_alignment":"center","form_alignment":"center","padding_top":30,"padding_bottom":50,"padding_right":20,"padding_left":20}}},"block_order":["forms_inline_Fjbk7t"],"custom_css":[".shopify-app-block {background: #eae2e0; margin: 0 auto;}"],"settings":{}},"section_custom_liquid_Me7Nge":{"type":"section-custom-liquid","settings":{"custom_liquid":"<script>\ndocument.addEventListener(\"DOMContentLoaded\", function () {\n    function hideElementsInShadowDOM() {\n        const shadowHost = document.querySelector(\"#app-embed\");\n\n        if (shadowHost?.shadowRoot) {\n            \/\/ Select elements with the specific class\n            const elementsToHide = shadowHost.shadowRoot.querySelectorAll(\"._formHeader_1nihh_19\");\n            elementsToHide.forEach(el => {\n                el.style.display = \"none\";\n            });\n        }\n        return false;\n    }\n\n    \/\/ Try hiding elements immediately\n    if (!hideElementsInShadowDOM()) {\n        let attempts = 0;\n        const maxAttempts = 20; \/\/ Stop after 10 seconds (20 x 500ms)\n\n        const interval = setInterval(() => {\n            if (hideElementsInShadowDOM() || attempts >= maxAttempts) {\n                clearInterval(interval);\n            }\n            attempts++;\n        }, 500);\n    }\n\n    \/\/ Use MutationObserver to detect future changes in shadow DOM\n    const shadowHost = document.querySelector(\"#app-embed\");\n    if (shadowHost) {\n        const observer = new MutationObserver(() => {\n            hideElementsInShadowDOM();\n        });\n\n        observer.observe(shadowHost, { childList: true, subtree: true });\n    }\n});\n<\/script>","color_scheme":"","padding_top":0,"padding_bottom":0}}},"order":["ptp-hero","section_bg_img_with_text_Mj6Wyp","section_multicolumn_MFkFVY","lp-breadcrumbs","ptp-custom-title","section_richtext_nbha7T","ptp-icon-with-text","section_multicolumn_7QKTU7","section_richtext_WmVzFz","ptp-image-with-text","ptp-our-team","section_multicolumn_JgWwJG","our_team_AUJBCp","our_team_kzJi7f","section_richtext_QRMN7b","ptp-featured-icons","section_richtext_GbQiDd","ptp-signup-form","ptp-featured-brands","ptp-video","ptp_trade_anchor_c9Tb4Q","section_richtext_wNwagd","1724873446c43c1607","section_custom_liquid_Me7Nge"]}
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "ptp-hero": {
+      "type": "ptp-hero",
+      "disabled": true,
+      "settings": {
+        "hero-image": "shopify://shop_images/trade-program-header_desktop.jpg",
+        "hero-image-mobile": "shopify://shop_images/trade-program-header_mobile_eafc8a66-5a20-4f7c-9285-acb5ae49653a.jpg"
+      }
+    },
+    "section_bg_img_with_text_Mj6Wyp": {
+      "type": "section-bg-img-with-text",
+      "blocks": {
+        "text_with_image_n7dzNJ": {
+          "type": "text-with-image",
+          "settings": {
+            "bg_color": "background-1",
+            "image": "shopify://shop_images/trade-application-hero.jpg",
+            "image_mobile": "shopify://shop_images/trade-hero-mobile.jpg",
+            "align_layout_text": "center",
+            "align_text": "center",
+            "max_width": "600px",
+            "margins_box_desktop": "10px 30px 10px 30px",
+            "paddings_box_desktop": "30px 10px 40px 10px",
+            "max_width_mobile": "600px",
+            "margins_box_mobile": "10px 10px 10px 10px",
+            "paddings_box_mobile": "10px 10px 10px 10px",
+            "opacity": 100,
+            "title": "2Modern Trade Program",
+            "subtitle": "welcome to the",
+            "text": "",
+            "margins_header_desktop": "20px 10px 10px 10px",
+            "heading_font_size": "50",
+            "margins_sub_header_desktop": "10px 10px 10px 10px",
+            "sub_heading_font_size": "16",
+            "margins_content_desktop": "10px 10px 10px 10px",
+            "content_font_size": "16",
+            "margins_header_mobile": "10px 4px 4px 4px",
+            "heading_font_size_mobile": "36",
+            "margins_sub_header_mobile": "10px 10px 10px 10px",
+            "sub_heading_font_size_mobile": "12",
+            "margins_content_mobile": "10px 10px 10px 10px",
+            "content_font_size_mobile": "10",
+            "button_label": "Log In to your account",
+            "button_link": "http://2modern.com/customer_identity/login?return_to=/",
+            "button_style": "solid",
+            "button_paddings": "10px 20px 10px 20px",
+            "button_margins": "10px 10px 10px 10px",
+            "button_font_size": "14",
+            "button_paddings_mobile": "10px 20px 10px 20px",
+            "button_margins_mobile": "10px 10px 20px 10px",
+            "button_font_size_mobile": "10"
+          }
+        }
+      },
+      "block_order": [
+        "text_with_image_n7dzNJ"
+      ],
+      "settings": {
+        "hero_type": "full",
+        "slide_min_height": 526,
+        "slide_max_height": 526,
+        "text_container_overlay": true,
+        "overhang": true,
+        "margin_top": 36,
+        "margin_bottom": 24
+      }
+    },
+    "section_multicolumn_MFkFVY": {
+      "type": "section-multicolumn",
+      "blocks": {
+        "column_fD3VAq": {
+          "type": "column",
+          "settings": {
+            "title": "",
+            "text": "<p><strong>Join Trade Program</strong></p>",
+            "link_label": "APPLY NOW",
+            "link": "#trade-signup-form"
+          }
+        },
+        "column_7KXjt7": {
+          "type": "column",
+          "settings": {
+            "title": "",
+            "text": "<p><strong>Trade Line Sheet</strong></p>",
+            "link_label": "VIEW NOW",
+            "link": "https://cdn.shopify.com/s/files/1/0265/0083/files/Line_Card_General_Trade_Contact.pdf?v=1776185390"
+          }
+        }
+      },
+      "block_order": [
+        "column_fD3VAq",
+        "column_7KXjt7"
+      ],
+      "custom_css": [
+        "strong {font-size: 30px; font-family: \"miller-banner\", serif; letter-spacing: 1px; font-weight: 400;}"
+      ],
+      "settings": {
+        "title": "",
+        "heading_size": "h2",
+        "image_width": "full",
+        "image_ratio": "adapt",
+        "columns_desktop": 2,
+        "column_alignment": "center",
+        "background_style": "primary",
+        "button_label": "",
+        "button_link": "",
+        "color_scheme": "",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "padding_top": 0,
+        "padding_bottom": 16
+      }
+    },
+    "lp-breadcrumbs": {
+      "type": "lp-breadcrumbs",
+      "disabled": true,
+      "settings": {}
+    },
+    "ptp-custom-title": {
+      "type": "ptp-custom-title",
+      "disabled": true,
+      "settings": {
+        "title": "2Modern Trade Program",
+        "description": "<p>Our knowledgeable Trade Team is comprised of experienced, certified account executives dedicated to excellent customer support. They are available to offer valuable recommendations to help ensure the success of your projects, big or small.</p><p>View our <a href=\"https://cdn.shopify.com/s/files/1/0265/0083/files/Line_Card_General_Trade_Contact.pdf\" target=\"_blank\" title=\"Trade Line Sheet\">Trade Line Sheet.</a> </p>",
+        "apply_title": "Apply",
+        "login_title": "Login",
+        "login_url": "/customer_identity/login?return_to=/",
+        "phone_title": "<p>Have a question?<br/>Contact our Trade Professionals</p>",
+        "phone_description": "<p><a href=\"mailto:trade@2modern.com\" title=\"email trade@2modern.com\">trade@2modern.com</a><br/><a href=\"tel:1-888-222-4410\" title=\"tel:1-888-222-4410\">1-888-222-4410</a> 6am-4pm PT M-F</p>"
+      }
+    },
+    "section_richtext_nbha7T": {
+      "type": "section-richtext",
+      "blocks": {
+        "text_GEHjVK": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Our knowledgeable Trade Team is comprised of experienced account executives dedicated to concierge-level client support. From planning to installation, they're here to ensure the success of your projects, big and small.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "text_GEHjVK"
+      ],
+      "custom_css": [],
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "color_scheme": "background-1",
+        "full_width": true,
+        "padding_top": 16,
+        "padding_bottom": 0
+      }
+    },
+    "ptp-icon-with-text": {
+      "type": "ptp-icon-with-text",
+      "blocks": {
+        "ef45c7bf-2075-4341-9627-6c801cc119b1": {
+          "type": "icon",
+          "settings": {
+            "svg_image": "https://cdn.shopify.com/s/files/1/0265/0083/files/trade_specialized_trade_pricing.svg?v=1711668658",
+            "title": "Exclusive Trade Pricing"
+          }
+        },
+        "9c395b9b-5a82-4905-88ec-522f89f22708": {
+          "type": "icon",
+          "settings": {
+            "svg_image": "https://cdn.shopify.com/s/files/1/0265/0083/files/trade_30_day_returns.svg?v=1722952325",
+            "title": "30 day returns*"
+          }
+        },
+        "icon_PViHqN": {
+          "type": "icon",
+          "settings": {
+            "svg_image": "https://cdn.shopify.com/s/files/1/0265/0083/files/trade_interior_design_services.svg?v=1722952326",
+            "title": "Interior Design Services"
+          }
+        },
+        "20282da2-84ee-4811-903a-dbe86513141d": {
+          "type": "icon",
+          "settings": {
+            "svg_image": "https://cdn.shopify.com/s/files/1/0265/0083/files/trade_dedicated_account_executive.svg?v=1711668658",
+            "title": "Dedicated Account Executive"
+          }
+        },
+        "73c26aa5-4a3c-4f1f-8349-cfb813bc1e54": {
+          "type": "icon",
+          "settings": {
+            "svg_image": "https://cdn.shopify.com/s/files/1/0265/0083/files/trade_commercial_grade_expertise.svg?v=1711668658",
+            "title": "Commercial Expertise"
+          }
+        },
+        "icon_bFT3im": {
+          "type": "icon",
+          "settings": {
+            "svg_image": "https://cdn.shopify.com/s/files/1/0265/0083/files/trade_concierge_level_service.svg?v=1711668658",
+            "title": "Concierge Level Service"
+          }
+        }
+      },
+      "block_order": [
+        "ef45c7bf-2075-4341-9627-6c801cc119b1",
+        "9c395b9b-5a82-4905-88ec-522f89f22708",
+        "icon_PViHqN",
+        "20282da2-84ee-4811-903a-dbe86513141d",
+        "73c26aa5-4a3c-4f1f-8349-cfb813bc1e54",
+        "icon_bFT3im"
+      ],
+      "custom_css": [
+        ".ptp-section--icon-with-text {border: 0; padding: 0; margin-top: 40px;}",
+        "@media screen and (max-width: 767px) {.ptp-section--icon-with-text {border: 0; padding: 0; margin-top: 60px; }}"
+      ],
+      "settings": {
+        "button_label": "",
+        "button_link": "#trade-signup-form"
+      }
+    },
+    "section_multicolumn_7QKTU7": {
+      "type": "section-multicolumn",
+      "blocks": {
+        "column_h97fTQ": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/trade-eikund.jpg",
+            "title": "",
+            "text": "<p>\"I love that 2Modern is really a team member. Once we order from them, we know that they are on top of the delivery. They will make sure there aren’t problems in the process.\"</p><p><strong>___</strong></p><p><strong>Elena Calabrese</strong></p><p>Elena Calabrese Design & Decor</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_43AKwz": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/trade-gandia-blasco.jpg",
+            "title": "",
+            "text": "<p>\"We pursue partnerships with companies like 2Modern for their high end luxury products and their ability to source those materials on time and on budget.\"</p><p><strong>___</strong></p><p><strong>Kristoffer Koster</strong></p><p>SB Architects</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_6wfeT6": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/trade-fritz-hansen.jpg",
+            "title": "",
+            "text": "<p>\"Very satisfied with the great and fast customer service they provide! Definitely would recommend using their products and services.\"</p><p><strong>___</strong></p><p><strong>M. Herrera Interior Design Inc.</strong></p>",
+            "link_label": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_h97fTQ",
+        "column_43AKwz",
+        "column_6wfeT6"
+      ],
+      "settings": {
+        "title": "",
+        "heading_size": "h1",
+        "image_width": "full",
+        "image_ratio": "square",
+        "columns_desktop": 3,
+        "column_alignment": "left",
+        "background_style": "primary",
+        "button_label": "",
+        "button_link": "",
+        "color_scheme": "",
+        "columns_mobile": "1",
+        "swipe_on_mobile": true,
+        "padding_top": 16,
+        "padding_bottom": 24
+      }
+    },
+    "section_richtext_WmVzFz": {
+      "type": "section-richtext",
+      "blocks": {
+        "text_kPiXEd": {
+          "type": "text",
+          "settings": {
+            "text": "<h2>More Than 300+ Premium Brands To Source From</h2>"
+          }
+        }
+      },
+      "block_order": [
+        "text_kPiXEd"
+      ],
+      "custom_css": [
+        "h2 {font-size: 24px;}"
+      ],
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "color_scheme": "scheme-6248e4af-e66f-4a45-8291-677c7416bef2",
+        "full_width": true,
+        "padding_top": 56,
+        "padding_bottom": 0
+      }
+    },
+    "ptp-image-with-text": {
+      "type": "ptp-image-with-text",
+      "blocks": {
+        "2d019ae6-d6ee-4efe-89d5-d9f5e92051ba": {
+          "type": "text-with-image",
+          "settings": {
+            "image": "shopify://shop_images/wishbone_trade_program_1ca9e1eb-1e5c-432b-a769-06eecf4eb1c6.png",
+            "align_image": "right",
+            "title": "Elena Calabrese / Elena Calabrese Design & Decor",
+            "text": "<p>\"I love that 2Modern is really a team member. Once we order from them, we know that they are on top of the delivery. They will make sure there aren’t problems in the process.\"</p>",
+            "button_label": "",
+            "button_link": "#"
+          }
+        },
+        "6646b683-1b40-4773-af41-b5567b43f6f2": {
+          "type": "text-with-image",
+          "settings": {
+            "image": "shopify://shop_images/vertigo_325c70a8-6457-47bf-8d8b-70933e038d9e.png",
+            "align_image": "right",
+            "title": "Kristoffer Koster / SB Architects",
+            "text": "<p>\"We pursue partnerships with companies like 2Modern for their high end luxury products and their ability to source those materials on time and on budget. Which really makes the collaboration a great one.\"</p>",
+            "button_label": "",
+            "button_link": ""
+          }
+        },
+        "text_with_image_qHLbrf": {
+          "type": "text-with-image",
+          "settings": {
+            "image": "shopify://shop_images/reviews_odeon_table.png",
+            "align_image": "right",
+            "title": "Form Architects",
+            "text": "<p>\"Responsive and knowledgeable team, plus they have a great selection of products.\"</p>",
+            "button_label": "",
+            "button_link": ""
+          }
+        },
+        "text_with_image_tqVQ9p": {
+          "type": "text-with-image",
+          "settings": {
+            "image": "shopify://shop_images/reviews_sirocco_rug.png",
+            "align_image": "right",
+            "title": "Michael Matsil",
+            "text": "<p>\"First of all, the sales manager, Pondi, was able to procure a sample of the rug I purchased, which was important since this rug was made-to-order. No other online sellers of this particular rug offered to do that. In the end, we approved the sample, purchased the rug, and are very happy with both Pondi’s personalized service and the rug!\"</p>",
+            "button_label": "",
+            "button_link": ""
+          }
+        },
+        "text_with_image_y9a9ii": {
+          "type": "text-with-image",
+          "settings": {
+            "image": "shopify://shop_images/reviews_swirl_pendant.png",
+            "align_image": "right",
+            "title": "M. Herrera Interior Design Inc.",
+            "text": "<p>\"Very satisfied with the great and fast customer service they provide! Definitely would recommend using their products and services. \"</p>",
+            "button_label": "",
+            "button_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "2d019ae6-d6ee-4efe-89d5-d9f5e92051ba",
+        "6646b683-1b40-4773-af41-b5567b43f6f2",
+        "text_with_image_qHLbrf",
+        "text_with_image_tqVQ9p",
+        "text_with_image_y9a9ii"
+      ],
+      "disabled": true,
+      "settings": {}
+    },
+    "ptp-our-team": {
+      "type": "ptp-our-team",
+      "blocks": {
+        "3576759a-2bf0-431f-964a-5f8f92077403": {
+          "type": "member",
+          "settings": {
+            "experience": "<p>20+ Years in Commercial Sales</p><p>Specializes in Working with Electrical Distributors</p><p>Strong Relationships with Manufacturers</p><p>Deep Knowledge of Lighting & Fixtures</p><p>Dedicated to Customer's Success</p>",
+            "name": "Pondi Sottile",
+            "job-title": ""
+          }
+        },
+        "4ee37940-4da3-46ee-8c74-18bf6c72ec7b": {
+          "type": "member",
+          "settings": {
+            "experience": "<p>20+ Years in Sales & Management</p><p>ALA Lighting Specialist</p><p>Lighting Specialties: Commercial & Residential</p><p>Tailored Project Management</p><p>Space Planning Specialist</p>",
+            "name": "Jeff Jones",
+            "job-title": ""
+          }
+        },
+        "644f6a3b-1183-4cd2-b571-fbfd1523d6d0": {
+          "type": "member",
+          "settings": {
+            "experience": "<p>6+ years in Commercial Furniture Sales</p><p>Specializing in Proving Ancillary Options</p><p>Dedicated to Prompt Customer Service & Satisfaction</p><p>Strong Relationship with Manufacturers, Furniture Dealers and Procurement Companies</p>",
+            "name": "Angelica Montesano",
+            "job-title": ""
+          }
+        }
+      },
+      "block_order": [
+        "3576759a-2bf0-431f-964a-5f8f92077403",
+        "4ee37940-4da3-46ee-8c74-18bf6c72ec7b",
+        "644f6a3b-1183-4cd2-b571-fbfd1523d6d0"
+      ],
+      "disabled": true,
+      "settings": {
+        "title": "Meet Our Account Executives"
+      }
+    },
+    "section_multicolumn_JgWwJG": {
+      "type": "section-multicolumn",
+      "blocks": {
+        "column_cQe4Gx": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Black_Moooi_logo.png",
+            "title": "",
+            "text": "",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_KTxGT7": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Black_Gubi_logo_d88bad71-d301-4204-8dc6-9157c5f19454.png",
+            "title": "",
+            "text": "",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_BXfxAR": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Black_Fritz_Hansen_logo_22557353-020c-4ef9-a038-502e383b3402.png",
+            "title": "",
+            "text": "",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_Kgr7EJ": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Black_Audo_logo_44e369ec-f3b5-4bfa-8eee-f915302079e9.png",
+            "title": "",
+            "text": "",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_jrmHdK": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Black_Ethnicraft_logo_e791a66c-64d0-4489-90da-1d505f380644.png",
+            "title": "",
+            "text": "",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_RTcBRA": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Black_FLOS_logo_c64548dc-56cf-4880-8bc4-c3410b21b4b3.png",
+            "title": "",
+            "text": "",
+            "link_label": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_cQe4Gx",
+        "column_KTxGT7",
+        "column_BXfxAR",
+        "column_Kgr7EJ",
+        "column_jrmHdK",
+        "column_RTcBRA"
+      ],
+      "settings": {
+        "title": "",
+        "heading_size": "h2",
+        "image_width": "full",
+        "image_ratio": "adapt",
+        "columns_desktop": 6,
+        "column_alignment": "center",
+        "background_style": "none",
+        "button_label": "",
+        "button_link": "",
+        "color_scheme": "scheme-6248e4af-e66f-4a45-8291-677c7416bef2",
+        "columns_mobile": "2",
+        "swipe_on_mobile": false,
+        "padding_top": 0,
+        "padding_bottom": 4
+      }
+    },
+    "our_team_AUJBCp": {
+      "type": "our-team",
+      "blocks": {
+        "member_LiWCgD": {
+          "type": "member",
+          "settings": {
+            "experience": "<ul><li>20+ Years in Communications & Sales</li><li>Specializes in Proving Ancillary Options</li><li>Dedicated to Prompt Customer Service & Satisfaction</li><li>Strong Industry Knowledge, Experience & Relationships</li><li>Direct Professional Experience with Furniture Dealers</li></ul>",
+            "name": "Angelica Montesano",
+            "job-title": "Account Executive"
+          }
+        },
+        "member_cFdkbJ": {
+          "type": "member",
+          "settings": {
+            "experience": "<ul><li>Enterprise Sales Executive</li><li>Expertise in Large, Complex Accounts</li><li>Specializes in Property Management & Hospitality</li><li>Skilled in Short-Term Rentals & Upscale Hotels</li><li>Strong Relationships with Industry Manufacturers</li></ul>",
+            "name": "Casey McDonald",
+            "job-title": "Account Executive"
+          }
+        },
+        "member_X8hkEJ": {
+          "type": "member",
+          "settings": {
+            "experience": "<ul><li>20+ Years in Commercial Sales</li><li>Specializes in Working with Electrical Distributors</li><li>Strong Relationships with Manufacturers</li><li>Deep Knowledge of Lighting & Fixtures</li><li>Dedicated to Customer's Success</li></ul>",
+            "name": "Pondi Sottile",
+            "job-title": "Account Executive"
+          }
+        }
+      },
+      "block_order": [
+        "member_LiWCgD",
+        "member_cFdkbJ",
+        "member_X8hkEJ"
+      ],
+      "custom_css": [
+        ".ptp-section {margin-top: 50px;}"
+      ],
+      "settings": {
+        "title": "Meet Our Account Executives & Design Team"
+      }
+    },
+    "our_team_kzJi7f": {
+      "type": "our-team",
+      "blocks": {
+        "member_MDaPrV": {
+          "type": "member",
+          "settings": {
+            "experience": "<ul><li>13+ Years in Trade & Commercial Sales</li><li>Expert in Fabrication  & Upholstery Construction</li><li>Guides Complex, Multi-Stakeholder Projects</li><li>Trusted Partner to Designers & Dealers</li><li>BA in Art History and Architectural Studies</li></ul>",
+            "name": "Rachael VanDalen",
+            "job-title": "Account Executive"
+          }
+        },
+        "member_BH8xLj": {
+          "type": "member",
+          "settings": {
+            "experience": "<ul><li>2Modern Interior Design Lead</li><li>Specializes in Complex, Multi-Phased Projects</li><li>Expert in AutoCAD, Space Planning, & InDesign</li><li>Extensive Experience Designing Premium Spaces</li><li>Bachelor of Fine Arts (B.F.A.) in Interior Design</li></ul>",
+            "name": "Kayla Kolacinski",
+            "job-title": "Senior Interior Designer"
+          }
+        },
+        "member_DVUVx8": {
+          "type": "member",
+          "settings": {
+            "experience": "",
+            "name": "",
+            "job-title": ""
+          }
+        }
+      },
+      "block_order": [
+        "member_MDaPrV",
+        "member_BH8xLj",
+        "member_DVUVx8"
+      ],
+      "settings": {
+        "title": ""
+      }
+    },
+    "section_richtext_QRMN7b": {
+      "type": "section-richtext",
+      "blocks": {
+        "text_9EeXrx": {
+          "type": "text",
+          "settings": {
+            "text": "<h4>More Than 300+ Premium Brands To Source From</h4>"
+          }
+        }
+      },
+      "block_order": [
+        "text_9EeXrx"
+      ],
+      "disabled": true,
+      "custom_css": [],
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "color_scheme": "background-1",
+        "full_width": true,
+        "padding_top": 68,
+        "padding_bottom": 0
+      }
+    },
+    "ptp-featured-icons": {
+      "type": "ptp-featured-icons",
+      "blocks": {
+        "8493f795-5edf-4fe5-a42c-add41bd8a262": {
+          "type": "icon",
+          "settings": {
+            "image": "shopify://shop_images/moooi_logo.jpg",
+            "svg_image": "",
+            "text": "Moooi"
+          }
+        },
+        "9d8b2ad3-b157-4c1a-bb56-d2d68d9f84f1": {
+          "type": "icon",
+          "settings": {
+            "image": "shopify://shop_images/gubi_logo.jpg",
+            "svg_image": "",
+            "text": "Gubi"
+          }
+        },
+        "a089be2d-a6aa-4546-b2e5-fbbea841a568": {
+          "type": "icon",
+          "settings": {
+            "image": "shopify://shop_images/fritz_hansen_furniture_821fcdad-922b-4a80-baec-ef61f5893280.jpg",
+            "svg_image": "",
+            "text": "Fritz Hansen"
+          }
+        },
+        "124fc6ec-529e-4261-b4ca-e6a4f695b9d6": {
+          "type": "icon",
+          "settings": {
+            "image": "shopify://shop_images/audo_copenhagen_furniture_9531c09c-0d1a-4f61-9364-bbe9ac8bf986.jpg",
+            "svg_image": "",
+            "text": "Audo Copenhagen"
+          }
+        },
+        "1b6ca212-a412-4ecf-8b9b-f80831a7dd32": {
+          "type": "icon",
+          "settings": {
+            "image": "shopify://shop_images/ethnicraft_logo.jpg",
+            "svg_image": "",
+            "text": "Ethnicraft"
+          }
+        },
+        "5e418d88-75e3-42c3-802c-190de952ebcf": {
+          "type": "icon",
+          "settings": {
+            "image": "shopify://shop_images/flos_logo.jpg",
+            "svg_image": "",
+            "text": "Flos"
+          }
+        }
+      },
+      "block_order": [
+        "8493f795-5edf-4fe5-a42c-add41bd8a262",
+        "9d8b2ad3-b157-4c1a-bb56-d2d68d9f84f1",
+        "a089be2d-a6aa-4546-b2e5-fbbea841a568",
+        "124fc6ec-529e-4261-b4ca-e6a4f695b9d6",
+        "1b6ca212-a412-4ecf-8b9b-f80831a7dd32",
+        "5e418d88-75e3-42c3-802c-190de952ebcf"
+      ],
+      "disabled": true,
+      "custom_css": [
+        ".ptp-section--featured-icons {margin-top: 0; padding-top: 0;}",
+        ".ptp-section--featured-icons .container::before {border: 0; padding: 0; margin: 0;}"
+      ],
+      "settings": {}
+    },
+    "section_richtext_GbQiDd": {
+      "type": "section-richtext",
+      "blocks": {
+        "button_XTF7Lm": {
+          "type": "button",
+          "settings": {
+            "button_label": "View Trade Line Sheet",
+            "button_link": "https://cdn.shopify.com/s/files/1/0265/0083/files/Line_Card_General_Trade_Contact.pdf?v=1725416491",
+            "button_style_secondary": false,
+            "button_label_2": "",
+            "button_link_2": "",
+            "button_style_secondary_2": false
+          }
+        }
+      },
+      "block_order": [
+        "button_XTF7Lm"
+      ],
+      "disabled": true,
+      "custom_css": [
+        ".btn--primary {padding-left: 10%; padding-right: 10%;}"
+      ],
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "color_scheme": "",
+        "full_width": true,
+        "padding_top": 16,
+        "padding_bottom": 0
+      }
+    },
+    "ptp-signup-form": {
+      "type": "ptp-signup-form",
+      "disabled": true,
+      "settings": {
+        "title": "2Modern Trade Program",
+        "success_title": "Thank you for contacting us!",
+        "success_text": "For urgent matters, please contact our Customer Care team by phone."
+      }
+    },
+    "ptp-featured-brands": {
+      "type": "ptp-featured-brands",
+      "blocks": {
+        "85428770-1fbe-4777-a85a-124ed2bdd342": {
+          "type": "brand",
+          "settings": {
+            "image": "shopify://shop_images/brand-kartell.jpg",
+            "text": "Kartell",
+            "url": "#"
+          }
+        },
+        "28bdf14e-c087-4dac-9755-8423d9d36cd9": {
+          "type": "brand",
+          "settings": {
+            "image": "shopify://shop_images/brand-blu-dot.jpg",
+            "text": "Blu Dot",
+            "url": "#"
+          }
+        },
+        "227d62eb-94a3-4ce8-bca7-dbc5d06009e1": {
+          "type": "brand",
+          "settings": {
+            "image": "shopify://shop_images/brand-calligaris.jpg",
+            "text": "Calligaris",
+            "url": "#"
+          }
+        },
+        "0b6ebdcc-c0da-4f6c-8615-25580f0bcadc": {
+          "type": "brand",
+          "settings": {
+            "image": "shopify://shop_images/brand-gus.jpg",
+            "text": "Gus",
+            "url": "#"
+          }
+        },
+        "85c91888-347a-46f0-8c0a-69eb81203f29": {
+          "type": "brand",
+          "settings": {
+            "image": "shopify://shop_images/brand-kartell.jpg",
+            "text": "Kartell 2",
+            "url": "#"
+          }
+        },
+        "0e1e7262-3f4e-4c47-af74-677e52f4d011": {
+          "type": "brand",
+          "settings": {
+            "image": "shopify://shop_images/brand-blu-dot.jpg",
+            "text": "Blu Dot 2",
+            "url": "#"
+          }
+        },
+        "41a98808-f051-441b-82a1-c10c7c0fdcf4": {
+          "type": "brand",
+          "settings": {
+            "image": "shopify://shop_images/brand-calligaris.jpg",
+            "text": "Calligaris 2",
+            "url": "#"
+          }
+        },
+        "b29bd2d4-d028-46d0-974b-3937f8ec7be7": {
+          "type": "brand",
+          "settings": {
+            "image": "shopify://shop_images/scandinavian-modern.jpg",
+            "text": "Testing",
+            "url": "#"
+          }
+        }
+      },
+      "block_order": [
+        "85428770-1fbe-4777-a85a-124ed2bdd342",
+        "28bdf14e-c087-4dac-9755-8423d9d36cd9",
+        "227d62eb-94a3-4ce8-bca7-dbc5d06009e1",
+        "0b6ebdcc-c0da-4f6c-8615-25580f0bcadc",
+        "85c91888-347a-46f0-8c0a-69eb81203f29",
+        "0e1e7262-3f4e-4c47-af74-677e52f4d011",
+        "41a98808-f051-441b-82a1-c10c7c0fdcf4",
+        "b29bd2d4-d028-46d0-974b-3937f8ec7be7"
+      ],
+      "disabled": true,
+      "settings": {
+        "title": "Featured Brands"
+      }
+    },
+    "ptp-video": {
+      "type": "ptp-video",
+      "disabled": true,
+      "settings": {
+        "video_link": "https://www.youtube.com/embed/6s8DIbqiPCE",
+        "image_link": "shopify://shop_images/trading-program-hero-image-mobile.jpg"
+      }
+    },
+    "ptp_trade_anchor_c9Tb4Q": {
+      "type": "ptp-trade-anchor",
+      "custom_css": [],
+      "settings": {}
+    },
+    "section_richtext_wNwagd": {
+      "type": "section-richtext",
+      "blocks": {
+        "heading_V9Rkt9": {
+          "type": "heading",
+          "disabled": true,
+          "settings": {
+            "heading": "Apply to 2Modern Trade Program",
+            "heading_size": "h2"
+          }
+        }
+      },
+      "block_order": [
+        "heading_V9Rkt9"
+      ],
+      "custom_css": [
+        ".rich-text {margin: 60px auto 0 auto;}",
+        "h2 {font-size: 30px;}"
+      ],
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "color_scheme": "scheme-6248e4af-e66f-4a45-8291-677c7416bef2",
+        "full_width": true,
+        "padding_top": 40,
+        "padding_bottom": 0
+      }
+    },
+    "1724873446c43c1607": {
+      "type": "apps",
+      "blocks": {
+        "forms_inline_Fjbk7t": {
+          "type": "shopify://apps/forms/blocks/inline/8744a304-fcb1-4347-b211-bb6b4759a76a",
+          "settings": {
+            "form_id": "103998",
+            "text_color": "#202020",
+            "button_background_color": "#202020",
+            "button_label_color": "#ffffff",
+            "links_color": "#121212",
+            "errors_color": "#e02229",
+            "text_alignment": "center",
+            "form_alignment": "center",
+            "padding_top": 30,
+            "padding_bottom": 50,
+            "padding_right": 20,
+            "padding_left": 20
+          }
+        }
+      },
+      "block_order": [
+        "forms_inline_Fjbk7t"
+      ],
+      "custom_css": [
+        ".shopify-app-block {background: #eae2e0; margin: 0 auto;}"
+      ],
+      "settings": {}
+    },
+    "section_custom_liquid_Me7Nge": {
+      "type": "section-custom-liquid",
+      "settings": {
+        "custom_liquid": "<script>\ndocument.addEventListener(\"DOMContentLoaded\", function () {\n    function hideElementsInShadowDOM() {\n        const shadowHost = document.querySelector(\"#app-embed\");\n\n        if (shadowHost?.shadowRoot) {\n            // Select elements with the specific class\n            const elementsToHide = shadowHost.shadowRoot.querySelectorAll(\"._formHeader_1nihh_19\");\n            elementsToHide.forEach(el => {\n                el.style.display = \"none\";\n            });\n        }\n        return false;\n    }\n\n    // Try hiding elements immediately\n    if (!hideElementsInShadowDOM()) {\n        let attempts = 0;\n        const maxAttempts = 20; // Stop after 10 seconds (20 x 500ms)\n\n        const interval = setInterval(() => {\n            if (hideElementsInShadowDOM() || attempts >= maxAttempts) {\n                clearInterval(interval);\n            }\n            attempts++;\n        }, 500);\n    }\n\n    // Use MutationObserver to detect future changes in shadow DOM\n    const shadowHost = document.querySelector(\"#app-embed\");\n    if (shadowHost) {\n        const observer = new MutationObserver(() => {\n            hideElementsInShadowDOM();\n        });\n\n        observer.observe(shadowHost, { childList: true, subtree: true });\n    }\n});\n</script>",
+        "color_scheme": "",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    }
+  },
+  "order": [
+    "ptp-hero",
+    "section_bg_img_with_text_Mj6Wyp",
+    "section_multicolumn_MFkFVY",
+    "lp-breadcrumbs",
+    "ptp-custom-title",
+    "section_richtext_nbha7T",
+    "ptp-icon-with-text",
+    "section_multicolumn_7QKTU7",
+    "section_richtext_WmVzFz",
+    "ptp-image-with-text",
+    "ptp-our-team",
+    "section_multicolumn_JgWwJG",
+    "our_team_AUJBCp",
+    "our_team_kzJi7f",
+    "section_richtext_QRMN7b",
+    "ptp-featured-icons",
+    "section_richtext_GbQiDd",
+    "ptp-signup-form",
+    "ptp-featured-brands",
+    "ptp-video",
+    "ptp_trade_anchor_c9Tb4Q",
+    "section_richtext_wNwagd",
+    "1724873446c43c1607",
+    "section_custom_liquid_Me7Nge"
+  ]
+}
