@@ -137,7 +137,7 @@
                   <a href="/account" class="Link"  title="My Account">{% render 'icon-user' %}</a>
                 {% endif %}
               {% else %}
-                <a href="/account/login" class="Link"  title="Sign In">{% render 'icon-user' %}</a>
+                <a href="{{ routes.storefront_login_url }}" class="Link" title="Sign In" data-klaviyo-post-login-sign-in>{% render 'icon-user' %}</a>
               {% endif %}
             </li>
             {% endif %}
