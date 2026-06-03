@@ -31,40 +31,21 @@
       "type": "shogun-above",
       "settings": {}
     },
-    "section_centered_heading_text_xkQqH8": {
-      "type": "section-centered-heading-text",
-      "disabled": true,
-      "name": "Centered heading & text",
+    "ss_recommendations_38TqPw": {
+      "type": "ss-recommendations",
+      "name": "Searchspring Recommendations",
       "settings": {
-        "heading": "{{ collection.metafields.custom.shop_by_index.value.styled_room_name.value }}",
-        "background_color": "#fff",
-        "description": "{{ collection.metafields.custom.shop_by_index.value.description | metafield_tag }}",
-        "padding_top": 32,
-        "padding_bottom": 32
-      }
-    },
-    "ss_recommendations_enhanced_EcVYwA": {
-      "type": "ss-recommendations-enhanced",
-      "name": "Searchspring recs",
-      "settings": {
-        "profile_id": "black-friday-editor-s-picks",
-        "collection": "coastal-modern-living-room",
-        "backup_collection": "",
-        "heading": "Shop the Look",
-        "heading_tag": "h4",
-        "heading_alignment": "center",
-        "products_limit": 12,
-        "layout_type": "slider",
-        "padding_top": 52,
-        "padding_bottom": 52
+        "ss_profile_id": "24-tier1-decor",
+        "ss_collection_id": "",
+        "ss_alternate_title": "Shop The Look"
       }
     },
     "main-collection": {
       "type": "main-collection",
       "settings": {
-        "hide_collection_header": true,
+        "hide_collection_header": false,
         "show_promotion_bar": true,
-        "show_breadcrumbs": false,
+        "show_breadcrumbs": true,
         "show_recommendations": false,
         "show_plp_seo": false,
         "show_related_faqs": false,
@@ -86,8 +67,7 @@
     "custom_image_banner_WMiGnp",
     "shogun-helper",
     "shogun-above",
-    "section_centered_heading_text_xkQqH8",
-    "ss_recommendations_enhanced_EcVYwA",
+    "ss_recommendations_38TqPw",
     "main-collection",
     "shogun-below",
     "shogun-optimizer"
