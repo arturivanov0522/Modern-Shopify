@@ -51,7 +51,7 @@
             "margins_content_mobile": "10px 10px 10px 10px",
             "content_font_size_mobile": "10",
             "button_label": "Log In to your account",
-            "button_link": "http://2modern.com/customer_identity/login?return_to=/",
+            "button_link": "/customer_identity/login",
             "button_style": "solid",
             "button_paddings": "10px 20px 10px 20px",
             "button_margins": "10px 10px 10px 10px",

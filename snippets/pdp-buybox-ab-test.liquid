@@ -479,7 +479,7 @@ NOTE: See if we should 'handleize' brand_url instead of using replace
 
 {% unless customer.b2b? %}
   <div class="pdp-login-trade">
-    <a href="/customer_identity/login?return_to={{ request.path | url_encode }}" rel="nofollow">Login</a> or <a href="/pages/trade-program" rel="nofollow">Apply</a> to view Trade pricing
+    <a href="{% render 'customer-storefront-sign-in-url' %}" rel="nofollow" data-klaviyo-post-login-sign-in>Login</a> or <a href="/pages/trade-program" rel="nofollow">Apply</a> to view Trade pricing
   </div>
 {% endunless %}
   
