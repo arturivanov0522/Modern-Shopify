@@ -349,7 +349,6 @@
       "block_order": [
         "text_with_image_Qm4j7x"
       ],
-      "disabled": true,
       "custom_css": [
         "@media only screen and (max-width: 767px) {.hp-hero__text-title {font-size: 32px !important; }}",
         "@media only screen and (max-width: 767px) {.hp-hero__text-text p {font-size: 14px !important; max-width: 90%; margin: 0 auto; }}",
@@ -445,25 +444,25 @@
         "14bf2146-b669-4865-9caf-e098e816dc46": {
           "type": "cta",
           "settings": {
-            "heading": "Wonder Wall",
-            "sub_heading": "Mirrors, Art, & Wallpaper",
-            "link": "https://www.2modern.com/collections/modern-wallpaper-wall-decor"
+            "heading": "STATEMENT MAKERS",
+            "sub_heading": "Rugs, Lighting & Art",
+            "link": "shopify://collections/statement-making-modern-classics"
           }
         },
         "cff7f64b-c574-420c-aa91-999ddc365b4a": {
           "type": "cta",
           "settings": {
-            "heading": "Top 2026 Trend",
-            "sub_heading": "New Romantics",
-            "link": "shopify://collections/the-new-romantics-trend-toile-florals-chinoiserie"
+            "heading": "Trending Now",
+            "sub_heading": "Cocktail Buffet Revival",
+            "link": "shopify://collections/cocktail-buffet-revival"
           }
         },
         "0d76f9e8-4a21-4371-a557-b06237cea272": {
           "type": "cta",
           "settings": {
-            "heading": "New Arrival",
-            "sub_heading": "Exquisite Rugs",
-            "link": "shopify://collections/exquisite-rugs"
+            "heading": "Hot Stuff",
+            "sub_heading": "Best of Outdoor",
+            "link": "shopify://collections/best-selling-outdoor-designs"
           }
         }
       },
@@ -482,7 +481,7 @@
         "f441b60c-4c9e-4a3d-8726-09cd971d31bb": {
           "type": "item",
           "settings": {
-            "image": "shopify://shop_images/11-13_SBC_Outdoor.jpg",
+            "image": "shopify://shop_images/Outdoor_1.jpg",
             "text": "Outdoor",
             "url": "https://www.2modern.com/pages/outdoor"
           }
@@ -490,7 +489,7 @@
         "a3a6909e-f8a6-4a62-9f44-4e200557357b": {
           "type": "item",
           "settings": {
-            "image": "shopify://shop_images/11-13_SBC_Dining_Room.jpg",
+            "image": "shopify://shop_images/Dining_Room_1.jpg",
             "text": "Dining Room",
             "url": "shopify://collections/dining-room-furniture"
           }
@@ -498,7 +497,7 @@
         "fbdde56a-691e-4ab6-bfb5-535d2a568986": {
           "type": "item",
           "settings": {
-            "image": "shopify://shop_images/11-13_SBC_Bedroom.jpg",
+            "image": "shopify://shop_images/Bedroom_1.jpg",
             "text": "Bedroom",
             "url": "shopify://collections/bedroom-furniture"
           }
@@ -506,7 +505,7 @@
         "e48ac208-d501-452a-9b4a-b5da60bdbf78": {
           "type": "item",
           "settings": {
-            "image": "shopify://shop_images/11-13_SBC_Livingroom.jpg",
+            "image": "shopify://shop_images/Living_Room.jpg",
             "text": "Living Room",
             "url": "shopify://collections/living-room-furniture"
           }
@@ -514,7 +513,7 @@
         "663e47ef-9682-4ef5-86f6-dcb4d20e1d1d": {
           "type": "item",
           "settings": {
-            "image": "shopify://shop_images/11-13_SBC_Office.jpg",
+            "image": "shopify://shop_images/Office_1.jpg",
             "text": "Office",
             "url": "shopify://collections/modern-office-furniture"
           }
@@ -522,7 +521,7 @@
         "54b76b48-2458-42cb-add3-95d15c4c4b16": {
           "type": "item",
           "settings": {
-            "image": "shopify://shop_images/11-13_SBC_Decor.jpg",
+            "image": "shopify://shop_images/Decor_1.jpg",
             "text": "Decor",
             "url": "shopify://collections/modern-home-decor"
           }
@@ -530,7 +529,7 @@
         "d36ac1da-902a-4384-9dfa-def928766b0f": {
           "type": "item",
           "settings": {
-            "image": "shopify://shop_images/11-13_SBC_Rugs.jpg",
+            "image": "shopify://shop_images/Rugs_1.jpg",
             "text": "Rugs",
             "url": "shopify://collections/accents-rugs"
           }
@@ -538,7 +537,7 @@
         "992663f5-61a5-4b3a-901a-6ba638da7274": {
           "type": "item",
           "settings": {
-            "image": "shopify://shop_images/pendants_2ba1a898-ab72-40c9-af8d-bfae283c1e2a.jpg",
+            "image": "shopify://shop_images/Kitchen_Table.jpg",
             "text": "Kitchen & Table",
             "url": "https://www.2modern.com/pages/kitchen-table"
           }
@@ -546,7 +545,7 @@
         "38f0083c-eb30-4330-8e3c-64632d521dbc": {
           "type": "item",
           "settings": {
-            "image": "shopify://shop_images/11-13_SBC_Lighting.jpg",
+            "image": "shopify://shop_images/Lighting_1.jpg",
             "text": "Lighting",
             "url": "https://www.2modern.com/pages/lighting"
           }
@@ -554,7 +553,7 @@
         "6220bd40-eeee-4b2b-a4cd-d15c0931bbe2": {
           "type": "item",
           "settings": {
-            "image": "shopify://shop_images/11-13_SBC_Kids_and_Baby.jpg",
+            "image": "shopify://shop_images/Kids_Baby.jpg",
             "text": "Kids & Baby",
             "url": "https://www.2modern.com/pages/kids-baby"
           }
@@ -615,17 +614,17 @@
         "enable_border_top": false,
         "color_scheme": "inverse",
         "paddings_box": "",
-        "image": "shopify://shop_images/3-02_B2C_Feature-Mashup-Female-Visionaries.gif",
+        "image": "shopify://shop_images/Image__FPO_1.png",
         "video": "",
         "image_width": "larger",
         "layout": "right",
         "text_align": "left",
-        "title": "In Celebration Of",
+        "title": "",
         "title_size": "",
-        "subtitle": "Female Visionaries",
-        "text": "<p>Meet six powerhouse women paving the way forward from design to innovation.</p>",
-        "button_label": "Shop Their Designs",
-        "button_link": "shopify://collections/women-designers"
+        "subtitle": "True Colors",
+        "text": "<p>Mix in-demand designs with a patriotic palette for modern’s most-wanted in red, white, and blue.</p>",
+        "button_label": "SHOP NOW",
+        "button_link": "shopify://collections/red-white-blue-edit"
       }
     },
     "1654546481fe6f1812": {
@@ -671,17 +670,17 @@
         "enable_border_top": false,
         "color_scheme": "inverse",
         "paddings_box": "",
-        "image": "shopify://shop_images/3-02_B2C_Feature-1_Loll-Designs.jpg",
+        "image": "shopify://shop_images/Cover_Spread_2.png",
         "video": "",
         "image_width": "larger",
         "layout": "left",
         "text_align": "left",
         "title": "",
         "title_size": "",
-        "subtitle": "Loll Designs",
-        "text": "<p>Perennial outdoor dining and lounging favorites repurposed from milk jugs and bottles.</p>",
+        "subtitle": "BDI",
+        "text": "<p>Modern technology meets contemporary design for smart styles that work hard from form to function.</p>",
         "button_label": "Shop Now",
-        "button_link": "shopify://collections/loll-designs"
+        "button_link": "shopify://collections/bdi"
       }
     },
     "381585dc-e6c2-49c3-be6c-23d2900145c2": {
@@ -766,17 +765,17 @@
         "enable_border_top": false,
         "color_scheme": "inverse",
         "paddings_box": "",
-        "image": "shopify://shop_images/3-03_B2C_Feature-2_Fritz-Hansen.jpg",
+        "image": "shopify://shop_images/06-01_Santa_Cole.png",
         "video": "",
         "image_width": "larger",
         "layout": "right",
         "text_align": "left",
         "title": "",
         "title_size": "",
-        "subtitle": "Fritz Hansen",
-        "text": "<p>Classic silhouettes reimagined for modern living with contemporary lines and considered details.</p>",
+        "subtitle": "Santa & Cole",
+        "text": "<p>Lighting designs from over 80 artists on a mission to master mood and ambiance by enhancing beauty.</p>",
         "button_label": "Shop Now",
-        "button_link": "shopify://collections/fritz-hansen"
+        "button_link": "shopify://collections/santa-cole"
       }
     },
     "1654546405180948cc": {
@@ -785,6 +784,27 @@
         "ss_profile_id": "24-home-trending",
         "ss_collection_id": "\"205729349\"",
         "ss_alternate_title": "Customers Also Liked"
+      }
+    },
+    "image_with_text_VCfFfh": {
+      "type": "image-with-text",
+      "disabled": true,
+      "name": "Feature 4",
+      "settings": {
+        "enable_border_top": false,
+        "color_scheme": "inverse",
+        "paddings_box": "",
+        "image": "shopify://shop_images/05-05_Feature_Ethnicraft.jpg",
+        "video": "",
+        "image_width": "larger",
+        "layout": "left",
+        "text_align": "left",
+        "title": "",
+        "title_size": "",
+        "subtitle": "Ethnicraft",
+        "text": "<p>Nordic-inspired styles that capture the brand’s signature heritage: sustainable, heirloom-quality designs rooted in nature.</p>",
+        "button_label": "Shop Now",
+        "button_link": "shopify://collections/ethnicraft"
       }
     },
     "163881409754aec715": {
