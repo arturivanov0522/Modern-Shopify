@@ -1,0 +1,14 @@
+{% comment %}
+  Sign-in URL with return_to (relative). https://shopify.dev/docs/storefronts/themes/sign-in
+  @param return_to {string} Optional relative path after login; defaults to current page.
+{% endcomment %}
+{%- liquid
+  if return_to != blank
+    assign sign_in_return_to = return_to
+  else
+    assign sign_in_return_to = request.path
+    if request.query_string != blank
+      assign sign_in_return_to = sign_in_return_to | append: '?' | append: request.query_string
+    endif
+  endif
+-%}/customer_authentication/login?return_to={{ sign_in_return_to | url_encode }}
