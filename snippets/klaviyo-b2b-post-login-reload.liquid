@@ -1,0 +1,67 @@
+{% comment %} Klaviyo B2B: reload once after login when sessionStorage flag is set (Trade/OAuth + legacy login). {% endcomment %}
+<script>
+  (function () {
+    var TAG = '2MODERN_KLAVIYO_B2B_RELOAD';
+    var FLAG_KEY = 'klaviyo_post_login_reload';
+    var B2B_ACCOUNTS_HOST = 'accounts.2modern.com';
+    var isB2b = {{ customer.b2b? | json }};
+    {% if settings.b2b_login_url != blank %}
+    var b2bLoginUrl = {{ settings.b2b_login_url | json }};
+    {% else %}
+    var b2bLoginUrl = '';
+    {% endif %}
+
+    function setPostLoginFlag() {
+      try {
+        sessionStorage.setItem(FLAG_KEY, '1');
+      } catch (e) {}
+    }
+
+    function isSignInLink(link, href) {
+      if (!href) return false;
+      if (link && link.hasAttribute('data-klaviyo-post-login-sign-in')) return true;
+      try {
+        var url = new URL(href, window.location.origin);
+        if (url.hostname === B2B_ACCOUNTS_HOST) return true;
+        if (url.pathname.indexOf('/customer_identity/login') === 0) return true;
+        if (url.pathname.indexOf('/customer_authentication/login') === 0) return true;
+        if (url.pathname.indexOf('/account/login') === 0) return true;
+        if (b2bLoginUrl && url.href.indexOf(b2bLoginUrl) === 0) return true;
+      } catch (e) {}
+      return false;
+    }
+
+    if (!isB2b) {
+      document.addEventListener(
+        'click',
+        function (event) {
+          var link = event.target.closest('a[href]');
+          if (!link) return;
+          var href = link.getAttribute('href');
+          if (!isSignInLink(link, href)) return;
+          setPostLoginFlag();
+        },
+        true
+      );
+    }
+
+    try {
+      var flag = sessionStorage.getItem(FLAG_KEY);
+
+      if (isB2b && flag === '1') {
+        sessionStorage.removeItem(FLAG_KEY);
+        console.info(TAG, 'RELOAD', 'Reloading once for B2B post-login');
+        window.location.reload();
+        return;
+      }
+
+      if (isB2b) {
+        return;
+      }
+
+      if (flag) {
+        sessionStorage.removeItem(FLAG_KEY);
+      }
+    } catch (e) {}
+  })();
+</script>

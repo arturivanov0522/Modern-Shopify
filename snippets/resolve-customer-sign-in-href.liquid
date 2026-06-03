@@ -1,0 +1,15 @@
+{% comment %}
+  Sign-in links: use return_to for the current page. Other URLs pass through unchanged.
+  @param url {string} Link from theme settings (required).
+{% endcomment %}
+{%- liquid
+  assign is_customer_sign_in = false
+  if url contains 'customer_identity/login' or url contains 'customer_authentication/login' or url contains 'accounts.2modern.com'
+    assign is_customer_sign_in = true
+  endif
+-%}
+{%- if is_customer_sign_in -%}
+{%- render 'customer-storefront-sign-in-url' -%}
+{%- else -%}
+{{- url -}}
+{%- endif -%}
