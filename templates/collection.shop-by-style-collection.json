@@ -25,6 +25,26 @@
     },
     "shop_by_grid_JYVF6f": {
       "type": "shop-by-grid",
+      "blocks": {
+        "item_n4LRUJ": {
+          "type": "item",
+          "settings": {
+            "shop_by_room": "living-room",
+            "shop_by_style": "coastal-modern"
+          }
+        },
+        "item_9HWpEC": {
+          "type": "item",
+          "settings": {
+            "shop_by_room": "bedroom",
+            "shop_by_style": "japandi"
+          }
+        }
+      },
+      "block_order": [
+        "item_n4LRUJ",
+        "item_9HWpEC"
+      ],
       "name": "Shop by grid",
       "settings": {
         "heading": "",
