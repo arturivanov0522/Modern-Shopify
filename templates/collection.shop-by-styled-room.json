@@ -31,21 +31,12 @@
       "type": "shogun-above",
       "settings": {}
     },
-    "ss_recommendations_38TqPw": {
-      "type": "ss-recommendations",
-      "name": "Searchspring Recommendations",
-      "settings": {
-        "ss_profile_id": "24-tier1-decor",
-        "ss_collection_id": "",
-        "ss_alternate_title": "Shop The Look"
-      }
-    },
     "main-collection": {
       "type": "main-collection",
       "settings": {
-        "hide_collection_header": false,
+        "hide_collection_header": true,
         "show_promotion_bar": true,
-        "show_breadcrumbs": true,
+        "show_breadcrumbs": false,
         "show_recommendations": false,
         "show_plp_seo": false,
         "show_related_faqs": false,
@@ -67,7 +58,6 @@
     "custom_image_banner_WMiGnp",
     "shogun-helper",
     "shogun-above",
-    "ss_recommendations_38TqPw",
     "main-collection",
     "shogun-below",
     "shogun-optimizer"
