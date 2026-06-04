@@ -36,6 +36,7 @@
     },
     "ss_recommendations_VMQwWi": {
       "type": "ss-recommendations",
+      "disabled": true,
       "name": "Searchspring Recommendations",
       "settings": {
         "ss_profile_id": "24-tier1-decor",
@@ -46,7 +47,7 @@
     "main-collection": {
       "type": "main-collection",
       "settings": {
-        "hide_collection_header": false,
+        "hide_collection_header": true,
         "show_promotion_bar": true,
         "show_breadcrumbs": true,
         "show_recommendations": false,
