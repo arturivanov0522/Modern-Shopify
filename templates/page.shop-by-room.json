@@ -29,6 +29,31 @@
     },
     "shop_by_grid_MXnaQA": {
       "type": "shop-by-room-grid",
+      "blocks": {
+        "item_RrDjqU": {
+          "type": "item",
+          "settings": {
+            "shop_by_room": "living-room"
+          }
+        },
+        "item_HKNLjd": {
+          "type": "item",
+          "settings": {
+            "shop_by_room": "bedroom"
+          }
+        },
+        "item_KDxey8": {
+          "type": "item",
+          "settings": {
+            "shop_by_room": "dining-room"
+          }
+        }
+      },
+      "block_order": [
+        "item_RrDjqU",
+        "item_HKNLjd",
+        "item_KDxey8"
+      ],
       "name": "Shop by Room grid",
       "settings": {
         "heading": "Modern Rooms with Style",
