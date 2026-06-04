@@ -37,7 +37,7 @@
     "main-collection": {
       "type": "main-collection",
       "settings": {
-        "hide_collection_header": true,
+        "hide_collection_header": false,
         "show_promotion_bar": true,
         "show_breadcrumbs": false,
         "show_recommendations": false,
