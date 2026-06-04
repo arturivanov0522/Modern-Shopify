@@ -29,10 +29,62 @@
     },
     "shop_by_grid_MXnaQA": {
       "type": "shop-by-style-grid",
+      "blocks": {
+        "item_fFGePf": {
+          "type": "item",
+          "settings": {
+            "shop_by_style": "coastal-modern"
+          }
+        },
+        "item_PMXRfL": {
+          "type": "item",
+          "settings": {
+            "shop_by_style": "farmhouse"
+          }
+        },
+        "item_gQQHgR": {
+          "type": "item",
+          "settings": {
+            "shop_by_style": "japandi"
+          }
+        },
+        "item_TULaMx": {
+          "type": "item",
+          "settings": {
+            "shop_by_style": "new-traditional"
+          }
+        },
+        "item_9DbcRY": {
+          "type": "item",
+          "settings": {
+            "shop_by_style": "scanditalia"
+          }
+        },
+        "item_nzixEJ": {
+          "type": "item",
+          "settings": {
+            "shop_by_style": "parisian"
+          }
+        },
+        "item_7DR3nK": {
+          "type": "item",
+          "settings": {
+            "shop_by_style": ""
+          }
+        }
+      },
+      "block_order": [
+        "item_fFGePf",
+        "item_PMXRfL",
+        "item_gQQHgR",
+        "item_TULaMx",
+        "item_9DbcRY",
+        "item_nzixEJ",
+        "item_7DR3nK"
+      ],
       "name": "Shop by Style grid",
       "settings": {
         "heading": "Shop More Styles",
-        "list_source": "style",
         "padding_top": 44,
         "padding_bottom": 44,
         "background_color": "#f3f3f3"
@@ -55,5 +107,10 @@
       }
     }
   },
-  "order": ["main-page", "custom_image_banner_axwyt9", "shop_by_grid_MXnaQA", "ss_recommendations_enhanced_x9LGij"]
+  "order": [
+    "main-page",
+    "custom_image_banner_axwyt9",
+    "shop_by_grid_MXnaQA",
+    "ss_recommendations_enhanced_x9LGij"
+  ]
 }
