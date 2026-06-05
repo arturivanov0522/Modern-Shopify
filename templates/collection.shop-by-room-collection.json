@@ -34,6 +34,13 @@
         "background_color": "#f5f2eb"
       }
     },
+    "collection_breadcrumbs_rxxByA": {
+      "type": "collection-breadcrumbs",
+      "name": "Breadcrumbs-bar",
+      "settings": {
+        "show_breadcrumbs": true
+      }
+    },
     "ss_recommendations_FrcHDf": {
       "type": "ss-recommendations",
       "name": "Searchspring Recommendations",
@@ -48,7 +55,7 @@
       "settings": {
         "hide_collection_header": false,
         "show_promotion_bar": true,
-        "show_breadcrumbs": true,
+        "show_breadcrumbs": false,
         "show_recommendations": false,
         "show_plp_seo": false,
         "show_related_faqs": false,
@@ -59,6 +66,7 @@
   "order": [
     "custom_image_banner_pU4eKB",
     "shop_by_grid_JYVF6f",
+    "collection_breadcrumbs_rxxByA",
     "ss_recommendations_FrcHDf",
     "main-collection"
   ]

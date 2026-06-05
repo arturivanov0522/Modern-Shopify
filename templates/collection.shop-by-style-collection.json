@@ -54,9 +54,15 @@
         "background_color": "#f5f2eb"
       }
     },
+    "collection_breadcrumbs_arwXgK": {
+      "type": "collection-breadcrumbs",
+      "name": "Breadcrumbs-bar",
+      "settings": {
+        "show_breadcrumbs": true
+      }
+    },
     "ss_recommendations_VMQwWi": {
       "type": "ss-recommendations",
-      "disabled": true,
       "name": "Searchspring Recommendations",
       "settings": {
         "ss_profile_id": "24-tier1-decor",
@@ -67,9 +73,9 @@
     "main-collection": {
       "type": "main-collection",
       "settings": {
-        "hide_collection_header": true,
+        "hide_collection_header": false,
         "show_promotion_bar": true,
-        "show_breadcrumbs": true,
+        "show_breadcrumbs": false,
         "show_recommendations": false,
         "show_plp_seo": false,
         "show_related_faqs": false,
@@ -80,6 +86,7 @@
   "order": [
     "custom_image_banner_nd9mxC",
     "shop_by_grid_JYVF6f",
+    "collection_breadcrumbs_arwXgK",
     "ss_recommendations_VMQwWi",
     "main-collection"
   ]

@@ -1,0 +1,95 @@
+{% if section.settings.show_breadcrumbs %}
+  <div id="collection-breadcrumbs-{{ section.id }}" class="breadcrumbs-wrapper container">
+    {% include 'breadcrumbs' %}
+  </div>
+{% else %}
+  <div
+    id="collection-breadcrumbs-{{ section.id }}"
+    class="breadcrumbs-wrapper container dynamic-breadcrumbs"
+    style="display:none;"
+  ></div>
+{% endif %}
+
+<script>
+  document.addEventListener("DOMContentLoaded", function() {
+    var params = new URLSearchParams(window.location.search);
+    var stl = params.get('stl');
+
+    if (stl === 'room' || stl === 'style') {
+      var wrapper = document.getElementById('collection-breadcrumbs-{{ section.id }}');
+
+      if (wrapper) {
+        var bcText = stl === 'room' ? 'Shop By Room' : 'Shop By Style';
+        var bcLink = stl === 'room' ? '/pages/shop-by-room' : '/pages/shop-by-style';
+        var collectionTitle = {{ collection.title | escape | json }};
+        var urlTitle = params.get('title');
+
+        if (urlTitle) {
+          collectionTitle = decodeURIComponent(urlTitle.replace(/\+/g, ' '));
+        }
+
+        var roomHandle = params.get('room');
+        var roomTitle = params.get('room_title');
+        var styleHandle = params.get('style');
+        var styleTitle = params.get('style_title');
+
+        var html = '<nav class="breadcrumbs" role="navigation" aria-label="breadcrumbs">' +
+            '<ol>' +
+              '<li class="bc-1"><a href="' + bcLink + '">' + bcText + '</a></li>';
+
+        if (roomHandle && roomTitle) {
+          html += '<li class="bc-2"><a href="/collections/' + roomHandle + '?stl=room&title=' + encodeURIComponent(roomTitle) + '">' + decodeURIComponent(roomTitle) + '</a></li>' +
+                  '<li class="bc-3">' + collectionTitle + '</li>';
+        } else if (styleHandle && styleTitle) {
+          html += '<li class="bc-2"><a href="/collections/' + styleHandle + '?stl=style&title=' + encodeURIComponent(styleTitle) + '">' + decodeURIComponent(styleTitle) + '</a></li>' +
+                  '<li class="bc-3">' + collectionTitle + '</li>';
+        } else {
+          html += '<li class="bc-2">' + collectionTitle + '</li>';
+        }
+
+        html += '</ol></nav>';
+        wrapper.innerHTML = html;
+        wrapper.style.display = 'block';
+
+        // Override grid links on Tier 2 pages to carry forward the custom title from the URL instead of the default collection title
+        if (urlTitle && (!roomHandle && !styleHandle)) {
+          var links = document.querySelectorAll('.shop-by-meta-grid__grid-item-name');
+          for (var i = 0; i < links.length; i++) {
+            try {
+              var aUrl = new URL(links[i].href);
+              if (stl === 'room') {
+                aUrl.searchParams.set('room_title', urlTitle);
+              } else if (stl === 'style') {
+                aUrl.searchParams.set('style_title', urlTitle);
+              }
+              links[i].href = aUrl.toString();
+            } catch (e) {}
+          }
+        }
+      }
+    }
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Breadcrumbs-bar",
+  "class": "collection-breadcrumbs-section",
+  "enabled_on": {
+    "templates": ["collection"]
+  },
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_breadcrumbs",
+      "label": "Show Breadcrumbs",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "Breadcrumbs-bar"
+    }
+  ]
+}
+{% endschema %}
